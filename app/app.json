@@ -1,0 +1,32 @@
+{
+  "expo": {
+    "name": "Raven",
+    "slug": "raven",
+    "scheme": "raven",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "icon": "./assets/icon.png",
+    "ios": {
+      "bundleIdentifier": "com.jaxsonoles.raven",
+      "supportsTablet": false,
+      "config": { "usesNonExemptEncryption": false },
+      "infoPlist": {
+        "NSLocalNetworkUsageDescription": "Raven connects to your own home server."
+      }
+    },
+    "web": { "bundler": "metro", "output": "single", "favicon": "./assets/favicon.png" },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "expo-notifications",
+      ["expo-splash-screen", { "image": "./assets/splash.png", "imageWidth": 160, "backgroundColor": "#ffffff", "dark": { "backgroundColor": "#101012" } }],
+      ["expo-image-picker", {
+        "cameraPermission": "Raven uses the camera to read your meals and restaurant menus.",
+        "photosPermission": "Raven lets you pick photos of meals and menus.",
+        "microphonePermission": false
+      }]
+    ],
+    "experiments": { "typedRoutes": true }
+  }
+}
