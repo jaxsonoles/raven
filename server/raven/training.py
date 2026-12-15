@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import sqlite3
 
+from .body import days_between
 from .knowledge import Knowledge
 from .models import PersonalRecord, PlannedExercise, PlannedWorkout, Profile, SetIn
 
@@ -49,8 +50,11 @@ def increment(ex: dict, units: str) -> float:
     return 5.0 if heavy else 2.5
 
 
-def suggest(ex: dict, sets: list[SetIn], rep_min: int, rep_max: int, target_rir: float | None, units: str) -> tuple[float | None, str]:
-    """Double progression: earn the top of the rep range on every set, then add weight."""
+def suggest(ex: dict, sets: list[SetIn], rep_min: int, rep_max: int, target_rir: float | None, units: str, days_off: int = 0) -> tuple[float | None, str]:
+    """Double progression: earn the top of the rep range on every set, then add weight.
+
+    Rules from knowledge/docs/training/programming-and-progression.md.
+    """
     loaded = [s for s in sets if s.weight_kg and s.reps]
     if ex["tracking"] != "weight_reps" or not loaded:
         if ex["tracking"] == "weight_reps":
@@ -59,17 +63,21 @@ def suggest(ex: dict, sets: list[SetIn], rep_min: int, rep_max: int, target_rir:
     top = max(s.weight_kg for s in loaded)
     at_top = [s for s in loaded if s.weight_kg >= top - 0.01]
     step = increment(ex, units)
+    if days_off > 21:
+        share = 0.9 if days_off <= 31 else 0.8
+        return top * share, f"It's been {days_off // 7} weeks. Start at about {share:.0%} and you'll be back quickly."
     to_failure = target_rir is not None and target_rir >= 1 and all(s.rir == 0 for s in at_top)
     if len(at_top) == len(loaded) and all(s.reps >= rep_max for s in at_top) and not to_failure:
+        if step > 0.1 * top and min(s.reps for s in at_top) < rep_max + 3:
+            return top, f"The next weight up is a big jump. Work to {rep_max + 3} reps first."
         return top + step, f"You hit {rep_max} on every set last time, so go up."
     best = max(s.reps for s in at_top)
     if best < rep_min - 1:
-        lighter = max(top * 0.9, step)
-        return lighter, f"Last time fell short of {rep_min} reps. Drop about 10% and build back."
+        return max(top - step, step), f"Last time fell short of {rep_min} reps. Step back down and build up again."
     return top, f"Same weight. Add a rep until every set reaches {rep_max}."
 
 
-def plan_day(conn: sqlite3.Connection, kb: Knowledge, p: Profile, program: dict, day_index: int) -> PlannedWorkout:
+def plan_day(conn: sqlite3.Connection, kb: Knowledge, p: Profile, program: dict, day_index: int, today: str) -> PlannedWorkout:
     day = program["days"][day_index % len(program["days"])]
     out = []
     for e in day["exercises"]:
@@ -77,7 +85,7 @@ def plan_day(conn: sqlite3.Connection, kb: Knowledge, p: Profile, program: dict,
         if not ex:
             continue
         when, sets = last_session(conn, e["exercise_id"])
-        weight, reason = suggest(ex, sets, e["rep_min"], e["rep_max"], e.get("rir"), p.units)
+        weight, reason = suggest(ex, sets, e["rep_min"], e["rep_max"], e.get("rir"), p.units, days_between(when, today) if when else 0)
         out.append(PlannedExercise(**{k: e.get(k) for k in ("exercise_id", "sets", "rep_min", "rep_max", "rir", "rest_sec")},
                                    note=e.get("note") or "", suggested_weight_kg=weight, reason=reason, last_sets=sets, last_date=when))
     return PlannedWorkout(name=day["name"], program_id=program["id"], program_name=program["name"],

@@ -334,14 +334,14 @@ def activate(pid: str, c: Conn):
 
 
 @api.get("/workouts/next")
-def next_workout(c: Conn, day_index: int | None = None, program_id: str | None = None) -> PlannedWorkout | None:
+def next_workout(c: Conn, date: Day, day_index: int | None = None, program_id: str | None = None) -> PlannedWorkout | None:
     active = store.active_program(c)
     pid = program_id or (active[0] if active else None)
     if pid not in kb.programs:
         return None
     prog = kb.programs[pid]
     index = day_index if day_index is not None else training.next_day_index(c, prog, active[1] if active else "")
-    return training.plan_day(c, kb, store.profile(c), prog, index)
+    return training.plan_day(c, kb, store.profile(c), prog, index, date)
 
 
 @api.get("/exercises/{eid}/last")

@@ -12,14 +12,17 @@ from datetime import date, timedelta
 
 from .models import Profile, Targets
 
-KCAL_PER_KG = 7700
+# The textbook 7,700 overstates it: measured values in dieters run about 4,900 to 6,800 as the diet goes on.
+KCAL_PER_KG = 7000
+MAX_DEFICIT = 500  # larger daily deficits cost lean mass even with lifting; only "fast" goes past it
+MAX_STEP = 200  # most a target moves in one weekly adjustment
 KCAL_FLOOR = {"male": 1500, "female": 1200}
 ACTIVITY = {"sedentary": 1.3, "light": 1.4, "moderate": 1.55, "high": 1.7}
 PER_SESSION = 0.025  # added to the multiplier per weekly training session
 # Share of body weight to change per week. Negative = lose.
 RATE = {
     "lose_fat": {"slow": -0.004, "moderate": -0.006, "fast": -0.009},
-    "build_muscle": {"slow": 0.0015, "moderate": 0.0025, "fast": 0.004},
+    "build_muscle": {"slow": 0.002, "moderate": 0.003, "fast": 0.0045},
     "recomp": {"slow": 0.0, "moderate": -0.001, "fast": -0.002},
     "strength": {"slow": 0.0, "moderate": 0.001, "fast": 0.002},
     "endurance": {"slow": 0.0, "moderate": 0.0, "fast": 0.0},
@@ -59,11 +62,17 @@ def reference_weight(p: Profile, kg: float) -> float:
     return min(kg, 27.5 * (p.height_cm / 100) ** 2)
 
 
-def make_targets(p: Profile, kg: float, day: str, tdee: float, source: str) -> Targets:
+def make_targets(p: Profile, kg: float, day: str, tdee: float, source: str, previous: int | None = None) -> Targets:
     notes = []
     weekly = RATE[p.goal][p.pace] * kg
-    kcal = tdee + weekly * KCAL_PER_KG / 7
-    floor = max(KCAL_FLOOR[p.sex], 0.0)
+    change = weekly * KCAL_PER_KG / 7
+    if change < -MAX_DEFICIT and p.pace != "fast":
+        change, weekly = -MAX_DEFICIT, -MAX_DEFICIT * 7 / KCAL_PER_KG
+    kcal = tdee + change
+    if previous and abs(kcal - previous) > MAX_STEP:
+        kcal = previous + (MAX_STEP if kcal > previous else -MAX_STEP)
+        notes.append(f"Moving in steps of {MAX_STEP} kcal, so this will keep adjusting over the next weeks.")
+    floor = KCAL_FLOOR[p.sex]
     if kcal < floor:
         notes.append(f"Raised to a {floor} kcal floor. Going lower needs medical supervision.")
         kcal = floor
@@ -76,6 +85,8 @@ def make_targets(p: Profile, kg: float, day: str, tdee: float, source: str) -> T
         carbs = max(0, (kcal - 4 * protein - 9 * fat) / 4)
     if weekly:
         lb = abs(weekly) * 2.20462
+        if p.pace == "fast" and change < -MAX_DEFICIT:
+            notes.append("A deficit this size can cost some muscle. Keep protein high and keep lifting, or pick a slower pace.")
         notes.append(f"Aims to {'lose' if weekly < 0 else 'gain'} about {abs(weekly):.2f} kg ({lb:.1f} lb) a week.")
     if source == "formula":
         notes.append("Starting estimate from a formula that can be off by 10% or more. It corrects itself once you have about two weeks of weigh-ins and food logs.")

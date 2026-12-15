@@ -31,7 +31,9 @@ class Config:
 
 
 def load() -> Config:
-    env = os.environ.get
+    def env(key: str, default: str) -> str:
+        return os.environ.get(key) or default  # an empty line in the env file means "use the default"
+
     return Config(
         token=env("RAVEN_TOKEN", ""),
         data_dir=Path(env("RAVEN_DATA_DIR", str(REPO / "server" / "data"))),
