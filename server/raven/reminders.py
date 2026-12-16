@@ -18,6 +18,7 @@ SUPPLEMENT_DAYS = 7
 
 def names(items: list[str]) -> str:
     """"creatine", "creatine and zinc", "creatine, zinc and fish oil"."""
+    items = [n.split(" (")[0] for n in items]  # "Fish oil (omega-3 EPA+DHA)" is for the catalog
     items = [n[:1].lower() + n[1:] if n[1:2].islower() else n for n in items]  # "Creatine" reads as a word mid-sentence; "DHA" stays
     return ", ".join(items[:-1]) + f" and {items[-1]}" if len(items) > 1 else "".join(items)
 
@@ -46,7 +47,10 @@ def plan(conn: sqlite3.Connection, kb: Knowledge, day: str, time: str) -> list[P
             some = names([s["name"] for s in auto])
             text = ("Already ticked for you." if len(auto) == len(group) else f"{some[:1].upper()}{some[1:]} already ticked for you." if auto
                     else "Tick them off on Today.")
-            add("supplement", d, t, f"Time for {names([s['name'] for s in group])}", text, None, [s["supplement_id"] for s in group])
+            title = f"Time for {names([s['name'] for s in group])}"
+            if len(group) > 3:  # the phone cuts a long title off
+                title, text = f"Time for your {len(group)} supplements", f"{(full := names([s['name'] for s in group]))[:1].upper()}{full[1:]}."
+            add("supplement", d, t, title, text, None, [s["supplement_id"] for s in group])
 
     # Food. Today's reminders depend on what's logged; later days assume nothing yet, and the next plan corrects that.
     eaten = store.intake_by_day(conn, day, day).get(day)

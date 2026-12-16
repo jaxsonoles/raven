@@ -750,3 +750,11 @@ def test_filling_never_undoes_what_another_request_just_did(client):
         assert ticked(client, day) == {"creatine": False}
         client.put("/api/stack/creatine", json={"auto": False}, params={"date": day})
         assert client.get("/api/stack", params={"date": day}).json()[0]["auto"] is False
+
+
+def test_a_long_supplement_reminder_stays_readable(client):
+    client.put("/api/profile", json={"onboarded": True}, params={"date": D})
+    for n in ("Fish oil (omega-3)", "Zinc", "Vitamin D3", "Beet root gummies"):
+        client.put(f"/api/stack/{store.custom_id(n)}", json={"name": n, "remind_at": "09:00"}, params={"date": D})
+    first = client.get("/api/reminders/plan", params={"date": D, "time": "08:59"}).json()[0]
+    assert first["title"] == "Time for your 4 supplements" and "ish oil, " in first["body"] and "omega" not in first["body"] and "vitamin D3" in first["body"]
