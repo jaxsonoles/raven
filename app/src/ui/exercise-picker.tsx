@@ -101,6 +101,23 @@ function CreateExercise({ initialName, onCreated }: { initialName: string; onCre
 }
 
 /** The inputs for one set, matching how the exercise is tracked. `n` is the set's label for screen readers, e.g. "Set 2". */
+/** Column names above a list of SetInputs. Widths match the boxes below. */
+export function SetHeadings({ tracking, units, rir, after }: { tracking: Tracking; units: Units; rir?: boolean; after: number }) {
+  const col = (t: string, width: number) => <Text size="small" tone="dim" style={{ width, textAlign: 'center' }}>{t}</Text>;
+  const w = weightUnit(units);
+  return (
+    <View aria-hidden accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+      <Row gap={space.xs} style={{ justifyContent: 'flex-end', paddingRight: after + space.xs }}>
+        {usesWeight(tracking) ? col(tracking === 'bodyweight_reps' ? `+${w}` : w, 72) : null}
+        {usesReps(tracking) ? col('reps', 60) : null}
+        {tracking === 'distance_time' ? col(distanceUnit(units), 72) : null}
+        {usesTime(tracking) ? col('time', 72) : null}
+        {rir ? col('RIR', 52) : null}
+      </Row>
+    </View>
+  );
+}
+
 export function SetInputs({ tracking, units, set, onChange, rir, n }: {
   tracking: Tracking; units: Units; set: LiveSet; onChange: (field: SetField, text: string) => void; rir?: boolean; n: string;
 }) {

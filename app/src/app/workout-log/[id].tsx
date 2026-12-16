@@ -12,7 +12,7 @@ import {
 import { niceDay, today } from '@/lib/dates';
 import { goBack } from '@/lib/nav';
 import { useUnits } from '@/lib/session';
-import { showWeight } from '@/lib/units';
+import { showVolume } from '@/lib/units';
 import { SetsEditor } from '@/ui/exercise-picker';
 import { Button, Card, Field, ListRow, Loaded, Notice, Row, Screen, Text, attempt, confirm, tell } from '@/ui/kit';
 import { space } from '@/ui/theme';
@@ -68,7 +68,7 @@ export default function WorkoutLog() {
               <Card>
                 <Text size="title">{w.name}</Text>
                 <Text tone="dim">
-                  {[niceDay(w.date), minutes ? `${minutes} min` : '', w.volume_kg ? `${showWeight(w.volume_kg, units)} lifted` : ''].filter(Boolean).join(' · ')}
+                  {[niceDay(w.date), minutes ? `${minutes} min` : '', w.volume_kg ? `${showVolume(w.volume_kg, units)} lifted` : ''].filter(Boolean).join(' · ')}
                 </Text>
                 {w.note ? <Text>{w.note}</Text> : null}
               </Card>

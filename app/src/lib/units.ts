@@ -12,6 +12,9 @@ export const toKg = (v: number, u: Units) => (u === 'us' ? v * LB : v);
 export const showLoad = (kg: number | null | undefined, u: Units) => (kg == null ? '' : trim(Math.round(fromKg(kg, u) * 2) / 2, 1));
 export const showWeight = (kg: number, u: Units) => `${trim(fromKg(kg, u), 1)} ${weightUnit(u)}`;
 
+/** Total lifted in a session, e.g. "11,909 lb". */
+export const showVolume = (kg: number, u: Units) => `${Math.round(fromKg(kg, u)).toLocaleString('en-US')} ${weightUnit(u)}`;
+
 export const distanceUnit = (u: Units) => (u === 'us' ? 'mi' : 'km');
 export const fromMeters = (m: number, u: Units) => m / (u === 'us' ? 1609.344 : 1000);
 export const toMeters = (v: number, u: Units) => v * (u === 'us' ? 1609.344 : 1000);

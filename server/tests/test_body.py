@@ -72,3 +72,12 @@ def test_deficit_is_capped_unless_fast_and_weekly_steps_are_small():
     assert 2700 - body.make_targets(P, 110, DAY, 2700, "formula").kcal == 500
     assert 2700 - body.make_targets(P.model_copy(update={"pace": "fast"}), 110, DAY, 2700, "formula").kcal > 700
     assert body.make_targets(P, 80, DAY, 3400, "adaptive", previous=2200).kcal == 2400
+
+
+def test_health_conditions_override_the_goal():
+    cut = lambda **kw: body.make_targets(P.model_copy(update=kw), 80, DAY, 2700, "formula")  # noqa: E731
+    assert cut().kcal < 2400
+    assert cut(conditions="History of an eating disorder").kcal == 2700
+    assert cut(birth_date="2012-01-01").kcal == 2700
+    assert cut(conditions="CKD stage 3").protein_g <= 70
+    assert cut(conditions="kidney stones in 2019").protein_g > 150

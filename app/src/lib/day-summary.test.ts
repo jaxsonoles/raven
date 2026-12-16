@@ -8,7 +8,7 @@ describe('leftText', () => {
     expect(leftText(1380, 2000, 'kcal')).toBe('620 kcal left');
     expect(leftText(2120.4, 2000, 'kcal')).toBe('120 kcal over');
     expect(leftText(150, 150, 'g')).toBe('On target');
-    expect(leftText(100, 150, 'g')).toBe('50g left');
+    expect(leftText(100, 150, 'g')).toBe('50 g left');
   });
 });
 

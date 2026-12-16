@@ -101,7 +101,7 @@ def get_profile(c: Conn) -> Profile:
 def put_profile(p: Profile, c: Conn, date: Day) -> Profile:
     old = store.profile(c)
     store.save_profile(c, p)
-    shapes = {"sex", "birth_date", "height_cm", "body_fat_pct", "goal", "pace", "activity", "days_per_week"}
+    shapes = {"sex", "birth_date", "height_cm", "body_fat_pct", "goal", "pace", "activity", "days_per_week", "conditions"}
     if old.model_dump(include=shapes) != p.model_dump(include=shapes):
         have = store.targets(c, date)
         if not have or have.source != "manual":

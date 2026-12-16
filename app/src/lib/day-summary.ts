@@ -5,8 +5,7 @@ import type { Recommendation } from '@/api/types';
 export function leftText(eaten: number, target: number, unit: string): string {
   const diff = Math.round(target - eaten);
   if (diff === 0) return `On target`;
-  const sep = unit === 'g' ? '' : ' ';
-  return diff > 0 ? `${diff.toLocaleString('en-US')}${sep}${unit} left` : `${(-diff).toLocaleString('en-US')}${sep}${unit} over`;
+  return diff > 0 ? `${diff.toLocaleString('en-US')} ${unit} left` : `${(-diff).toLocaleString('en-US')} ${unit} over`;
 }
 
 const SCREENS = { programs: '/programs', train: '/train', log_food: '/log-food', supplements: '/supplements', coach: '/coach', progress: '/progress' } as const;

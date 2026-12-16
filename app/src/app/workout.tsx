@@ -14,8 +14,8 @@ import {
 import { clock, niceDay } from '@/lib/dates';
 import { goBack } from '@/lib/nav';
 import { cancelRestAlert, scheduleRestAlert, useRestLeft } from '@/lib/rest-timer';
-import { parseNumber, platesPerSide, showWeight, weightUnit, type Units } from '@/lib/units';
-import { ExercisePicker, SetInputs } from '@/ui/exercise-picker';
+import { parseNumber, platesPerSide, showVolume, showWeight, weightUnit, type Units } from '@/lib/units';
+import { ExercisePicker, SetHeadings, SetInputs } from '@/ui/exercise-picker';
 import { Button, Card, Check, Divided, Field, Notice, Row, Screen, Spacer, Text, attempt, confirm, tell } from '@/ui/kit';
 import { space, useColors } from '@/ui/theme';
 
@@ -236,11 +236,12 @@ function ExerciseCard({ e, units, info, first, last, dispatch, onSwap }: {
               <Field label={`Bar weight, ${weightUnit(units)}`} value={e.bar} onChangeText={(t) => dispatch({ type: 'bar', ex: e.key, text: t })} keyboardType="decimal-pad" />
             </View>
           ) : null}
-          <Text size="small" tone="dim">Tap a set number to mark it as a warm-up.</Text>
+          <Text size="small" tone="dim">Tap a set number to mark it as a warm-up. RIR is reps in reserve: how many more you could have done.</Text>
         </View>
       ) : null}
 
       <View>
+        {e.sets.length ? <SetHeadings tracking={e.tracking} units={units} rir={e.showRir} after={44} /> : null}
         {e.sets.map((s, i) => {
           if (!s.warmup) work++;
           const n = s.warmup ? 'Warm-up' : `Set ${work}`;
@@ -297,7 +298,7 @@ function Done({ summary, units, catalog, onClose }: { summary: Summary; units: U
         <Divided>
           <Row style={{ minHeight: 40 }}><Text>Sets</Text><Spacer /><Text bold>{work}</Text></Row>
           <Row style={{ minHeight: 40 }}><Text>Time</Text><Spacer /><Text bold>{summary.minutes < 60 ? `${summary.minutes} min` : `${Math.floor(summary.minutes / 60)} h ${summary.minutes % 60} min`}</Text></Row>
-          {summary.volume > 0 ? <Row style={{ minHeight: 40 }}><Text>Volume</Text><Spacer /><Text bold>{showWeight(summary.volume, units)}</Text></Row> : null}
+          {summary.volume > 0 ? <Row style={{ minHeight: 40 }}><Text>Volume</Text><Spacer /><Text bold>{showVolume(summary.volume, units)}</Text></Row> : null}
         </Divided>
       </Card>
       {summary.records?.length ? (

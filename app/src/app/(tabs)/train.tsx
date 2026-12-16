@@ -11,7 +11,7 @@ import {
 } from '@/lib/active-workout';
 import { addDays, niceDay, today } from '@/lib/dates';
 import { useUnits } from '@/lib/session';
-import { showLoad, showWeight, weightUnit } from '@/lib/units';
+import { showLoad, showVolume, weightUnit } from '@/lib/units';
 import { SetsEditor } from '@/ui/exercise-picker';
 import { Button, Card, Choice, Field, Loaded, Notice, Row, Screen, Text, attempt, confirm, tell } from '@/ui/kit';
 import { space, useColors } from '@/ui/theme';
@@ -115,7 +115,7 @@ function HistoryRow({ w, onRepeat }: { w: Workout; onRepeat: () => void }) {
   const router = useRouter();
   const units = useUnits();
   const work = w.sets.filter((s) => s.kind === 'work').length;
-  const detail = [niceDay(w.date), `${work} ${work === 1 ? 'set' : 'sets'}`, w.volume_kg ? showWeight(w.volume_kg, units) : ''].filter(Boolean).join(' · ');
+  const detail = [niceDay(w.date), `${work} ${work === 1 ? 'set' : 'sets'}`, w.volume_kg ? showVolume(w.volume_kg, units) : ''].filter(Boolean).join(' · ');
   return (
     <Row gap={space.s} style={{ minHeight: 52 }}>
       <Pressable accessibilityRole="button" accessibilityLabel={`${w.name}, ${detail}. Open`} onPress={() => router.push(`/workout-log/${w.id}`)}

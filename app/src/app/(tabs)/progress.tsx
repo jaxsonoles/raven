@@ -27,8 +27,9 @@ export default function Progress() {
       <Choice label="Period" options={RANGES} value={days} onChange={setDays} />
       <Loaded query={q}>
         {(p) => {
-          const kcal = average(p.intake.map((d) => d.kcal));
-          const protein = average(p.intake.map((d) => d.protein_g));
+          const fullDays = p.intake.filter((d) => d.date !== today()); // today isn't over, so it would drag the line down
+          const kcal = average(fullDays.map((d) => d.kcal));
+          const protein = average(fullDays.map((d) => d.protein_g));
           const muscles = Object.entries(p.muscle_sets);
           const metrics = groupMetrics(p.metrics);
           return (
@@ -46,13 +47,13 @@ export default function Progress() {
               </Card>
 
               <Card title="Food">
-                {p.intake.length ? (
+                {fullDays.length ? (
                   <>
-                    <Text>Average {kcal != null ? whole(kcal) : '–'} kcal and {protein != null ? whole(protein) : '–'} g protein over {p.intake.length} logged day{p.intake.length === 1 ? '' : 's'}.</Text>
+                    <Text>Average {kcal != null ? whole(kcal) : '–'} kcal and {protein != null ? whole(protein) : '–'} g protein over {fullDays.length} logged day{fullDays.length === 1 ? '' : 's'}.</Text>
                     <Text size="small" bold>Calories</Text>
-                    <LineChart label="Calories by day" format={(v) => `${whole(v)} kcal`} line={p.intake.map((d) => ({ date: d.date, value: d.kcal }))} />
+                    <LineChart label="Calories by day" format={(v) => `${whole(v)} kcal`} line={fullDays.map((d) => ({ date: d.date, value: d.kcal }))} />
                     <Text size="small" bold>Protein</Text>
-                    <LineChart label="Protein by day" format={(v) => `${whole(v)} g`} line={p.intake.map((d) => ({ date: d.date, value: d.protein_g }))} />
+                    <LineChart label="Protein by day" format={(v) => `${whole(v)} g`} line={fullDays.map((d) => ({ date: d.date, value: d.protein_g }))} />
                   </>
                 ) : <Text tone="dim">No meals logged in this period.</Text>}
               </Card>

@@ -7,6 +7,7 @@ knowledge/docs/tracking/body-composition-and-progress.md.
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 from datetime import date, timedelta
 
@@ -62,9 +63,17 @@ def reference_weight(p: Profile, kg: float) -> float:
     return min(kg, 27.5 * (p.height_cm / 100) ** 2)
 
 
+NO_DEFICIT = re.compile(r"pregnan|breastfeed|eating disorder|anorexi|bulimi|binge", re.I)
+KIDNEY = re.compile(r"kidney (disease|failure|damage)|\bckd\b|renal|dialysis", re.I)
+
+
 def make_targets(p: Profile, kg: float, day: str, tdee: float, source: str, previous: int | None = None) -> Targets:
     notes = []
     weekly = RATE[p.goal][p.pace] * kg
+    # Hard limits from knowledge/docs/safety/red-flags-and-limits.md, enforced here so they never depend on the model.
+    if weekly < 0 and (age_on(p.birth_date, day) < 18 or NO_DEFICIT.search(p.conditions)):
+        weekly = 0.0
+        notes.append("Set to maintenance. With what's in your profile, only a clinician should plan a calorie deficit.")
     change = weekly * KCAL_PER_KG / 7
     if change < -MAX_DEFICIT and p.pace != "fast":
         change, weekly = -MAX_DEFICIT, -MAX_DEFICIT * 7 / KCAL_PER_KG
@@ -78,6 +87,9 @@ def make_targets(p: Profile, kg: float, day: str, tdee: float, source: str, prev
         kcal = floor
     ref = reference_weight(p, kg)
     protein = PROTEIN_G_PER_KG[p.goal] * ref
+    if KIDNEY.search(p.conditions):
+        protein = 0.8 * ref
+        notes.append("Protein is kept low because you listed a kidney condition. Ask your doctor what's right for you.")
     fat = max(0.7 * ref, 0.25 * kcal / 9)
     carbs = (kcal - 4 * protein - 9 * fat) / 4
     if carbs < 50:  # only at very low calories: protect protein, give back fat down to the 0.5 g/kg floor

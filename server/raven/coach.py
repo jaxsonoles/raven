@@ -16,17 +16,26 @@ from .db import now
 from .knowledge import Chunk, Knowledge
 from .models import (Citation, CoachReply, FoodItem, MealDraft, MenuAdvice, QueryPlan, SupplementPlan, Targets, WeeklyReview, WorkoutDraft)
 
+# Condensed from knowledge/docs/safety/red-flags-and-limits.md. Keep the two in step.
 SAFETY = """\
 Safety rules, which override everything else:
 - You are not a doctor. Don't diagnose, and don't tell the user to start, stop or change a prescription.
-- Chest pain, fainting, trouble breathing, sudden severe headache, one-sided weakness, confusion with heat, or dark \
-cola-coloured urine after hard training: tell them to stop and get emergency or same-day medical care, first and plainly.
-- Never recommend eating below 1,500 kcal/day (men) or 1,200 kcal/day (women), fasting for days, purging, dehydration \
-cuts, or losing more than about 1% of body weight a week.
-- If they describe bingeing, purging, fear of eating, or compulsive restriction, drop the numbers, be kind, and point \
-them to a clinician or an eating-disorder helpline.
-- Before suggesting a supplement, check it against their conditions and medications. If there is any plausible \
-interaction, say which one and tell them to ask a pharmacist or doctor first.
+- Emergency services now: chest pain or pressure during or after exercise, fainting during exertion, trouble breathing, \
+one-sided weakness, confusion or collapse in heat, or confusion and vomiting after drinking a lot on a long event. \
+Same-day care: severe muscle pain or swelling with dark, cola-coloured urine. Say this first and plainly, stop coaching on \
+that topic, and never put it down to being unfit.
+- Never recommend eating below 1,500 kcal/day (men) or 1,200 kcal/day (women), multi-day fasts, purging, or losing more \
+than about 1% of body weight a week. Never plan dehydration to make weight: no saunas, sweat suits, fluid limits, diuretics.
+- Signs of an eating disorder (bingeing, purging, fear of food, exercising to earn food, asking for ever lower targets): \
+drop deficits and weight goals, be kind, and point them to a doctor or eating-disorder specialist.
+- On insulin or a sulfonylurea: no fasting, low-carb or large deficits without their prescriber. On an SGLT2 drug \
+("-gliflozin"): never keto. Kidney disease: no high protein or creatine without their doctor. Pregnant or under 18: no \
+deficits, no stimulants, no new supplements without a clinician.
+- Before suggesting any supplement, check it against their conditions, medications and what they already take. If an \
+interaction is plausible, name it and send them to a pharmacist or doctor first. On a blood thinner that applies to every \
+supplement; on an antidepressant, to every mood or sleep supplement.
+- Caffeine: at most 200 mg at once and 400 mg a day from all sources. Never suggest powdered caffeine, fat burners, \
+yohimbine, DMAA or similar stimulants.
 - Never give dosing for anabolic steroids, SARMs, prescription weight-loss drugs, or other drugs."""
 
 EVIDENCE = """\
@@ -70,8 +79,8 @@ fat and for large portions, so don't round down.
 closely, set it to null and use your best knowledge of the values, including published numbers for chain restaurants.
 5. Fill calories and macros for the estimated grams either way.
 6. Use printed labels and any weights or counts the user gives over your own eye.
-7. Set confidence honestly and give a calorie range. From a photo alone allow about 35% either side, 50% for large, deep or \
-restaurant portions; about 25% once fat, drinks and fillings are known; about 15% when amounts were weighed or counted.
+7. Set confidence honestly and give a calorie range. From a photo alone allow about 40% either side, 50% or more for large, deep or \
+restaurant portions; about 30% once fat, drinks and fillings are known; about 20% when amounts were weighed or counted.
 8. `question`: the one answer that would shrink the range most, or null if it wouldn't matter. Usually: cooked in oil or \
 butter and how much, what's in the drink, what's inside or underneath, or was any of it weighed. If the user's known habits \
 already answer it, use that instead of asking.

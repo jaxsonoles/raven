@@ -105,7 +105,7 @@ export default function Onboarding() {
         </Card>
       ) : null}
 
-      {last ? <Notice>Raven is a coach, not medical care. For anything about your health, check with a doctor.</Notice> : null}
+      {last ? <Notice>Raven is a coach, not medical care. See a doctor before training hard if you get chest pain, have fainted or had dizzy spells in the last year, or have been told to exercise only under supervision.</Notice> : null}
       {problem ? <Notice tone="warn">{problem}</Notice> : null}
     </Screen>
   );

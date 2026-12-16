@@ -32,7 +32,7 @@ function Routes() {
           <Stack.Screen name="menu" options={{ title: 'Read a menu', ...modal }} />
           <Stack.Screen name="meal/[id]" options={{ title: 'Meal' }} />
           {/* One instance only: two copies (a double tap on Resume) would each save their own state over the other's. */}
-          <Stack.Screen name="workout" options={{ title: 'Workout', gestureEnabled: false }} getId={() => 'active-workout'} />
+          <Stack.Screen name="workout" options={{ title: 'Workout', gestureEnabled: false }} dangerouslySingular={() => 'active-workout'} />
           <Stack.Screen name="workout-log/[id]" options={{ title: 'Workout' }} />
           <Stack.Screen name="exercises" options={{ title: 'Exercises' }} />
           <Stack.Screen name="exercise/[id]" options={{ title: 'Exercise' }} />

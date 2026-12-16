@@ -1,5 +1,5 @@
 import * as Crypto from 'expo-crypto';
-import { Tabs } from 'expo-router';
+import { Tabs, useRouter } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Alert, FlatList, Image, KeyboardAvoidingView, Platform, Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -30,6 +30,7 @@ const STARTERS = [
 type Item = { kind: 'message'; m: ChatMessage } | { kind: 'sending'; text: string; photos: number } | { kind: 'thinking' };
 
 export default function Coach() {
+  const router = useRouter();
   const c = useColors();
   const inset = useSafeAreaInsets();
   const history = useQuery<ChatMessage[]>('/coach/history');
@@ -107,7 +108,12 @@ export default function Coach() {
 
   return (
     <KeyboardAvoidingView style={{ flex: 1, backgroundColor: c.bg }} behavior={Platform.OS === 'ios' ? 'padding' : undefined} keyboardVerticalOffset={Platform.OS === 'ios' ? 90 : 0}>
-      <Tabs.Screen options={{ headerRight: messages.length && !sending ? () => <View style={{ paddingRight: space.s }}><Button title="Clear" kind="plain" onPress={clear} label="Clear chat" /></View> : undefined }} />
+      <Tabs.Screen options={{ headerRight: () => (
+        <Row style={{ paddingRight: space.s }}>
+          {messages.length && !sending ? <Button title="Clear" kind="plain" onPress={clear} label="Clear chat" /> : null}
+          <Button title="Library" kind="plain" onPress={() => router.push('/library')} label="Open the research library" />
+        </Row>
+      ) }} />
       <FlatList
         ref={list}
         data={rows}
