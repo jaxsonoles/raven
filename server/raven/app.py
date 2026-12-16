@@ -28,6 +28,7 @@ Day = Annotated[str, Query(pattern=r"^\d{4}-\d{2}-\d{2}$")]
 DayPath = Annotated[str, Path(pattern=r"^\d{4}-\d{2}-\d{2}$")]
 
 cfg = config.load()
+chatting = 0  # coach replies being written; only touched on the event loop
 kb = Knowledge(cfg.knowledge_dir, cfg.data_dir / "knowledge.db")
 
 
@@ -38,17 +39,25 @@ async def lifespan(_: FastAPI):
     n = await asyncio.to_thread(kb.ensure_index)
     log.info("knowledge: %d sections", n)
 
-    async def nightly():
+    async def every(seconds: int, job, name: str):
         while True:
             try:
-                await asyncio.to_thread(db.backup, cfg.db_path)
-            except Exception:  # a failed backup must not stop the app, but must be visible
-                log.exception("backup failed")
-            await asyncio.sleep(6 * 3600)
+                await asyncio.to_thread(job)
+            except Exception:  # a failed job must not stop the app, but must be visible
+                log.exception("%s failed", name)
+            await asyncio.sleep(seconds)
 
-    task = asyncio.create_task(nightly())
+    def forget_chat():  # so the last chat goes even if the app is never opened again
+        c = db.connect(cfg.db_path)
+        try:
+            _forget_old_chat(c)
+        finally:
+            c.close()
+
+    tasks = [asyncio.create_task(every(6 * 3600, lambda: db.backup(cfg.db_path), "backup")), asyncio.create_task(every(300, forget_chat, "chat cleanup"))]
     yield
-    task.cancel()
+    for t in tasks:
+        t.cancel()
 
 
 def conn() -> Iterator[sqlite3.Connection]:
@@ -115,7 +124,10 @@ class TargetsOut(BaseModel):
 
 
 def _targets_out(c, date: str, recompute: bool = False) -> TargetsOut:
-    t, learned = coach.current_targets(c, date, recompute)
+    return _targets(*coach.current_targets(c, date, recompute))
+
+
+def _targets(t, learned) -> TargetsOut:
     return TargetsOut(targets=t, learning=learned.message if learned else "Log your weight to get targets.")
 
 
@@ -260,9 +272,7 @@ def delete_meal(meal_id: uuid.UUID, c: Conn):
 # --- weight and metrics --------------------------------------------------------------------------------
 @api.put("/weights/{date}")
 def put_weight(date: DayPath, w: WeightIn, c: Conn) -> TargetsOut:
-    first = not store.weights(c)
-    store.save_weight(c, date, w.kg, w.body_fat_pct)
-    return _targets_out(c, date, recompute=first)
+    return _targets(*coach.log_weight(c, date, w.kg, w.body_fat_pct))
 
 
 @api.delete("/weights/{date}")
@@ -488,29 +498,32 @@ def make_plan(c: Conn, date: Day) -> SupplementPlanOut:
 
 
 # --- coach --------------------------------------------------------------------------------------------------------
-def _message(r) -> ChatMessage:
-    return ChatMessage(**{**dict(r), "citations": json.loads(r["citations"]), "actions": json.loads(r["actions"])})
+def _forget_old_chat(c) -> None:
+    if not chatting:  # a slow reply must not lose the conversation it belongs to
+        store.forget_old_chat(c)
 
 
 @api.post("/coach")
 async def ask_coach(c: Conn, date: Annotated[str, Form(pattern=r"^\d{4}-\d{2}-\d{2}$")], message: Annotated[str, Form(max_length=6000)] = "",
-                    photos: Annotated[list[UploadFile], File()] = []) -> ChatMessage:
+                    meal_id: Annotated[uuid.UUID | None, Form()] = None, photos: Annotated[list[UploadFile], File()] = []) -> ChatMessage:
+    """Food or weight it reports is saved at once. Send a new `meal_id` with each message and the same one on a retry."""
+    global chatting
     images = await _read_images(photos)
     if not images and not message.strip():
         raise HTTPException(422, "Ask something first.")
-    return _message(await asyncio.to_thread(coach.chat, c, cfg, kb, message, images, date))
+    await asyncio.to_thread(_forget_old_chat, c)
+    chatting += 1
+    try:
+        return ChatMessage(**await asyncio.to_thread(coach.chat, c, cfg, kb, message, images, date, str(meal_id) if meal_id else None))
+    finally:
+        chatting -= 1
 
 
 @api.get("/coach/history")
 def history(c: Conn, limit: Annotated[int, Query(ge=1, le=200)] = 60) -> list[ChatMessage]:
-    return [_message(r) for r in c.execute("SELECT * FROM chat ORDER BY id DESC LIMIT ?", (limit,)).fetchall()][::-1]
-
-
-@api.delete("/coach/history")
-def clear_history(c: Conn):
-    c.execute("DELETE FROM chat")
-    c.commit()
-    return {"ok": True}
+    """The current conversation. One that has been quiet for 30 minutes is deleted."""
+    _forget_old_chat(c)
+    return [ChatMessage(**r) for r in store.chat(c, limit=limit)]
 
 
 @api.get("/reviews/latest")

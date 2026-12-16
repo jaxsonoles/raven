@@ -18,12 +18,17 @@ export default function FoodTab() {
   const targets = useQuery<TargetsOut>('/targets', { date });
   const recent = useQuery<Meal[]>('/meals/recent');
 
-  const log = (mode: 'photo' | 'library' | 'text') => router.push({ pathname: '/log-food', params: { mode, date } });
-
   const again = (m: Meal) => attempt(async () => {
     const reached = await api.offline('PUT', `/meals/${Crypto.randomUUID()}`, repeatMeal(m, today()));
     tell(`Logged ${m.title} for today`, reached ? '' : 'Saved on this phone. It will reach your server when you have signal.');
   });
+
+  const actions = (
+    <View style={{ gap: space.s }}>
+      <Button title="Log food" onPress={() => router.push({ pathname: '/log-food', params: { mode: 'text', date } })} />
+      <Button title="Read a menu" kind="secondary" onPress={() => router.push({ pathname: '/menu', params: { date } })} />
+    </View>
+  );
 
   return (
     <Screen title="Food" onRefresh={() => Promise.all([meals.reload(), targets.reload(), recent.reload()])}>
@@ -44,6 +49,7 @@ export default function FoodTab() {
                 ) : null}
                 <Text tone="dim">{macroLine(t)}</Text>
               </Card>
+              {actions}
               {list.length ? bySlot(list).map((g) => (
                 <Card key={g.slot}>
                   <Row><Text size="heading" style={{ flex: 1 }}>{slotName(g.slot)}</Text><Text tone="dim">{Math.round(g.totals.kcal)} kcal</Text></Row>
@@ -61,16 +67,7 @@ export default function FoodTab() {
         }}
       </Loaded>
 
-      <View style={{ gap: space.s }}>
-        <Row>
-          <View style={{ flex: 1 }}><Button title="Take a photo" onPress={() => log('photo')} /></View>
-          <View style={{ flex: 1 }}><Button title="Choose a photo" onPress={() => log('library')} /></View>
-        </Row>
-        <Row>
-          <View style={{ flex: 1 }}><Button title="Describe it" kind="secondary" onPress={() => log('text')} /></View>
-          <View style={{ flex: 1 }}><Button title="Read a menu" kind="secondary" onPress={() => router.push({ pathname: '/menu', params: { date } })} /></View>
-        </Row>
-      </View>
+      {meals.data == null ? actions : null}
 
       <Loaded query={recent}>
         {(list) => list.length ? (
@@ -78,7 +75,7 @@ export default function FoodTab() {
             <Divided>
               {list.slice(0, 10).map((m) => (
                 <ListRow key={m.id} title={m.title} detail={`${Math.round(m.kcal)} kcal · ${slotName(m.slot)}`}
-                  right={<Button title="Log again" kind="secondary" label={`Log ${m.title} again for today`} onPress={() => again(m)} />} />
+                  right={<Button title="Log again" kind="secondary" small label={`Log ${m.title} again for today`} onPress={() => again(m)} />} />
               ))}
             </Divided>
           </Card>

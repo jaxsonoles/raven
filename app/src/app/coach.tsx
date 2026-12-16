@@ -1,34 +1,49 @@
+/** Tell Raven what you ate or ask a question. Meals are saved right away, and the chat deletes itself once you stop using it. */
 import Ionicons from '@expo/vector-icons/Ionicons';
 import * as Crypto from 'expo-crypto';
 import { Stack, useRouter } from 'expo-router';
-import { useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Alert, FlatList, Image, KeyboardAvoidingView, Platform, Pressable, StyleSheet, View } from 'react-native';
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type ComponentRef } from 'react';
+import { ActivityIndicator, Alert, AppState, Image, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { api, useQuery, type PickedPhoto } from '@/api/client';
-import type { ChatMessage, Citation, MealIn } from '@/api/types';
-import { handledKey, readActions, type CoachAction, type FoodAction, type WeightAction } from '@/lib/coach-actions';
-import { today } from '@/lib/dates';
-import { checkMeal, totals } from '@/lib/food';
+import type { ChatMessage, Citation } from '@/api/types';
+import { CHAT_MINUTES, fresh, messageKey, readActions, wasAnswered, withoutCitations, type CoachAction } from '@/lib/coach-actions';
+import { niceDay, today } from '@/lib/dates';
+import { slotName } from '@/lib/food';
 import { pickPhotos } from '@/lib/photos';
 import { useUnits } from '@/lib/session';
-import { load, save } from '@/lib/storage';
 import { showWeight } from '@/lib/units';
-import { CiteSheet, pickCitation } from '@/ui/cite-sheet';
-import { Button, Field, Loaded, Notice, Row, Spacer, Text, attempt, confirm } from '@/ui/kit';
+import { CiteSheet } from '@/ui/cite-sheet';
+import { Button, Field, Loaded, Notice, Row, Text, attempt } from '@/ui/kit';
 import { Markdown } from '@/ui/markdown';
-import { space, useColors } from '@/ui/theme';
+import { radius, space, useColors } from '@/ui/theme';
 
-const HANDLED = 'raven.coach.handled';
 const MAX_PHOTOS = 4;
-const STARTERS = [
-  'What should I eat for the rest of today?',
-  'Is creatine worth it for me?',
-  "What does the evidence say about Huberman's sleep stack?",
-  'How is my training volume this week?',
-];
+const STARTERS = ['What should I eat next?', 'How is my training going?', 'Is creatine worth it?'];
 
-type Item = { kind: 'message'; m: ChatMessage } | { kind: 'sending'; text: string; photos: number } | { kind: 'thinking' };
+/**
+ * The message on its way, or the one that failed if `error` is set. It lives outside the screen so closing the chat mid-reply doesn't
+ * lose it. `mealId` stays the same on a retry: the server then returns its first answer instead of logging the meal twice.
+ */
+type Turn = { message: string; photos: PickedPhoto[]; mealId: string; error?: string };
+let turn: Turn | null = null;
+// The last exchange, kept until the history includes it, so a reply still shows if the refetch fails.
+let local: ChatMessage[] = [];
+const watchers = new Set<() => void>();
+const update = (next: Turn | null, reply?: ChatMessage[]) => { turn = next; if (reply) local = reply; watchers.forEach((w) => w()); };
+const watch = (w: () => void) => { watchers.add(w); return () => { watchers.delete(w); }; };
+
+async function post(t: Turn) {
+  update(t);
+  const { message, photos, mealId } = t;
+  try {
+    const reply = await api.form<ChatMessage>('/coach', { date: today(), message, meal_id: mealId }, photos);
+    if (turn?.mealId === mealId) update(null, [{ id: -1, role: 'user', content: message || '(photo)', citations: [], actions: [], created_at: reply.created_at }, reply]);
+  } catch (e) {
+    if (turn?.mealId === mealId) update({ ...t, error: e instanceof Error ? e.message : 'Something went wrong.' });
+  }
+}
 
 export default function Coach() {
   const router = useRouter();
@@ -37,43 +52,51 @@ export default function Coach() {
   const history = useQuery<ChatMessage[]>('/coach/history');
   const [text, setText] = useState('');
   const [photos, setPhotos] = useState<PickedPhoto[]>([]);
-  const [sending, setSending] = useState<{ text: string; photos: number } | null>(null);
-  const [failed, setFailed] = useState(false);
-  // The last exchange, kept until the history includes it, so a reply still shows if the refetch fails.
-  const [local, setLocal] = useState<ChatMessage[]>([]);
-  const [handled, setHandled] = useState<Record<string, string>>({});
+  const now = useSyncExternalStore(watch, () => turn, () => turn);
+  const sending = now && !now.error ? now : null;
   const [cites, setCites] = useState<Citation[] | null>(null);
-  const list = useRef<FlatList<Item>>(null);
-
-  useEffect(() => { void load<Record<string, string>>(HANDLED).then((h) => { if (h) setHandled((now) => ({ ...h, ...now })); }); }, []);
+  const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
+  const toEnd = () => scroll.current?.scrollToEnd({ animated: false });
 
   const saved = history.data ?? [];
-  const known = new Set(saved.map((m) => m.id));
-  const extra = local.some((m) => known.has(m.id)) ? [] : local;
-  const messages = [...saved, ...extra];
-  const rows: Item[] = [
-    ...messages.map((m) => ({ kind: 'message' as const, m })),
-    ...(sending ? [{ kind: 'sending' as const, ...sending }, { kind: 'thinking' as const }] : []),
-  ];
+  const known = new Set(saved.map(messageKey));
+  const messages = fresh(local.some((m) => known.has(messageKey(m))) ? saved : [...saved, ...local]);
+  // Locking the phone drops the connection, but the server still finishes, so look again on return.
+  const { reload } = history;
+  useEffect(() => {
+    const sub = AppState.addEventListener('change', (s) => { if (s === 'active') void reload(); });
+    return () => sub.remove();
+  }, [reload]);
+  useEffect(() => {
+    if (!now || !history.data || !wasAnswered(history.data, now.mealId)) return;
+    if (now.error) {
+      setText((t) => (t.trim() === now.message ? '' : t));
+      setPhotos((p) => (p === now.photos ? [] : p));
+    }
+    update(null);
+  }, [now, history.data]);
+  // Not sent: put the message back in the box, ahead of anything typed since. Then check whether the server got it after all.
+  useEffect(() => {
+    if (!now?.error) return;
+    setText((t) => (t ? `${now.message}\n${t}` : now.message));
+    setPhotos((p) => (p.length ? [...now.photos, ...p].slice(0, MAX_PHOTOS) : now.photos));
+    void reload();
+  }, [now, reload]);
+  // Clear the screen when the chat expires, even if it was left open.
+  const last = messages[messages.length - 1]?.created_at;
+  useEffect(() => {
+    if (!last) return;
+    const t = setTimeout(() => void reload(), Math.max(0, Date.parse(last) + CHAT_MINUTES * 60_000 - Date.now()) + 1000);
+    return () => clearTimeout(t);
+  }, [last, reload]);
 
   const send = async (body: string, pics: PickedPhoto[]) => {
     const message = body.trim();
     if ((!message && !pics.length) || sending) return;
-    setFailed(false);
-    setSending({ text: message, photos: pics.length });
+    const retry = now?.error && now.message === message && now.photos === pics;
     setText('');
     setPhotos([]);
-    const reply = await attempt(() => api.form<ChatMessage>('/coach', { date: today(), message }, pics));
-    if (reply) {
-      setSending(null);
-      setLocal([{ id: -1, role: 'user', content: message || '(photo)', citations: [], actions: [], created_at: reply.created_at }, reply]);
-      await history.reload();
-    } else {
-      setText(message);
-      setPhotos(pics);
-      setFailed(true);
-    }
-    setSending(null);
+    await post({ message, photos: pics, mealId: retry ? now.mealId : Crypto.randomUUID() });
   };
 
   const addPhoto = () => {
@@ -89,22 +112,15 @@ export default function Coach() {
     ]);
   };
 
-  const markHandled = async (key: string, note: string) => {
-    const next = { ...((await load<Record<string, string>>(HANDLED)) ?? {}), ...handled, [key]: note };
-    setHandled(next);
-    await save(HANDLED, next);
-  };
+  const undo = useCallback((a: CoachAction) => attempt(async () => {
+    if (a.type === 'meal') await api.del(`/meals/${a.id}`);
+    else if (a.previous_kg === null) await api.del(`/weights/${a.date}`);
+    else await api.put(`/weights/${a.date}`, { kg: a.previous_kg });
+    local = []; // the history has the up-to-date card
+    await reload();
+  }), [reload]);
 
-  const clear = async () => {
-    if (!(await confirm('Clear the chat?', 'This deletes the whole conversation from your server. Things Raven has saved about you are not affected.', 'Clear'))) return;
-    await attempt(async () => {
-      await api.del('/coach/history');
-      setLocal([]);
-      setHandled({});
-      await save(HANDLED, null);
-    });
-  };
-
+  const empty = !messages.length && !sending;
   const canSend = !sending && (!!text.trim() || photos.length > 0);
 
   return (
@@ -112,59 +128,54 @@ export default function Coach() {
       <Stack.Screen options={{
         headerLeft: () => <Button title="Close" kind="plain" onPress={() => (router.canGoBack() ? router.back() : router.replace('/today'))} label="Close the coach" />,
         headerRight: () => (
-          <Row gap={0}>
-            {messages.length && !sending ? <Button title="Clear" kind="plain" onPress={clear} label="Clear chat" /> : null}
-            <Button title="Library" kind="plain" onPress={() => router.push('/library')} label="Open the research library" />
-          </Row>
+          <Pressable accessibilityRole="button" accessibilityLabel="Open the research library" onPress={() => router.push('/library')}
+            style={({ pressed }) => ({ width: 44, height: 44, alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}>
+            <Ionicons name="book-outline" size={20} color={c.text} />
+          </Pressable>
         ),
       }} />
-      <FlatList
-        ref={list}
-        data={rows}
-        keyExtractor={(r, i) => (r.kind === 'message' ? `m${r.m.id}-${r.m.created_at}` : `${r.kind}${i}`)}
+      {/* Chats are short, so a plain ScrollView: every row is measured and the newest message is always in view. */}
+      <ScrollView
+        ref={scroll}
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="interactive"
-        onContentSizeChange={() => list.current?.scrollToEnd({ animated: true })}
-        contentContainerStyle={{ padding: space.l, gap: space.m, width: '100%', maxWidth: 640, alignSelf: 'center', flexGrow: 1 }}
-        ListHeaderComponent={
+        onContentSizeChange={toEnd}
+        onLayout={toEnd}
+        contentContainerStyle={{ padding: space.l, gap: space.l, width: '100%', maxWidth: 640, alignSelf: 'center', flexGrow: 1 }}>
+        {empty ? (
           <Loaded query={history}>
-            {(all) => (all.length === 0 && !sending && !extra.length ? (
-              <View style={{ gap: space.m, paddingTop: space.l }}>
-                <View style={{ alignSelf: 'flex-start', maxWidth: '88%', backgroundColor: c.field, borderRadius: 20, borderBottomLeftRadius: 6, paddingHorizontal: 14, paddingVertical: 10 }}>
-                  <Text>Ask about food, training, sleep or supplements, or tell me what you ate. Answers use your logs and cite the research in your library.</Text>
-                </View>
-                <View style={{ gap: space.s, alignItems: 'flex-start' }}>
-                  {STARTERS.map((q) => (
-                    <Pressable key={q} accessibilityRole="button" onPress={() => send(q, [])}
-                      style={({ pressed }) => ({ borderWidth: 1, borderColor: c.line, borderRadius: 18, paddingHorizontal: 14, paddingVertical: 9, opacity: pressed ? 0.6 : 1 })}>
-                      <Text size="small">{q}</Text>
-                    </Pressable>
-                  ))}
-                </View>
+            {() => (
+              <View style={{ gap: space.xs, paddingTop: space.xl }}>
+                <Text size="title">What did you eat?</Text>
+                <Text tone="dim">Say it and it's logged. Or ask me anything.</Text>
+                <Text size="small" tone="dim">Chats delete themselves after {CHAT_MINUTES} minutes.</Text>
               </View>
-            ) : null)}
+            )}
           </Loaded>
-        }
-        renderItem={({ item }) => {
-          if (item.kind === 'thinking') return (
-            <Row style={{ paddingVertical: space.s }} >
-              <ActivityIndicator color={c.dim} accessibilityLabel="Thinking" />
-              <Text tone="dim" size="small">Thinking. This can take up to a minute.</Text>
-            </Row>
-          );
-          if (item.kind === 'sending') return <UserBubble text={item.text} photos={item.photos} />;
-          const m = item.m;
-          if (m.role === 'user') return <UserBubble text={m.content} />;
-          return (
-            <Reply m={m} handled={handled} onHandled={markHandled}
-              onCite={(ns) => { const hit = pickCitation(m.citations, ns); if (hit.length) setCites(hit); }}
-              onSources={() => setCites(m.citations)} />
-          );
-        }}
-      />
-      <View style={{ padding: space.m, paddingBottom: space.m + inset.bottom, gap: space.s, borderTopWidth: StyleSheet.hairlineWidth, borderColor: c.line, backgroundColor: c.bg }}>
+        ) : null}
+        {messages.map((m) => (m.role === 'user'
+          ? <UserBubble key={messageKey(m)} text={m.content} />
+          : <Reply key={messageKey(m)} m={m} onSources={() => setCites(m.citations)} onUndo={undo} />))}
+        {sending ? (
+          <>
+            <UserBubble text={sending.message} photos={sending.photos.length} />
+            <View style={{ alignItems: 'flex-start' }}><ActivityIndicator color={c.dim} accessibilityLabel="Thinking" /></View>
+          </>
+        ) : null}
+      </ScrollView>
+      <View style={{ padding: space.m, paddingBottom: space.m + inset.bottom, borderTopWidth: empty ? 0 : StyleSheet.hairlineWidth, borderColor: c.line, backgroundColor: c.bg }}>
         <View style={{ width: '100%', maxWidth: 640, alignSelf: 'center', gap: space.s }}>
-          {failed ? <Notice>Not sent. Your message is still here. Check your connection, then tap Send.</Notice> : null}
+          {now?.error ? <Notice>{`Not sent. ${now.error}`}</Notice> : null}
+          {empty && !text && !photos.length ? (
+            <Row wrap>
+              {STARTERS.map((q) => (
+                <Pressable key={q} accessibilityRole="button" onPress={() => send(q, [])}
+                  style={({ pressed }) => ({ borderWidth: 1, borderColor: c.line, borderRadius: 18, paddingHorizontal: space.m, minHeight: 40, justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}>
+                  <Text size="small">{q}</Text>
+                </Pressable>
+              ))}
+            </Row>
+          ) : null}
           {photos.length ? (
             <Row wrap>
               {photos.map((p, i) => (
@@ -181,12 +192,11 @@ export default function Coach() {
           <Row style={{ alignItems: 'flex-end' }}>
             <RoundButton icon="camera-outline" label="Add a photo" onPress={addPhoto} disabled={!!sending || photos.length >= MAX_PHOTOS} />
             <View style={{ flex: 1 }}>
-              <Field value={text} onChangeText={setText} placeholder="Ask or log anything" accessibilityLabel="Message to your coach" multiline maxLength={6000} autoFocus
+              <Field value={text} onChangeText={setText} placeholder="2 eggs and toast" accessibilityLabel="Message to Raven" multiline maxLength={6000} autoFocus
                 style={{ minHeight: 44, maxHeight: 140, borderRadius: 22, paddingVertical: 11, backgroundColor: c.bg, borderWidth: 1, borderColor: c.line, outlineWidth: 0 }} />
             </View>
             <RoundButton icon="arrow-up" label="Send message" onPress={() => send(text, photos)} disabled={!canSend} busy={!!sending} filled />
           </Row>
-          {!text && !photos.length ? <Text size="small" tone="dim" style={{ textAlign: 'center' }}>Tap the microphone on your keyboard to talk instead.</Text> : null}
         </View>
       </View>
       <CiteSheet citations={cites} onClose={() => setCites(null)} />
@@ -218,70 +228,39 @@ function UserBubble({ text, photos = 0 }: { text: string; photos?: number }) {
   );
 }
 
-function Reply({ m, handled, onHandled, onCite, onSources }: {
-  m: ChatMessage; handled: Record<string, string>; onHandled: (key: string, note: string) => Promise<void>; onCite: (ns: string[]) => void; onSources: () => void;
-}) {
-  const c = useColors();
-  const actions = readActions(m.actions);
+function Reply({ m, onSources, onUndo }: { m: ChatMessage; onSources: () => void; onUndo: (a: CoachAction) => Promise<unknown> }) {
+  const text = withoutCitations(m.content).trim();
   return (
-    <View style={{ alignSelf: 'flex-start', maxWidth: '92%', backgroundColor: c.field, borderRadius: 20, borderBottomLeftRadius: 6, paddingHorizontal: 14, paddingVertical: 10, gap: space.s }}>
-      <Markdown text={m.content} onCite={onCite} />
+    <View style={{ gap: space.s }}>
+      {text ? <Markdown text={text} /> : null}
+      {readActions(m.actions).map((a) => <Saved key={a.type} a={a} onUndo={() => onUndo(a)} />)}
       {m.citations.length ? (
-        <Row><Button title={`Sources (${m.citations.length})`} kind="plain" onPress={onSources} label="Show the sources for this answer" /><Spacer /></Row>
+        <Pressable accessibilityRole="button" accessibilityLabel="Show the sources for this answer" hitSlop={13} onPress={onSources}
+          style={({ pressed }) => ({ alignSelf: 'flex-start', opacity: pressed ? 0.6 : 1 })}>
+          <Text size="small" tone="dim">{m.citations.length === 1 ? '1 source ›' : `${m.citations.length} sources ›`}</Text>
+        </Pressable>
       ) : null}
-      {actions.map((a) => <Action key={a.type} a={a} m={m} done={handled[handledKey(m, a.type)]} onHandled={onHandled} />)}
     </View>
   );
 }
 
-function Action({ a, m, done, onHandled }: { a: CoachAction; m: ChatMessage; done?: string; onHandled: (key: string, note: string) => Promise<void> }) {
+/** What was just logged, with a way back. Tapping a meal opens it for editing. */
+function Saved({ a, onUndo }: { a: CoachAction; onUndo: () => Promise<unknown> }) {
   const c = useColors();
+  const router = useRouter();
   const units = useUnits();
-  const busy = useRef(false);
-  const key = handledKey(m, a.type);
-
-  const run = async (work: () => Promise<boolean>, note: string) => {
-    if (busy.current) return;
-    busy.current = true;
-    try {
-      const reached = await attempt(work);
-      if (reached !== undefined) await onHandled(key, reached ? note : `${note} It will sync when you're back online.`);
-    } finally {
-      busy.current = false;
-    }
-  };
-
-  const box = { backgroundColor: c.bg, borderRadius: 14, padding: space.m, gap: space.s };
-  if (a.type === 'log_weight') return <WeightCard a={a} done={done} box={box} label={showWeight(a.kg, units)}
-    onSave={() => run(() => api.offline('PUT', `/weights/${today()}`, { kg: a.kg }), `Saved ${showWeight(a.kg, units)} for today.`)} />;
-  return <FoodCard a={a} done={done} box={box} onLog={() => run(async () => {
-    // A queued meal the server refuses is dropped, so check it here first.
-    const { errors } = checkMeal(a.title, a.items);
-    if (errors.length) throw new Error(`${errors.join('\n')}\nLog it from the Food tab instead.`);
-    const meal: MealIn = { date: today(), slot: a.slot, title: a.title.trim(), source: 'coach', note: '', items: a.items };
-    return api.offline('PUT', `/meals/${Crypto.randomUUID()}`, meal);
-  }, 'Logged to today.')} />;
-}
-
-function FoodCard({ a, done, box, onLog }: { a: FoodAction; done?: string; box: object; onLog: () => Promise<void> }) {
-  const t = totals(a.items);
+  if (a.removed) return <Text size="small" tone="dim">Removed.</Text>;
+  const day = a.date === today() ? '' : `${niceDay(a.date)} · `;
+  const title = a.type === 'meal' ? a.title : showWeight(a.kg, units);
+  const detail = a.type === 'meal' ? `${day}${slotName(a.slot)} · about ${Math.round(a.kcal)} kcal · ${Math.round(a.protein_g)} g protein` : `${day}Weight`;
+  const body = <><Text bold lines={2}>{title}</Text><Text size="small" tone="dim">{detail}</Text></>;
   return (
-    <View style={box}>
-      <Text bold>{a.title}</Text>
-      <Text size="small" tone="dim">Estimate for {a.slot}. You can edit it after logging.</Text>
-      {a.items.map((i, n) => (
-        <Row key={n}><View style={{ flex: 1 }}><Text size="small">{i.name}</Text></View><Text size="small" tone="dim">{Math.round(i.grams)} g · {Math.round(i.kcal)} kcal</Text></Row>
-      ))}
-      <Text size="small" bold>About {Math.round(t.kcal)} kcal · {Math.round(t.protein_g)} g protein · {Math.round(t.carbs_g)} g carbs · {Math.round(t.fat_g)} g fat</Text>
-      {done ? <Text size="small" tone="good">{done}</Text> : <Button title="Log it" onPress={onLog} label={`Log ${a.title} to today`} />}
-    </View>
-  );
-}
-
-function WeightCard({ done, box, label, onSave }: { a: WeightAction; done?: string; box: object; label: string; onSave: () => Promise<void> }) {
-  return (
-    <View style={box}>
-      {done ? <Text size="small" tone="good">{done}</Text> : <Button title={`Save ${label}`} onPress={onSave} label={`Save ${label} as today's weight`} />}
-    </View>
+    <Row style={{ borderWidth: 1, borderColor: c.line, borderRadius: radius, paddingLeft: space.l, paddingRight: space.s, paddingVertical: space.s }}>
+      {a.type === 'meal' ? (
+        <Pressable accessibilityRole="button" accessibilityLabel={`${title}, ${detail}. Edit`} onPress={() => router.push({ pathname: '/meal/[id]', params: { id: a.id, date: a.date } })}
+          style={({ pressed }) => ({ flex: 1, minHeight: 44, justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}>{body}</Pressable>
+      ) : <View style={{ flex: 1, minHeight: 44, justifyContent: 'center' }}>{body}</View>}
+      <Button title="Undo" kind="plain" small onPress={onUndo} label={`Undo ${title}`} />
+    </Row>
   );
 }

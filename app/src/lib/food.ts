@@ -65,8 +65,9 @@ export function kcalEstimate(kcal: number, low: number, high: number, modelKcal:
   return lo < hi && kcal > 0 ? `${about}, likely ${lo}-${hi}` : about;
 }
 
-export const macroLine = (m: Macros) =>
-  `${Math.round(m.kcal)} kcal · ${Math.round(m.protein_g)} g protein · ${Math.round(m.carbs_g)} g carbs · ${Math.round(m.fat_g)} g fat`;
+export const macroLine = (m: Macros) => `${Math.round(m.kcal)} kcal · ${gramsLine(m)}`;
+export const gramsLine = (m: Macros) =>
+  `${Math.round(m.protein_g)} g protein · ${Math.round(m.carbs_g)} g carbs · ${Math.round(m.fat_g)} g fat`;
 
 export function toMealIn(m: Meal): MealIn {
   return { date: m.date, slot: m.slot, title: m.title, source: m.source, note: m.note, photo: m.photo ?? null, items: m.items };

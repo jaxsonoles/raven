@@ -6,9 +6,10 @@
  * reached they wait and are retried. Those endpoints are all PUT or DELETE with
  * an id made on the phone, so sending one twice is harmless.
  */
+import { File } from 'expo-file-system';
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { AppState } from 'react-native';
+import { AppState, Platform } from 'react-native';
 
 import { load, save, type Connection } from '@/lib/storage';
 
@@ -43,7 +44,9 @@ async function request<T>(method: string, path: string, opts: { params?: Params;
       signal: ctl.signal,
     });
   } catch {
-    throw new OfflineError("Can't reach your Raven server. Check that Tailscale is on.");
+    throw new OfflineError(ctl.signal.aborted
+      ? 'The request timed out. Check your connection and try again.'
+      : "Can't reach your Raven server. Check that Tailscale is on.");
   } finally {
     clearTimeout(timer);
   }
@@ -113,6 +116,20 @@ export function usePending(): number {
   return n;
 }
 
+async function photoPart(p: PickedPhoto): Promise<Blob> {
+  if (p.file) return p.file;
+  if (Platform.OS === 'web') return (await fetch(p.uri)).blob();
+  // Expo 58's global fetch (`expo/fetch`) rejects React Native's `{ uri, name, type }` FormData parts;
+  // it accepts a Blob or an object with `{ name, type, bytes() }`.
+  let bytes: Uint8Array;
+  try {
+    bytes = await new File(p.uri).bytes();
+  } catch {
+    throw new Error("Couldn't read that photo. Try picking it again.");
+  }
+  return { name: p.name || 'photo.jpg', type: p.type || 'image/jpeg', bytes: () => bytes } as unknown as Blob;
+}
+
 // --- calls ------------------------------------------------------------------------------------
 export const api = {
   get: <T>(path: string, params?: Params) => request<T>('GET', path, { params }),
@@ -123,7 +140,7 @@ export const api = {
   form: async <T>(path: string, fields: Record<string, string>, photos: PickedPhoto[] = []) => {
     const form = new FormData();
     for (const [k, v] of Object.entries(fields)) form.append(k, v);
-    for (const p of photos) form.append('photos', p.file ?? ({ uri: p.uri, name: p.name, type: p.type } as unknown as Blob), p.name);
+    for (const p of photos) form.append('photos', await photoPart(p), p.name);
     return request<T>('POST', path, { form, timeoutMs: 200000 }).then(bump);
   },
   slowPost: <T>(path: string, body?: unknown, params?: Params) => request<T>('POST', path, { body: body ?? {}, params, timeoutMs: 200000 }).then(bump),

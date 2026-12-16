@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import sqlite3
+from datetime import datetime, timedelta, timezone
 
 from .db import kv_get, kv_set, now
 from .models import FoodItem, Meal, MealIn, Profile, ProgramIn, SetIn, Targets, Workout, WorkoutIn
@@ -65,6 +66,11 @@ def save_meal(conn: sqlite3.Connection, meal_id: str, m: MealIn) -> Meal:
 
 def _meal(r: sqlite3.Row) -> Meal:
     return Meal(**{**dict(r), "items": json.loads(r["items"])})
+
+
+def meal(conn: sqlite3.Connection, meal_id: str) -> Meal | None:
+    r = conn.execute("SELECT * FROM meals WHERE id = ?", (meal_id,)).fetchone()
+    return _meal(r) if r else None
 
 
 def meals(conn: sqlite3.Connection, start: str, end: str) -> list[Meal]:
@@ -182,3 +188,53 @@ def memories(conn: sqlite3.Connection) -> list[dict]:
 def remember(conn: sqlite3.Connection, facts: list[str]) -> None:
     conn.executemany("INSERT OR IGNORE INTO memories (text, created_at) VALUES (?, ?)", [(f.strip()[:300], now()) for f in facts if f.strip()])
     conn.commit()
+
+
+# --- chat ------------------------------------------------------------------------------------
+def forget_old_chat(conn: sqlite3.Connection, minutes: int = 30) -> int:
+    """Chats are not kept. Once the newest message is over `minutes` old the conversation is deleted; `memories` stay."""
+    cutoff = (datetime.now(timezone.utc) - timedelta(minutes=minutes)).isoformat(timespec="seconds")
+    newest = conn.execute("SELECT MAX(created_at) FROM chat").fetchone()[0]
+    if not newest or newest >= cutoff:  # the usual case, which needs no write lock
+        return 0
+    conn.execute("PRAGMA secure_delete = ON")  # overwrite the freed pages too
+    n = conn.execute("DELETE FROM chat WHERE (SELECT MAX(created_at) FROM chat) < ?", (cutoff,)).rowcount
+    conn.commit()
+    return n
+
+
+def chat_reply(conn: sqlite3.Connection, meal_id: str) -> dict | None:
+    """The reply already given to a message sent with this id, if the app lost it and is asking again."""
+    r = conn.execute("""SELECT chat.id FROM chat, json_each(chat.actions) a WHERE json_extract(a.value, '$.type') = 'sent'
+                        AND json_extract(a.value, '$.id') = ? LIMIT 1""", (meal_id,)).fetchone()
+    return chat(conn, "id = ?", (r["id"],), 1)[0] if r else None
+
+
+def _action(conn: sqlite3.Connection, a: dict) -> dict | None:
+    """A stored action filled in from what is saved now, so later edits and deletions show."""
+    if a.get("type") == "meal":
+        r = conn.execute("SELECT id, date, slot, title, kcal, protein_g, carbs_g, fat_g FROM meals WHERE id = ?", (a["id"],)).fetchone()
+        return {"type": "meal", **dict(r)} if r else {"type": "meal", "id": a["id"], "removed": True}
+    if a.get("type") == "weight":
+        r = conn.execute("SELECT kg FROM weights WHERE date = ?", (a["date"],)).fetchone()
+        return a if r and abs(r["kg"] - a["kg"]) < 1e-6 else {**a, "removed": True}
+    if a.get("type") == "sent":
+        return a  # tells the app which message this answers; see chat_reply
+    return None  # a draft from before meals were saved at once
+
+
+def chat(conn: sqlite3.Connection, where: str = "1", args: tuple = (), limit: int = 60) -> list[dict]:
+    """Messages oldest first. A meal or a day's weight corrected later in the chat keeps its card only on the newest message about it."""
+    rows = [dict(r) for r in conn.execute(f"SELECT * FROM chat WHERE {where} ORDER BY id DESC LIMIT ?", (*args, limit))]
+    seen: set[tuple] = set()
+    for r in rows:
+        actions = []
+        for a in json.loads(r["actions"]):
+            key = (a.get("type"), a.get("id") or a.get("date"))
+            if key in seen:
+                continue
+            seen.add(key)
+            if filled := _action(conn, a):
+                actions.append(filled)
+        r["citations"], r["actions"] = json.loads(r["citations"]), actions
+    return rows[::-1]
