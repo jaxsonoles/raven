@@ -595,7 +595,10 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Ask Coach */
+        /**
+         * Ask Coach
+         * @description Food or weight it reports is saved at once. Send a new `meal_id` with each message and the same one on a retry.
+         */
         post: operations["ask_coach_api_coach_post"];
         delete?: never;
         options?: never;
@@ -610,12 +613,14 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** History */
+        /**
+         * History
+         * @description The current conversation. One that has been quiet for 30 minutes is deleted.
+         */
         get: operations["history_api_coach_history_get"];
         put?: never;
         post?: never;
-        /** Clear History */
-        delete: operations["clear_history_api_coach_history_delete"];
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -773,6 +778,8 @@ export interface components {
              * @default
              */
             message: string;
+            /** Meal Id */
+            meal_id?: string | null;
             /**
              * Photos
              * @default []
@@ -3018,26 +3025,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    clear_history_api_coach_history_delete: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": unknown;
                 };
             };
         };

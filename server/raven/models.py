@@ -259,12 +259,15 @@ class FoodAction(BaseModel):
     title: str
     slot: Slot
     items: list[FoodItem]
+    yesterday: bool = Field(False, description="True only if they say it was eaten yesterday, e.g. 'last night' said in the morning")
+    replaces: str | None = Field(None, description="Id of the meal in MEALS ALREADY LOGGED that this corrects, else null")
 
 
 class CoachReply(BaseModel):
-    reply: str = Field(description="Markdown. Cite evidence as [1], [2] using the numbered excerpts only.")
+    reply: str = Field(description='Markdown. One to three short sentences, under about 40 words; exactly "Done." if they only logged '
+                                   'food or weight. Cite evidence as [1], [2] using the numbered excerpts only.')
     log_food: FoodAction | None = Field(description="Set only when the user says they ate or drank something; else null")
-    log_weight_kg: float | None = Field(description="Set only when the user reports their own body weight; else null")
+    log_weight_kg: float | None = Field(description="Set only when the user reports what they weigh now, not a goal or past weight; else null")
     remember: list[str] = Field(description="New durable facts about the user worth keeping, third person, usually empty")
 
 
@@ -277,6 +280,8 @@ class ChatMessage(BaseModel):
     role: Literal["user", "assistant"]
     content: str
     citations: list[Citation] = []
+    # What the coach saved, as it is now: {"type": "meal", id, date, slot, title, kcal, protein_g, carbs_g, fat_g} or
+    # {"type": "meal", id, "removed": true}; {"type": "sent", id} is the `meal_id` it answers; {"type": "weight", date, kg, previous_kg} plus "removed": true once it changed.
     actions: list[dict] = []
     created_at: str
 

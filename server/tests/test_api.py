@@ -1,6 +1,7 @@
 import io
 import json
 import uuid
+from datetime import datetime, timedelta, timezone
 
 import pytest
 from fastapi.testclient import TestClient
@@ -8,6 +9,7 @@ from PIL import Image
 
 from raven import app as app_module
 from raven import coach, db
+from raven.body import shift
 from raven.brain import BrainError, strict_schema
 from raven.models import (CoachReply, DraftDay, DraftExercise, FoodAction, FoodItem, MealDraft, MenuAdvice, ProgramDraft, QueryPlan, SetIn, SupplementPick,
                           SupplementPlan, WorkoutDraft)
@@ -46,12 +48,13 @@ def photo():
 
 
 def fake_brain(monkeypatch, **answers):
-    """Answer by output type and record what the model was asked."""
+    """Answer by output type (a list answers in turn) and record what the model was asked."""
     calls = []
 
     def ask(conn, cfg, kind, out, system, prompt, images=(), effort=None):
         calls.append({"kind": kind, "system": system, "prompt": prompt, "images": list(images)})
         a = answers[out.__name__]
+        a = a.pop(0) if isinstance(a, list) else a
         if isinstance(a, Exception):
             raise a
         return a.model_copy(deep=True)
@@ -204,24 +207,184 @@ def test_workout_text_drops_exercises_that_do_not_exist(client, monkeypatch):
     assert len(r["sets"]) == 1 and r["unmatched"] == ["nope"]
 
 
-def test_chat_retrieves_cites_and_only_drafts_logs(client, monkeypatch):
-    reply = CoachReply(reply="Take 5 g [1].", log_weight_kg=None, remember=["Has a sore left knee"],
-                       log_food=FoodAction(title="Chicken", slot="lunch", items=[FoodItem(name="C", food_id="chicken-breast-cooked", grams=100, kcal=1, protein_g=0, carbs_g=0, fat_g=0)]))
-    calls = fake_brain(monkeypatch, QueryPlan=QueryPlan(queries=["creatine dose"]), CoachReply=reply)
-    r = client.post("/api/coach", data={"date": D, "message": "creatine? also I ate chicken"}).json()
-    assert r["citations"][0]["doc"] == "supplements/creatine" and r["actions"][0]["items"][0]["kcal"] == 165
-    assert client.get("/api/meals", params={"start": D, "end": D}).json() == []  # the user confirms first
-    assert "3 to 5 g a day" in calls[1]["prompt"]
-    client.post("/api/coach", data={"date": D, "message": "and at night?"})
-    assert "creatine? also I ate chicken" in calls[2]["prompt"] and "sore left knee" in calls[3]["prompt"]
+def egg(n=2, **kw):
+    return FoodItem(**{"name": "Egg", "grams": 50 * n, "kcal": 72 * n, "protein_g": 6 * n, "carbs_g": 0, "fat_g": 5 * n, **kw})
+
+
+def said(food=None, kg=None, reply="Done."):
+    return CoachReply(reply=reply, log_food=food, log_weight_kg=kg, remember=[])
+
+
+def eggs(*items, **kw):
+    return FoodAction(**{"title": "Eggs", "slot": "breakfast", "items": list(items) or [egg()], **kw})
+
+
+def chat_to(client, message, **data):
+    return client.post("/api/coach", data={"date": D, "message": message, **data})
+
+
+def meals_on(client, day=D):
+    return client.get("/api/meals", params={"start": day, "end": day}).json()
+
+
+def chat_rows(sql="SELECT * FROM chat", args=()):
+    conn = db.connect(app_module.cfg.db_path)
+    rows = [dict(r) for r in conn.execute(sql, args)]
+    conn.commit()
+    conn.close()
+    return rows
+
+
+def old_chat(content, minutes):
+    at = (datetime.now(timezone.utc) - timedelta(minutes=minutes)).isoformat(timespec="seconds")
+    for role in ("user", "assistant"):
+        chat_rows("INSERT INTO chat (role, content, created_at) VALUES (?, ?, ?)", (role, content, at))
+
+
+def test_chat_retrieves_cites_and_saves_food_at_once(client, monkeypatch):
+    chicken = FoodAction(title="Chicken", slot="lunch", items=[FoodItem(name="C", food_id="chicken-breast-cooked", grams=100, kcal=1, protein_g=0, carbs_g=0, fat_g=0)])
+    reply = CoachReply(reply="Take 5 g [1].", log_weight_kg=None, remember=["Has a sore left knee"], log_food=chicken)
+    calls = fake_brain(monkeypatch, QueryPlan=QueryPlan(queries=["creatine dose"]), CoachReply=[reply, said(reply="At night is fine.")])
+    r = chat_to(client, "creatine? also I ate chicken").json()
+    assert r["citations"][0]["doc"] == "supplements/creatine" and r["content"] == "Take 5 g [1]."
+    saved = meals_on(client)
+    assert len(saved) == 1 and saved[0]["source"] == "coach" and saved[0]["kcal"] == 165
+    assert r["actions"] == [{"type": "meal", "id": saved[0]["id"], "date": D, "slot": "lunch", "title": "Chicken", "kcal": 165, "protein_g": 31, "carbs_g": 0, "fat_g": 3.6}]
+    assert "3 to 5 g a day" in calls[1]["prompt"] and "Done." in calls[1]["system"]
+    chat_to(client, "and at night?")
+    assert "creatine? also I ate chicken" in calls[3]["prompt"] and "sore left knee" in calls[3]["prompt"]
+    assert f"{saved[0]['id']} | {D} | lunch | Chicken: C 100 g" in calls[3]["prompt"]
+    assert len(client.get("/api/coach/history").json()) == 4 and len(meals_on(client)) == 1
+
+
+def test_a_retried_send_gets_the_first_reply_back(client, monkeypatch):
+    calls = fake_brain(monkeypatch, QueryPlan=QueryPlan(queries=[]), CoachReply=said(eggs()))
+    mid = str(uuid.uuid4())
+    assert chat_to(client, "2 eggs", meal_id=mid).json()["actions"][0]["id"] == mid
+    asked = len(calls)
+    assert chat_to(client, "2 eggs", meal_id=mid).json()["actions"][0]["id"] == mid
+    assert len(calls) == asked and len(client.get("/api/coach/history").json()) == 2
+    assert [m["id"] for m in meals_on(client)] == [mid]
+    assert chat_to(client, "2 eggs", meal_id="nope").status_code == 422
+
+
+def test_a_correction_updates_the_meal_in_place(client, monkeypatch):
+    fake_brain(monkeypatch, QueryPlan=QueryPlan(queries=[]), CoachReply=[said(eggs())])
+    mid = chat_to(client, "2 eggs").json()["actions"][0]["id"]
+    calls = fake_brain(monkeypatch, QueryPlan=QueryPlan(queries=[]), CoachReply=[said(eggs(egg(3), replaces=mid, yesterday=True)), said(eggs(egg(1), replaces="made-up"))])
+    r = chat_to(client, "actually it was 3 eggs").json()
+    assert f"{mid} | {D} | breakfast | Eggs: Egg 100 g" in calls[1]["prompt"]
+    assert r["actions"][0] | {"kcal": 216, "id": mid, "date": D} == r["actions"][0]  # same meal, original date
+    assert [(m["id"], m["kcal"]) for m in meals_on(client)] == [(mid, 216)]
+    chat_to(client, "and 1 more egg")  # an id that isn't a logged meal is a new meal
+    assert len(meals_on(client)) == 2
+    cards = [[a["id"] for a in m["actions"]] for m in client.get("/api/coach/history").json() if m["role"] == "assistant"]
+    assert cards[:2] == [[], [mid]] and cards[2] != [mid]
+
+
+def test_a_meal_logged_before_the_chat_can_be_corrected(client, monkeypatch):
+    mid = str(uuid.uuid4())
+    client.put(f"/api/meals/{mid}", json=meal())
+    calls = fake_brain(monkeypatch, QueryPlan=QueryPlan(queries=[]), CoachReply=said(eggs(replaces=mid)))
+    assert chat_to(client, "lunch was eggs, not rice").json()["actions"][0]["id"] == mid
+    assert mid in calls[1]["prompt"] and [(m["id"], m["title"]) for m in meals_on(client)] == [(mid, "Eggs")]
+
+
+def test_changes_made_while_the_model_thinks_are_kept(client, monkeypatch):
+    fake_brain(monkeypatch, QueryPlan=QueryPlan(queries=[]), CoachReply=said(eggs()))
+    mid = chat_to(client, "2 eggs").json()["actions"][0]["id"]
+
+    def slow(conn, cfg, kind, out, *a, **kw):
+        if out is QueryPlan:
+            return QueryPlan(queries=[])
+        client.put(f"/api/meals/{mid}", json=meal(note="with ketchup"))
+        return said(eggs(egg(3), replaces=mid))
+    monkeypatch.setattr(coach, "ask", slow)
+    chat_to(client, "actually 3 eggs")
+    assert [(m["id"], m["note"], m["kcal"]) for m in meals_on(client)] == [(mid, "with ketchup", 216)]
+
+
+def test_a_slow_reply_keeps_its_conversation(client, monkeypatch):
+    old_chat("2 eggs", 29)
+
+    def slow(conn, cfg, kind, out, *a, **kw):
+        if out is QueryPlan:
+            return QueryPlan(queries=[])
+        chat_rows("UPDATE chat SET created_at = '2020-01-01T00:00:00+00:00'")
+        client.get("/api/coach/history")
+        return said()
+    monkeypatch.setattr(coach, "ask", slow)
+    chat_to(client, "thanks")
     assert len(client.get("/api/coach/history").json()) == 4
+
+
+def test_yesterday_and_later_edits_show_in_the_card(client, monkeypatch):
+    fake_brain(monkeypatch, QueryPlan=QueryPlan(queries=[]), CoachReply=said(eggs(yesterday=True)))
+    mid = chat_to(client, "last night I had 2 eggs").json()["actions"][0]["id"]
+    assert len(meals_on(client, shift(D, -1))) == 1 and meals_on(client) == []
+    client.put(f"/api/meals/{mid}", json=meal(date=shift(D, -1), title="Eggs on toast", items=[item(kcal=400)]))
+    card = client.get("/api/coach/history").json()[1]["actions"][0]
+    assert (card["title"], card["kcal"]) == ("Eggs on toast", 400)
+    client.delete(f"/api/meals/{mid}")
+    assert client.get("/api/coach/history").json()[1]["actions"] == [{"type": "meal", "id": mid, "removed": True}]
+
+
+def test_weight_from_chat_is_saved_and_sets_first_targets(client, monkeypatch):
+    fake_brain(monkeypatch, QueryPlan=QueryPlan(queries=[]), CoachReply=[said(kg=82), said(kg=81.234), said(kg=81.234), said(kg=12), said(kg=0)])
+    assert chat_to(client, "82 kg").json()["actions"] == [{"type": "weight", "date": D, "kg": 82, "previous_kg": None}]
+    assert client.get("/api/targets", params={"date": D}).json()["targets"]["source"] == "formula"
+    assert chat_to(client, "81.2 kg").json()["actions"] == [{"type": "weight", "date": D, "kg": 81.23, "previous_kg": 82}]
+    assert chat_to(client, "81.2 kg").json()["actions"] == []  # already saved, so nothing to undo
+    for wrong in ("12 kg", "0 kg"):
+        r = chat_to(client, wrong).json()
+        assert r["actions"] == [] and "wasn't saved" in r["content"] and "Done" not in r["content"]
+    assert [m["actions"][0]["kg"] for m in client.get("/api/coach/history").json() if m["actions"]] == [81.23]  # only the newest has a card
+    client.delete(f"/api/weights/{D}")
+    assert all(a["actions"][0]["removed"] for a in client.get("/api/coach/history").json() if a["actions"])
+
+
+def test_food_that_fails_validation_is_not_saved(client, monkeypatch):
+    huge = FoodItem(name="C", food_id="chicken-breast-cooked", grams=5000, kcal=1, protein_g=0, carbs_g=0, fat_g=0)  # grounds to 1,550 g protein
+    many = [egg(1, name=f"Egg {i}") for i in range(70)]
+    fake_brain(monkeypatch, QueryPlan=QueryPlan(queries=[]), CoachReply=[said(eggs(huge)), said(eggs(huge), reply="Protein helps [1]."),
+                                                                          said(eggs(*many, title="  "))])
+    r = chat_to(client, "5 kg of chicken").json()
+    assert r["actions"] == [] and r["content"] == "That meal wasn't logged. Enter it on the Food tab."
+    assert chat_to(client, "5 kg of chicken, is that ok?").json()["content"].startswith("Protein helps [1]. That meal wasn't logged.")
+    assert meals_on(client) == []
+    chat_to(client, "lots of eggs")
+    saved = meals_on(client)
+    assert saved[0]["title"] == "Egg 0" and len(saved[0]["items"]) == 60
 
 
 def test_chat_failure_saves_nothing_and_explains(client, monkeypatch):
     fake_brain(monkeypatch, QueryPlan=BrainError("down"), CoachReply=BrainError("The coach took too long to answer. Try again."))
-    r = client.post("/api/coach", data={"date": D, "message": "hi"})
+    r = chat_to(client, "2 eggs", meal_id=str(uuid.uuid4()))
     assert r.status_code == 503 and "too long" in r.json()["detail"]
-    assert client.get("/api/coach/history").json() == []
+    assert client.get("/api/coach/history").json() == [] and meals_on(client) == []
+
+
+def test_a_quiet_chat_is_deleted_but_memories_stay(client, monkeypatch):
+    old_chat("my old secret", 31)
+    old_chat("recent", 10)  # the conversation is judged by its newest message
+    assert len(client.get("/api/coach/history").json()) == 4
+    chat_rows("DELETE FROM chat")
+    old_chat("my old secret", 31)
+    chat_rows("INSERT INTO memories (text, created_at) VALUES ('Likes eggs', 'x')")
+    assert client.get("/api/coach/history").json() == [] and chat_rows() == []
+    old_chat("my old secret", 31)
+    calls = fake_brain(monkeypatch, QueryPlan=QueryPlan(queries=[]), CoachReply=said())
+    chat_to(client, "hi")
+    assert "my old secret" not in calls[1]["prompt"] and "Likes eggs" in calls[1]["prompt"]
+    assert [r["content"] for r in chat_rows()] == ["hi", "Done."]
+
+
+def test_old_draft_actions_are_dropped(client):
+    at = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    chat_rows("INSERT INTO chat (role, content, actions, created_at) VALUES ('assistant', 'x', ?, ?)",
+              (json.dumps([{"type": "log_food", "title": "T", "slot": "lunch", "items": []}, {"type": "log_weight", "kg": 80}]), at))
+    assert client.get("/api/coach/history").json()[0]["actions"] == []
+    assert client.delete("/api/coach/history").status_code == 405
 
 
 def test_supplement_plan_enforces_safety_the_model_missed(client, monkeypatch):
@@ -247,7 +410,6 @@ def test_metrics_from_several_sources_sit_side_by_side(client):
 
 
 def test_losing_weight_too_fast_is_flagged(client):
-    from raven.body import shift
     for i in range(0, 21, 2):
         client.put(f"/api/weights/{shift(D, i - 20)}", json={"kg": 80 - i * 0.2})
     recs = client.get("/api/today", params={"date": D, "hour": 9}).json()["recommendations"]
@@ -260,9 +422,13 @@ def test_schema_for_the_model_is_strict():
     assert "maximum" not in json.dumps(s) and s["$defs"]["FoodItem"]["additionalProperties"] is False
 
 
-def test_backup_is_a_usable_copy(client):
+def test_backup_is_a_usable_copy_without_chat(client):
     client.put(f"/api/weights/{D}", json={"kg": 82})
+    old_chat("private talk", 1)
     dest = db.backup(app_module.cfg.db_path)
     dest.unlink()
     dest = db.backup(app_module.cfg.db_path)
-    assert db.connect(dest).execute("SELECT kg FROM weights").fetchone()[0] == 82
+    copy = db.connect(dest)
+    assert copy.execute("SELECT kg FROM weights").fetchone()[0] == 82 and copy.execute("SELECT COUNT(*) FROM chat").fetchone()[0] == 0
+    copy.close()
+    assert b"private talk" not in dest.read_bytes() and not list(dest.parent.glob("*.tmp"))

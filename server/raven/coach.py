@@ -6,15 +6,18 @@ import io
 import json
 import re
 import sqlite3
+import uuid
 
 from PIL import Image, ImageOps, UnidentifiedImageError
+from pydantic import ValidationError
 
 from . import body, store, training
 from .brain import BrainError, ask
 from .config import Config
 from .db import now
 from .knowledge import Chunk, Knowledge
-from .models import (Citation, CoachReply, FoodItem, MealDraft, MenuAdvice, ProgramDraft, QueryPlan, SupplementPlan, Targets, WeeklyReview, WorkoutDraft)
+from .models import (Citation, CoachReply, FoodAction, FoodItem, Meal, MealDraft, MealIn, MenuAdvice, ProgramDraft, QueryPlan, SupplementPlan, Targets,
+                     WeeklyReview, WorkoutDraft)
 
 # Condensed from knowledge/docs/safety/red-flags-and-limits.md. Keep the two in step.
 SAFETY = """\
@@ -50,14 +53,25 @@ COACH = f"""\
 You are Raven, a personal training and nutrition coach inside a phone app. You know this one user and their data, shown below.
 
 How to answer:
-- Lead with the answer. Be specific to their numbers: grams, sets, loads, times. Usually under 180 words.
-- Plain, direct, friendly. Short paragraphs or a few bullets. No headings, no tables, no pep-talk filler, no scolding about food.
-- Use {{units}} units.
+- Short and sweet: one to three short sentences, under about 40 words. Up to 5 one-line bullets only when they ask for a \
+plan, a list or a comparison. No headings, no tables.
+- Lead with the answer. No intro, no recap, no filler, no pep talk, no offers of more help, and don't restate what they said.
+- Be specific to their numbers: grams, sets, loads, times. Plain, direct, friendly. No scolding about food. Use {{units}} units.
+- If they only logged food or weight, reply exactly "Done." and nothing more. The app shows what was saved and its numbers. \
+If they logged something and asked something, just answer the question.
+- Ask a question back only if an answer is impossible without it. For food, make your best estimate and log it.
 - If their logs are too thin to answer, say what to log.
-- If they tell you they ate or drank something, fill `log_food` with your best estimate: one item per food, cooked weight in \
-grams, `food_id` from the food table when one matches, and cooking fat and sauces as their own items. The app shows it for them to \
-confirm, so say you've drafted it, not that it's saved. A plan or question about food is not a log.
-- If they report their body weight, fill `log_weight_kg` (convert from lb).
+- Cite evidence as [1], [2] even in short replies; the app turns these into a Sources link.
+- When a safety rule applies, it overrides the length limit: say everything it needs.
+
+Logging (saved as soon as you answer):
+- If they say they ate or drank something, fill `log_food` with your best estimate: one item per food, cooked weight in \
+grams, `food_id` from the food table when one matches, and cooking fat and sauces as their own items. Log it even if a similar \
+meal is already there. A plan, a question about food or something not yet eaten is never a log.
+- `yesterday`: true only if they say it was eaten yesterday ("last night I had pizza" said in the morning).
+- If they correct a meal under MEALS ALREADY LOGGED ("actually it was 3 eggs"), set `replaces` to its id and give the \
+whole corrected meal, every item. Otherwise `replaces` is null. To remove a logged meal, tell them to tap Undo on its card.
+- If they report what they weigh today, fill `log_weight_kg` (convert from lb). A goal weight or a past weight is not a log.
 - Put lasting facts (injuries, preferences, schedule, food habits like the milk and oil they use) in `remember`. Skip anything already known or only true today.
 
 {EVIDENCE}
@@ -336,10 +350,37 @@ def parse_program(conn, cfg: Config, kb: Knowledge, text: str) -> ProgramDraft:
     return d
 
 
-def chat(conn, cfg: Config, kb: Knowledge, message: str, images: list[bytes], day: str) -> dict:
-    """Plan the search → retrieve → answer. The plan step rewrites follow-ups ("what about at night?") into real queries."""
+def log_weight(conn, day: str, kg: float, body_fat: float | None = None) -> tuple[Targets | None, body.Expenditure | None]:
+    """Save a weigh-in. The first one ever also sets the first targets."""
+    first = not store.weights(conn)
+    store.save_weight(conn, day, kg, body_fat)
+    return current_targets(conn, day, recompute=first)
+
+
+def _coach_meal(conn, kb: Knowledge, f: FoodAction, logged: set[str], day: str, meal_id: str | None) -> dict | None:
+    """Save what the model says was eaten. A correction overwrites the meal it names and keeps its id and date."""
+    # Read again: it may have been edited or deleted while the model was thinking.
+    old = store.meal(conn, f.replaces) if f.replaces in logged else None
+    items = [i.model_dump() for i in ground(kb, f.items)][:60]
+    title = f.title.strip()[:200] or (items[0]["name"].strip()[:200] if items else "")
+    try:  # ground() skips validation, and one bad row would break reading the whole day
+        m = MealIn(date=old.date if old else body.shift(day, -1) if f.yesterday else day, slot=f.slot, title=title, source="coach",
+                   note=old.note if old else "", photo=old.photo if old else None, items=items)
+    except ValidationError:
+        return None
+    saved = store.save_meal(conn, old.id if old else meal_id or str(uuid.uuid4()), m)
+    return {"type": "meal", "id": saved.id}
+
+
+def chat(conn, cfg: Config, kb: Knowledge, message: str, images: list[bytes], day: str, meal_id: str | None = None) -> dict:
+    """Plan the search → retrieve → answer, then save any food or weight it reports.
+    The plan step rewrites follow-ups ("what about at night?") into real queries. A retry with the same `meal_id` gets the first reply back."""
+    if meal_id and (sent := store.chat_reply(conn, meal_id)):
+        return sent
     history = [dict(r) for r in conn.execute("SELECT role, content FROM chat ORDER BY id DESC LIMIT 12")][::-1]
     talk = "\n".join(f"{h['role'].upper()}: {h['content'][:1500]}" for h in history)
+    logged = store.meals(conn, body.shift(day, -1), day)  # not just this chat's: chats are short-lived, and fixes can come later
+    meals = "\n".join(f"{m.id} | {m.date} | {m.slot} | {m.title}: " + ", ".join(f"{i.name} {i.grams:g} g" for i in m.items) for m in logged)
     try:
         plan = ask(conn, cfg, "plan", QueryPlan,
                    "You write search queries for a knowledge base on nutrition, diets, supplements, training, sleep, recovery, body composition, "
@@ -352,21 +393,36 @@ def chat(conn, cfg: Config, kb: Knowledge, message: str, images: list[bytes], da
     chunks = kb.search(queries, k=9) if queries else []
     units = "US (lb, in, oz)" if store.profile(conn).units == "us" else "metric"
     prompt = (f"{about_user(conn, kb, day)}\n\nEXCERPTS:\n{_excerpts(chunks) or '(none retrieved)'}\n\n"
+              f"MEALS ALREADY LOGGED, TODAY AND YESTERDAY (id | date | slot | title: items):\n{meals or '(none)'}\n\n"
               f"CONVERSATION SO FAR:\n{talk or '(new)'}\n\nUSER: {message or '(sent a photo)'}")
     r = ask(conn, cfg, "chat", CoachReply, f"{COACH.replace('{units}', units)}\n\n{FOOD_TABLE}{_food_table(kb)}", prompt, images)
 
-    actions = []
-    if r.log_food and (items := ground(kb, r.log_food.items)):
-        actions.append({"type": "log_food", "title": r.log_food.title, "slot": r.log_food.slot, "items": [i.model_dump() for i in items]})
-    if r.log_weight_kg and 30 <= r.log_weight_kg <= 350:
-        actions.append({"type": "log_weight", "kg": round(r.log_weight_kg, 2)})
+    if meal_id and (sent := store.chat_reply(conn, meal_id)):  # the first try finished while this retry was thinking
+        return sent
+    actions, missed = [{"type": "sent", "id": meal_id}] if meal_id else [], []
+    if r.log_food:
+        if a := _coach_meal(conn, kb, r.log_food, {m.id for m in logged}, day, meal_id):
+            actions.append(a)
+        else:
+            missed.append("That meal wasn't logged. Enter it on the Food tab.")
+    if r.log_weight_kg is not None:
+        if 30 <= r.log_weight_kg <= 350:
+            kg, before = round(r.log_weight_kg, 2), conn.execute("SELECT kg FROM weights WHERE date = ?", (day,)).fetchone()
+            if not before or abs(before["kg"] - kg) > 1e-6:  # already saved: nothing to do or undo
+                log_weight(conn, day, kg)
+                actions.append({"type": "weight", "date": day, "kg": kg, "previous_kg": before["kg"] if before else None})
+        else:
+            missed.append("That weight looks wrong, so it wasn't saved.")
+    reply = r.reply.strip()
+    if missed:  # a bare "Done." would claim the opposite
+        reply = " ".join([*([] if re.fullmatch(r"(?i)done[.!]?", reply) else [reply]), *missed])
     store.remember(conn, r.remember[:5])
-    cites = [c.model_dump() for c in _citations(r.reply, chunks)]
+    cites = [c.model_dump() for c in _citations(reply, chunks)]
     conn.execute("INSERT INTO chat (role, content, created_at) VALUES ('user', ?, ?)", (message or "(photo)", now()))
     cur = conn.execute("INSERT INTO chat (role, content, citations, actions, created_at) VALUES ('assistant', ?, ?, ?, ?)",
-                       (r.reply, json.dumps(cites), json.dumps(actions), now()))
+                       (reply, json.dumps(cites), json.dumps(actions), now()))
     conn.commit()
-    return dict(conn.execute("SELECT * FROM chat WHERE id = ?", (cur.lastrowid,)).fetchone())
+    return store.chat(conn, "id = ?", (cur.lastrowid,), 1)[0]
 
 
 def supplement_plan(conn, cfg: Config, kb: Knowledge, day: str) -> SupplementPlan:

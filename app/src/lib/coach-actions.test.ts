@@ -1,25 +1,43 @@
 import { describe, expect, it } from 'vitest';
 
-import { handledKey, readActions } from './coach-actions';
+import type { ChatMessage } from '../api/types';
+import { fresh, readActions, wasAnswered, withoutCitations } from './coach-actions';
 
-const egg = { name: 'Egg', grams: 100, kcal: 143, protein_g: 12.6, carbs_g: 0.7, fat_g: 9.5, fiber_g: 0, confidence: 'high' };
+const msg = (id: number, role: ChatMessage['role'], content: string, created_at = '2026-12-16T12:00:00+00:00'): ChatMessage => ({ id, role, content, created_at, citations: [], actions: [] });
 
 describe('readActions', () => {
-  it('reads food and weight actions', () => {
-    const out = readActions([{ type: 'log_food', title: 'Eggs', slot: 'breakfast', items: [egg] }, { type: 'log_weight', kg: 82.7 }]);
-    expect(out).toEqual([{ type: 'log_food', title: 'Eggs', slot: 'breakfast', items: [egg] }, { type: 'log_weight', kg: 82.7 }]);
+  it('reads saved meals and weights', () => {
+    const out = readActions([
+      { type: 'meal', id: 'a', date: '2026-12-16', slot: 'lunch', title: 'Eggs', kcal: 143, protein_g: 12.6, carbs_g: 1, fat_g: 9 },
+      { type: 'weight', date: '2026-12-16', kg: 82.7, previous_kg: null },
+    ]);
+    expect(out).toEqual([
+      { type: 'meal', id: 'a', removed: false, date: '2026-12-16', slot: 'lunch', title: 'Eggs', kcal: 143, protein_g: 12.6 },
+      { type: 'weight', date: '2026-12-16', kg: 82.7, previous_kg: null, removed: false },
+    ]);
   });
-  it('drops malformed entries and fills gaps', () => {
-    const out = readActions([{ type: 'log_food', items: [] }, { type: 'log_weight', kg: 'x' }, { type: 'log_weight', kg: 900 }, { type: 'log_food', slot: 'brunch', items: [egg, { name: 1 }] }, { type: 'other' }]);
-    expect(out).toEqual([{ type: 'log_food', title: 'Egg', slot: 'snack', items: [egg] }]);
+  it('keeps a removed meal and drops anything malformed or from an older version', () => {
+    expect(readActions([{ type: 'meal', id: 'a', removed: true }])).toMatchObject([{ id: 'a', removed: true }]);
+    expect(readActions([{ type: 'meal', id: 'a' }, { type: 'meal', kcal: 1 }, { type: 'weight', kg: 'x', date: 'd' }, { type: 'log_food', items: [] }])).toEqual([]);
     expect(readActions(undefined)).toEqual([]);
-  });
-  it('fills missing macros with 0 so the server accepts the meal', () => {
-    const [food] = readActions([{ type: 'log_food', title: 'Toast', slot: 'breakfast', items: [{ name: 'Toast', grams: 40, kcal: 110 }] }]);
-    expect(food).toMatchObject({ items: [{ name: 'Toast', grams: 40, kcal: 110, protein_g: 0, carbs_g: 0, fat_g: 0, fiber_g: 0 }] });
   });
 });
 
-it('keys handled actions by message and time', () => {
-  expect(handledKey({ id: 4, created_at: '2026-12-15T10:00:00' }, 'log_food')).toBe('4@2026-12-15T10:00:00:log_food');
+it('takes citation marks out of the text but leaves links alone', () => {
+  expect(withoutCitations('Take 3 to 5 g a day [1], any time [2, 3].')).toBe('Take 3 to 5 g a day, any time.');
+  expect(withoutCitations('See [2](https://x.com).')).toBe('See [2](https://x.com).');
+});
+
+it('hides a chat 30 minutes after its last message', () => {
+  const chat = [msg(1, 'user', 'hi', '2026-12-16T10:00:00+00:00'), msg(2, 'assistant', 'Done.')];
+  const at = Date.parse('2026-12-16T12:00:00Z');
+  expect(fresh(chat, at + 29 * 60_000)).toBe(chat);
+  expect(fresh(chat, at + 31 * 60_000)).toEqual([]);
+  expect(fresh([])).toEqual([]);
+});
+
+it('spots the reply to a message by the id it was sent with', () => {
+  const reply = { ...msg(2, 'assistant', 'Done.'), actions: [{ type: 'sent', id: 'a' }] };
+  expect(wasAnswered([msg(1, 'user', '2 eggs'), reply], 'a')).toBe(true);
+  expect(wasAnswered([msg(1, 'user', '2 eggs'), reply], 'b')).toBe(false);
 });

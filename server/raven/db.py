@@ -78,14 +78,29 @@ def migrate(path: Path) -> None:
 
 
 def backup(path: Path, keep: int = 14) -> Path:
-    """One consistent copy per day, next to the database."""
+    """One consistent copy per day, next to the database. Chats are not kept, so the copy has none, not even in free pages."""
     folder = path.parent / "backups"
     folder.mkdir(exist_ok=True)
     dest = folder / f"raven-{date.today().isoformat()}.db"
     if not dest.exists():
-        conn = connect(path)
-        conn.execute("VACUUM INTO ?", (str(dest),))
-        conn.close()
+        tmp = dest.with_suffix(".tmp")
+        try:
+            tmp.unlink(missing_ok=True)
+            conn = connect(path)
+            try:
+                conn.execute("VACUUM INTO ?", (str(tmp),))
+            finally:
+                conn.close()
+            copy = sqlite3.connect(tmp)
+            try:
+                copy.execute("DELETE FROM chat")
+                copy.commit()
+                copy.execute("VACUUM")
+            finally:
+                copy.close()
+            tmp.replace(dest)
+        finally:
+            tmp.unlink(missing_ok=True)  # never leave a half-made copy behind
         for old in sorted(folder.glob("raven-*.db"))[:-keep]:
             old.unlink()
     return dest
