@@ -115,7 +115,7 @@ export default function WorkoutScreen() {
   const footer = (
     <View style={{ gap: space.s }}>
       {left !== null ? <RestBar left={left} total={w.rest?.total ?? 0} dispatch={dispatch} /> : null}
-      <Button title={`Finish · ${done} of ${total} sets`} label={`Finish workout. ${done} of ${total} sets ticked.`} onPress={finish} />
+      <Button title={`Finish · ${done}/${total}`} label={`Finish workout. ${done} of ${total} sets ticked.`} onPress={finish} />
     </View>
   );
 
@@ -132,10 +132,10 @@ export default function WorkoutScreen() {
         {adding ? <Notice>Adding {adding}…</Notice> : null}
         <Button title="Add exercise" kind={w.exercises.length ? 'secondary' : 'primary'} onPress={() => setPicker({ mode: 'add' })} />
         <Card>
-          <Field label="Workout name" value={w.name} onChangeText={(t) => dispatch({ type: 'name', text: t })} maxLength={120} />
-          <Field label="Notes" value={w.note} onChangeText={(t) => dispatch({ type: 'note', text: t })} multiline placeholder="How it went, anything to remember" />
+          <Field label="Name" value={w.name} onChangeText={(t) => dispatch({ type: 'name', text: t })} maxLength={120} />
+          <Field label="Notes" value={w.note} onChangeText={(t) => dispatch({ type: 'note', text: t })} multiline placeholder="Notes" />
         </Card>
-        <Button title="Discard workout" kind="danger" onPress={discard} />
+        <Button title="Discard" label="Discard workout" kind="danger" onPress={discard} />
       </Screen>
       <Modal visible={picker !== null} animationType="slide" presentationStyle="pageSheet" onRequestClose={() => setPicker(null)}>
         <PickerSheet title={picker?.mode === 'swap' ? `Swap ${picker.ex.name}` : 'Add exercise'} onClose={() => setPicker(null)}>
@@ -236,7 +236,7 @@ function ExerciseCard({ e, units, info, first, last, dispatch, onSwap }: {
               <Field label={`Bar weight, ${weightUnit(units)}`} value={e.bar} onChangeText={(t) => dispatch({ type: 'bar', ex: e.key, text: t })} keyboardType="decimal-pad" />
             </View>
           ) : null}
-          <Text size="small" tone="dim">Tap a set number to mark it as a warm-up. RIR is reps in reserve: how many more you could have done.</Text>
+          <Text size="small" tone="dim">Tap set # for warm-up · RIR = reps in reserve</Text>
         </View>
       ) : null}
 
@@ -280,7 +280,7 @@ function Plates({ e, units }: { e: LiveExercise; units: Units }) {
   const { plates, missing } = platesPerSide(total, bar, units);
   return (
     <Text size="small" tone="dim">
-      {total} {u}: {plates.length ? `${plates.join(' + ')} each side` : 'just the bar'} ({bar} {u} bar){missing > 0 ? `, ${missing} ${u} short with standard plates` : ''}
+      {total} {u}: {plates.length ? `${plates.join('+')} / side` : 'bar only'} ({bar} {u}){missing > 0 ? ` · ${missing} ${u} short` : ''}
     </Text>
   );
 }
@@ -292,7 +292,7 @@ function Done({ summary, units, catalog, onClose }: { summary: Summary; units: U
       <Stack.Screen options={{ title: 'Workout saved' }} />
       <Card>
         <Text size="title">{summary.name}</Text>
-        <Text tone="dim">{summary.reached ? 'Saved.' : 'Saved on this phone. It will reach your server when you have signal.'}</Text>
+        <Text tone="dim">{summary.reached ? 'Saved.' : 'Saved offline. Will sync when online.'}</Text>
       </Card>
       <Card>
         <Divided>
@@ -305,7 +305,7 @@ function Done({ summary, units, catalog, onClose }: { summary: Summary; units: U
         <Card title="New bests">
           {summary.records.map((r) => (
             <Text key={r.exercise_id}>
-              {catalogInfo(r.exercise_id, catalog).name}: estimated 1RM {showWeight(r.e1rm_kg, units)}, up from {showWeight(r.previous_kg, units)}
+              {catalogInfo(r.exercise_id, catalog).name}: {showWeight(r.e1rm_kg, units)} est. 1RM (was {showWeight(r.previous_kg, units)})
             </Text>
           ))}
         </Card>

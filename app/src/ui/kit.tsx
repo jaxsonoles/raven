@@ -1,9 +1,10 @@
 /** The shared building blocks. Screens use these and nothing else for layout, text and controls. */
-import { Children, useState, type ReactNode } from 'react';
+import { Children, useState, type ComponentRef, type ReactNode, type Ref } from 'react';
 import {
-  ActivityIndicator, Alert, KeyboardAvoidingView, Platform, Pressable, RefreshControl, ScrollView, StyleSheet, Text as RNText, TextInput, View,
+  ActivityIndicator, Alert, Platform, Pressable, RefreshControl, ScrollView, StyleSheet, Text as RNText, TextInput, View,
   type StyleProp, type TextInputProps, type TextStyle, type ViewStyle,
 } from 'react-native';
+import { KeyboardAvoidingView } from 'react-native-keyboard-controller';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import type { Query } from '@/api/client';
@@ -40,7 +41,8 @@ export function Screen({ children, query, footer, onRefresh, title, subtitle, ri
   const [busy, setBusy] = useState(false);
   const refresh = onRefresh ?? query?.reload;
   return (
-    <KeyboardAvoidingView style={{ flex: 1, backgroundColor: c.bg }} behavior={Platform.OS === 'ios' ? 'padding' : undefined} keyboardVerticalOffset={Platform.OS === 'ios' && !title ? 90 : 0}>
+    <KeyboardAvoidingView style={{ flex: 1, backgroundColor: c.bg }} behavior={Platform.OS === 'web' ? undefined : 'padding'}
+      automaticOffset={Platform.OS !== 'web'} keyboardVerticalOffset={footer && Platform.OS !== 'web' ? -inset.bottom : 0}>
       <ScrollView keyboardShouldPersistTaps="handled" keyboardDismissMode="interactive"
         contentContainerStyle={{ padding: space.l, paddingTop: title ? inset.top + space.l : space.l, gap: space.m, paddingBottom: space.xl * 2 + (footer || title ? 0 : inset.bottom), width: '100%', maxWidth: 640, alignSelf: 'center' }}
         refreshControl={refresh ? <RefreshControl refreshing={busy} tintColor={c.dim} onRefresh={() => { setBusy(true); void Promise.resolve(refresh()).finally(() => setBusy(false)); }} /> : undefined}>
@@ -74,11 +76,11 @@ export function Row({ children, gap = space.s, wrap, style }: { children: ReactN
 export const Spacer = () => <View style={{ flex: 1 }} />;
 
 /** Left text that wraps, right value that doesn't. Tappable when onPress is given. */
-export function ListRow({ title, detail, right, onPress, label }: { title: string; detail?: string; right?: ReactNode; onPress?: () => void; label?: string }) {
+export function ListRow({ title, detail, detailLines, right, onPress, label }: { title: string; detail?: string; detailLines?: number; right?: ReactNode; onPress?: () => void; label?: string }) {
   const c = useColors();
   const body = (
     <Row gap={space.m} style={{ minHeight: 44, paddingVertical: space.xs }}>
-      <View style={{ flex: 1 }}><Text>{title}</Text>{detail ? <Text size="small" tone="dim">{detail}</Text> : null}</View>
+      <View style={{ flex: 1 }}><Text>{title}</Text>{detail ? <Text size="small" tone="dim" lines={detailLines}>{detail}</Text> : null}</View>
       {typeof right === 'string' ? <Text tone="dim" style={{ fontVariant: ['tabular-nums'] }}>{right}</Text> : right}
       {onPress && right === undefined ? <Text tone="dim">›</Text> : null}
     </Row>
@@ -112,12 +114,12 @@ export function Button({ title, onPress, kind = 'primary', busy, disabled, small
   );
 }
 
-export function Field({ label, hint, style, ...input }: TextInputProps & { label?: string; hint?: string }) {
+export function Field({ label, hint, style, ref, ...input }: TextInputProps & { label?: string; hint?: string; ref?: Ref<ComponentRef<typeof TextInput>> }) {
   const c = useColors();
   return (
     <View style={{ gap: space.xs, flexShrink: 1 }}>
       {label ? <Text size="small" tone="dim">{label}</Text> : null}
-      <TextInput accessibilityLabel={label ?? input.placeholder} placeholderTextColor={c.dim} selectTextOnFocus={input.keyboardType === 'decimal-pad' || input.keyboardType === 'number-pad'} {...input}
+      <TextInput ref={ref} accessibilityLabel={label ?? input.placeholder} placeholderTextColor={c.dim} selectTextOnFocus={input.keyboardType === 'decimal-pad' || input.keyboardType === 'number-pad'} {...input}
         style={[{ backgroundColor: c.field, color: c.text, borderRadius: 14, paddingHorizontal: space.m, paddingVertical: space.m, fontSize: 16, minHeight: input.multiline ? 88 : 46, textAlignVertical: input.multiline ? 'top' : 'center' }, style]} />
       {hint ? <Text size="small" tone="dim">{hint}</Text> : null}
     </View>

@@ -42,22 +42,23 @@ export default function Train() {
     <Screen title="Train" onRefresh={() => Promise.all([next.reload(), history.reload(), programs.reload()])}>
       {active && ticked ? (
         <Card>
-          <Text size="heading">{active.name} is in progress</Text>
-          <Text tone="dim">{ticked.done} of {ticked.total} sets done · started {new Date(active.startedAt).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })}</Text>
+          <Text size="heading">{active.name}</Text>
+          <Text tone="dim">{ticked.done}/{ticked.total} sets · {new Date(active.startedAt).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })}</Text>
           <Button title="Resume" onPress={() => router.push('/workout')} />
         </Card>
       ) : null}
 
       <Loaded query={next} empty={(
-        <Card title="No program yet">
-          <Text tone="dim">Add the program you already follow, or pick one of Raven's. Either way Raven plans each session, with a weight for every exercise.</Text>
-          <Button title="Add my own program" kind={active ? 'secondary' : 'primary'} onPress={() => router.push('/program-edit')} />
-          <Button title="Choose one of Raven's" kind="secondary" onPress={() => router.push('/programs')} />
+        <Card title="No program">
+          <Row>
+            <View style={{ flex: 1 }}><Button title="Add mine" kind={active ? 'secondary' : 'primary'} onPress={() => router.push('/program-edit')} /></View>
+            <View style={{ flex: 1 }}><Button title="Browse" kind="secondary" onPress={() => router.push('/programs')} /></View>
+          </Row>
         </Card>
       )}>
         {(plan) => (
           <Card>
-            <Text size="small" tone="dim">{active ? 'Up next' : 'Next session'} · {plan.program_name}</Text>
+            <Text size="small" tone="dim">{plan.program_name}</Text>
             <Text size="title">{plan.name}</Text>
             {plan.exercises.map((x) => {
               const info = catalogInfo(x.exercise_id, catalog.data);
@@ -74,9 +75,9 @@ export default function Train() {
             <Button title="Start" kind={active ? 'secondary' : 'primary'} onPress={() => startPlan(plan)} label={`Start ${plan.name}`} />
             {program && program.days.length > 1 ? (
               chooseDay ? (
-                <Choice label="Do a different day" options={program.days.map((d, i) => ({ value: i, label: d.name }))} value={plan.day_index}
+                <Choice label="Day" options={program.days.map((d, i) => ({ value: i, label: d.name }))} value={plan.day_index}
                   onChange={(i) => setDay(i)} />
-              ) : <Button title="Choose a different day" kind="plain" onPress={() => setChooseDay(true)} />
+              ) : <Button title="Different day" kind="plain" onPress={() => setChooseDay(true)} />
             ) : null}
           </Card>
         )}
@@ -84,15 +85,15 @@ export default function Train() {
 
       <Row>
         <View style={{ flex: 1 }}><Button title="Empty workout" kind="secondary" onPress={start.empty} /></View>
-        <View style={{ flex: 1 }}><Button title="Type or say it" kind="secondary" onPress={() => setTyping(!typing)} label="Log a workout by typing or dictating it" /></View>
+        <View style={{ flex: 1 }}><Button title="Type workout" kind="secondary" onPress={() => setTyping(!typing)} label="Log a workout by typing or dictating it" /></View>
       </Row>
       {typing ? <TypeIt catalog={catalog.data} onDone={() => setTyping(false)} /> : null}
 
       <Text size="heading">History</Text>
-      <Loaded query={history} empty={<Notice>Finished workouts show up here.</Notice>}>
+      <Loaded query={history} empty={<Notice>No workouts yet.</Notice>}>
         {(list) => list.length ? (
           <Card>{list.map((w) => <HistoryRow key={w.id} w={w} onRepeat={() => repeat(w)} />)}</Card>
-        ) : <Notice>Finished workouts show up here.</Notice>}
+        ) : <Notice>No workouts yet.</Notice>}
       </Loaded>
 
       <Row>
@@ -116,7 +117,7 @@ function HistoryRow({ w, onRepeat }: { w: Workout; onRepeat: () => void }) {
         <Text>{w.name}</Text>
         <Text size="small" tone="dim">{detail}</Text>
       </Pressable>
-      <Button title="Do it again" kind="secondary" label={`Do ${w.name} again`} onPress={onRepeat} />
+      <Button title="Again" kind="secondary" small label={`Do ${w.name} again`} onPress={onRepeat} />
     </Row>
   );
 }
@@ -159,33 +160,30 @@ function TypeIt({ catalog, onDone }: { catalog: Exercise[] | null; onDone: () =>
     const body: WorkoutIn = { date: when === 'today' ? today() : addDays(today(), -1), started_at: at.toISOString(), finished_at: at.toISOString(),
       name: draft.name.trim().slice(0, 120) || 'Workout', program_id: null, day_index: null, note: '', sets };
     const reached = await api.offline('PUT', `/workouts/${draft.id}`, body);
-    tell('Workout saved', reached ? '' : 'It will reach your server when you have signal.');
+    tell('Saved', reached ? '' : 'Saved offline. Will sync when online.');
     onDone();
   });
 
   if (!draft) {
     return (
       <Card>
-        <Field label="What did you do?" value={text} onChangeText={setText} multiline placeholder="bench 185 3x5, squat 225 5 5 4"
-          hint="Tap the microphone on the keyboard to say it instead." maxLength={5000} />
-        <Button title={busy ? 'Reading your workout…' : 'Read it'} onPress={read} busy={busy} disabled={!text.trim()} />
-        {busy ? <Text size="small" tone="dim">This can take up to a minute.</Text> : null}
+        <Field label="Workout" value={text} onChangeText={setText} multiline placeholder="bench 185 3x5, squat 225 5 5 4" maxLength={5000} />
+        <Button title={busy ? 'Reading…' : 'Read'} onPress={read} busy={busy} disabled={!text.trim()} />
       </Card>
     );
   }
   return (
     <>
       <Card>
-        <Text size="heading">Check what Raven read</Text>
-        <Text size="small" tone="dim">Fix any number, then save. Weights are in {units === 'us' ? 'lb' : 'kg'}.</Text>
+        <Text size="heading">Review</Text>
         <Field label="Name" value={draft.name} onChangeText={(t) => edit({ type: 'name', text: t })} maxLength={120} />
         <Choice label="When" options={[{ value: 'today', label: 'Today' }, { value: 'yesterday', label: 'Yesterday' }]} value={when} onChange={setWhen} />
-        {unmatched.length ? <Notice>Not recognised, so left out: {unmatched.join(', ')}. If one is your own exercise, create it under Exercises, then try again.</Notice> : null}
+        {unmatched.length ? <Notice>Skipped: {unmatched.join(', ')}. Create under Exercises to include.</Notice> : null}
       </Card>
       <SetsEditor exercises={draft.exercises} units={units} dispatch={edit} />
       <Row>
-        <View style={{ flex: 1 }}><Button title="Start over" kind="secondary" onPress={() => setDraft(null)} /></View>
-        <View style={{ flex: 1 }}><Button title="Save workout" onPress={save} /></View>
+        <View style={{ flex: 1 }}><Button title="Reset" kind="secondary" onPress={() => setDraft(null)} /></View>
+        <View style={{ flex: 1 }}><Button title="Save" onPress={save} /></View>
       </Row>
     </>
   );

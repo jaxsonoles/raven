@@ -34,7 +34,7 @@ export function MealEditor({ items, onChange }: { items: FoodItem[]; onChange: (
             </View>
           ))}
         </Divided>
-      ) : <Text tone="dim">No foods yet. Add one below.</Text>}
+      ) : <Text tone="dim">No items yet.</Text>}
       <AddFood onAdd={(item) => onChange([...items, item])} />
     </View>
   );
@@ -63,8 +63,7 @@ function ItemEditor({ item, onChange, onRemove }: { item: FoodItem; onChange: (i
   return (
     <View style={{ gap: space.s, paddingBottom: space.s }}>
       <Field label="Name" value={item.name} onChangeText={(name) => onChange({ ...item, name })} />
-      <Field label="Grams" value={grams} onChangeText={changeGrams} keyboardType="decimal-pad"
-        hint={item.grams > 0 ? 'Changing grams scales the macros.' : undefined} />
+      <Field label="Grams" value={grams} onChangeText={changeGrams} keyboardType="decimal-pad" />
       <Row wrap gap={space.s} style={{ alignItems: 'flex-start' }}>
         {MACRO_FIELDS.map(({ key, label }) => (
           <View key={key} style={{ width: 104 }}>
@@ -72,7 +71,7 @@ function ItemEditor({ item, onChange, onRemove }: { item: FoodItem; onChange: (i
           </View>
         ))}
       </Row>
-      <Button title="Remove this food" label={`Remove ${item.name || 'this food'}`} kind="danger" onPress={onRemove} />
+      <Button title="Remove" label={`Remove ${item.name || 'this food'}`} kind="danger" onPress={onRemove} />
     </View>
   );
 }
@@ -83,8 +82,8 @@ function AddFood({ onAdd }: { onAdd: (item: FoodItem) => void }) {
   return (
     <View style={{ gap: space.s }}>
       <Row gap={space.s}>
-        <View style={{ flex: 1 }}><Button title="Search foods" kind={mode === 'search' ? 'primary' : 'secondary'} onPress={() => setMode(mode === 'search' ? null : 'search')} /></View>
-        <View style={{ flex: 1 }}><Button title="Add your own" kind={mode === 'manual' ? 'primary' : 'secondary'} onPress={() => setMode(mode === 'manual' ? null : 'manual')} /></View>
+        <View style={{ flex: 1 }}><Button title="Search" kind={mode === 'search' ? 'primary' : 'secondary'} onPress={() => setMode(mode === 'search' ? null : 'search')} /></View>
+        <View style={{ flex: 1 }}><Button title="Custom" kind={mode === 'manual' ? 'primary' : 'secondary'} onPress={() => setMode(mode === 'manual' ? null : 'manual')} /></View>
       </Row>
       {mode === 'search' ? <FoodSearch onAdd={add} /> : null}
       {mode === 'manual' ? <ManualFood onAdd={add} /> : null}
@@ -105,12 +104,12 @@ export function FoodSearch({ onAdd }: { onAdd: (item: FoodItem) => void }) {
   if (food) return <Portion food={food} onAdd={onAdd} onBack={() => setFood(null)} />;
   return (
     <View style={{ gap: space.s }}>
-      <Field label="Search foods" placeholder="e.g. greek yogurt" value={q} onChangeText={setQ} autoCorrect={false} returnKeyType="search" />
+      <Field label="Search" placeholder="greek yogurt" value={q} onChangeText={setQ} autoCorrect={false} returnKeyType="search" />
       {query.length >= 2 ? (
         <Loaded query={found} empty={null}>
           {(foods) => foods.length ? (
-            <Divided>{foods.map((f) => <ListRow key={f.id} title={f.name} detail={`${Math.round(f.kcal)} kcal per 100 g`} onPress={() => setFood(f)} label={`Choose ${f.name}`} />)}</Divided>
-          ) : <Text tone="dim" size="small">Nothing found. Try a simpler word, or add it yourself.</Text>}
+            <Divided>{foods.map((f) => <ListRow key={f.id} title={f.name} detail={`${Math.round(f.kcal)} kcal / 100 g`} onPress={() => setFood(f)} label={`Choose ${f.name}`} />)}</Divided>
+          ) : <Text tone="dim" size="small">No matches.</Text>}
         </Loaded>
       ) : null}
     </View>
@@ -130,7 +129,7 @@ function Portion({ food, onAdd, onBack }: { food: Food; onAdd: (item: FoodItem) 
       {food.portions.length ? <Choice label="Portion" options={food.portions.map((p, i) => ({ value: i, label: `${p.label} (${numText(p.grams, 0)} g)` }))} value={portion} onChange={pick} /> : null}
       <Field label="Grams" value={text} keyboardType="decimal-pad" onChangeText={(t) => { setText(t); setPortion(null); }} />
       {food.visual_cue ? <Text size="small" tone="dim">{food.visual_cue}</Text> : null}
-      {g !== null && g > 0 ? <Text size="small" tone="dim">{macroLine(totals([itemFromFood(food, g)]))}</Text> : <Text size="small" tone="dim">Enter the grams to add it.</Text>}
+      {g !== null && g > 0 ? <Text size="small" tone="dim">{macroLine(totals([itemFromFood(food, g)]))}</Text> : <Text size="small" tone="dim">Enter grams.</Text>}
       <Button title="Add" label={`Add ${food.name}`} disabled={g === null || g <= 0} onPress={() => { if (g !== null && g > 0) onAdd(itemFromFood(food, g)); }} />
     </View>
   );
@@ -225,10 +224,10 @@ export function Photos({ photos, onRemove, onAdd, max, compact, disabled }: {
       ) : null}
       {photos.length < max ? (
         <Row>
-          <View style={{ flex: 1 }}><Button title={compact ? 'Take photo' : 'Take a photo'} kind="secondary" small={compact} disabled={disabled} onPress={() => onAdd('camera')} /></View>
-          <View style={{ flex: 1 }}><Button title={compact ? 'Choose photo' : 'Choose a photo'} kind="secondary" small={compact} disabled={disabled} onPress={() => onAdd('library')} /></View>
+          <View style={{ flex: 1 }}><Button title="Camera" kind="secondary" small={compact} disabled={disabled} onPress={() => onAdd('camera')} label="Take a photo" /></View>
+          <View style={{ flex: 1 }}><Button title="Library" kind="secondary" small={compact} disabled={disabled} onPress={() => onAdd('library')} label="Choose a photo" /></View>
         </Row>
-      ) : <Text size="small" tone="dim">That's the most photos for one go ({max}).</Text>}
+      ) : <Text size="small" tone="dim">Max {max} photos.</Text>}
     </View>
   );
 }

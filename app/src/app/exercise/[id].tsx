@@ -33,10 +33,10 @@ export default function ExerciseDetail() {
       <Card>
         <Text size="title">{info.name}</Text>
         {ex ? <Text tone="dim">{[ex.primary.map(words).join(', '), ex.equipment.map(words).join(', ')].filter(Boolean).join(' · ')}</Text> : null}
-        {ex?.custom ? <Text size="small" tone="dim">Your own exercise.</Text> : null}
+        {ex?.custom ? <Text size="small" tone="dim">Custom</Text> : null}
       </Card>
-      {ex?.cues.length ? <Card title="How to do it">{ex.cues.map((c) => <Text key={c}>• {c}</Text>)}</Card> : null}
-      {ex?.mistakes.length ? <Card title="Common mistakes">{ex.mistakes.map((m) => <Text key={m}>• {m}</Text>)}</Card> : null}
+      {ex?.cues.length ? <Card title="Cues">{ex.cues.map((c) => <Text key={c}>• {c}</Text>)}</Card> : null}
+      {ex?.mistakes.length ? <Card title="Avoid">{ex.mistakes.map((m) => <Text key={m}>• {m}</Text>)}</Card> : null}
       {ex?.alternatives.length ? (
         <Card title="Alternatives">
           <Divided>
@@ -47,13 +47,12 @@ export default function ExerciseDetail() {
           </Divided>
         </Card>
       ) : null}
-      <Loaded query={history} empty={<Notice>You haven't logged this one yet.</Notice>}>
+      <Loaded query={history} empty={<Notice>Not logged yet.</Notice>}>
         {(sessions) => sessions.length ? (
           <>
             {info.tracking === 'weight_reps' ? (
-              <Card title="Estimated one-rep max">
+              <Card title="Estimated 1RM">
                 <LineChart line={e1rmLine(sessions, units)} format={(v) => `${Math.round(v)} ${unit}`} label="Estimated one-rep max" />
-                <Text size="small" tone="dim">An estimate from your sets of 12 reps or fewer, not a tested max.</Text>
               </Card>
             ) : null}
             <Card title="History">
@@ -64,7 +63,7 @@ export default function ExerciseDetail() {
               </Divided>
             </Card>
           </>
-        ) : <Notice>You haven't logged this one yet.</Notice>}
+        ) : <Notice>Not logged yet.</Notice>}
       </Loaded>
     </Screen>
   );

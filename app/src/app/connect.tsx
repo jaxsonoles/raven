@@ -51,8 +51,8 @@ export default function Connect() {
   return (
     <Screen>
       <Card>
-        <Text size="title">Connect to your server</Text>
-        <Text tone="dim">Raven keeps your data on your own server. On it, run “python -m raven pair” and scan the code with your iPhone camera, or fill these in.</Text>
+        <Text size="title">Connect</Text>
+        <Text tone="dim">Run “python -m raven pair” on your server and scan the QR code, or enter below.</Text>
       </Card>
       <Card>
         <Field label="Server address" value={url} onChangeText={setUrl} autoCapitalize="none" autoCorrect={false} keyboardType="url" />

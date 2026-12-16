@@ -37,7 +37,7 @@ export default function Article() {
               <Stack.Screen options={{ title: d.title || 'Article' }} />
               <Card>
                 <Markdown text={prose} onCite={(ns) => { if (ns.length) setPicked(ns.map((n) => `S${n}`)); }} />
-                {d.last_reviewed ? <Text size="small" tone="dim">Last reviewed {longDate(d.last_reviewed)}</Text> : null}
+                {d.last_reviewed ? <Text size="small" tone="dim">Reviewed {longDate(d.last_reviewed)}</Text> : null}
               </Card>
               {sources.length ? (
                 <Card title="Sources">

@@ -43,7 +43,7 @@ export default function Menu() {
   const choose = (pick: MenuPick) => {
     const prefill: MealPrefill = {
       title: pick.name, items: [itemFromPick(pick)], source: 'menu', note: pick.order_it_like ? `Order it: ${pick.order_it_like}` : '',
-      basis: pick.from_menu ? 'Calories as printed on the menu.' : 'Calories are an estimate from the menu description.',
+      basis: pick.from_menu ? 'Menu calories.' : 'Estimated from menu.',
     };
     router.push({ pathname: '/log-food', params: { date, prefill: JSON.stringify(prefill) } });
   };
@@ -53,7 +53,7 @@ export default function Menu() {
       <Screen>
         {!advice.is_menu ? (
           <Card>
-            <Text>That doesn't look like a menu to me. Try a clearer photo, or paste the menu text.</Text>
+            <Text>Doesn't look like a menu. Try a clearer photo or paste the text.</Text>
             <Button title="Try again" kind="secondary" onPress={() => setAdvice(null)} />
           </Card>
         ) : (
@@ -65,20 +65,19 @@ export default function Menu() {
             </Card>
             {advice.picks.map((p, i) => (
               <Card key={`${p.name}-${i}`}>
-                <Text size="heading">{i === 0 ? `Best pick: ${p.name}` : p.name}</Text>
-                <Text tone="dim">{macroLine(p)}</Text>
-                <Text size="small" tone="dim">{p.from_menu ? 'Calories printed on the menu.' : 'Calories are an estimate.'}</Text>
+                <Text size="heading">{i === 0 ? `Best: ${p.name}` : p.name}</Text>
+                <Text tone="dim">{macroLine(p)} · {p.from_menu ? 'menu' : 'est.'}</Text>
                 <Text>{p.why}</Text>
-                {p.order_it_like ? <Text><Text bold>Order it: </Text>{p.order_it_like}</Text> : null}
-                <Button title="I'm having this" label={`I'm having ${p.name}`} onPress={() => choose(p)} />
+                {p.order_it_like ? <Text><Text bold>Order: </Text>{p.order_it_like}</Text> : null}
+                <Button title="Log this" label={`Log ${p.name}`} onPress={() => choose(p)} />
               </Card>
             ))}
             {advice.skip.length ? (
-              <Card title="Maybe skip">
+              <Card title="Skip">
                 {advice.skip.map((s, i) => <Text key={`${s.name}-${i}`}><Text bold>{s.name}: </Text>{s.why}</Text>)}
               </Card>
             ) : null}
-            <Button title="Read another menu" kind="plain" onPress={() => setAdvice(null)} />
+            <Button title="Another menu" kind="plain" onPress={() => setAdvice(null)} />
           </>
         )}
       </Screen>
@@ -86,12 +85,11 @@ export default function Menu() {
   }
 
   return (
-    <Screen footer={<Button title="Read the menu" onPress={scan} busy={busy} disabled={!ready} />}>
-      {busy ? <Busy wording="Reading the menu. This usually takes 20 to 60 seconds." /> : null}
-      <Text tone="dim">Add photos of the menu pages, or paste the text. I'll suggest what fits your day.</Text>
+    <Screen footer={<Button title="Scan menu" onPress={scan} busy={busy} disabled={!ready} />}>
+      {busy ? <Busy wording="Reading menu…" /> : null}
       <Photos photos={photos} max={MAX_PAGES} onAdd={addPhotos} onRemove={(i) => setPhotos((p) => p.filter((_, n) => n !== i))} />
-      <Field label="Or paste the menu text" value={text} onChangeText={setText} multiline editable={!busy} />
-      <Field label="Anything to know? (optional)" placeholder="Splitting an appetizer" value={note} onChangeText={setNote} editable={!busy} />
+      <Field label="Paste menu" value={text} onChangeText={setText} multiline editable={!busy} />
+      <Field label="Note (optional)" placeholder="Splitting an appetizer" value={note} onChangeText={setNote} editable={!busy} />
     </Screen>
   );
 }

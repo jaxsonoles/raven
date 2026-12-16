@@ -22,7 +22,7 @@ export default function Library() {
 
   return (
     <Screen query={q ? found : all}>
-      <Field placeholder="Search the library" value={text} onChangeText={setText} autoCorrect={false} returnKeyType="search" accessibilityLabel="Search the library"
+      <Field placeholder="Search" value={text} onChangeText={setText} autoCorrect={false} returnKeyType="search" accessibilityLabel="Search the library"
         onSubmitEditing={() => setQ(text.trim())} />
       {q ? (
         <Loaded query={found}>
@@ -30,11 +30,11 @@ export default function Library() {
             <Card>
               <Divided>
                 {hits.map((h, i) => (
-                  <ListRow key={`${h.slug}#${h.section ?? i}`} title={h.section ? `${h.title}: ${h.section}` : h.title} detail={oneLine(h.summary)} onPress={() => open(h.slug)} label={h.title} />
+                  <ListRow key={`${h.slug}#${h.section ?? i}`} title={h.section ? `${h.title}: ${h.section}` : h.title} detail={oneLine(h.summary)} detailLines={1} onPress={() => open(h.slug)} label={h.title} />
                 ))}
               </Divided>
             </Card>
-          ) : <Text tone="dim">Nothing found for “{q}”. Try fewer or simpler words.</Text>}
+          ) : <Text tone="dim">No matches for “{q}”.</Text>}
         </Loaded>
       ) : (
         <Loaded query={all}>
@@ -44,11 +44,11 @@ export default function Library() {
               const key = d.category || d.slug.split('/')[0] || 'other';
               groups.set(key, [...(groups.get(key) ?? []), d]);
             }
-            if (!groups.size) return <Text tone="dim">The library is empty.</Text>;
+            if (!groups.size) return <Text tone="dim">No articles yet.</Text>;
             return [...groups].sort(([a], [b]) => a.localeCompare(b)).map(([cat, list]) => (
               <Card key={cat} title={humanize(cat)}>
                 <Divided>
-                  {list.map((d) => <ListRow key={d.slug} title={d.title || d.slug} detail={oneLine(d.summary)} onPress={() => open(d.slug)} label={d.title || d.slug} />)}
+                  {list.map((d) => <ListRow key={d.slug} title={d.title || d.slug} onPress={() => open(d.slug)} label={d.title || d.slug} />)}
                 </Divided>
               </Card>
             ));

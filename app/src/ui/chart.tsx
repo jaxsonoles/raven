@@ -16,7 +16,7 @@ export function LineChart({ line, dots, format, label }: { line: Point[]; dots?:
   const [w, setW] = useState(0);
   const [pick, setPick] = useState<number | null>(null);
   const all = [...line, ...(dots ?? [])];
-  if (line.length < 2) return <Text size="small" tone="dim">Two or more entries will draw a chart here.</Text>;
+  if (line.length < 2) return <Text size="small" tone="dim">Need 2+ entries to chart.</Text>;
   const time = (d: string) => Date.parse(`${d}T12:00:00`);
   const ts = all.map((p) => time(p.date));
   const vs = all.map((p) => p.value);
