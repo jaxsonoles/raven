@@ -10,6 +10,7 @@ import { AppState, Platform } from 'react-native';
 import { api, getConnection, onWrite } from '@/api/client';
 import type { PlannedReminder } from '@/api/types';
 import { today } from './dates';
+import { syncGym } from './gym-arrival';
 import { debounce, fireDate, isOurs, notificationId, nowTime, oneAtATime, onResponse, SUPPLEMENT_CATEGORY, TOOK_ACTION } from './reminders';
 
 const web = Platform.OS === 'web';
@@ -43,7 +44,7 @@ const sync = oneAtATime(async () => {
 });
 
 /** Plan again now. With no connection it only takes our notifications off the phone. */
-export const syncReminders = (): Promise<void> => (web ? Promise.resolve() : sync());
+export const syncReminders = (): Promise<void> => (web ? Promise.resolve() : Promise.all([sync(), syncGym()]).then(() => {}));
 const soon = debounce(() => void syncReminders(), 1500);
 
 let asked = false;

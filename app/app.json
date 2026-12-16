@@ -27,6 +27,16 @@
       "expo-secure-store",
       "expo-notifications",
       [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Raven uses your location to save where your gym is.",
+          "locationAlwaysAndWhenInUsePermission": "Raven notices when you arrive at your gym and reminds you to log your workout. Your location stays on this phone.",
+          "locationAlwaysPermission": false,
+          "motionUsagePermission": false,
+          "locationFullAccuracyPermission": false
+        }
+      ],
+      [
         "expo-splash-screen",
         {
           "image": "./assets/splash.png",
