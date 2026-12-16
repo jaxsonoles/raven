@@ -2,6 +2,7 @@ import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
+import { useReminderSync } from '@/lib/reminders-sync';
 import { SessionProvider, useSession } from '@/lib/session';
 import { useColors } from '@/ui/theme';
 
@@ -16,6 +17,7 @@ export default function Root() {
 function Routes() {
   const c = useColors();
   const { ready, connected, profile } = useSession();
+  useReminderSync(connected && !!profile?.onboarded);
   if (!ready) return null;
   const usable = connected && !!profile?.onboarded;
   const modal = { presentation: 'modal' } as const;
@@ -45,6 +47,7 @@ function Routes() {
           <Stack.Screen name="library/[...slug]" options={{ title: 'Article' }} />
           <Stack.Screen name="review" options={{ title: 'Weekly review' }} />
           <Stack.Screen name="settings" options={{ title: 'Settings' }} />
+          <Stack.Screen name="reminders" options={{ title: 'Reminders' }} />
         </Stack.Protected>
       </Stack>
     </>

@@ -9,6 +9,7 @@ import { counts, loadActive, type ActiveWorkout } from '@/lib/active-workout';
 import { daysBetween, leftText, recommendationRoute, reviewDue } from '@/lib/day-summary';
 import { addDays, niceDay, today } from '@/lib/dates';
 import { useUnits } from '@/lib/session';
+import { shortDose } from '@/lib/supplement-info';
 import { parseNumber, showLoad, showWater, showWeight, toKg, waterStep, waterStepLabel, weightUnit, type Units } from '@/lib/units';
 import { attempt, Button, Card, Check, Divided, Field, ListRow, Loaded, Meter, Notice, Row, Screen, Text } from '@/ui/kit';
 import { useStartWorkout } from '@/ui/start-workout';
@@ -335,7 +336,7 @@ function Supplements({ day, items, taken, onTaken, onOpen }: {
   if (!items.length) {
     return (
       <Card title="Supplements" onPress={onOpen}>
-        <Text tone="dim">Nothing in your stack. Tap to see what's worth taking.</Text>
+        <Text tone="dim">None yet. Tap to add.</Text>
       </Card>
     );
   }
@@ -350,12 +351,12 @@ function Supplements({ day, items, taken, onTaken, onOpen }: {
             void attempt(() => api.offline('PUT', `/stack/${s.supplement_id}/taken`, undefined, { date: day, taken: !on }));
           };
           return (
-            <ListRow key={s.supplement_id} title={s.name} detail={[s.dose, s.timing].filter(Boolean).join(' · ')}
+            <ListRow key={s.supplement_id} title={s.name} detail={[shortDose(s.dose), s.auto ? 'every day' : ''].filter(Boolean).join(' · ')}
               right={<Check on={on} size={32} label={`Took ${s.name}`} onPress={toggle} />} />
           );
         })}
       </Divided>
-      <Button kind="plain" small title="Manage supplements" onPress={onOpen} />
+      <Button kind="plain" small title="Manage" label="Manage supplements" onPress={onOpen} />
     </Card>
   );
 }

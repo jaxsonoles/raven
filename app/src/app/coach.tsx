@@ -9,15 +9,13 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { api, useQuery, type PickedPhoto } from '@/api/client';
 import type { ChatMessage, Citation } from '@/api/types';
 import { CHAT_MINUTES, fresh, messageKey, readActions, wasAnswered, withoutCitations, type CoachAction } from '@/lib/coach-actions';
-import { niceDay, today } from '@/lib/dates';
-import { slotName } from '@/lib/food';
+import { today } from '@/lib/dates';
 import { pickPhotos } from '@/lib/photos';
-import { useUnits } from '@/lib/session';
-import { showWeight } from '@/lib/units';
 import { CiteSheet } from '@/ui/cite-sheet';
+import { CoachCards, undoAction } from '@/ui/coach-cards';
 import { Button, Field, Loaded, Notice, Row, Text, attempt } from '@/ui/kit';
 import { Markdown } from '@/ui/markdown';
-import { radius, space, useColors } from '@/ui/theme';
+import { space, useColors } from '@/ui/theme';
 
 const MAX_PHOTOS = 4;
 const STARTERS = ['What should I eat next?', 'How is my training going?', 'Is creatine worth it?'];
@@ -113,11 +111,10 @@ export default function Coach() {
   };
 
   const undo = useCallback((a: CoachAction) => attempt(async () => {
-    if (a.type === 'meal') await api.del(`/meals/${a.id}`);
-    else if (a.previous_kg === null) await api.del(`/weights/${a.date}`);
-    else await api.put(`/weights/${a.date}`, { kg: a.previous_kg });
+    await undoAction(a);
     local = []; // the history has the up-to-date card
     await reload();
+    return true;
   }), [reload]);
 
   const empty = !messages.length && !sending;
@@ -233,7 +230,7 @@ function Reply({ m, onSources, onUndo }: { m: ChatMessage; onSources: () => void
   return (
     <View style={{ gap: space.s }}>
       {text ? <Markdown text={text} /> : null}
-      {readActions(m.actions).map((a) => <Saved key={a.type} a={a} onUndo={() => onUndo(a)} />)}
+      <CoachCards actions={readActions(m.actions, m.id)} onUndo={onUndo} />
       {m.citations.length ? (
         <Pressable accessibilityRole="button" accessibilityLabel="Show the sources for this answer" hitSlop={13} onPress={onSources}
           style={({ pressed }) => ({ alignSelf: 'flex-start', opacity: pressed ? 0.6 : 1 })}>
@@ -241,26 +238,5 @@ function Reply({ m, onSources, onUndo }: { m: ChatMessage; onSources: () => void
         </Pressable>
       ) : null}
     </View>
-  );
-}
-
-/** What was just logged, with a way back. Tapping a meal opens it for editing. */
-function Saved({ a, onUndo }: { a: CoachAction; onUndo: () => Promise<unknown> }) {
-  const c = useColors();
-  const router = useRouter();
-  const units = useUnits();
-  if (a.removed) return <Text size="small" tone="dim">Removed.</Text>;
-  const day = a.date === today() ? '' : `${niceDay(a.date)} · `;
-  const title = a.type === 'meal' ? a.title : showWeight(a.kg, units);
-  const detail = a.type === 'meal' ? `${day}${slotName(a.slot)} · about ${Math.round(a.kcal)} kcal · ${Math.round(a.protein_g)} g protein` : `${day}Weight`;
-  const body = <><Text bold lines={2}>{title}</Text><Text size="small" tone="dim">{detail}</Text></>;
-  return (
-    <Row style={{ borderWidth: 1, borderColor: c.line, borderRadius: radius, paddingLeft: space.l, paddingRight: space.s, paddingVertical: space.s }}>
-      {a.type === 'meal' ? (
-        <Pressable accessibilityRole="button" accessibilityLabel={`${title}, ${detail}. Edit`} onPress={() => router.push({ pathname: '/meal/[id]', params: { id: a.id, date: a.date } })}
-          style={({ pressed }) => ({ flex: 1, minHeight: 44, justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}>{body}</Pressable>
-      ) : <View style={{ flex: 1, minHeight: 44, justifyContent: 'center' }}>{body}</View>}
-      <Button title="Undo" kind="plain" small onPress={onUndo} label={`Undo ${title}`} />
-    </Row>
   );
 }

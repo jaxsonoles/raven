@@ -3,7 +3,7 @@ import { useCallback, useState } from 'react';
 import { Platform, Share } from 'react-native';
 
 import { api, clearRefused, getConnection, loadRefused, usePending, useQuery, type Refused } from '@/api/client';
-import type { Memory, Status, Targets, TargetsOut } from '@/api/types';
+import type { Memory, Reminders, Status, Targets, TargetsOut } from '@/api/types';
 import { today } from '@/lib/dates';
 import { draftFromProfile, toProfile, type ProfileDraft } from '@/lib/profile-draft';
 import { useSession } from '@/lib/session';
@@ -29,11 +29,12 @@ function whatChanged(r: Refused): string {
   return `${verb} ${things[kind] ?? kind}${named ? `: ${named}` : ''}${body.date && kind !== 'weights' ? ` (${body.date})` : ''}`;
 }
 
-const SOURCE: Record<Targets['source'], string> = { formula: 'Estimated from your profile', adaptive: 'Learned from your weight and food logs', manual: 'Set by you' };
+const SOURCE: Record<Targets['source'], string> = { formula: 'From your profile', adaptive: 'Learned from your logs', manual: 'Set by you' };
 
 export default function Settings() {
   return (
     <Screen>
+      <RemindersRow />
       <ProfileSection />
       <TargetsSection />
       <MemorySection />
@@ -42,13 +43,22 @@ export default function Settings() {
   );
 }
 
+function RemindersRow() {
+  const router = useRouter();
+  const query = useQuery<Reminders>('/reminders');
+  const r = query.data;
+  const on = r?.enabled ? [r.log_food, r.behind, r.weigh_in, r.workout].filter(Boolean).length : 0;
+  const detail = !r ? '' : on ? `${on} on` : 'Off';
+  return <Card><ListRow title="Reminders" detail={detail} onPress={() => router.push('/reminders')} /></Card>;
+}
+
 function ProfileSection() {
   const { profile, saveProfile } = useSession();
   const [edited, setDraft] = useState<ProfileDraft | null>(null);
   const draft = edited ?? (profile ? draftFromProfile(profile) : null);
   const [problem, setProblem] = useState('');
   const [saved, setSaved] = useState(false);
-  if (!draft) return <Notice>Your profile hasn't loaded yet. Check your connection and open Settings again.</Notice>;
+  if (!draft) return <Notice>Your profile hasn't loaded. Check your connection and try again.</Notice>;
 
   const save = async () => {
     const { profile: p, problems } = toProfile(draft, today());
@@ -61,7 +71,7 @@ function ProfileSection() {
       <Text size="title">Your profile</Text>
       <ProfileForm draft={draft} onChange={(d) => { setDraft(d); setProblem(''); setSaved(false); }} />
       {problem ? <Notice tone="warn">{problem}</Notice> : null}
-      {saved ? <Notice tone="good">Saved. Targets update if anything they depend on changed.</Notice> : null}
+      {saved ? <Notice tone="good">Saved.</Notice> : null}
       <Button title="Save profile" onPress={save} />
     </>
   );
@@ -100,7 +110,7 @@ function TargetsSection() {
                     onChangeText={(v) => { setEdit({ ...edit, [m.key]: v }); setProblem(''); }} />
                 ))}
                 {problem ? <Notice tone="warn">{problem}</Notice> : null}
-                <Text size="small" tone="dim">Targets you set stay until you recalculate.</Text>
+                <Text size="small" tone="dim">Stays until you recalculate.</Text>
                 <Row>
                   <Button kind="secondary" title="Cancel" onPress={() => setEdit(null)} />
                   <Button title="Save targets" onPress={() => saveEdit(t)} />
@@ -111,18 +121,18 @@ function TargetsSection() {
                 <Divided>
                   {MACROS.map((m) => <ListRow key={m.key} title={m.label} right={`${t[m.key]} ${m.unit}`} />)}
                 </Divided>
-                <Text size="small" tone="dim">{SOURCE[t.source]}{t.tdee ? ` · You burn about ${t.tdee.toLocaleString('en-US')} kcal a day (estimate)` : ''}</Text>
+                <Text size="small" tone="dim">{SOURCE[t.source]}{t.tdee ? ` · burn about ${t.tdee.toLocaleString('en-US')} kcal a day` : ''}</Text>
                 {t.notes.map((n, i) => <Text key={i} size="small" tone="dim">{n}</Text>)}
                 {learning ? <Text size="small" tone="dim">{learning}</Text> : null}
                 <Row wrap>
-                  <Button kind="secondary" title="Edit by hand" onPress={() => startEdit(t)} />
-                  <Button kind="secondary" title="Recalculate from my data" onPress={recalc} />
+                  <Button kind="secondary" title="Edit" onPress={() => startEdit(t)} />
+                  <Button kind="secondary" title="Recalculate" onPress={recalc} />
                 </Row>
               </>
             ) : (
               <>
-                <Text tone="dim">{learning || 'Log your weight on Today to get targets.'}</Text>
-                <Button kind="secondary" title="Recalculate from my data" onPress={recalc} />
+                <Text tone="dim">{learning || 'Log your weight to get targets.'}</Text>
+                <Button kind="secondary" title="Recalculate" onPress={recalc} />
               </>
             )}
           </Card>
@@ -151,7 +161,7 @@ function MemorySection() {
                     right={<Button kind="plain" title="Forget" label={`Forget: ${m.text}`} onPress={() => forget(m)} />} />
                 ))}
               </Divided>
-            ) : <Text tone="dim">Nothing yet. When you tell the coach something lasting, like an injury or a schedule, it shows up here.</Text>}
+            ) : <Text tone="dim">Nothing yet. Lasting things you tell the coach show up here.</Text>}
           </Card>
         )}
       </Loaded>
@@ -206,7 +216,7 @@ function ConnectionSection() {
             </Divided>
           )}
         </Loaded>
-        {pending > 0 ? <Notice>{pending === 1 ? '1 change is' : `${pending} changes are`} waiting to reach the server.</Notice> : null}
+        {pending > 0 ? <Notice>{pending === 1 ? '1 change' : `${pending} changes`} waiting to send.</Notice> : null}
         {refused.length ? (
           <Card style={{ padding: 0 }}>
             <Notice tone="warn">
