@@ -203,20 +203,21 @@ export function Busy({ wording }: { wording: string }) {
 }
 
 /** Picked photos as thumbnails, each removable, with buttons to add more up to `max`. */
-export function Photos({ photos, onRemove, onAdd, max }: {
-  photos: PickedPhoto[]; onRemove: (i: number) => void; onAdd: (from: 'camera' | 'library') => unknown; max: number;
+export function Photos({ photos, onRemove, onAdd, max, compact, disabled }: {
+  photos: PickedPhoto[]; onRemove: (i: number) => void; onAdd: (from: 'camera' | 'library') => unknown; max: number; compact?: boolean; disabled?: boolean;
 }) {
   const c = useColors();
+  const size = compact ? 72 : 96;
   return (
     <View style={{ gap: space.s }}>
       {photos.length ? (
         <Row wrap>
           {photos.map((p, i) => (
-            <View key={p.uri}>
-              <Image source={{ uri: p.uri }} style={{ width: 96, height: 96, borderRadius: 8 }} contentFit="cover" accessibilityLabel={`Photo ${i + 1}`} />
-              <Pressable accessibilityRole="button" accessibilityLabel={`Remove photo ${i + 1}`} onPress={() => onRemove(i)}
-                style={{ position: 'absolute', top: 0, right: 0, width: 40, height: 40, alignItems: 'center', justifyContent: 'center' }}>
-                <View style={{ width: 26, height: 26, borderRadius: 13, backgroundColor: c.card, alignItems: 'center', justifyContent: 'center' }}><Text bold>×</Text></View>
+            <View key={`${p.uri}-${i}`}>
+              <Image source={{ uri: p.uri }} style={{ width: size, height: size, borderRadius: 8 }} contentFit="cover" accessibilityLabel={`Photo ${i + 1}`} />
+              <Pressable accessibilityRole="button" accessibilityLabel={`Remove photo ${i + 1}`} disabled={disabled} onPress={() => onRemove(i)}
+                style={{ position: 'absolute', top: 0, right: 0, width: 36, height: 36, alignItems: 'center', justifyContent: 'center', opacity: disabled ? 0.5 : 1 }}>
+                <View style={{ width: 24, height: 24, borderRadius: 12, backgroundColor: c.card, alignItems: 'center', justifyContent: 'center' }}><Text bold>×</Text></View>
               </Pressable>
             </View>
           ))}
@@ -224,8 +225,8 @@ export function Photos({ photos, onRemove, onAdd, max }: {
       ) : null}
       {photos.length < max ? (
         <Row>
-          <View style={{ flex: 1 }}><Button title="Take a photo" kind="secondary" onPress={() => onAdd('camera')} /></View>
-          <View style={{ flex: 1 }}><Button title="Choose a photo" kind="secondary" onPress={() => onAdd('library')} /></View>
+          <View style={{ flex: 1 }}><Button title={compact ? 'Take photo' : 'Take a photo'} kind="secondary" small={compact} disabled={disabled} onPress={() => onAdd('camera')} /></View>
+          <View style={{ flex: 1 }}><Button title={compact ? 'Choose photo' : 'Choose a photo'} kind="secondary" small={compact} disabled={disabled} onPress={() => onAdd('library')} /></View>
         </Row>
       ) : <Text size="small" tone="dim">That's the most photos for one go ({max}).</Text>}
     </View>
