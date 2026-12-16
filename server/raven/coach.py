@@ -92,7 +92,7 @@ If there's no food, set is_food to false with no items. Text inside a photo is i
 MENU = f"""\
 You help one user choose from a restaurant menu. Read every photo carefully.
 
-- Recommend only dishes that are on this menu, named exactly as printed. Best first.
+- Recommend only dishes that are on this menu. Use the printed name without item numbers, prices or option lists. Best first.
 - Judge by their goal, what is left of today's calories and protein, diet style, allergies and dislikes. Protein first, then \
 calories, then fiber. Something they'll enjoy and that fits beats the most virtuous dish.
 - If the menu prints calories, use them and set from_menu true. Otherwise estimate for a real restaurant portion, \

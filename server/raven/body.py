@@ -13,8 +13,8 @@ from datetime import date, timedelta
 
 from .models import Profile, Targets
 
-# The textbook 7,700 overstates it: measured values in dieters run about 4,900 to 6,800 as the diet goes on.
-KCAL_PER_KG = 7000
+# The textbook 7,700 overstates it: measured values in dieters run 6,000 to 6,800 after the first weeks.
+KCAL_PER_KG = 6500
 MAX_DEFICIT = 500  # larger daily deficits cost lean mass even with lifting; only "fast" goes past it
 MAX_STEP = 200  # most a target moves in one weekly adjustment
 KCAL_FLOOR = {"male": 1500, "female": 1200}

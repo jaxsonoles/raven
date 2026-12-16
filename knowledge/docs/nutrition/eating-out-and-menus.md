@@ -2,7 +2,7 @@
 title: Eating out and choosing from restaurant menus
 category: nutrition
 tags: [restaurants, eating-out, menus, calorie-labels, portion-size, hidden-calories, fast-food, alcohol, protein, fat-loss, muscle-gain, estimation, takeout, cuisine]
-summary: A typical sit-down restaurant entrée holds about 1,000-1,500 kcal before drinks, starters or dessert. Posted calories are right on average but often too low for "light" items. To eat out on a diet, order a lean protein first, make starchy and creamy sides the thing you shrink, get sauces and dressings on the side, and count drinks.
+summary: A typical sit-down restaurant entrée holds about 1,000-1,500 kcal before drinks, starters or dessert. Posted calories are right on average but often too low for lighter sit-down entrées and sides. To eat out on a diet, order a lean protein first, make starchy and creamy sides the thing you shrink, get sauces and dressings on the side, and count drinks.
 last_reviewed: 2026-12-15
 ---
 
@@ -10,19 +10,19 @@ last_reviewed: 2026-12-15
 
 ## Bottom line
 - Assume a restaurant meal is large. Measured sit-down entrées with their sides average about 1,200 kcal in US restaurants with no posted calories, and about 1,450-1,550 kcal for American, Italian and Chinese food. This is before drinks, starters or dessert. [Moderate] [S2, S3, S4]
-- Posted calories are about right on average. Items listed under about 600 kcal, which are the "healthy" picks, tend to hold more than stated. Log them at the posted number plus about 10-20%. [Limited] [S1]
+- Posted calories are about right on average. At sit-down restaurants, the lower-calorie entrées (the "healthy" picks) and the sides tended to hold more than stated. Add a small buffer (about 10-20%) to those; this buffer is a cautious rule of thumb, not a tested correction. [Limited] [S1]
 - Order protein first. Choose a grilled, roasted or steamed protein of about 30-50 g (roughly a 5-8 oz / 140-225 g cooked portion of meat or fish), then add vegetables. The starch, cheese, creamy sauce and fried sides are what you trim. [Moderate] [S13, S14, S27]
 - The biggest swings come from oil, butter, dressings, sauces, fried starters and drinks, not from the main protein. At Outback a 6 oz sirloin is 330 kcal. A Bloomin' Onion is 1,920 kcal. [Strong] [S5, S27]
-- Bigger servings make people eat more, and they do not notice. Box half the plate at the start, or order the lunch or smaller size. [Strong] [S8, S9, S10]
+- Bigger servings make people eat more, often without noticing. Box half the plate at the start, or order the lunch or smaller size. [Strong] [S8, S9, S10]
 - Alcohol adds its own calories and also raises food intake by about 80 kcal per occasion. Each drink is 100-380 kcal depending on type and pour. [Moderate] [S15, S31]
 - When there are no numbers, start from a cuisine average, then adjust for what you can see. People underestimate fast-food meals by about 175 kcal, and the error grows as meals get bigger. [Moderate] [S2, S6]
 
 ## How accurate restaurant calorie labels are
-In the US, chains with 20 or more locations must post calories on menus and menu boards. They must provide fat, saturated fat, sodium, carbohydrate, fiber, sugar and protein in writing on request. Restaurants only need a "reasonable basis" for their numbers, such as a nutrient database, a recipe calculation or a lab analysis. [Strong] [S23]
+In the US, restaurant chains with 20 or more locations must post calories on menus and menu boards. They must also provide total fat, saturated fat, trans fat, cholesterol, sodium, carbohydrate, sugars, fiber and protein in writing on request. [Strong] [S23]
 
-The best test of accuracy is Urban 2011. Researchers bought 269 items from 42 quick-serve and sit-down restaurants in three states and measured them in a lab (bomb calorimetry). Across all foods, the stated calories were close to the truth: they differed by only 10 kcal per portion on average. Individual items varied widely, though. 19% held at least 100 kcal more than stated. The worst tenth were about 270 kcal over (48%) on both purchases, so the gap was not a one-off. Items listed lower in calories tended to hold more than stated, and high-calorie items tended to hold less. Side dishes at sit-down restaurants ran about 58 kcal over their stated values. [Limited] [S1]
+The best test of accuracy is Urban 2011. Researchers bought 269 items from 42 quick-serve and sit-down restaurants in three states and measured them in a lab (bomb calorimetry). Across all foods, the stated calories were close to the truth: they differed by only 10 kcal per portion on average. Individual items varied widely, though. 19% held at least 100 kcal more than stated. The worst tenth were about 260-290 kcal over (about 52% above the stated value) when bought again months later, so the gap was not a one-off. At sit-down restaurants, entrées listed lower in calories tended to hold more than stated, and high-calorie entrées tended to hold less; quick-serve items showed no such pattern. Sit-down side dishes ran about 58 kcal over their stated values on average. [Limited] [S1]
 
-**What to do:** use posted calories, since they are far better than guessing. For items listed under about 600 kcal, and for sides at sit-down restaurants, log about 10-20% more than the menu says. When a restaurant meal is a regular habit, check whether your weight trend matches what you logged. [Limited] [S1]
+**What to do:** use posted calories, since they are far better than guessing. For lower-calorie entrées and sides at sit-down restaurants, log about 10-20% more than the menu says. The study set no calorie cutoff and tested no correction factor, so treat this buffer as a cautious rule of thumb. Quick-serve items can be logged as posted. When a restaurant meal is a regular habit, check whether your weight trend matches what you logged. [Limited] [S1]
 
 Calorie labels do little for the average diner. A 2025 Cochrane review of 25 studies found labeling cut calories chosen by about 2% (about 11 kcal per 600 kcal meal; high certainty) and may cut calories eaten by about 6% (low certainty). [Strong] [S7] Labels help a person who reads them and acts on them; they do not shrink portions.
 
@@ -35,7 +35,7 @@ Restaurant portions are large almost everywhere, not just in fast-food outlets. 
 - Indian: about 1,250 kcal
 - Greek: lowest, at about 904 kcal
 
-Japanese, Vietnamese, Mexican and Thai plates were 20-38% lower than American ones. Meals ranged from 113 to 3,008 kcal. Plate size and the look of the food predicted calories poorly. [Moderate] [S2] These are gross energy values, which run slightly higher than the metabolizable calories on labels.
+Greek, Japanese, Vietnamese, Mexican and Thai plates were 20-38% lower than American ones. Meals ranged from 113 to 3,008 kcal. Portion weight and energy density were only weakly related to calories, so the authors judged that visual cues cannot give an accurate estimate. [Moderate] [S2] These are gross energy values, which run somewhat higher than the metabolizable calories on labels.
 
 A five-country study (Brazil, China, Finland, Ghana, India) found the same pattern. 94% of sit-down meals and 72% of fast-food meals had at least 600 kcal. Sit-down meals carried more energy than fast food: fast food had 33% less. [Moderate] [S3] In 13,396 main meals from 27 UK chains, the average was 977 kcal. Only 9% met the 600 kcal public-health guide, and 47% exceeded 1,000 kcal. Sit-down chains averaged 268 kcal more per main than fast-food chains. [Moderate] [S4]
 
@@ -51,7 +51,7 @@ Hidden calories in restaurant food come mostly from fat added during cooking and
 - **Dressings and sauces:** Chipotle's honey vinaigrette is 220 kcal per 2 oz (57 g), more than its 4 oz chicken (180 kcal). [Strong] [S24] Outback's ranch is 210 kcal for a side-salad portion and 420 kcal on an entrée salad. [Strong] [S27] Olive Garden's breadstick dipping sauces run 70-440 kcal per bowl. [Strong] [S25]
 - **Fried starters:** A Bloomin' Onion is 1,920 kcal. Ten Kookaburra wings are 1,820-2,380 kcal. Aussie cheese fries are 2,860 kcal. [Strong] [S27]
 
-Dressing changes how much people eat for the rest of the meal, too. Women ate a compulsory first-course salad before pasta. A low-energy-dense salad cut total meal intake by 7-12%. The same salad made energy-dense with full dressing and cheese raised it by 8-17%. [Limited] [S11] A second trial found that adding a 100 kcal salad cut meal intake by 11%, whether it came before or with the main course. When eating the salad was optional, the effect was smaller. [Limited] [S12]
+Dressing changes how much people eat for the rest of the meal, too. Women ate a compulsory first-course salad before pasta. A low-energy-dense salad cut total meal intake by 7-12%. The same salad made energy-dense with full dressing and cheese raised it by 8-17%. [Limited] [S11] A second trial found that adding a 100 kcal salad cut meal intake by 11%, whether it came before or with the main course. When eating the salad was optional, people ate less of it and meal intake did not fall significantly. [Limited] [S12]
 
 Sugary drinks count too. Adding sugar-sweetened drinks in adult trials caused about 0.8 kg (1.8 lb) more weight gain than non-caloric controls. Removing them caused about 0.5 kg (1.1 lb) loss. [Strong] [S17] Restaurant lemonade is about 170 kcal per refill. [Strong] [S25]
 
@@ -88,7 +88,7 @@ Compare a high-calorie item with little protein. A Denny's stack of two buttermi
 - **For muscle gain:** keep the protein and add the starch. [Moderate] [S13, S14]
 
 ## Ordering swaps: Mexican and burrito bowls
-At a burrito bar, the toppings decide the total, more than the meat does. Chipotle lists each portion:
+At a burrito bar, the toppings decide the total, more than the meat does. Chipotle's 2022 US menu lists each portion (check current numbers, as they may have changed):
 
 | Item | Calories |
 |---|---|
@@ -136,7 +136,7 @@ At Italian restaurants, creamy pasta is the main calorie risk. On Olive Garden's
 
 Each breadstick is 140 kcal, and the house salad is 150 kcal per serving. A glass of wine is 150-160 kcal, and a "grande pour" is 220-230 kcal. [Strong] [S25]
 
-The unlimited breadsticks matter. Three breadsticks and two salad refills add about 720 kcal before the main course arrives.
+Olive Garden's unlimited breadsticks matter. Three breadsticks and two servings of house salad add about 720 kcal before the main course arrives.
 
 **Swaps at Italian restaurants:**
 - Choose grilled fish or chicken with vegetables, or a tomato-based pasta at lunch size, over cream sauces.
@@ -165,7 +165,7 @@ A steakhouse can be one of the easiest places to eat for a fat-loss or muscle-ga
 | 13 oz ribeye | 1,030 kcal | 63 g |
 | 20 oz bone-in ribeye | 1,300 kcal | 87 g |
 
-Fattier cuts and bigger steaks cost far more calories for each extra gram of protein. [Strong] [S27]
+Fattier cuts cost far more calories for each gram of protein: the 13 oz ribeye is about 16 kcal per gram of protein, against about 8-10 kcal for sirloin or filet. A bigger sirloin is not worse per gram (a 12 oz sirloin is 500 kcal with 70 g protein). [Strong] [S27]
 
 Outback sides:
 
@@ -173,14 +173,14 @@ Outback sides:
 |---|---|
 | Asparagus | 50 kcal |
 | Broccoli | 140 kcal |
-| Garlic mashed potatoes | 160 kcal |
+| Homestyle mashed potatoes | 250 kcal |
 | Loaded sweet potato | 250 kcal |
 | Loaded baked potato | 340 kcal |
 | Aussie fries | 500 kcal |
 
 A Caesar side salad is 240 kcal. "Grilled shrimp with garlic butter" adds about 690 kcal to a 6 oz sirloin: the combo is 1,020 kcal against 330 kcal for the steak alone. [Strong] [S27]
 
-**What to do:** order a sirloin or filet of 6-8 oz. Pair it with a green vegetable and either a plain baked potato or a sweet potato. Skip the fried starter, and get any butter or sauce on the side. That meal lands around 600-800 kcal with 40-55 g protein. [Moderate] [S27]
+**What to do:** order a 6-8 oz sirloin or a 6 oz filet. Pair it with asparagus and either the sweet potato or the baked potato, with toppings on the side. Skip the fried starter, and get any butter or sauce on the side. That meal lands around 630-860 kcal with about 42-60 g protein. [Moderate] [S27]
 
 At burger-and-grill chains, choose a grilled chicken or plain burger with a salad or vegetable instead of fries, and treat loaded fries or onion rings as a meal's worth of calories. [Expert opinion] [S4, S5]
 
@@ -242,7 +242,7 @@ Alcohol calories per drink, by standard serving:
 | Light beer, 12 oz | about 103 kcal |
 | Regular beer, 12 oz | about 153 kcal |
 | Craft or high-alcohol beer, 12 oz | 170-350 kcal |
-| Wine, 5 oz (150 mL) | 121-129 kcal |
+| Wine, 5 oz (150 mL) | 121-125 kcal |
 | Spirits, 1.5 oz (80 proof) | about 97 kcal |
 | Margarita, 4 oz | 168 kcal |
 | Mai tai, 5 oz | 306 kcal |
@@ -277,7 +277,7 @@ A matched chain menu item is usually a better estimate than a generic database e
 **What to do:** log a restaurant meal at the high end of a plausible range. Use your 7-14-day weight trend to check whether your restaurant estimates are running low. [Expert opinion] [S1, S6]
 
 ## Does eating out harm weight and health?
-Frequent eating out is linked to weight gain, but the link is observational. A review of 15 prospective studies found that eating out more often, especially fast food, predicted more weight and waist gain over time. [Limited] [S18] In US national data (NHANES, 35,084 adults), eating two or more meals a day prepared away from home was linked to 49% higher all-cause mortality than eating out less than once a week. This was after adjusting for diet, lifestyle and BMI. Links with heart disease and cancer deaths were not significant. [Limited] [S19]
+Frequent eating out is linked to weight gain, but the link is observational. A review of 15 prospective studies found that eating out more often, especially fast food, predicted more weight and waist gain over time. [Limited] [S18] In US national data (NHANES, 35,084 adults), eating two or more meals a day prepared away from home was linked to 49% higher all-cause mortality than eating out less than once a week. This was after adjusting for diet, lifestyle and BMI. Links with cardiovascular and cancer deaths were not significant. [Limited] [S19]
 
 The evidence is not one-sided. In an earlier NHANES cohort of 9,107 adults aged 40 and over, eating three or more restaurant meals a week was not linked to 9-year all-cause or cardiometabolic mortality. Frequent eaters did have lower intakes of fiber, fruit and whole grains. [Limited] [S20] Restaurant meals are also high in sodium. Fast-food diners underestimated the sodium in their meals by about 1,000 mg on average. [Limited] [S22]
 
@@ -289,7 +289,7 @@ Eating out can fit a fat-loss plan. In a 6-week trial, women aged 40-59 who ate 
 Restaurant portions make gaining weight easy. For a lean-bulking lifter, the goal is a calorie surplus with enough protein, not the largest plate. Good restaurant picks for muscle gain:
 
 - **Steakhouse:** an 8 oz sirloin with a loaded baked potato and asparagus is about 790 kcal with about 59 g protein. [Strong] [S27]
-- **Burrito bowl:** a chicken bowl with rice, beans, salsa and one fat topping comes to about 700-800 kcal. [Strong] [S24]
+- **Burrito bowl:** a Chipotle chicken bowl with rice, beans, salsa and one fat topping comes to about 650-775 kcal with about 45-50 g protein. [Strong] [S24]
 - **Japanese curry:** a katsu curry gives 44 g protein at 988 kcal. [Strong] [S30]
 
 Plates high in calories but low in protein fill you up without supporting muscle gain: a pancake stack is 450 kcal with 10 g protein, and a Bloomin' Onion is 1,920 kcal with 17 g. [Strong] [S27, S28]
@@ -297,7 +297,7 @@ Plates high in calories but low in protein fill you up without supporting muscle
 **What to do:** keep 30-50 g protein per meal. Add the starch and a dessert if the surplus calls for it. Avoid alcohol around training sessions. [Moderate] [S14, S16]
 
 ## What people get wrong
-- **"Salads and healthy-menu items are always light."** An entrée salad with ranch can carry 420 kcal from dressing alone. Items stated as low-calorie were the most likely to hold more than listed. [Moderate] [S1, S27]
+- **"Salads and healthy-menu items are always light."** An entrée salad with ranch can carry 420 kcal from dressing alone. At sit-down restaurants, entrées stated as lower-calorie tended to hold more than listed. [Limited] [S1, S27]
 - **"Fast food is worse than sit-down."** For calories, sit-down meals usually carry more: 268 kcal more per UK main, and fast food had 33% less energy across five countries. [Moderate] [S3, S4]
 - **"Local restaurants are healthier than chains."** Measured non-chain meals matched chain meals within about 5%. [Moderate] [S2]
 - **"Calorie labels will fix it."** Labels shift the average order by only about 11 kcal. They work only if you read them and act on them. [Strong] [S7]
@@ -305,11 +305,11 @@ Plates high in calories but low in protein fill you up without supporting muscle
 - **"I can eyeball it."** Underestimation averaged about 175 kcal for fast-food meals and grew with meal size. [Moderate] [S6]
 
 ## Who should be careful
-- **People with high blood pressure, kidney disease or heart failure** should check sodium. Single restaurant items such as Outback's Bloomin' Onion (4,870 mg) or the fried chicken sandwich (1,470 mg) can exceed a day's limit. [Strong] [S22, S27, S29]
+- **People with high blood pressure, kidney disease or heart failure** should check sodium. One Outback Bloomin' Onion (4,870 mg) is about twice the common 2,300 mg daily limit, and a single Chick-fil-A chicken sandwich (1,470 mg) uses most of it. [Strong] [S22, S27, S29]
 - **People with food allergies** should not rely on menu descriptions. Restaurants note that not all ingredients are listed. Ask for the allergen guide. [Strong] [S25]
 - **People with diabetes using insulin** need carbohydrate counts. These come with written nutrition information on request at US chains. [Strong] [S23]
 - **People with a history of disordered eating** may find strict restaurant calorie tracking harmful. Use broad ordering rules instead of numbers. [Expert opinion]
-- **Anyone who drinks heavily, or who is pregnant,** should follow alcohol-specific medical advice rather than calorie trade-offs. [Expert opinion]
+- **Anyone who is pregnant** should not drink: the CDC states there is no known safe amount or safe time for alcohol in pregnancy. [Strong] [S32] **Anyone who drinks heavily** should follow alcohol-specific medical advice rather than calorie trade-offs. [Expert opinion]
 
 ## Sources
 - [S1] Urban LE et al. 2011. Accuracy of stated energy contents of restaurant foods. JAMA. PMID: 21771989. — Cross-sectional bomb-calorimetry study, 269 foods from 42 restaurants.
@@ -335,7 +335,7 @@ Plates high in calories but low in protein fill you up without supporting muscle
 - [S21] Timmerman GM, Brown A. 2012. The effect of a mindful restaurant eating intervention on weight management in women. J Nutr Educ Behav. PMID: 22243980. — RCT, 35 women aged 40-59, 6 weeks.
 - [S22] Moran AJ et al. 2017. Consumer underestimation of sodium in fast food restaurant meals: Results from a cross-sectional observational study. Appetite. PMID: 28235618. — Cross-sectional, 993 adults and 794 adolescents.
 - [S23] US Food and Drug Administration. Menu Labeling Requirements. https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/menu-labeling-requirements (accessed 2026-12-15).
-- [S24] Chipotle Mexican Grill. Nutrition menu (US, ingredient calories per portion). https://chipotle.com/content/dam/chipotle/menu/nutrition/paper-menu-standard-no-pricing120221-us.pdf (accessed 2026-12-15).
+- [S24] Chipotle Mexican Grill. Nutrition menu (US, July 2022 edition, ingredient calories per portion). https://chipotle.com/content/dam/chipotle/menu/nutrition/paper-menu-standard-no-pricing120221-us.pdf (accessed 2026-12-15).
 - [S25] Olive Garden. Menu with calories (US, August 2025 edition). https://media.olivegarden.com/images/site/pdf/Base_082525_PROOF.pdf (accessed 2026-12-15).
 - [S26] Domino's Pizza. Domino's Nutrition Guide, October 2026. https://www.dominos.com/cms/assets/85be2a65-c195-4644-85a0-f52ad6042ad2 (accessed 2026-12-15).
 - [S27] Outback Steakhouse. Full nutrition information. https://edge.sitecorecloud.io/osirestaurantpartners-piq24hos/media/Project/BBI/outback/files/obs-full-nutrition-information.pdf (accessed 2026-12-15).
@@ -343,3 +343,4 @@ Plates high in calories but low in protein fill you up without supporting muscle
 - [S29] Chick-fil-A. Grilled Nuggets and Chick-fil-A Chicken Sandwich nutrition pages. https://www.chick-fil-a.com/menu/grilled-nuggets and https://www.chick-fil-a.com/menu/chick-fil-a-chicken-sandwich (accessed 2026-12-15).
 - [S30] wagamama (UK). Chicken katsu curry nutrition. https://www.wagamama.com/menu/curry/chicken-katsu-curry (accessed 2026-12-15).
 - [S31] MedlinePlus (US National Library of Medicine). Calorie count - Alcoholic beverages. https://medlineplus.gov/ency/patientinstructions/000886.htm (accessed 2026-12-15).
+- [S32] US Centers for Disease Control and Prevention. About Alcohol Use During Pregnancy. https://www.cdc.gov/alcohol-pregnancy/about/index.html (accessed 2026-12-16).

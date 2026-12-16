@@ -9,12 +9,12 @@ last_reviewed: 2026-12-15
 # Caffeine and pre-workout supplements
 
 ## Bottom line
-- **Caffeine dose: 2-3 mg/kg about 30-60 minutes before training is enough for most people.** That is about 140-210 mg for a 70 kg (154 lb) adult. The ISSN range is 3-6 mg/kg. Doses above 6 mg/kg add side effects but no extra benefit. [Strong] [S1, S2, S6]
+- **Caffeine dose: start at 2-3 mg/kg about 30-60 minutes before training.** That is about 140-210 mg for a 70 kg (154 lb) adult. The ISSN range with consistent benefits is 3-6 mg/kg; for endurance time trials, 4-6 mg/kg gave a larger and more consistent effect than 3 mg/kg or less. Doses above 6 mg/kg showed no clear extra benefit, and side effects rise with dose. [Strong] [S2, S4, S6, S44]
 - **Expect a small benefit.** Endurance time trials improve by about 2-3%. Strength and muscular endurance gains are smaller, and very low doses (1-2 mg/kg) give about the same lifting benefit as higher ones. [Strong] [S1, S3, S5]
 - **Daily coffee does not cancel the pre-workout effect** on average. Taking the same dose every day for 2-3 weeks does blunt it partly, so save bigger doses for sessions that matter. [Moderate] [S6, S23]
 - **Protect sleep: no large caffeine dose within about 12 hours of bedtime.** About 100 mg is probably fine up to 4-9 hours before bed; studies disagree on the exact cut-off. A 200-400 mg pre-workout in the evening costs sleep, even when the person does not notice it. [Moderate] [S13, S14, S15]
 - **Delaying the first coffee by 90 minutes after waking has no trial support.** Drink morning coffee whenever it suits you. [Limited] [S17]
-- **Daily ceiling: 400 mg a day, and no more than about 200 mg (3 mg/kg) in one dose,** per EFSA. Pregnant women should stay at 200 mg a day or less. Pure caffeine powder is dangerous. [Strong] [S10, S11]
+- **Safety limits for healthy adults: up to 400 mg a day, and single doses up to about 200 mg (3 mg/kg), raise no safety concerns** per EFSA. Pregnant women should stay at 200 mg a day or less. Pure caffeine powder is dangerous. [Strong] [S10, S11]
 - **For pre-workouts, read the label for exact doses and a third-party testing seal.** Beta-alanine only works if taken daily at 4-6 g for 4+ weeks. Citrulline, betaine and taurine have small, uncertain effects. Avoid proprietary blends and any product listing DMAA, DMHA/octodrine, deterenol or similar stimulants. [Moderate] [S19, S25, S34, S38, S39, S40, S41]
 
 ## How much caffeine improves exercise performance
@@ -31,7 +31,7 @@ The benefit is not universal. A 2026 meta-analysis of 97 studies in team-sport a
 ## Caffeine dose and timing before a workout
 The ISSN position stand says caffeine consistently improves performance at 3-6 mg/kg body mass. The minimum effective dose may be as low as 2 mg/kg. Doses around 9 mg/kg cause frequent side effects and are not needed. The most common timing is 60 minutes before exercise. Caffeinated gum acts faster than capsules. [Strong] [S2] Blood caffeine peaks 15-120 minutes after swallowing it. The average half-life is about 5 hours, ranging from 1.5 to 9.5 hours between people. Oral contraceptives and pregnancy slow clearance. [Moderate] [S17]
 
-In a meta-analysis of 60 studies, caffeine had a small overall effect (standardised effect 0.25). It worked below 3 mg/kg and at 3-6 mg/kg, but the effect above 6 mg/kg was not significant. [Moderate] [S6] Side effects rise with dose. A 2026 meta-analysis of 48 trials in athletes found that caffeine raised the odds of a racing heart, insomnia, anxiety, headache and stomach upset, and that each of these became more likely as the dose rose. [Moderate] [S44]
+In a meta-analysis of 60 studies, caffeine had a small overall effect (standardised effect 0.25). It worked below 3 mg/kg and at 3-6 mg/kg, but the effect above 6 mg/kg was not significant. [Moderate] [S6] Side effects rise with dose. A 2026 meta-analysis of 48 trials in athletes (mean dose about 5 mg/kg) found that caffeine raised the odds of a racing heart, insomnia, anxiety, headache and stomach upset. A racing heart, anxiety, headache and stomach upset all became more likely as the dose rose. [Moderate] [S44]
 
 Worked doses, in metric and US units:
 
@@ -48,9 +48,9 @@ The FDA lists 113-247 mg of caffeine in 12 fl oz (355 mL) of regular brewed coff
 ## Does caffeine tolerance from daily coffee stop it working
 Caffeine still works for regular coffee drinkers. A meta-analysis of 60 studies that recorded habitual intake found that daily caffeine use did not change the size of the acute performance benefit. This held in men and women, trained and untrained people, and when the test dose was lower than the person's usual daily intake. [Moderate] [S6] The ISSN agrees that there is no consistent difference between habitual and non-habitual users. It notes that habitual intake is usually self-reported, which makes it imprecise. [Moderate] [S2]
 
-Repeated identical dosing does cause partial tolerance. In a crossover trial, 11 active adults took 3 mg/kg every day for 20 days. Peak cycling power was about 4% higher than placebo for the first 15 days, but the gain shrank steadily from day 1 onward. [Limited] [S23] Short caffeine withdrawals of 1-4 days before a test have not reliably improved the response. [Limited] [S2, S6]
+Repeated identical dosing does cause partial tolerance. In a crossover trial, 11 active adults took 3 mg/kg every day for 20 days. Peak cycling power was about 4% higher than placebo for the first 15 days, but the gain shrank steadily from day 1 onward. [Limited] [S23] In the habitual-use meta-analysis, caffeine worked whether people had abstained for less than 24 hours, 24-48 hours or more than 48 hours, so there is no clear reason to withdraw from coffee before a key session. [Moderate] [S6]
 
-On genetics, a meta-analysis of 13 studies found caffeine benefits in CYP1A2 "fast metaboliser" AA and AC genotypes, and worse performance in the CC genotype. Only 34 participants were CC, and the genotype difference disappeared once studies with reported conflicts of interest were removed. [Limited] [S7] A consumer gene test is not a useful basis for caffeine decisions. [Limited] [S7, S17]
+On genetics, a meta-analysis of 13 studies found caffeine benefits in people with the CYP1A2 AA ("fast metaboliser") and AC genotypes, and worse performance in the CC genotype. Only 34 participants were CC, and the genotype difference disappeared once studies with reported conflicts of interest were removed. [Limited] [S7] Given those caveats, a consumer gene test is not a useful basis for caffeine decisions; how a person responds in training is more informative. [Limited] [S7]
 
 **What to do:** keep daily coffee; there is no need to quit before training. To keep the extra lift for big sessions, avoid stacking a high-dose pre-workout on top of daily coffee every single day. [Moderate] [S6, S23]
 
@@ -59,10 +59,10 @@ A meta-analysis of 24 studies found that caffeine cut total sleep by about 45 mi
 
 A 2025 crossover trial in 23 young men tested 100 mg and 400 mg taken 12, 8 and 4 hours before bed. The 100 mg dose had no measurable effect even 4 hours before bed. The 400 mg dose delayed sleep and altered sleep architecture when taken within 12 hours of bedtime. It fragmented sleep within 8 hours. Participants only rated their sleep as worse at the 4-hour point, so people often miss the damage. [Limited] [S14] An earlier trial found that 400 mg taken 6 hours before bed still significantly disrupted sleep. [Limited] [S15]
 
-In real life, a randomised trial in 100 adults found 36 fewer minutes of sleep per night on days they drank coffee. [Moderate] [S12] For athletes training in the late afternoon or evening, a meta-analysis of 10 studies found a small drop in sleep efficiency (about 5%) after 3-6 mg/kg caffeine. Total sleep fell by about 32 minutes, but this was not statistically significant. Athletes consistently reported worse sleep. [Limited] [S16]
+In real life, a randomised trial in 100 adults found 36 fewer minutes of sleep per night on days they drank coffee. [Limited] [S12] For athletes training in the late afternoon or evening, a meta-analysis of 10 studies found a small drop in sleep efficiency (about 5%) after 3-6 mg/kg caffeine. The sleep-efficiency result did not survive leave-one-out checks, and total sleep fell by about 32 minutes but this was not statistically significant. Athletes consistently reported worse sleep. [Limited] [S16]
 
 **What to do:**
-- Keep pre-workouts of 200 mg or more for training that starts at least 10-12 hours before bed. With an 11 pm (23:00) bedtime, that means before about 11 am to 1 pm. [Moderate] [S13, S14]
+- Keep pre-workouts of 200 mg or more for training that starts at least about 12 hours before bed (the meta-analysis estimate for about 220 mg is 13 hours). With an 11 pm (23:00) bedtime, that means before about 10-11 am. [Moderate] [S13, S14]
 - For evening training, use 100 mg or less (about 1-1.5 mg/kg), or none. Low doses still help lifting. [Moderate] [S5, S14]
 - Stop routine coffee about 8-9 hours before bed. [Moderate] [S13]
 
@@ -80,18 +80,18 @@ EFSA concluded that, for healthy adults, single doses of up to 200 mg (about 3 m
 
 A 6 mg/kg dose exceeds the EFSA single-dose level for anyone over about 33 kg (73 lb). The performance doses in studies are therefore above what food-safety bodies consider risk-free for a single dose. [Moderate] [S2, S10]
 
-In a 2023 randomised trial, 100 adults wore heart monitors for 14 days and drank coffee on random days. Coffee did not significantly increase premature atrial beats (58 vs 53 a day). It did raise premature ventricular beats by about 50% (154 vs 102 a day), along with about 1,000 more steps and 36 minutes less sleep. [Moderate] [S12]
+In a 2023 randomised trial, 100 adults wore heart monitors for 14 days and drank coffee on random days. Coffee did not significantly increase premature atrial beats (58 vs 53 a day). It did raise premature ventricular beats by about 50% (154 vs 102 a day), along with about 1,000 more steps and 36 minutes less sleep. This was a single trial, so treat it as early evidence. [Limited] [S12]
 
-**What to do:** stay under 400 mg a day from all sources and avoid caffeine powders. Anxiety rises with dose, so anxious people should use less. [Moderate] [S10, S11, S44] Stop caffeine and see a doctor if it brings on palpitations, chest pain or fainting. [Expert opinion]
+**What to do:** stay under 400 mg a day from all sources and avoid caffeine powders. Anxiety rises with dose, so anxious people should use less. The FDA notes that some medical conditions and medications make people more sensitive to caffeine, so anyone on regular medication should check with a pharmacist. [Moderate] [S10, S11, S44] Stop caffeine and see a doctor if it brings on palpitations, chest pain or fainting. [Expert opinion]
 
 ## Beta-alanine: dose, tingling and what it does
 Beta-alanine raises muscle carnosine, which buffers acid during hard efforts. The ISSN position stand found that 4-6 g a day for at least 2-4 weeks improves performance. The clearest benefit is in all-out efforts lasting 1-4 minutes. [Strong] [S19] A meta-analysis of 40 placebo-controlled studies (1,461 participants) found a small overall effect (0.18). Benefits were concentrated in exercise lasting 0.5-10 minutes, and were larger for open-ended capacity tests than for time-trial performance (about 0.11, not significant). [Moderate] [S20] In trained young men, a 2024 meta-analysis of 18 trials found an effect of 0.39. It was clearer for efforts of 4-10 minutes and for doses of 5.6-6.4 g a day. [Moderate] [S21]
 
-Tingling skin (paraesthesia) is the only consistent side effect. A risk assessment of 101 human studies found 8.9 times the odds of tingling versus placebo, with no excess dropouts and no meaningful change in blood markers. [Moderate] [S22] Splitting the daily dose into 1.6 g servings or using sustained-release tablets reduces tingling. [Moderate] [S19]
+Tingling skin (paraesthesia) is the only consistent side effect. A risk assessment of 101 human studies found 8.9 times the odds of tingling versus placebo, with no excess dropouts. The only blood-marker change was a small rise in the liver enzyme ALT that stayed within the normal range. [Moderate] [S22] Splitting the daily dose into 1.6 g servings or using sustained-release tablets reduces tingling. [Moderate] [S19]
 
-Beta-alanine has no acute effect. It works by loading muscle over weeks, so the tingle from a pre-workout scoop is not a sign it is working. Top-selling pre-workouts average about 2.0 g of beta-alanine a serving, below the effective daily dose. [Moderate] [S38]
+Beta-alanine has no acute effect. It works by loading muscle over weeks, so the tingle from a pre-workout scoop is not a sign it is working. Top-selling pre-workouts average about 2.0 g of beta-alanine a serving, below the effective daily dose. [Moderate] [S19, S38]
 
-**What to do:** only use beta-alanine for repeated hard efforts of 30 seconds to 10 minutes (rowing, middle-distance running, CrossFit-style intervals, high-rep sets). Take 4-6 g every day, including rest days, split into doses of 0.8-1.6 g, for at least 4 weeks. It does little for maximal strength. [Moderate] [S19, S21, S27]
+**What to do:** only use beta-alanine for repeated hard efforts of 30 seconds to 10 minutes (rowing, middle-distance running, CrossFit-style intervals, high-rep sets). Take 4-6 g every day, including rest days, split into doses of 0.8-1.6 g, for at least 4 weeks. The ISSN says its effect on strength is not established. [Moderate] [S19, S21]
 
 ## Citrulline: small and uncertain benefit
 Citrulline is sold for nitric oxide and "pump". A 2019 meta-analysis of 12 studies (198 participants) found a small benefit for strength and power with 3 g or more taken at least 30 minutes before exercise (effect 0.20). Every individual study's confidence interval crossed zero. [Limited] [S24]
@@ -101,11 +101,11 @@ The newest evidence is weaker. A 2026 meta-analysis of 30 trials of citrulline m
 **What to do:** citrulline is optional. If used, take about 8 g of citrulline malate (or at least 3 g of plain L-citrulline) about an hour before lifting, and do not expect a noticeable effect. Many pre-workouts list 4 g or less. [Limited] [S24, S25, S38]
 
 ## Nitrate and beetroot juice: dose and who benefits
-Dietary nitrate (beetroot juice, leafy greens, nitrate salts) is converted to nitric oxide. The IOC consensus lists nitrate among the few supplements with good evidence. The acute dose is 5-9 mmol (310-560 mg of nitrate) taken 2-3 hours before exercise, or daily for more than 3 days. Benefits do not increase above about 8.4 mmol, and gains are harder to get in highly trained athletes. [Strong] [S27]
+Dietary nitrate (beetroot juice, leafy greens, nitrate salts) is converted to nitric oxide. The IOC consensus lists nitrate among the few performance supplements with good evidence. [Strong] [S27] In a dose-response trial in 10 healthy men, beetroot juice with 8.4 mmol (about 520 mg) of nitrate extended time to exhaustion by 14%, and doubling it to 16.8 mmol added nothing; 4.2 mmol had no effect. Blood nitrite peaked about 2-3 hours after drinking it. [Weak] [S45] A meta-analysis of 80 crossover studies found a small overall benefit (effect 0.17) in recreationally active young men, but no benefit in well-trained endurance athletes (VO2max of 65 mL/kg/min or more) and none detected in the 6 women-only studies. [Moderate] [S46]
 
 Nitrate's effects depend on the test and the athlete. A meta-analysis of 76 trials found a meaningful improvement in time to exhaustion (effect 0.33), but no significant effect on time trials, the test closest to real racing. [Moderate] [S28] A 2026 meta-analysis of 45 trials in trained athletes (659 people) found no significant pooled effect on power, VO2max or any other outcome. [Moderate] [S29] For lifting, a 2026 meta-analysis of 21 trials found more reps to failure at 60-80% of 1RM (effect 0.64), but no benefit for maximal strength or bar speed. [Limited] [S30]
 
-**What to do:** nitrate is most likely to help recreationally trained people in high-rep sets or efforts of several minutes. Take a beetroot product that states about 370-500 mg (6-8 mmol) of nitrate per serving, 2-3 hours before training. A product that does not state its nitrate content cannot be dosed. [Moderate] [S27, S30]
+**What to do:** nitrate is most likely to help recreationally trained men in high-rep sets or efforts of several minutes; evidence in women is thin. Take a beetroot product that states about 500 mg (8 mmol) of nitrate per serving, 2-3 hours before training. A product that does not state its nitrate content cannot be dosed. [Moderate] [S30, S45, S46]
 
 ## Sodium bicarbonate: strong effect, frequent stomach upset
 Sodium bicarbonate (baking soda) buffers acid in the blood. The ISSN position stand says it improves high-intensity efforts lasting about 30 seconds to 12 minutes, in both men and women. The minimum dose is 0.2 g/kg and the optimal is about 0.3 g/kg, taken 60-180 minutes before exercise. Doses of 0.4-0.5 g/kg add side effects without extra benefit. Multi-day split dosing for 3-7 days also works and reduces stomach upset on the day. [Strong] [S31]
@@ -117,11 +117,11 @@ The sodium load is large. At 0.3 g/kg a 70 kg (154 lb) person takes 21 g of sodi
 **What to do:** consider bicarbonate only for events or key sessions of 30 seconds to about 10 minutes. Rehearse the 0.2-0.3 g/kg dose in training with a carbohydrate meal, 1-3 hours before. [Moderate] [S27, S31, S32] Do not use it with high blood pressure, kidney disease or a salt-restricted diet unless a doctor approves. [Expert opinion]
 
 ## Betaine and taurine: weak evidence
-Betaine is commonly dosed at 2.5 g a day. A 2024 meta-analysis of 17 studies (317 people, 21% women) found that taking betaine for at least 7 days improved maximal strength (effect 0.47), mostly in the lower body. It found no effect on upper-body strength, sprint power or muscular endurance. [Limited] [S34] A meta-analysis found that betaine did not change body weight, fat mass or lean mass. [Moderate] [S35] At 4 g a day or more for 6 weeks or longer, betaine raised total cholesterol by about 0.34 mmol/L (about 13 mg/dL). [Limited] [S36]
+Betaine is sold for strength and body composition. A 2024 meta-analysis of 17 studies (317 people, 21% women) found that taking betaine for at least 7 days improved maximal strength (effect 0.47), mostly in the lower body. It found no effect on upper-body strength, sprint power or muscular endurance. [Limited] [S34] A meta-analysis found that betaine did not change body weight, fat mass or lean mass. [Moderate] [S35] At 4 g a day or more for 6 weeks or longer, betaine raised total cholesterol by about 0.34 mmol/L (about 13 mg/dL). [Limited] [S36]
 
 Taurine is common in energy drinks and pre-workouts. A 2018 meta-analysis of 10 studies found that 1-6 g of taurine improved endurance (effect 0.40) whether taken once or for up to 2 weeks. Dose did not matter. [Limited] [S37] A 2025 meta-analysis of 23 trials of a single dose found a smaller effect (0.25). Its prediction intervals often included no effect, and GRADE certainty was low to very low. [Limited] [S39]
 
-**What to do:** neither betaine nor taurine is worth buying on its own. In a pre-workout, they are harmless extras rather than reasons to choose a product. People with high LDL cholesterol should avoid high-dose betaine. [Limited] [S34, S36, S39]
+**What to do:** neither betaine nor taurine is worth buying on its own. In a pre-workout, they are harmless extras rather than reasons to choose a product. People with high cholesterol should avoid betaine at 4 g a day or more. [Limited] [S34, S36, S39]
 
 ## How to read a pre-workout label
 An analysis of the top 100 products found an average of 18 ingredients per product. On average 8 ingredients were in proprietary blends with undisclosed amounts, which was 44% of all ingredients. Average doses per serving were 254 mg caffeine, 2.0 g beta-alanine, 4.0 g citrulline, 1.3 g taurine and 2.1 g creatine. The beta-alanine dose was below the effective level. [Moderate] [S38]
@@ -145,7 +145,7 @@ Contamination is a real risk. Supplements labelled as containing deterenol conta
 
 ## Who should be careful
 - **Pregnant women:** 200 mg caffeine a day maximum, and avoid pre-workouts. [Strong] [S10]
-- **People with anxiety, palpitations, arrhythmia or high blood pressure:** use low doses or none, and get medical advice before using stimulant pre-workouts. [Moderate] [S44, S12]
+- **People with anxiety, palpitations, arrhythmia or high blood pressure:** use low doses or none, and get medical advice before using stimulant pre-workouts. Racing heart and anxiety rise with caffeine dose. [Moderate] [S44, S11]
 - **People with insomnia:** set a firm caffeine cut-off and avoid evening pre-workouts. [Moderate] [S13, S14]
 - **Drug-tested athletes:** use only third-party-certified products. [Moderate] [S27, S43]
 - **People with kidney disease or on a salt-restricted diet:** avoid sodium bicarbonate. [Expert opinion]
@@ -177,7 +177,7 @@ Contamination is a real risk. Supplements labelled as containing deterenol conta
 - [S24] Trexler ET et al. 2019. Acute Effects of Citrulline Supplementation on High-Intensity Strength and Power Performance: A Systematic Review and Meta-Analysis. Sports Med. PMID: 30895562. — Meta-analysis, 12 studies, n=198.
 - [S25] Wang et al. 2026. Effects of Citrulline Malate Supplementation on Exercise Performance: A Systematic Review and Three-Level Meta-Analysis. Nutrients. PMID: 42356270. — Meta-analysis, 30 RCTs, n=644.
 - [S26] Harnden CS et al. 2023. Effects of citrulline on endurance performance in young healthy adults: a systematic review and meta-analysis. J Int Soc Sports Nutr. PMID: 37155582. — Meta-analysis, 9 RCTs, n=158.
-- [S27] Maughan RJ et al. 2018. IOC Consensus Statement: Dietary Supplements and the High-Performance Athlete. Br J Sports Med. PMID: 29540367. — Consensus statement (dosing table for nitrate, bicarbonate, beta-alanine; contamination).
+- [S27] Maughan RJ et al. 2018. IOC Consensus Statement: Dietary Supplements and the High-Performance Athlete. Br J Sports Med. PMID: 29540367. — Consensus statement (evidence summary; contamination).
 - [S28] McMahon NF et al. 2017. The Effect of Dietary Nitrate Supplementation on Endurance Exercise Performance in Healthy Adults: A Systematic Review and Meta-Analysis. Sports Med. PMID: 27600147. — Meta-analysis, 76 trials.
 - [S29] Xie et al. 2026. Dietary Nitrate Supplementation and Exercise Performance in Athletes: A Systematic Review and Meta-Analysis of Randomised Controlled Trials. Sports (Basel). PMID: 42931603. — Meta-analysis, 45 RCTs, n=659 athletes.
 - [S30] Lin et al. 2026. Effects of beetroot-derived nitrate on resistance exercise performance: a three-level meta-analysis and exploratory load-response analysis. Front Nutr. PMID: 43157291. — Meta-analysis, 21 studies, n=271.
@@ -195,3 +195,5 @@ Contamination is a real risk. Supplements labelled as containing deterenol conta
 - [S42] Harty PS et al. 2018. Multi-ingredient pre-workout supplements, safety implications, and performance outcomes: a brief review. J Int Soc Sports Nutr. PMID: 30089501. — Narrative review.
 - [S43] Mancin et al. 2026. Reducing the Risk of Unintentional Doping From Supplements: A Practical Guide for Athletes and Support Teams. Transl Sports Med. PMID: 42639281. — Narrative review.
 - [S44] Negaresh et al. 2026. Caffeine Use in Sport: A Systematic Review and Meta-analysis of Acute Side Effects and Implications for Athlete Health and Safety. Sports Med. PMID: 42033594. — Meta-analysis, 48 RCTs, n=940 athletes.
+- [S45] Wylie LJ et al. 2013. Beetroot juice and exercise: pharmacodynamic and dose-response relationships. J Appl Physiol (1985). PMID: 23640589. — Crossover RCT, n=10 men.
+- [S46] Senefeld JW et al. 2020. Ergogenic Effect of Nitrate Supplementation: A Systematic Review and Meta-analysis. Med Sci Sports Exerc. PMID: 32936597. — Meta-analysis, 80 crossover studies.

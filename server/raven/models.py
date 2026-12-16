@@ -92,7 +92,7 @@ class MealDraft(BaseModel):
 
 
 class MenuPick(BaseModel):
-    name: str = Field(description="Dish name exactly as printed on the menu")
+    name: str = Field(description="Dish name as printed, without its number or price")
     why: str = Field(description="One sentence tied to the user's goal and what is left today")
     order_it_like: str = Field(description="Concrete changes to ask for, or empty string")
     grams: float

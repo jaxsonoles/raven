@@ -1,0 +1,8923 @@
+[
+ {
+  "id": "egg-whole-raw",
+  "name": "Egg, whole, raw",
+  "aliases": [
+   "egg",
+   "large egg"
+  ],
+  "fdc_id": 171287,
+  "kcal": 143,
+  "protein_g": 12.6,
+  "carbs_g": 0.7,
+  "fat_g": 9.5,
+  "fiber_g": 0.0,
+  "sodium_mg": 142.0,
+  "portions": [
+   {
+    "label": "1 large egg",
+    "grams": 50
+   },
+   {
+    "label": "1 extra-large egg",
+    "grams": 56
+   }
+  ],
+  "group": "protein",
+  "visual_cue": "one large egg = ~50 g out of shell"
+ },
+ {
+  "id": "egg-hard-boiled",
+  "name": "Egg, hard-boiled",
+  "aliases": [
+   "boiled egg",
+   "hard boiled egg"
+  ],
+  "fdc_id": 173424,
+  "kcal": 155,
+  "protein_g": 12.6,
+  "carbs_g": 1.1,
+  "fat_g": 10.6,
+  "fiber_g": 0.0,
+  "sodium_mg": 124.0,
+  "portions": [
+   {
+    "label": "1 large egg",
+    "grams": 50
+   }
+  ],
+  "group": "protein",
+  "visual_cue": "one large egg = ~50 g peeled"
+ },
+ {
+  "id": "egg-fried",
+  "name": "Egg, fried",
+  "aliases": [
+   "fried egg",
+   "sunny side up"
+  ],
+  "fdc_id": 173423,
+  "kcal": 196,
+  "protein_g": 13.6,
+  "carbs_g": 0.8,
+  "fat_g": 14.8,
+  "fiber_g": 0.0,
+  "sodium_mg": 207.0,
+  "portions": [
+   {
+    "label": "1 large egg",
+    "grams": 46
+   }
+  ],
+  "group": "protein",
+  "visual_cue": "one large fried egg = ~46 g"
+ },
+ {
+  "id": "egg-scrambled",
+  "name": "Eggs, scrambled",
+  "aliases": [
+   "scrambled eggs"
+  ],
+  "fdc_id": 172187,
+  "kcal": 149,
+  "protein_g": 10.0,
+  "carbs_g": 1.6,
+  "fat_g": 11.0,
+  "fiber_g": 0.0,
+  "sodium_mg": 145.0,
+  "portions": [
+   {
+    "label": "1 large egg",
+    "grams": 61
+   },
+   {
+    "label": "1 cup",
+    "grams": 220
+   }
+  ],
+  "group": "protein",
+  "visual_cue": "two scrambled eggs fill about half a cup"
+ },
+ {
+  "id": "egg-omelet",
+  "name": "Omelet, plain egg",
+  "aliases": [
+   "omelette"
+  ],
+  "fdc_id": 172185,
+  "kcal": 154,
+  "protein_g": 10.6,
+  "carbs_g": 0.6,
+  "fat_g": 11.7,
+  "fiber_g": 0.0,
+  "sodium_mg": 155.0,
+  "portions": [
+   {
+    "label": "per 1 large egg used",
+    "grams": 61
+   }
+  ],
+  "group": "protein",
+  "visual_cue": "a 3-egg omelet is ~180 g"
+ },
+ {
+  "id": "egg-white-raw",
+  "name": "Egg whites",
+  "aliases": [
+   "egg white",
+   "liquid egg whites"
+  ],
+  "fdc_id": 172183,
+  "kcal": 52,
+  "protein_g": 10.9,
+  "carbs_g": 0.7,
+  "fat_g": 0.2,
+  "fiber_g": 0.0,
+  "sodium_mg": 166.0,
+  "portions": [
+   {
+    "label": "1 large egg white",
+    "grams": 33
+   },
+   {
+    "label": "1 cup liquid whites",
+    "grams": 243
+   }
+  ],
+  "group": "protein",
+  "visual_cue": "about 2 tbsp liquid whites = 1 large egg white (USDA: 33 g white; 243 g per cup)"
+ },
+ {
+  "id": "chicken-breast-raw",
+  "name": "Chicken breast, skinless, raw",
+  "aliases": [
+   "raw chicken breast"
+  ],
+  "fdc_id": 171077,
+  "kcal": 120,
+  "protein_g": 22.5,
+  "carbs_g": 0.0,
+  "fat_g": 2.6,
+  "fiber_g": 0.0,
+  "sodium_mg": 45.0,
+  "portions": [
+   {
+    "label": "4 oz raw",
+    "grams": 113
+   },
+   {
+    "label": "1 whole breast piece raw",
+    "grams": 272
+   }
+  ],
+  "group": "protein",
+  "visual_cue": "per USDA protein density, raw breast loses ~27% of its weight when roasted: 4 oz raw = ~3 oz cooked"
+ },
+ {
+  "id": "chicken-breast-roasted",
+  "name": "Chicken breast, skinless, roasted",
+  "aliases": [
+   "grilled chicken breast",
+   "baked chicken breast",
+   "cooked chicken breast"
+  ],
+  "fdc_id": 171477,
+  "kcal": 165,
+  "protein_g": 31.0,
+  "carbs_g": 0.0,
+  "fat_g": 3.6,
+  "fiber_g": 0.0,
+  "sodium_mg": 74.0,
+  "portions": [
+   {
+    "label": "3 oz cooked (palm-sized)",
+    "grams": 85
+   },
+   {
+    "label": "1 half-breast",
+    "grams": 86
+   },
+   {
+    "label": "1 cup chopped",
+    "grams": 140
+   }
+  ],
+  "group": "protein",
+  "visual_cue": "palm-sized, deck-of-cards thick = ~85 g cooked"
+ },
+ {
+  "id": "chicken-breast-skin-roasted",
+  "name": "Chicken breast with skin, roasted",
+  "aliases": [
+   "roast chicken breast with skin"
+  ],
+  "fdc_id": 171075,
+  "kcal": 197,
+  "protein_g": 29.8,
+  "carbs_g": 0.0,
+  "fat_g": 7.8,
+  "fiber_g": 0.0,
+  "sodium_mg": 71.0,
+  "portions": [
+   {
+    "label": "3 oz cooked (palm-sized)",
+    "grams": 85
+   }
+  ],
+  "group": "protein",
+  "visual_cue": "palm-sized = ~85 g cooked"
+ },
+ {
+  "id": "chicken-thigh-raw",
+  "name": "Chicken thigh, skinless, raw",
+  "aliases": [
+   "raw chicken thigh"
+  ],
+  "fdc_id": 173627,
+  "kcal": 121,
+  "protein_g": 19.7,
+  "carbs_g": 0.0,
+  "fat_g": 4.1,
+  "fiber_g": 0.0,
+  "sodium_mg": 95.0,
+  "portions": [
+   {
+    "label": "4 oz raw",
+    "grams": 113
+   }
+  ],
+  "group": "protein",
+  "visual_cue": "per USDA protein density, raw thigh loses ~20% of its weight when roasted"
+ },
+ {
+  "id": "chicken-thigh-roasted",
+  "name": "Chicken thigh, skinless, roasted",
+  "aliases": [
+   "chicken thigh",
+   "boneless thigh"
+  ],
+  "fdc_id": 172388,
+  "kcal": 179,
+  "protein_g": 24.8,
+  "carbs_g": 0.0,
+  "fat_g": 8.2,
+  "fiber_g": 0.0,
+  "sodium_mg": 106.0,
+  "portions": [
+   {
+    "label": "3 oz cooked (palm-sized)",
+    "grams": 85
+   },
+   {
+    "label": "1 thigh meat",
+    "grams": 116
+   }
+  ],
+  "group": "protein",
+  "visual_cue": "one boneless thigh is about the size of a palm"
+ },
+ {
+  "id": "chicken-drumstick-roasted",
+  "name": "Chicken drumstick with skin, roasted",
+  "aliases": [
+   "drumstick",
+   "chicken leg"
+  ],
+  "fdc_id": 173612,
+  "kcal": 191,
+  "protein_g": 23.4,
+  "carbs_g": 0.0,
+  "fat_g": 10.2,
+  "fiber_g": 0.0,
+  "sodium_mg": 123.0,
+  "portions": [
+   {
+    "label": "1 drumstick (meat and skin)",
+    "grams": 105
+   }
+  ],
+  "group": "protein",
+  "visual_cue": "one drumstick yields ~100 g edible meat and skin"
+ },
+ {
+  "id": "chicken-wing-roasted",
+  "name": "Chicken wing with skin, roasted (no sauce)",
+  "aliases": [
+   "baked wings",
+   "plain wings"
+  ],
+  "fdc_id": 173630,
+  "kcal": 254,
+  "protein_g": 23.8,
+  "carbs_g": 0.0,
+  "fat_g": 16.9,
+  "fiber_g": 0.0,
+  "sodium_mg": 98.0,
+  "portions": [
+   {
+    "label": "3 oz meat and skin",
+    "grams": 85
+   }
+  ],
+  "group": "protein",
+  "visual_cue": "3 oz edible meat and skin = 85 g"
+ },
+ {
+  "id": "chicken-wings-restaurant",
+  "name": "Chicken wings, plain, restaurant",
+  "aliases": [
+   "wings",
+   "bar wings"
+  ],
+  "fdc_id": 2706072,
+  "kcal": 323,
+  "protein_g": 17.8,
+  "carbs_g": 15.0,
+  "fat_g": 21.3,
+  "fiber_g": 0.3,
+  "sodium_mg": 843.0,
+  "portions": [
+   {
+    "label": "1 wing piece (drum or flat)",
+    "grams": 22
+   }
+  ],
+  "group": "restaurant",
+  "visual_cue": "USDA: one plain drummette = ~22 g edible"
+ },
+ {
+  "id": "chicken-wings-buffalo",
+  "name": "Buffalo wings, restaurant",
+  "aliases": [
+   "hot wings",
+   "buffalo chicken wings"
+  ],
+  "fdc_id": 2706070,
+  "kcal": 272,
+  "protein_g": 16.8,
+  "carbs_g": 6.2,
+  "fat_g": 20.2,
+  "fiber_g": 0.1,
+  "sodium_mg": 842.0,
+  "portions": [
+   {
+    "label": "1 wing piece (drum or flat)",
+    "grams": 35
+   }
+  ],
+  "group": "restaurant",
+  "visual_cue": "USDA: one sauced drummette = ~35 g edible"
+ },
+ {
+  "id": "chicken-rotisserie-breast",
+  "name": "Rotisserie chicken breast, skin eaten",
+  "aliases": [
+   "rotisserie chicken",
+   "store rotisserie chicken"
+  ],
+  "fdc_id": 2705963,
+  "kcal": 175,
+  "protein_g": 26.4,
+  "carbs_g": 0.1,
+  "fat_g": 7.7,
+  "fiber_g": 0.0,
+  "sodium_mg": 329.0,
+  "portions": [
+   {
+    "label": "1 thick slice",
+    "grams": 85
+   },
+   {
+    "label": "1 cup diced",
+    "grams": 135
+   }
+  ],
+  "group": "protein",
+  "visual_cue": "one thick slice = ~85 g (palm-sized)"
+ },
+ {
+  "id": "chicken-rotisserie-thigh",
+  "name": "Rotisserie chicken thigh, skin eaten",
+  "aliases": [
+   "rotisserie thigh"
+  ],
+  "fdc_id": 2706035,
+  "kcal": 226,
+  "protein_g": 22.5,
+  "carbs_g": 0.1,
+  "fat_g": 15.1,
+  "fiber_g": 0.0,
+  "sodium_mg": 335.0,
+  "portions": [
+   {
+    "label": "1 thigh",
+    "grams": 80
+   }
+  ],
+  "group": "protein",
+  "visual_cue": "one thigh = ~80 g edible"
+ },
+ {
+  "id": "chicken-ground-cooked",
+  "name": "Ground chicken, cooked",
+  "aliases": [
+   "ground chicken"
+  ],
+  "fdc_id": 171117,
+  "kcal": 189,
+  "protein_g": 23.3,
+  "carbs_g": 0.0,
+  "fat_g": 10.9,
+  "fiber_g": 0.0,
+  "sodium_mg": 75.0,
+  "portions": [
+   {
+    "label": "3 oz cooked",
+    "grams": 85
+   }
+  ],
+  "group": "protein",
+  "visual_cue": "palm-sized portion = ~85 g cooked"
+ },
+ {
+  "id": "chicken-breast-fried",
+  "name": "Fried chicken breast, breaded, skin eaten",
+  "aliases": [
+   "fried chicken",
+   "breaded chicken breast"
+  ],
+  "fdc_id": 2705973,
+  "kcal": 243,
+  "protein_g": 21.5,
+  "carbs_g": 6.0,
+  "fat_g": 14.1,
+  "fiber_g": 0.2,
+  "sodium_mg": 299.0,
+  "portions": [
+   {
+    "label": "1 medium breast",
+    "grams": 175
+   }
+  ],
+  "group": "protein",
+  "visual_cue": "a medium fried breast is about the size of a whole hand"
+ },
+ {
+  "id": "chicken-nuggets",
+  "name": "Chicken nuggets",
+  "aliases": [
+   "nuggets",
+   "chicken bites"
+  ],
+  "fdc_id": 2706092,
+  "kcal": 307,
+  "protein_g": 15.9,
+  "carbs_g": 14.9,
+  "fat_g": 20.4,
+  "fiber_g": 0.9,
+  "sodium_mg": 594.0,
+  "portions": [
+   {
+    "label": "1 nugget",
+    "grams": 16
+   }
+  ],
+  "group": "snack",
+  "visual_cue": "one nugget = ~16 g; 6 nuggets ~ 100 g"
+ },
+ {
+  "id": "chicken-tenders",
+  "name": "Chicken tenders, breaded",
+  "aliases": [
+   "chicken strips",
+   "chicken fingers"
+  ],
+  "fdc_id": 2706098,
+  "kcal": 271,
+  "protein_g": 19.2,
+  "carbs_g": 17.2,
+  "fat_g": 13.9,
+  "fiber_g": 1.2,
+  "sodium_mg": 769.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 140
+   },
+   {
+    "label": "3 tenders",
+    "grams": 90
+   }
+  ],
+  "group": "protein",
+  "visual_cue": "one tender is about the length of a finger"
+ },
+ {
+  "id": "turkey-ground-93-cooked",
+  "name": "Ground turkey 93% lean, cooked",
+  "aliases": [
+   "ground turkey",
+   "lean ground turkey"
+  ],
+  "fdc_id": 172851,
+  "kcal": 213,
+  "protein_g": 27.1,
+  "carbs_g": 0.0,
+  "fat_g": 11.6,
+  "fiber_g": 0.0,
+  "sodium_mg": 90.0,
+  "portions": [
+   {
+    "label": "3 oz cooked",
+    "grams": 85
+   }
+  ],
+  "group": "protein",
+  "visual_cue": "per USDA protein density, 4 oz raw cooks down to ~2.75 oz"
+ },
+ {
+  "id": "turkey-ground-93-raw",
+  "name": "Ground turkey 93% lean, raw",
+  "aliases": [
+   "raw ground turkey"
+  ],
+  "fdc_id": 172850,
+  "kcal": 150,
+  "protein_g": 18.7,
+  "carbs_g": 0.0,
+  "fat_g": 8.3,
+  "fiber_g": 0.0,
+  "sodium_mg": 69.0,
+  "portions": [
+   {
+    "label": "4 oz raw",
+    "grams": 113
+   },
+   {
+    "label": "1 lb package",
+    "grams": 454
+   }
+  ],
+  "group": "protein",
+  "visual_cue": "per USDA protein density, ground turkey loses ~31% of its weight when cooked"
+ },
+ {
+  "id": "turkey-breast-roasted",
+  "name": "Turkey breast, roasted",
+  "aliases": [
+   "roast turkey",
+   "thanksgiving turkey"
+  ],
+  "fdc_id": 171496,
+  "kcal": 147,
+  "protein_g": 30.1,
+  "carbs_g": 0.0,
+  "fat_g": 2.1,
+  "fiber_g": 0.0,
+  "sodium_mg": 99.0,
+  "portions": [
+   {
+    "label": "3 oz (palm-sized)",
+    "grams": 85
+   }
+  ],
+  "group": "protein",
+  "visual_cue": "palm-sized = ~85 g"
+ },
+ {
+  "id": "turkey-deli",
+  "name": "Turkey, deli sliced",
+  "aliases": [
+   "sliced turkey",
+   "lunch meat turkey"
+  ],
+  "fdc_id": 2706215,
+  "kcal": 106,
+  "protein_g": 14.8,
+  "carbs_g": 2.2,
+  "fat_g": 3.8,
+  "fiber_g": 0.0,
+  "sodium_mg": 810.0,
+  "portions": [
+   {
+    "label": "2 oz (regular sandwich)",
+    "grams": 56
+   },
+   {
+    "label": "3 oz (large sandwich)",
+    "grams": 84
+   }
+  ],
+  "group": "protein",
+  "visual_cue": "USDA: a regular sandwich uses ~56 g (2 oz), a large one ~84 g"
+ },
+ {
+  "id": "turkey-bacon",
+  "name": "Turkey bacon, cooked",
+  "aliases": [],
+  "fdc_id": 2706135,
+  "kcal": 368,
+  "protein_g": 29.5,
+  "carbs_g": 4.2,
+  "fat_g": 25.9,
+  "fiber_g": 0.0,
+  "sodium_mg": 2021.0,
+  "portions": [
+   {
+    "label": "1 slice",
+    "grams": 11
+   }
+  ],
+  "group": "protein",
+  "visual_cue": "one slice = ~11 g cooked"
+ },
+ {
+  "id": "beef-ground-80-raw",
+  "name": "Ground beef 80/20, raw",
+  "aliases": [
+   "raw ground beef",
+   "hamburger meat"
+  ],
+  "fdc_id": 174036,
+  "kcal": 254,
+  "protein_g": 17.2,
+  "carbs_g": 0.0,
+  "fat_g": 20.0,
+  "fiber_g": 0.0,
+  "sodium_mg": 66.0,
+  "portions": [
+   {
+    "label": "4 oz raw (quarter-pound patty)",
+    "grams": 113
+   },
+   {
+    "label": "1 lb package",
+    "grams": 454
+   }
+  ],
+  "group": "protein",
+  "visual_cue": "per USDA protein density, 80/20 loses ~29% of its weight when pan-broiled"
+ },
+ {
+  "id": "beef-ground-80-cooked",
+  "name": "Ground beef 80/20, cooked patty",
+  "aliases": [
+   "ground beef 80/20",
+   "burger patty"
+  ],
+  "fdc_id": 171798,
+  "kcal": 246,
+  "protein_g": 24.0,
+  "carbs_g": 0.0,
+  "fat_g": 15.9,
+  "fiber_g": 0.0,
+  "sodium_mg": 83.0,
+  "portions": [
+   {
+    "label": "3 oz cooked (one quarter-pound patty)",
+    "grams": 85
+   }
+  ],
+  "group": "protein",
+  "visual_cue": "per USDA protein density, a quarter-pound raw patty cooks to ~2.9 oz"
+ },
+ {
+  "id": "beef-ground-85-cooked",
+  "name": "Ground beef 85/15, cooked patty",
+  "aliases": [
+   "ground beef 85/15"
+  ],
+  "fdc_id": 174033,
+  "kcal": 232,
+  "protein_g": 24.6,
+  "carbs_g": 0.0,
+  "fat_g": 14.0,
+  "fiber_g": 0.0,
+  "sodium_mg": 79.0,
+  "portions": [
+   {
+    "label": "3 oz cooked",
+    "grams": 85
+   }
+  ],
+  "group": "protein",
+  "visual_cue": "palm-sized patty = ~85 g cooked"
+ },
+ {
+  "id": "beef-ground-90-raw",
+  "name": "Ground beef 90/10, raw",
+  "aliases": [
+   "lean ground beef raw"
+  ],
+  "fdc_id": 174030,
+  "kcal": 176,
+  "protein_g": 20.0,
+  "carbs_g": 0.0,
+  "fat_g": 10.0,
+  "fiber_g": 0.0,
+  "sodium_mg": 66.0,
+  "portions": [
+   {
+    "label": "4 oz raw",
+    "grams": 113
+   },
+   {
+    "label": "1 lb package",
+    "grams": 454
+   }
+  ],
+  "group": "protein",
+  "visual_cue": "per USDA protein density, 90/10 loses ~21% of its weight when pan-broiled"
+ },
+ {
+  "id": "beef-ground-90-cooked",
+  "name": "Ground beef 90/10, cooked patty",
+  "aliases": [
+   "lean ground beef"
+  ],
+  "fdc_id": 171793,
+  "kcal": 204,
+  "protein_g": 25.2,
+  "carbs_g": 0.0,
+  "fat_g": 10.7,
+  "fiber_g": 0.0,
+  "sodium_mg": 75.0,
+  "portions": [
+   {
+    "label": "3 oz cooked",
+    "grams": 85
+   }
+  ],
+  "group": "protein",
+  "visual_cue": "palm-sized patty = ~85 g cooked"
+ },
+ {
+  "id": "beef-ground-93-crumbles",
+  "name": "Ground beef 93/7, cooked crumbles",
+  "aliases": [
+   "extra lean ground beef",
+   "taco meat plain"
+  ],
+  "fdc_id": 174755,
+  "kcal": 209,
+  "protein_g": 28.9,
+  "carbs_g": 0.0,
+  "fat_g": 9.5,
+  "fiber_g": 0.0,
+  "sodium_mg": 86.0,
+  "portions": [
+   {
+    "label": "3 oz cooked",
+    "grams": 85
+   }
+  ],
+  "group": "protein",
+  "visual_cue": "palm-sized portion = ~85 g cooked"
+ },
+ {
+  "id": "beef-sirloin-cooked",
+  "name": "Top sirloin steak, lean, broiled",
+  "aliases": [
+   "sirloin",
+   "steak"
+  ],
+  "fdc_id": 173118,
+  "kcal": 187,
+  "protein_g": 29.5,
+  "carbs_g": 0.0,
+  "fat_g": 6.7,
+  "fiber_g": 0.0,
+  "sodium_mg": 61.0,
+  "portions": [
+   {
+    "label": "3 oz (palm-sized)",
+    "grams": 85
+   },
+   {
+    "label": "6 oz steak",
+    "grams": 170
+   },
+   {
+    "label": "8 oz steak",
+    "grams": 227
+   }
+  ],
+  "group": "protein",
+  "visual_cue": "a palm-sized, finger-thick steak = ~85 g cooked"
+ },
+ {
+  "id": "beef-sirloin-raw",
+  "name": "Top sirloin steak, raw",
+  "aliases": [
+   "raw steak"
+  ],
+  "fdc_id": 168728,
+  "kcal": 214,
+  "protein_g": 19.9,
+  "carbs_g": 0.0,
+  "fat_g": 14.3,
+  "fiber_g": 0.0,
+  "sodium_mg": 51.0,
+  "portions": [
+   {
+    "label": "4 oz raw",
+    "grams": 113
+   },
+   {
+    "label": "8 oz raw",
+    "grams": 227
+   }
+  ],
+  "group": "protein",
+  "visual_cue": "per USDA protein density, sirloin loses ~33% of its weight when broiled (some is trimmed fat)"
+ },
+ {
+  "id": "beef-ribeye-cooked",
+  "name": "Ribeye steak, cooked, fat eaten",
+  "aliases": [
+   "ribeye",
+   "rib eye"
+  ],
+  "fdc_id": 2705829,
+  "kcal": 289,
+  "protein_g": 23.5,
+  "carbs_g": 0.0,
+  "fat_g": 21.6,
+  "fiber_g": 0.0,
+  "sodium_mg": 361.0,
+  "portions": [
+   {
+    "label": "3 oz",
+    "grams": 85
+   },
+   {
+    "label": "1 steak (USDA regular)",
+    "grams": 240
+   }
+  ],
+  "group": "protein",
+  "visual_cue": "USDA regular ribeye = ~240 g cooked (about 8.5 oz)"
+ },
+ {
+  "id": "beef-flank-cooked",
+  "name": "Flank steak, lean, broiled",
+  "aliases": [
+   "flank steak",
+   "fajita steak"
+  ],
+  "fdc_id": 168611,
+  "kcal": 194,
+  "protein_g": 27.8,
+  "carbs_g": 0.0,
+  "fat_g": 8.3,
+  "fiber_g": 0.0,
+  "sodium_mg": 56.0,
+  "portions": [
+   {
+    "label": "3 oz",
+    "grams": 85
+   }
+  ],
+  "group": "protein",
+  "visual_cue": "palm-sized = ~85 g"
+ },
+ {
+  "id": "beef-steak-nfs",
+  "name": "Steak, cooked (unspecified cut)",
+  "aliases": [
+   "steak"
+  ],
+  "fdc_id": 2705824,
+  "kcal": 229,
+  "protein_g": 27.0,
+  "carbs_g": 0.0,
+  "fat_g": 12.9,
+  "fiber_g": 0.0,
+  "sodium_mg": 369.0,
+  "portions": [
+   {
+    "label": "1 regular steak",
+    "grams": 160
+   },
+   {
+    "label": "3 oz",
+    "grams": 85
+   }
+  ],
+  "group": "protein",
+  "visual_cue": "palm-sized = ~85 g"
+ },
+ {
+  "id": "beef-brisket",
+  "name": "Beef brisket, cooked",
+  "aliases": [
+   "smoked brisket",
+   "bbq brisket"
+  ],
+  "fdc_id": 2705851,
+  "kcal": 231,
+  "protein_g": 29.4,
+  "carbs_g": 0.0,
+  "fat_g": 12.0,
+  "fiber_g": 0.0,
+  "sodium_mg": 377.0,
+  "portions": [
+   {
+    "label": "3 oz (palm-sized)",
+    "grams": 85
+   }
+  ],
+  "group": "protein",
+  "visual_cue": "palm-sized = ~85 g"
+ },
+ {
+  "id": "beef-pot-roast",
+  "name": "Pot roast, beef",
+  "aliases": [
+   "roast beef",
+   "chuck roast"
+  ],
+  "fdc_id": 2705848,
+  "kcal": 251,
+  "protein_g": 28.4,
+  "carbs_g": 0.0,
+  "fat_g": 15.3,
+  "fiber_g": 0.0,
+  "sodium_mg": 370.0,
+  "portions": [
+   {
+    "label": "1 slice",
+    "grams": 60
+   },
+   {
+    "label": "3 oz",
+    "grams": 85
+   }
+  ],
+  "group": "protein",
+  "visual_cue": "palm-sized = ~85 g"
+ },
+ {
+  "id": "beef-jerky",
+  "name": "Beef jerky",
+  "aliases": [
+   "jerky"
+  ],
+  "fdc_id": 2705860,
+  "kcal": 410,
+  "protein_g": 33.2,
+  "carbs_g": 11.0,
+  "fat_g": 25.6,
+  "fiber_g": 1.8,
+  "sodium_mg": 1785.0,
+  "portions": [
+   {
+    "label": "1 oz",
+    "grams": 28
+   }
+  ],
+  "group": "snack",
+  "visual_cue": "1 oz = a small handful of pieces"
+ },
+ {
+  "id": "pork-tenderloin-roasted",
+  "name": "Pork tenderloin, lean, roasted",
+  "aliases": [
+   "pork tenderloin"
+  ],
+  "fdc_id": 168250,
+  "kcal": 143,
+  "protein_g": 26.2,
+  "carbs_g": 0.0,
+  "fat_g": 3.5,
+  "fiber_g": 0.0,
+  "sodium_mg": 57.0,
+  "portions": [
+   {
+    "label": "3 oz (palm-sized)",
+    "grams": 85
+   }
+  ],
+  "group": "protein",
+  "visual_cue": "palm-sized = ~85 g"
+ },
+ {
+  "id": "pork-chop",
+  "name": "Pork chop, cooked, lean only eaten",
+  "aliases": [
+   "pork chop"
+  ],
+  "fdc_id": 2705868,
+  "kcal": 171,
+  "protein_g": 28.0,
+  "carbs_g": 0.0,
+  "fat_g": 5.9,
+  "fiber_g": 0.0,
+  "sodium_mg": 356.0,
+  "portions": [
+   {
+    "label": "1 thick chop",
+    "grams": 180
+   },
+   {
+    "label": "3 oz",
+    "grams": 85
+   }
+  ],
+  "group": "protein",
+  "visual_cue": "a boneless chop is about palm-sized"
+ },
+ {
+  "id": "pork-bacon-cooked",
+  "name": "Bacon, pan-fried",
+  "aliases": [
+   "bacon",
+   "pork bacon"
+  ],
+  "fdc_id": 168322,
+  "kcal": 468,
+  "protein_g": 33.9,
+  "carbs_g": 1.7,
+  "fat_g": 35.1,
+  "fiber_g": 0.0,
+  "sodium_mg": 1684.0,
+  "portions": [
+   {
+    "label": "1 slice (about 8 g cooked)",
+    "grams": 8
+   },
+   {
+    "label": "3 slices",
+    "grams": 24
+   }
+  ],
+  "group": "protein",
+  "visual_cue": "one cooked slice = ~8 g"
+ },
+ {
+  "id": "pork-sausage-italian",
+  "name": "Italian sausage, pork, cooked",
+  "aliases": [
+   "italian sausage",
+   "sausage link"
+  ],
+  "fdc_id": 2706189,
+  "kcal": 317,
+  "protein_g": 18.2,
+  "carbs_g": 2.1,
+  "fat_g": 26.2,
+  "fiber_g": 0.0,
+  "sodium_mg": 766.0,
+  "portions": [
+   {
+    "label": "1 link",
+    "grams": 75
+   },
+   {
+    "label": "1 slice",
+    "grams": 15
+   }
+  ],
+  "group": "protein",
+  "visual_cue": "USDA: one bun-size link = ~75 g"
+ },
+ {
+  "id": "pork-sausage-breakfast",
+  "name": "Pork sausage, cooked (breakfast link or patty)",
+  "aliases": [
+   "breakfast sausage",
+   "sausage patty",
+   "sausage links"
+  ],
+  "fdc_id": 2706191,
+  "kcal": 325,
+  "protein_g": 18.5,
+  "carbs_g": 1.4,
+  "fat_g": 27.2,
+  "fiber_g": 0.0,
+  "sodium_mg": 814.0,
+  "portions": [
+   {
+    "label": "1 breakfast link",
+    "grams": 20
+   },
+   {
+    "label": "1 patty",
+    "grams": 35
+   }
+  ],
+  "group": "protein",
+  "visual_cue": "one breakfast link = ~20 g; one patty = ~35 g"
+ },
+ {
+  "id": "pork-ham-deli",
+  "name": "Ham, sliced",
+  "aliases": [
+   "deli ham",
+   "lunch meat ham"
+  ],
+  "fdc_id": 173864,
+  "kcal": 164,
+  "protein_g": 16.6,
+  "carbs_g": 3.6,
+  "fat_g": 8.8,
+  "fiber_g": 1.3,
+  "sodium_mg": 814.0,
+  "portions": [
+   {
+    "label": "1 slice",
+    "grams": 28
+   },
+   {
+    "label": "2 oz serving",
+    "grams": 56
+   }
+  ],
+  "group": "protein",
+  "visual_cue": "a sandwich slice is ~28 g"
+ },
+ {
+  "id": "pork-ribs",
+  "name": "Pork ribs, barbecued",
+  "aliases": [
+   "ribs",
+   "spare ribs",
+   "baby back ribs"
+  ],
+  "fdc_id": 2705894,
+  "kcal": 254,
+  "protein_g": 16.2,
+  "carbs_g": 12.1,
+  "fat_g": 15.1,
+  "fiber_g": 0.3,
+  "sodium_mg": 678.0,
+  "portions": [
+   {
+    "label": "3 oz edible meat",
+    "grams": 85
+   }
+  ],
+  "group": "protein",
+  "visual_cue": "3 oz edible meat = 85 g"
+ },
+ {
+  "id": "pork-pulled-bbq",
+  "name": "Pulled pork in barbecue sauce",
+  "aliases": [
+   "pulled pork"
+  ],
+  "fdc_id": 173344,
+  "kcal": 168,
+  "protein_g": 13.2,
+  "carbs_g": 18.7,
+  "fat_g": 4.4,
+  "fiber_g": 1.2,
+  "sodium_mg": 666.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 249
+   }
+  ],
+  "group": "protein",
+  "visual_cue": "1 cup = ~249 g"
+ },
+ {
+  "id": "hot-dog",
+  "name": "Hot dog, beef (frank only)",
+  "aliases": [
+   "frankfurter",
+   "wiener"
+  ],
+  "fdc_id": 2706167,
+  "kcal": 310,
+  "protein_g": 11.7,
+  "carbs_g": 2.9,
+  "fat_g": 28.0,
+  "fiber_g": 0.0,
+  "sodium_mg": 828.0,
+  "portions": [
+   {
+    "label": "1 regular frank",
+    "grams": 57
+   }
+  ],
+  "group": "protein",
+  "visual_cue": "one frank = ~57 g"
+ },
+ {
+  "id": "pepperoni",
+  "name": "Pepperoni",
+  "aliases": [],
+  "fdc_id": 174575,
+  "kcal": 504,
+  "protein_g": 19.2,
+  "carbs_g": 1.2,
+  "fat_g": 46.3,
+  "fiber_g": 0.0,
+  "sodium_mg": 1582.0,
+  "portions": [
+   {
+    "label": "1 slice",
+    "grams": 2
+   },
+   {
+    "label": "1 oz (about 14 slices)",
+    "grams": 28
+   }
+  ],
+  "group": "protein",
+  "visual_cue": "one slice = ~2 g"
+ },
+ {
+  "id": "salami",
+  "name": "Salami, Italian pork",
+  "aliases": [
+   "salami"
+  ],
+  "fdc_id": 174603,
+  "kcal": 425,
+  "protein_g": 21.7,
+  "carbs_g": 1.2,
+  "fat_g": 37.0,
+  "fiber_g": 0.0,
+  "sodium_mg": 1890.0,
+  "portions": [
+   {
+    "label": "1 oz (3-4 slices)",
+    "grams": 28
+   }
+  ],
+  "group": "protein",
+  "visual_cue": "1 oz = 28 g"
+ },
+ {
+  "id": "lamb-chop",
+  "name": "Lamb chop, cooked",
+  "aliases": [
+   "lamb"
+  ],
+  "fdc_id": 2705906,
+  "kcal": 264,
+  "protein_g": 27.4,
+  "carbs_g": 0.0,
+  "fat_g": 16.3,
+  "fiber_g": 0.0,
+  "sodium_mg": 387.0,
+  "portions": [
+   {
+    "label": "1 chop",
+    "grams": 90
+   }
+  ],
+  "group": "protein",
+  "visual_cue": "one rib chop is ~90 g edible"
+ },
+ {
+  "id": "bison-cooked",
+  "name": "Bison, cooked",
+  "aliases": [
+   "buffalo meat",
+   "bison burger"
+  ],
+  "fdc_id": 2705920,
+  "kcal": 178,
+  "protein_g": 25.2,
+  "carbs_g": 0.0,
+  "fat_g": 8.6,
+  "fiber_g": 0.0,
+  "sodium_mg": 383.0,
+  "portions": [
+   {
+    "label": "1 patty",
+    "grams": 85
+   }
+  ],
+  "group": "protein",
+  "visual_cue": "palm-sized = ~85 g"
+ },
+ {
+  "id": "salmon-farmed-cooked",
+  "name": "Salmon, Atlantic farmed, cooked",
+  "aliases": [
+   "salmon",
+   "salmon fillet"
+  ],
+  "fdc_id": 175168,
+  "kcal": 206,
+  "protein_g": 22.1,
+  "carbs_g": 0.0,
+  "fat_g": 12.3,
+  "fiber_g": 0.0,
+  "sodium_mg": 61.0,
+  "portions": [
+   {
+    "label": "3 oz (palm-sized)",
+    "grams": 85
+   },
+   {
+    "label": "1/2 fillet",
+    "grams": 178
+   }
+  ],
+  "group": "protein",
+  "visual_cue": "USDA half fillet = ~178 g cooked; palm-sized = ~85 g"
+ },
+ {
+  "id": "salmon-farmed-raw",
+  "name": "Salmon, Atlantic farmed, raw",
+  "aliases": [
+   "raw salmon"
+  ],
+  "fdc_id": 175167,
+  "kcal": 208,
+  "protein_g": 20.4,
+  "carbs_g": 0.0,
+  "fat_g": 13.4,
+  "fiber_g": 0.0,
+  "sodium_mg": 59.0,
+  "portions": [
+   {
+    "label": "4 oz raw",
+    "grams": 113
+   }
+  ],
+  "group": "protein",
+  "visual_cue": "per USDA protein density, farmed salmon loses only ~8% of its weight when cooked dry-heat"
+ },
+ {
+  "id": "salmon-sockeye-cooked",
+  "name": "Salmon, sockeye (wild), cooked",
+  "aliases": [
+   "wild salmon",
+   "sockeye"
+  ],
+  "fdc_id": 173692,
+  "kcal": 156,
+  "protein_g": 26.5,
+  "carbs_g": 0.0,
+  "fat_g": 5.6,
+  "fiber_g": 0.0,
+  "sodium_mg": 92.0,
+  "portions": [
+   {
+    "label": "3 oz",
+    "grams": 85
+   }
+  ],
+  "group": "protein",
+  "visual_cue": "palm-sized = ~85 g"
+ },
+ {
+  "id": "salmon-canned",
+  "name": "Salmon, pink, canned, drained",
+  "aliases": [
+   "canned salmon"
+  ],
+  "fdc_id": 175175,
+  "kcal": 138,
+  "protein_g": 23.1,
+  "carbs_g": 0.0,
+  "fat_g": 5.0,
+  "fiber_g": 0.0,
+  "sodium_mg": 381.0,
+  "portions": [
+   {
+    "label": "3 oz",
+    "grams": 85
+   }
+  ],
+  "group": "protein",
+  "visual_cue": "3 oz drained = 85 g"
+ },
+ {
+  "id": "tuna-canned-light",
+  "name": "Tuna, light, canned in water, drained",
+  "aliases": [
+   "canned tuna",
+   "tuna"
+  ],
+  "fdc_id": 173709,
+  "kcal": 86,
+  "protein_g": 19.4,
+  "carbs_g": 0.0,
+  "fat_g": 1.0,
+  "fiber_g": 0.0,
+  "sodium_mg": 247.0,
+  "portions": [
+   {
+    "label": "1 can drained",
+    "grams": 165
+   },
+   {
+    "label": "3 oz",
+    "grams": 85
+   }
+  ],
+  "group": "protein",
+  "visual_cue": "USDA \"1 can\" = 165 g drained (older 6-oz can); smaller cans drain to less"
+ },
+ {
+  "id": "tuna-canned-white",
+  "name": "Tuna, albacore, canned in water, drained",
+  "aliases": [
+   "albacore",
+   "white tuna"
+  ],
+  "fdc_id": 175158,
+  "kcal": 128,
+  "protein_g": 23.6,
+  "carbs_g": 0.0,
+  "fat_g": 3.0,
+  "fiber_g": 0.0,
+  "sodium_mg": 377.0,
+  "portions": [
+   {
+    "label": "1 can drained",
+    "grams": 172
+   },
+   {
+    "label": "3 oz",
+    "grams": 85
+   }
+  ],
+  "group": "protein",
+  "visual_cue": "USDA \"1 can\" = 172 g drained (older 6-oz can); smaller cans drain to less"
+ },
+ {
+  "id": "tuna-steak-cooked",
+  "name": "Tuna steak, cooked",
+  "aliases": [
+   "ahi",
+   "seared tuna"
+  ],
+  "fdc_id": 173707,
+  "kcal": 184,
+  "protein_g": 29.9,
+  "carbs_g": 0.0,
+  "fat_g": 6.3,
+  "fiber_g": 0.0,
+  "sodium_mg": 50.0,
+  "portions": [
+   {
+    "label": "3 oz",
+    "grams": 85
+   }
+  ],
+  "group": "protein",
+  "visual_cue": "palm-sized = ~85 g"
+ },
+ {
+  "id": "tilapia-cooked",
+  "name": "Tilapia, cooked",
+  "aliases": [
+   "tilapia"
+  ],
+  "fdc_id": 175177,
+  "kcal": 128,
+  "protein_g": 26.1,
+  "carbs_g": 0.0,
+  "fat_g": 2.6,
+  "fiber_g": 0.0,
+  "sodium_mg": 56.0,
+  "portions": [
+   {
+    "label": "1 fillet",
+    "grams": 87
+   }
+  ],
+  "group": "protein",
+  "visual_cue": "one fillet is about hand-sized and thin"
+ },
+ {
+  "id": "cod-cooked",
+  "name": "Cod, cooked",
+  "aliases": [
+   "white fish",
+   "cod"
+  ],
+  "fdc_id": 171956,
+  "kcal": 105,
+  "protein_g": 22.8,
+  "carbs_g": 0.0,
+  "fat_g": 0.9,
+  "fiber_g": 0.0,
+  "sodium_mg": 78.0,
+  "portions": [
+   {
+    "label": "3 oz",
+    "grams": 85
+   },
+   {
+    "label": "1 fillet",
+    "grams": 180
+   }
+  ],
+  "group": "protein",
+  "visual_cue": "palm-sized = ~85 g"
+ },
+ {
+  "id": "trout-cooked",
+  "name": "Rainbow trout, farmed, cooked",
+  "aliases": [
+   "trout"
+  ],
+  "fdc_id": 173718,
+  "kcal": 168,
+  "protein_g": 23.8,
+  "carbs_g": 0.0,
+  "fat_g": 7.4,
+  "fiber_g": 0.0,
+  "sodium_mg": 61.0,
+  "portions": [
+   {
+    "label": "3 oz",
+    "grams": 85
+   }
+  ],
+  "group": "protein",
+  "visual_cue": "palm-sized = ~85 g"
+ },
+ {
+  "id": "mahi-cooked",
+  "name": "Mahi-mahi, cooked",
+  "aliases": [
+   "mahi"
+  ],
+  "fdc_id": 171992,
+  "kcal": 109,
+  "protein_g": 23.7,
+  "carbs_g": 0.0,
+  "fat_g": 0.9,
+  "fiber_g": 0.0,
+  "sodium_mg": 113.0,
+  "portions": [
+   {
+    "label": "3 oz",
+    "grams": 85
+   }
+  ],
+  "group": "protein",
+  "visual_cue": "palm-sized = ~85 g"
+ },
+ {
+  "id": "catfish-fried",
+  "name": "Catfish, breaded and fried",
+  "aliases": [
+   "fried catfish",
+   "fried fish"
+  ],
+  "fdc_id": 174187,
+  "kcal": 229,
+  "protein_g": 18.1,
+  "carbs_g": 8.0,
+  "fat_g": 13.3,
+  "fiber_g": 0.7,
+  "sodium_mg": 280.0,
+  "portions": [
+   {
+    "label": "3 oz",
+    "grams": 85
+   }
+  ],
+  "group": "protein",
+  "visual_cue": "palm-sized = ~85 g"
+ },
+ {
+  "id": "shrimp-cooked",
+  "name": "Shrimp, cooked (boiled/steamed)",
+  "aliases": [
+   "shrimp",
+   "prawns"
+  ],
+  "fdc_id": 175180,
+  "kcal": 99,
+  "protein_g": 24.0,
+  "carbs_g": 0.2,
+  "fat_g": 0.3,
+  "fiber_g": 0,
+  "sodium_mg": 111.0,
+  "portions": [
+   {
+    "label": "3 oz",
+    "grams": 85
+   }
+  ],
+  "group": "protein",
+  "visual_cue": "USDA: 4 large boiled shrimp = 22 g, so ~15 large = 85 g"
+ },
+ {
+  "id": "shrimp-raw",
+  "name": "Shrimp, raw",
+  "aliases": [
+   "raw shrimp"
+  ],
+  "fdc_id": 175179,
+  "kcal": 85,
+  "protein_g": 20.1,
+  "carbs_g": 0.0,
+  "fat_g": 0.5,
+  "fiber_g": 0,
+  "sodium_mg": 119.0,
+  "portions": [
+   {
+    "label": "4 oz raw",
+    "grams": 113
+   }
+  ],
+  "group": "protein",
+  "visual_cue": "4 oz raw = ~113 g"
+ },
+ {
+  "id": "shrimp-fried",
+  "name": "Shrimp, breaded and fried",
+  "aliases": [
+   "fried shrimp",
+   "popcorn shrimp"
+  ],
+  "fdc_id": 171970,
+  "kcal": 242,
+  "protein_g": 21.4,
+  "carbs_g": 11.5,
+  "fat_g": 12.3,
+  "fiber_g": 0.4,
+  "sodium_mg": 344.0,
+  "portions": [
+   {
+    "label": "3 oz",
+    "grams": 85
+   },
+   {
+    "label": "4 large",
+    "grams": 30
+   }
+  ],
+  "group": "protein",
+  "visual_cue": "3 oz = ~85 g"
+ },
+ {
+  "id": "crab-cooked",
+  "name": "Crab, cooked",
+  "aliases": [
+   "crab meat",
+   "crab legs"
+  ],
+  "fdc_id": 174202,
+  "kcal": 97,
+  "protein_g": 19.4,
+  "carbs_g": 0.0,
+  "fat_g": 1.5,
+  "fiber_g": 0.0,
+  "sodium_mg": 1072.0,
+  "portions": [
+   {
+    "label": "3 oz meat",
+    "grams": 85
+   }
+  ],
+  "group": "protein",
+  "visual_cue": "3 oz meat = 85 g"
+ },
+ {
+  "id": "lobster-cooked",
+  "name": "Lobster, cooked",
+  "aliases": [
+   "lobster tail"
+  ],
+  "fdc_id": 2706349,
+  "kcal": 97,
+  "protein_g": 20.9,
+  "carbs_g": 0.0,
+  "fat_g": 0.9,
+  "fiber_g": 0.0,
+  "sodium_mg": 535.0,
+  "portions": [
+   {
+    "label": "1 tail",
+    "grams": 100
+   },
+   {
+    "label": "1 whole lobster meat",
+    "grams": 200
+   }
+  ],
+  "group": "protein",
+  "visual_cue": "1 tail = ~100 g"
+ },
+ {
+  "id": "scallops-cooked",
+  "name": "Scallops, grilled/seared",
+  "aliases": [
+   "scallops"
+  ],
+  "fdc_id": 2706357,
+  "kcal": 108,
+  "protein_g": 15.3,
+  "carbs_g": 4.0,
+  "fat_g": 2.9,
+  "fiber_g": 0.0,
+  "sodium_mg": 412.0,
+  "portions": [
+   {
+    "label": "1 scallop",
+    "grams": 15
+   },
+   {
+    "label": "3 oz",
+    "grams": 85
+   }
+  ],
+  "group": "protein",
+  "visual_cue": "one sea scallop = ~15 g"
+ },
+ {
+  "id": "sardines-canned",
+  "name": "Sardines, canned",
+  "aliases": [
+   "sardines"
+  ],
+  "fdc_id": 2706293,
+  "kcal": 208,
+  "protein_g": 24.6,
+  "carbs_g": 0.0,
+  "fat_g": 11.4,
+  "fiber_g": 0.0,
+  "sodium_mg": 307.0,
+  "portions": [
+   {
+    "label": "1 can",
+    "grams": 75
+   }
+  ],
+  "group": "protein",
+  "visual_cue": "1 can = ~75 g"
+ },
+ {
+  "id": "fish-sticks",
+  "name": "Fish sticks, frozen, baked",
+  "aliases": [
+   "fish fingers"
+  ],
+  "fdc_id": 174195,
+  "kcal": 277,
+  "protein_g": 11.0,
+  "carbs_g": 21.7,
+  "fat_g": 16.2,
+  "fiber_g": 1.5,
+  "sodium_mg": 402.0,
+  "portions": [
+   {
+    "label": "1 stick (about 28 g)",
+    "grams": 28
+   }
+  ],
+  "group": "protein",
+  "visual_cue": "1 stick (about 28 g) = ~28 g"
+ },
+ {
+  "id": "tofu-firm",
+  "name": "Tofu, firm",
+  "aliases": [
+   "tofu"
+  ],
+  "fdc_id": 172448,
+  "kcal": 78,
+  "protein_g": 9.0,
+  "carbs_g": 2.9,
+  "fat_g": 4.2,
+  "fiber_g": 0.9,
+  "sodium_mg": 12.0,
+  "portions": [
+   {
+    "label": "1/2 cup",
+    "grams": 126
+   },
+   {
+    "label": "1/5 block (about 3 oz)",
+    "grams": 81
+   }
+  ],
+  "group": "protein",
+  "visual_cue": "a deck-of-cards slab = ~85 g"
+ },
+ {
+  "id": "tofu-extra-firm",
+  "name": "Tofu, extra firm",
+  "aliases": [],
+  "fdc_id": 174290,
+  "kcal": 83,
+  "protein_g": 10.0,
+  "carbs_g": 1.2,
+  "fat_g": 5.3,
+  "fiber_g": 1.0,
+  "sodium_mg": 4.0,
+  "portions": [
+   {
+    "label": "3 oz",
+    "grams": 85
+   },
+   {
+    "label": "1/4 block (4 oz)",
+    "grams": 113
+   }
+  ],
+  "group": "protein",
+  "visual_cue": "3 oz = ~85 g"
+ },
+ {
+  "id": "veggie-burger-patty",
+  "name": "Veggie burger patty",
+  "aliases": [
+   "plant-based patty",
+   "meatless burger"
+  ],
+  "fdc_id": 2707473,
+  "kcal": 177,
+  "protein_g": 15.7,
+  "carbs_g": 14.3,
+  "fat_g": 6.3,
+  "fiber_g": 4.9,
+  "sodium_mg": 569.0,
+  "portions": [
+   {
+    "label": "1 patty",
+    "grams": 100
+   }
+  ],
+  "group": "protein",
+  "visual_cue": "1 patty = ~100 g"
+ },
+ {
+  "id": "meatless-meatballs",
+  "name": "Meatballs, meatless",
+  "aliases": [
+   "vegan meatballs"
+  ],
+  "fdc_id": 169067,
+  "kcal": 197,
+  "protein_g": 21.0,
+  "carbs_g": 8.0,
+  "fat_g": 9.0,
+  "fiber_g": 4.6,
+  "sodium_mg": 550.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 144
+   }
+  ],
+  "group": "protein",
+  "visual_cue": "1 cup = ~144 g"
+ },
+ {
+  "id": "rice-white-cooked",
+  "name": "White rice, cooked (USDA assumes salted water)",
+  "aliases": [
+   "rice",
+   "steamed rice",
+   "jasmine rice"
+  ],
+  "fdc_id": 2708408,
+  "kcal": 129,
+  "protein_g": 2.7,
+  "carbs_g": 28.0,
+  "fat_g": 0.3,
+  "fiber_g": 0.4,
+  "sodium_mg": 245.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 158
+   },
+   {
+    "label": "1/2 cup",
+    "grams": 79
+   }
+  ],
+  "group": "grain",
+  "visual_cue": "a fist = ~1 cup = 158 g cooked"
+ },
+ {
+  "id": "rice-brown-cooked",
+  "name": "Brown rice, cooked (USDA assumes salted water)",
+  "aliases": [
+   "brown rice"
+  ],
+  "fdc_id": 2708414,
+  "kcal": 123,
+  "protein_g": 2.4,
+  "carbs_g": 25.8,
+  "fat_g": 1.1,
+  "fiber_g": 1.0,
+  "sodium_mg": 201.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 195
+   }
+  ],
+  "group": "grain",
+  "visual_cue": "a fist = ~1 cup"
+ },
+ {
+  "id": "fried-rice",
+  "name": "Fried rice, restaurant (no meat)",
+  "aliases": [
+   "vegetable fried rice"
+  ],
+  "fdc_id": 167668,
+  "kcal": 174,
+  "protein_g": 4.0,
+  "carbs_g": 32.8,
+  "fat_g": 3.0,
+  "fiber_g": 1.1,
+  "sodium_mg": 387.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 137
+   }
+  ],
+  "group": "restaurant",
+  "visual_cue": "1 cup = ~137 g"
+ },
+ {
+  "id": "quinoa-cooked",
+  "name": "Quinoa, cooked",
+  "aliases": [
+   "quinoa"
+  ],
+  "fdc_id": 168917,
+  "kcal": 120,
+  "protein_g": 4.4,
+  "carbs_g": 21.3,
+  "fat_g": 1.9,
+  "fiber_g": 2.8,
+  "sodium_mg": 7.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 185
+   }
+  ],
+  "group": "grain",
+  "visual_cue": "a fist = ~1 cup"
+ },
+ {
+  "id": "pasta-cooked",
+  "name": "Pasta, cooked (USDA assumes salted water)",
+  "aliases": [
+   "spaghetti",
+   "penne",
+   "noodles"
+  ],
+  "fdc_id": 2708357,
+  "kcal": 157,
+  "protein_g": 5.8,
+  "carbs_g": 30.7,
+  "fat_g": 0.9,
+  "fiber_g": 1.8,
+  "sodium_mg": 232.0,
+  "portions": [
+   {
+    "label": "1 cup cooked",
+    "grams": 140
+   }
+  ],
+  "group": "grain",
+  "visual_cue": "a fist = ~1 cup = 140 g cooked"
+ },
+ {
+  "id": "pasta-whole-grain-cooked",
+  "name": "Whole-grain pasta, cooked (USDA assumes salted water)",
+  "aliases": [
+   "whole wheat pasta"
+  ],
+  "fdc_id": 2708358,
+  "kcal": 148,
+  "protein_g": 6.0,
+  "carbs_g": 29.9,
+  "fat_g": 1.7,
+  "fiber_g": 3.9,
+  "sodium_mg": 235.0,
+  "portions": [
+   {
+    "label": "1 cup cooked",
+    "grams": 140
+   }
+  ],
+  "group": "grain",
+  "visual_cue": "1 cup cooked = ~140 g"
+ },
+ {
+  "id": "egg-noodles-cooked",
+  "name": "Egg noodles, cooked",
+  "aliases": [],
+  "fdc_id": 168919,
+  "kcal": 138,
+  "protein_g": 4.5,
+  "carbs_g": 25.2,
+  "fat_g": 2.1,
+  "fiber_g": 1.2,
+  "sodium_mg": 165.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 160
+   }
+  ],
+  "group": "grain",
+  "visual_cue": "1 cup = ~160 g"
+ },
+ {
+  "id": "rice-noodles-cooked",
+  "name": "Rice noodles, cooked",
+  "aliases": [],
+  "fdc_id": 168914,
+  "kcal": 108,
+  "protein_g": 1.8,
+  "carbs_g": 24.0,
+  "fat_g": 0.2,
+  "fiber_g": 1.0,
+  "sodium_mg": 19.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 176
+   }
+  ],
+  "group": "grain",
+  "visual_cue": "1 cup = ~176 g"
+ },
+ {
+  "id": "couscous-cooked",
+  "name": "Couscous, cooked",
+  "aliases": [],
+  "fdc_id": 169700,
+  "kcal": 112,
+  "protein_g": 3.8,
+  "carbs_g": 23.2,
+  "fat_g": 0.2,
+  "fiber_g": 1.4,
+  "sodium_mg": 5.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 157
+   }
+  ],
+  "group": "grain",
+  "visual_cue": "1 cup = ~157 g"
+ },
+ {
+  "id": "oats-dry",
+  "name": "Oats, rolled or quick, dry",
+  "aliases": [
+   "oatmeal dry",
+   "rolled oats"
+  ],
+  "fdc_id": 173904,
+  "kcal": 379,
+  "protein_g": 13.2,
+  "carbs_g": 67.7,
+  "fat_g": 6.5,
+  "fiber_g": 10.1,
+  "sodium_mg": 6.0,
+  "portions": [
+   {
+    "label": "1 cup dry",
+    "grams": 81
+   },
+   {
+    "label": "1/2 cup dry",
+    "grams": 40
+   }
+  ],
+  "group": "grain",
+  "visual_cue": "per USDA, 1 cup dry yields ~485 g cooked, so 1/2 cup dry makes ~1 cup oatmeal"
+ },
+ {
+  "id": "oatmeal-cooked-water",
+  "name": "Oatmeal, cooked with water",
+  "aliases": [
+   "oatmeal",
+   "porridge"
+  ],
+  "fdc_id": 2708381,
+  "kcal": 64,
+  "protein_g": 2.2,
+  "carbs_g": 11.4,
+  "fat_g": 1.1,
+  "fiber_g": 1.7,
+  "sodium_mg": 70.0,
+  "portions": [
+   {
+    "label": "1 cup cooked",
+    "grams": 240
+   },
+   {
+    "label": "cooked from 1 cup dry oats",
+    "grams": 485
+   }
+  ],
+  "group": "grain",
+  "visual_cue": "1 cup cooked = ~240 g"
+ },
+ {
+  "id": "oatmeal-instant",
+  "name": "Instant oatmeal, plain, made with water",
+  "aliases": [
+   "instant oats"
+  ],
+  "fdc_id": 2708387,
+  "kcal": 68,
+  "protein_g": 2.3,
+  "carbs_g": 13.2,
+  "fat_g": 1.3,
+  "fiber_g": 1.9,
+  "sodium_mg": 45.0,
+  "portions": [
+   {
+    "label": "1 packet, prepared",
+    "grams": 148
+   },
+   {
+    "label": "1 cup cooked",
+    "grams": 240
+   }
+  ],
+  "group": "grain",
+  "visual_cue": "1 packet, prepared = ~148 g"
+ },
+ {
+  "id": "cereal-cheerios",
+  "name": "Cheerios",
+  "aliases": [
+   "toasted oat cereal"
+  ],
+  "fdc_id": 173884,
+  "kcal": 372,
+  "protein_g": 12.4,
+  "carbs_g": 73.2,
+  "fat_g": 6.6,
+  "fiber_g": 10.1,
+  "sodium_mg": 497.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 28
+   }
+  ],
+  "group": "grain",
+  "visual_cue": "1 cup = ~28 g"
+ },
+ {
+  "id": "cereal-corn-flakes",
+  "name": "Corn flakes",
+  "aliases": [],
+  "fdc_id": 2708453,
+  "kcal": 365,
+  "protein_g": 6.4,
+  "carbs_g": 79.5,
+  "fat_g": 1.6,
+  "fiber_g": 3.5,
+  "sodium_mg": 703.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 30
+   }
+  ],
+  "group": "grain",
+  "visual_cue": "1 cup = ~30 g"
+ },
+ {
+  "id": "granola",
+  "name": "Granola",
+  "aliases": [],
+  "fdc_id": 2708461,
+  "kcal": 420,
+  "protein_g": 9.8,
+  "carbs_g": 67.3,
+  "fat_g": 13.0,
+  "fiber_g": 7.4,
+  "sodium_mg": 161.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 110
+   },
+   {
+    "label": "1 single-serve pack (about 1/4 cup)",
+    "grams": 30
+   }
+  ],
+  "group": "grain",
+  "visual_cue": "1/4 cup = a small handful"
+ },
+ {
+  "id": "bread-white",
+  "name": "White bread",
+  "aliases": [
+   "sandwich bread",
+   "toast"
+  ],
+  "fdc_id": 2707598,
+  "kcal": 267,
+  "protein_g": 9.4,
+  "carbs_g": 49.2,
+  "fat_g": 3.6,
+  "fiber_g": 2.3,
+  "sodium_mg": 450.0,
+  "portions": [
+   {
+    "label": "1 slice",
+    "grams": 28
+   },
+   {
+    "label": "1 thick slice",
+    "grams": 43
+   }
+  ],
+  "group": "grain",
+  "visual_cue": "one regular slice = ~28 g"
+ },
+ {
+  "id": "bread-whole-wheat",
+  "name": "Whole wheat bread",
+  "aliases": [
+   "wheat bread"
+  ],
+  "fdc_id": 2707709,
+  "kcal": 254,
+  "protein_g": 12.3,
+  "carbs_g": 43.1,
+  "fat_g": 3.5,
+  "fiber_g": 6.0,
+  "sodium_mg": 430.0,
+  "portions": [
+   {
+    "label": "1 slice",
+    "grams": 36
+   },
+   {
+    "label": "1 thick slice",
+    "grams": 43
+   }
+  ],
+  "group": "grain",
+  "visual_cue": "1 slice = ~36 g"
+ },
+ {
+  "id": "bread-sourdough",
+  "name": "Sourdough / French bread",
+  "aliases": [
+   "french bread",
+   "sourdough",
+   "baguette"
+  ],
+  "fdc_id": 172675,
+  "kcal": 272,
+  "protein_g": 10.8,
+  "carbs_g": 51.9,
+  "fat_g": 2.4,
+  "fiber_g": 2.2,
+  "sodium_mg": 602.0,
+  "portions": [
+   {
+    "label": "1 oz",
+    "grams": 28.35
+   },
+   {
+    "label": "2 oz",
+    "grams": 56.7
+   }
+  ],
+  "group": "grain",
+  "visual_cue": "1 oz = ~28.35 g"
+ },
+ {
+  "id": "bagel-plain",
+  "name": "Bagel, plain",
+  "aliases": [
+   "bagel"
+  ],
+  "fdc_id": 2707684,
+  "kcal": 264,
+  "protein_g": 10.6,
+  "carbs_g": 52.4,
+  "fat_g": 1.3,
+  "fiber_g": 1.6,
+  "sodium_mg": 422.0,
+  "portions": [
+   {
+    "label": "1 regular bagel",
+    "grams": 105
+   },
+   {
+    "label": "1 large bagel",
+    "grams": 131
+   }
+  ],
+  "group": "grain",
+  "visual_cue": "USDA regular bagel = 105 g, large = 131 g"
+ },
+ {
+  "id": "english-muffin",
+  "name": "English muffin, plain",
+  "aliases": [],
+  "fdc_id": 174994,
+  "kcal": 227,
+  "protein_g": 8.9,
+  "carbs_g": 44.2,
+  "fat_g": 1.7,
+  "fiber_g": 3.5,
+  "sodium_mg": 425.0,
+  "portions": [
+   {
+    "label": "1 muffin",
+    "grams": 57
+   }
+  ],
+  "group": "grain",
+  "visual_cue": "1 muffin = ~57 g"
+ },
+ {
+  "id": "tortilla-flour",
+  "name": "Flour tortilla",
+  "aliases": [
+   "burrito tortilla"
+  ],
+  "fdc_id": 2707824,
+  "kcal": 306,
+  "protein_g": 8.2,
+  "carbs_g": 49.4,
+  "fat_g": 8.0,
+  "fiber_g": 3.5,
+  "sodium_mg": 700.0,
+  "portions": [
+   {
+    "label": "1 medium (8 in)",
+    "grams": 45
+   },
+   {
+    "label": "1 large (10-12 in)",
+    "grams": 71
+   }
+  ],
+  "group": "grain",
+  "visual_cue": "1 medium (8 in) = ~45 g"
+ },
+ {
+  "id": "tortilla-corn",
+  "name": "Corn tortilla",
+  "aliases": [],
+  "fdc_id": 2707823,
+  "kcal": 218,
+  "protein_g": 5.7,
+  "carbs_g": 44.6,
+  "fat_g": 2.9,
+  "fiber_g": 6.3,
+  "sodium_mg": 45.0,
+  "portions": [
+   {
+    "label": "1 tortilla (6 in)",
+    "grams": 28
+   }
+  ],
+  "group": "grain",
+  "visual_cue": "1 tortilla (6 in) = ~28 g"
+ },
+ {
+  "id": "pita",
+  "name": "Pita bread",
+  "aliases": [],
+  "fdc_id": 2707616,
+  "kcal": 275,
+  "protein_g": 9.1,
+  "carbs_g": 55.7,
+  "fat_g": 1.2,
+  "fiber_g": 2.2,
+  "sodium_mg": 536.0,
+  "portions": [
+   {
+    "label": "1 large pita",
+    "grams": 85
+   }
+  ],
+  "group": "grain",
+  "visual_cue": "1 large pita = ~85 g"
+ },
+ {
+  "id": "hamburger-bun",
+  "name": "Hamburger bun",
+  "aliases": [
+   "bun"
+  ],
+  "fdc_id": 2707657,
+  "kcal": 267,
+  "protein_g": 9.4,
+  "carbs_g": 49.2,
+  "fat_g": 3.6,
+  "fiber_g": 2.3,
+  "sodium_mg": 450.0,
+  "portions": [
+   {
+    "label": "1 bun",
+    "grams": 52
+   }
+  ],
+  "group": "grain",
+  "visual_cue": "1 bun = ~52 g"
+ },
+ {
+  "id": "croissant",
+  "name": "Croissant, butter",
+  "aliases": [],
+  "fdc_id": 2707678,
+  "kcal": 406,
+  "protein_g": 8.2,
+  "carbs_g": 45.8,
+  "fat_g": 21.0,
+  "fiber_g": 2.6,
+  "sodium_mg": 300.0,
+  "portions": [
+   {
+    "label": "1 medium",
+    "grams": 57
+   }
+  ],
+  "group": "grain",
+  "visual_cue": "1 medium = ~57 g"
+ },
+ {
+  "id": "biscuit",
+  "name": "Biscuit",
+  "aliases": [
+   "buttermilk biscuit"
+  ],
+  "fdc_id": 2707801,
+  "kcal": 370,
+  "protein_g": 7.1,
+  "carbs_g": 42.8,
+  "fat_g": 18.9,
+  "fiber_g": 2.5,
+  "sodium_mg": 979.0,
+  "portions": [
+   {
+    "label": "1 biscuit",
+    "grams": 45
+   }
+  ],
+  "group": "grain",
+  "visual_cue": "1 biscuit = ~45 g"
+ },
+ {
+  "id": "pancakes",
+  "name": "Pancakes, plain",
+  "aliases": [
+   "hotcakes"
+  ],
+  "fdc_id": 2708304,
+  "kcal": 282,
+  "protein_g": 7.4,
+  "carbs_g": 35.3,
+  "fat_g": 12.1,
+  "fiber_g": 2.1,
+  "sodium_mg": 508.0,
+  "portions": [
+   {
+    "label": "1 pancake (6 in)",
+    "grams": 50
+   }
+  ],
+  "group": "grain",
+  "visual_cue": "1 pancake (6 in) = ~50 g"
+ },
+ {
+  "id": "waffle",
+  "name": "Waffle, plain",
+  "aliases": [],
+  "fdc_id": 2708325,
+  "kcal": 373,
+  "protein_g": 8.7,
+  "carbs_g": 41.5,
+  "fat_g": 18.8,
+  "fiber_g": 2.5,
+  "sodium_mg": 597.0,
+  "portions": [
+   {
+    "label": "1 medium waffle",
+    "grams": 75
+   },
+   {
+    "label": "1 Belgian waffle",
+    "grams": 135
+   }
+  ],
+  "group": "grain",
+  "visual_cue": "1 medium waffle = ~75 g"
+ },
+ {
+  "id": "muffin-blueberry",
+  "name": "Muffin (bakery, generic)",
+  "aliases": [
+   "muffin",
+   "blueberry muffin"
+  ],
+  "fdc_id": 2707829,
+  "kcal": 375,
+  "protein_g": 4.5,
+  "carbs_g": 53.0,
+  "fat_g": 16.1,
+  "fiber_g": 1.1,
+  "sodium_mg": 336.0,
+  "portions": [
+   {
+    "label": "1 medium",
+    "grams": 130
+   },
+   {
+    "label": "1 large (coffee shop)",
+    "grams": 180
+   }
+  ],
+  "group": "snack",
+  "visual_cue": "USDA medium muffin = 130 g, large = 180 g"
+ },
+ {
+  "id": "cornbread",
+  "name": "Cornbread",
+  "aliases": [],
+  "fdc_id": 2707810,
+  "kcal": 330,
+  "protein_g": 6.6,
+  "carbs_g": 54.5,
+  "fat_g": 9.6,
+  "fiber_g": 2.3,
+  "sodium_mg": 599.0,
+  "portions": [
+   {
+    "label": "1 piece",
+    "grams": 60
+   }
+  ],
+  "group": "grain",
+  "visual_cue": "1 piece = ~60 g"
+ },
+ {
+  "id": "crackers-saltine",
+  "name": "Saltine crackers",
+  "aliases": [
+   "saltines"
+  ],
+  "fdc_id": 2708167,
+  "kcal": 418,
+  "protein_g": 9.5,
+  "carbs_g": 74.0,
+  "fat_g": 8.6,
+  "fiber_g": 2.8,
+  "sodium_mg": 941.0,
+  "portions": [
+   {
+    "label": "1 cracker",
+    "grams": 3
+   }
+  ],
+  "group": "snack",
+  "visual_cue": "1 cracker = ~3 g"
+ },
+ {
+  "id": "graham-crackers",
+  "name": "Graham crackers",
+  "aliases": [],
+  "fdc_id": 2708133,
+  "kcal": 430,
+  "protein_g": 6.7,
+  "carbs_g": 77.7,
+  "fat_g": 10.6,
+  "fiber_g": 3.4,
+  "sodium_mg": 516.0,
+  "portions": [
+   {
+    "label": "1 full sheet",
+    "grams": 15
+   }
+  ],
+  "group": "snack",
+  "visual_cue": "1 full sheet = ~15 g"
+ },
+ {
+  "id": "potato-baked",
+  "name": "Baked potato, flesh and skin",
+  "aliases": [
+   "baked potato",
+   "potato"
+  ],
+  "fdc_id": 170093,
+  "kcal": 93,
+  "protein_g": 2.5,
+  "carbs_g": 21.1,
+  "fat_g": 0.1,
+  "fiber_g": 2.2,
+  "sodium_mg": 10.0,
+  "portions": [
+   {
+    "label": "1 medium",
+    "grams": 173
+   },
+   {
+    "label": "1 large",
+    "grams": 299
+   }
+  ],
+  "group": "vegetable",
+  "visual_cue": "a medium potato is about the size of a computer mouse"
+ },
+ {
+  "id": "potato-mashed",
+  "name": "Mashed potatoes",
+  "aliases": [],
+  "fdc_id": 2709492,
+  "kcal": 114,
+  "protein_g": 2.1,
+  "carbs_g": 17.6,
+  "fat_g": 4.1,
+  "fiber_g": 1.2,
+  "sodium_mg": 210.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 250
+   }
+  ],
+  "group": "vegetable",
+  "visual_cue": "1 cup = ~250 g"
+ },
+ {
+  "id": "potato-roasted",
+  "name": "Roasted potatoes",
+  "aliases": [],
+  "fdc_id": 2709402,
+  "kcal": 126,
+  "protein_g": 1.9,
+  "carbs_g": 20.4,
+  "fat_g": 4.2,
+  "fiber_g": 1.4,
+  "sodium_mg": 166.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 160
+   }
+  ],
+  "group": "vegetable",
+  "visual_cue": "1 cup = ~160 g"
+ },
+ {
+  "id": "sweet-potato-baked",
+  "name": "Sweet potato, baked",
+  "aliases": [
+   "sweet potato",
+   "yam"
+  ],
+  "fdc_id": 168483,
+  "kcal": 90,
+  "protein_g": 2.0,
+  "carbs_g": 20.7,
+  "fat_g": 0.1,
+  "fiber_g": 3.3,
+  "sodium_mg": 36.0,
+  "portions": [
+   {
+    "label": "1 medium",
+    "grams": 114
+   },
+   {
+    "label": "1 cup",
+    "grams": 200
+   }
+  ],
+  "group": "vegetable",
+  "visual_cue": "1 medium = ~114 g"
+ },
+ {
+  "id": "french-fries-generic",
+  "name": "French fries, fried",
+  "aliases": [
+   "fries",
+   "chips"
+  ],
+  "fdc_id": 2709463,
+  "kcal": 225,
+  "protein_g": 2.5,
+  "carbs_g": 23.2,
+  "fat_g": 14.1,
+  "fiber_g": 1.8,
+  "sodium_mg": 295.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 60
+   },
+   {
+    "label": "1 side order (USDA typical)",
+    "grams": 110
+   }
+  ],
+  "group": "restaurant",
+  "visual_cue": "1 cup = ~60 g"
+ },
+ {
+  "id": "french-fries-oven",
+  "name": "French fries, frozen, oven-baked",
+  "aliases": [
+   "oven fries"
+  ],
+  "fdc_id": 2709460,
+  "kcal": 158,
+  "protein_g": 2.8,
+  "carbs_g": 25.6,
+  "fat_g": 5.5,
+  "fiber_g": 2.0,
+  "sodium_mg": 324.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 60
+   }
+  ],
+  "group": "grain",
+  "visual_cue": "1 cup = ~60 g"
+ },
+ {
+  "id": "hash-browns",
+  "name": "Hash browns",
+  "aliases": [],
+  "fdc_id": 2709477,
+  "kcal": 217,
+  "protein_g": 2.6,
+  "carbs_g": 28.2,
+  "fat_g": 11.5,
+  "fiber_g": 3.2,
+  "sodium_mg": 398.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 160
+   },
+   {
+    "label": "1 patty",
+    "grams": 55
+   }
+  ],
+  "group": "grain",
+  "visual_cue": "1 cup = ~160 g"
+ },
+ {
+  "id": "banana",
+  "name": "Banana",
+  "aliases": [],
+  "fdc_id": 2709224,
+  "kcal": 97,
+  "protein_g": 0.7,
+  "carbs_g": 22.7,
+  "fat_g": 0.3,
+  "fiber_g": 1.7,
+  "sodium_mg": 0.0,
+  "portions": [
+   {
+    "label": "1 medium (about 7 in)",
+    "grams": 126
+   },
+   {
+    "label": "1 cup sliced",
+    "grams": 225
+   }
+  ],
+  "group": "fruit",
+  "visual_cue": "one medium banana = ~126 g edible"
+ },
+ {
+  "id": "apple",
+  "name": "Apple",
+  "aliases": [],
+  "fdc_id": 2709215,
+  "kcal": 61,
+  "protein_g": 0.2,
+  "carbs_g": 14.8,
+  "fat_g": 0.1,
+  "fiber_g": 2.1,
+  "sodium_mg": 0.0,
+  "portions": [
+   {
+    "label": "1 medium",
+    "grams": 200
+   },
+   {
+    "label": "1 large",
+    "grams": 242
+   }
+  ],
+  "group": "fruit",
+  "visual_cue": "a medium apple is about the size of a tennis ball"
+ },
+ {
+  "id": "orange",
+  "name": "Orange",
+  "aliases": [
+   "navel orange"
+  ],
+  "fdc_id": 2709171,
+  "kcal": 50,
+  "protein_g": 0.9,
+  "carbs_g": 11.8,
+  "fat_g": 0.1,
+  "fiber_g": 2.2,
+  "sodium_mg": 4.0,
+  "portions": [
+   {
+    "label": "1 medium",
+    "grams": 154
+   }
+  ],
+  "group": "fruit",
+  "visual_cue": "1 medium = ~154 g"
+ },
+ {
+  "id": "clementine",
+  "name": "Clementine",
+  "aliases": [
+   "mandarin",
+   "cutie"
+  ],
+  "fdc_id": 2709164,
+  "kcal": 53,
+  "protein_g": 0.8,
+  "carbs_g": 13.3,
+  "fat_g": 0.3,
+  "fiber_g": 1.8,
+  "sodium_mg": 2.0,
+  "portions": [
+   {
+    "label": "1 fruit",
+    "grams": 85
+   }
+  ],
+  "group": "fruit",
+  "visual_cue": "1 fruit = ~85 g"
+ },
+ {
+  "id": "strawberries",
+  "name": "Strawberries",
+  "aliases": [],
+  "fdc_id": 167762,
+  "kcal": 32,
+  "protein_g": 0.7,
+  "carbs_g": 7.7,
+  "fat_g": 0.3,
+  "fiber_g": 2.0,
+  "sodium_mg": 1.0,
+  "portions": [
+   {
+    "label": "1 cup whole",
+    "grams": 144
+   },
+   {
+    "label": "1 medium berry",
+    "grams": 12
+   }
+  ],
+  "group": "fruit",
+  "visual_cue": "1 cup whole = ~144 g"
+ },
+ {
+  "id": "blueberries",
+  "name": "Blueberries",
+  "aliases": [],
+  "fdc_id": 171711,
+  "kcal": 57,
+  "protein_g": 0.7,
+  "carbs_g": 14.5,
+  "fat_g": 0.3,
+  "fiber_g": 2.4,
+  "sodium_mg": 1.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 148
+   }
+  ],
+  "group": "fruit",
+  "visual_cue": "a cupped handful = ~1/2 cup"
+ },
+ {
+  "id": "raspberries",
+  "name": "Raspberries",
+  "aliases": [],
+  "fdc_id": 167755,
+  "kcal": 52,
+  "protein_g": 1.2,
+  "carbs_g": 11.9,
+  "fat_g": 0.7,
+  "fiber_g": 6.5,
+  "sodium_mg": 1.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 123
+   }
+  ],
+  "group": "fruit",
+  "visual_cue": "1 cup = ~123 g"
+ },
+ {
+  "id": "blackberries",
+  "name": "Blackberries",
+  "aliases": [],
+  "fdc_id": 173946,
+  "kcal": 43,
+  "protein_g": 1.4,
+  "carbs_g": 9.6,
+  "fat_g": 0.5,
+  "fiber_g": 5.3,
+  "sodium_mg": 1.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 144
+   }
+  ],
+  "group": "fruit",
+  "visual_cue": "1 cup = ~144 g"
+ },
+ {
+  "id": "grapes",
+  "name": "Grapes",
+  "aliases": [],
+  "fdc_id": 2709237,
+  "kcal": 83,
+  "protein_g": 0.9,
+  "carbs_g": 19.4,
+  "fat_g": 0.2,
+  "fiber_g": 0.9,
+  "sodium_mg": 5.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 150
+   },
+   {
+    "label": "1 grape",
+    "grams": 7
+   }
+  ],
+  "group": "fruit",
+  "visual_cue": "1 cup = ~150 g"
+ },
+ {
+  "id": "watermelon",
+  "name": "Watermelon",
+  "aliases": [],
+  "fdc_id": 167765,
+  "kcal": 30,
+  "protein_g": 0.6,
+  "carbs_g": 7.5,
+  "fat_g": 0.1,
+  "fiber_g": 0.4,
+  "sodium_mg": 1.0,
+  "portions": [
+   {
+    "label": "1 cup diced",
+    "grams": 152
+   },
+   {
+    "label": "1 wedge",
+    "grams": 286
+   }
+  ],
+  "group": "fruit",
+  "visual_cue": "1 cup diced = ~152 g"
+ },
+ {
+  "id": "cantaloupe",
+  "name": "Cantaloupe",
+  "aliases": [
+   "melon"
+  ],
+  "fdc_id": 2709226,
+  "kcal": 38,
+  "protein_g": 0.8,
+  "carbs_g": 8.2,
+  "fat_g": 0.2,
+  "fiber_g": 0.8,
+  "sodium_mg": 30.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 155
+   }
+  ],
+  "group": "fruit",
+  "visual_cue": "1 cup = ~155 g"
+ },
+ {
+  "id": "pineapple",
+  "name": "Pineapple",
+  "aliases": [],
+  "fdc_id": 169124,
+  "kcal": 50,
+  "protein_g": 0.5,
+  "carbs_g": 13.1,
+  "fat_g": 0.1,
+  "fiber_g": 1.4,
+  "sodium_mg": 1.0,
+  "portions": [
+   {
+    "label": "1 cup chunks",
+    "grams": 165
+   }
+  ],
+  "group": "fruit",
+  "visual_cue": "1 cup chunks = ~165 g"
+ },
+ {
+  "id": "mango",
+  "name": "Mango",
+  "aliases": [],
+  "fdc_id": 2709242,
+  "kcal": 60,
+  "protein_g": 0.8,
+  "carbs_g": 15.0,
+  "fat_g": 0.4,
+  "fiber_g": 1.6,
+  "sodium_mg": 1.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 165
+   },
+   {
+    "label": "1 whole mango",
+    "grams": 210
+   }
+  ],
+  "group": "fruit",
+  "visual_cue": "1 cup = ~165 g"
+ },
+ {
+  "id": "peach",
+  "name": "Peach",
+  "aliases": [],
+  "fdc_id": 2709249,
+  "kcal": 46,
+  "protein_g": 0.9,
+  "carbs_g": 10.1,
+  "fat_g": 0.3,
+  "fiber_g": 1.5,
+  "sodium_mg": 13.0,
+  "portions": [
+   {
+    "label": "1 medium",
+    "grams": 150
+   }
+  ],
+  "group": "fruit",
+  "visual_cue": "1 medium = ~150 g"
+ },
+ {
+  "id": "pear",
+  "name": "Pear",
+  "aliases": [],
+  "fdc_id": 2709254,
+  "kcal": 59,
+  "protein_g": 0.4,
+  "carbs_g": 15.2,
+  "fat_g": 0.1,
+  "fiber_g": 3.1,
+  "sodium_mg": 3.0,
+  "portions": [
+   {
+    "label": "1 medium",
+    "grams": 180
+   }
+  ],
+  "group": "fruit",
+  "visual_cue": "1 medium = ~180 g"
+ },
+ {
+  "id": "kiwi",
+  "name": "Kiwi",
+  "aliases": [
+   "kiwifruit"
+  ],
+  "fdc_id": 168153,
+  "kcal": 61,
+  "protein_g": 1.1,
+  "carbs_g": 14.7,
+  "fat_g": 0.5,
+  "fiber_g": 3.0,
+  "sodium_mg": 3.0,
+  "portions": [
+   {
+    "label": "1 fruit",
+    "grams": 69
+   }
+  ],
+  "group": "fruit",
+  "visual_cue": "1 fruit = ~69 g"
+ },
+ {
+  "id": "cherries",
+  "name": "Cherries",
+  "aliases": [],
+  "fdc_id": 2709231,
+  "kcal": 71,
+  "protein_g": 1.0,
+  "carbs_g": 16.2,
+  "fat_g": 0.2,
+  "fiber_g": 2.1,
+  "sodium_mg": 0.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 150
+   },
+   {
+    "label": "1 cherry",
+    "grams": 7
+   }
+  ],
+  "group": "fruit",
+  "visual_cue": "1 cup = ~150 g"
+ },
+ {
+  "id": "grapefruit",
+  "name": "Grapefruit",
+  "aliases": [],
+  "fdc_id": 2709165,
+  "kcal": 42,
+  "protein_g": 0.8,
+  "carbs_g": 10.7,
+  "fat_g": 0.1,
+  "fiber_g": 1.6,
+  "sodium_mg": 0.0,
+  "portions": [
+   {
+    "label": "1/2 grapefruit",
+    "grams": 154
+   }
+  ],
+  "group": "fruit",
+  "visual_cue": "1/2 grapefruit = ~154 g"
+ },
+ {
+  "id": "avocado",
+  "name": "Avocado",
+  "aliases": [],
+  "fdc_id": 2709223,
+  "kcal": 160,
+  "protein_g": 2.0,
+  "carbs_g": 8.5,
+  "fat_g": 14.7,
+  "fiber_g": 6.7,
+  "sodium_mg": 7.0,
+  "portions": [
+   {
+    "label": "1 whole (flesh)",
+    "grams": 150
+   },
+   {
+    "label": "1 slice",
+    "grams": 15
+   },
+   {
+    "label": "1 cup sliced",
+    "grams": 230
+   }
+  ],
+  "group": "fat",
+  "visual_cue": "USDA whole avocado flesh = ~150 g, so half = ~75 g"
+ },
+ {
+  "id": "raisins",
+  "name": "Raisins",
+  "aliases": [],
+  "fdc_id": 2709212,
+  "kcal": 299,
+  "protein_g": 3.3,
+  "carbs_g": 79.3,
+  "fat_g": 0.2,
+  "fiber_g": 4.5,
+  "sodium_mg": 26.0,
+  "portions": [
+   {
+    "label": "1 snack box",
+    "grams": 43
+   },
+   {
+    "label": "1 cup",
+    "grams": 160
+   }
+  ],
+  "group": "fruit",
+  "visual_cue": "1 snack box = ~43 g"
+ },
+ {
+  "id": "dates-medjool",
+  "name": "Medjool dates",
+  "aliases": [
+   "dates"
+  ],
+  "fdc_id": 168191,
+  "kcal": 277,
+  "protein_g": 1.8,
+  "carbs_g": 75.0,
+  "fat_g": 0.1,
+  "fiber_g": 6.7,
+  "sodium_mg": 1.0,
+  "portions": [
+   {
+    "label": "1 date (pitted)",
+    "grams": 24
+   }
+  ],
+  "group": "fruit",
+  "visual_cue": "1 date (pitted) = ~24 g"
+ },
+ {
+  "id": "cranberries-dried",
+  "name": "Dried cranberries, sweetened",
+  "aliases": [
+   "craisins"
+  ],
+  "fdc_id": 171723,
+  "kcal": 308,
+  "protein_g": 0.2,
+  "carbs_g": 82.8,
+  "fat_g": 1.1,
+  "fiber_g": 5.3,
+  "sodium_mg": 5.0,
+  "portions": [
+   {
+    "label": "1/4 cup",
+    "grams": 40
+   }
+  ],
+  "group": "fruit",
+  "visual_cue": "1/4 cup = ~40 g"
+ },
+ {
+  "id": "applesauce",
+  "name": "Applesauce, sweetened",
+  "aliases": [],
+  "fdc_id": 2709216,
+  "kcal": 75,
+  "protein_g": 0.2,
+  "carbs_g": 18.0,
+  "fat_g": 0.2,
+  "fiber_g": 1.0,
+  "sodium_mg": 1.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 250
+   },
+   {
+    "label": "1 snack cup",
+    "grams": 113
+   },
+   {
+    "label": "1 pouch",
+    "grams": 90
+   }
+  ],
+  "group": "fruit",
+  "visual_cue": "1 cup = ~250 g"
+ },
+ {
+  "id": "broccoli-raw",
+  "name": "Broccoli, raw",
+  "aliases": [],
+  "fdc_id": 170379,
+  "kcal": 34,
+  "protein_g": 2.8,
+  "carbs_g": 6.6,
+  "fat_g": 0.4,
+  "fiber_g": 2.6,
+  "sodium_mg": 33.0,
+  "portions": [
+   {
+    "label": "1 cup chopped",
+    "grams": 91
+   }
+  ],
+  "group": "vegetable",
+  "visual_cue": "1 cup chopped = ~91 g"
+ },
+ {
+  "id": "broccoli-cooked",
+  "name": "Broccoli, cooked",
+  "aliases": [
+   "steamed broccoli"
+  ],
+  "fdc_id": 169967,
+  "kcal": 35,
+  "protein_g": 2.4,
+  "carbs_g": 7.2,
+  "fat_g": 0.4,
+  "fiber_g": 3.3,
+  "sodium_mg": 41.0,
+  "portions": [
+   {
+    "label": "1/2 cup chopped",
+    "grams": 78
+   },
+   {
+    "label": "1 spear",
+    "grams": 37
+   }
+  ],
+  "group": "vegetable",
+  "visual_cue": "1/2 cup chopped = ~78 g"
+ },
+ {
+  "id": "spinach-raw",
+  "name": "Spinach, raw",
+  "aliases": [],
+  "fdc_id": 168462,
+  "kcal": 23,
+  "protein_g": 2.9,
+  "carbs_g": 3.6,
+  "fat_g": 0.4,
+  "fiber_g": 2.2,
+  "sodium_mg": 79.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 30
+   }
+  ],
+  "group": "vegetable",
+  "visual_cue": "1 cup raw = 30 g; a big handful is about 1 cup"
+ },
+ {
+  "id": "spinach-cooked",
+  "name": "Spinach, cooked",
+  "aliases": [],
+  "fdc_id": 168463,
+  "kcal": 23,
+  "protein_g": 3.0,
+  "carbs_g": 3.8,
+  "fat_g": 0.3,
+  "fiber_g": 2.4,
+  "sodium_mg": 70.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 180
+   }
+  ],
+  "group": "vegetable",
+  "visual_cue": "1 cup cooked = 180 g, about six times the weight of 1 cup raw"
+ },
+ {
+  "id": "lettuce-romaine",
+  "name": "Romaine lettuce",
+  "aliases": [
+   "lettuce",
+   "romaine"
+  ],
+  "fdc_id": 169247,
+  "kcal": 17,
+  "protein_g": 1.2,
+  "carbs_g": 3.3,
+  "fat_g": 0.3,
+  "fiber_g": 2.1,
+  "sodium_mg": 8.0,
+  "portions": [
+   {
+    "label": "1 cup shredded",
+    "grams": 47
+   }
+  ],
+  "group": "vegetable",
+  "visual_cue": "1 cup shredded = ~47 g"
+ },
+ {
+  "id": "lettuce-iceberg",
+  "name": "Iceberg lettuce",
+  "aliases": [],
+  "fdc_id": 169248,
+  "kcal": 14,
+  "protein_g": 0.9,
+  "carbs_g": 3.0,
+  "fat_g": 0.1,
+  "fiber_g": 1.2,
+  "sodium_mg": 10.0,
+  "portions": [
+   {
+    "label": "1 cup shredded",
+    "grams": 72
+   }
+  ],
+  "group": "vegetable",
+  "visual_cue": "1 cup shredded = ~72 g"
+ },
+ {
+  "id": "kale-raw",
+  "name": "Kale, raw",
+  "aliases": [],
+  "fdc_id": 168421,
+  "kcal": 35,
+  "protein_g": 2.9,
+  "carbs_g": 4.4,
+  "fat_g": 1.5,
+  "fiber_g": 4.1,
+  "sodium_mg": 53.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 21
+   }
+  ],
+  "group": "vegetable",
+  "visual_cue": "1 cup = ~21 g"
+ },
+ {
+  "id": "carrots-raw",
+  "name": "Carrots, raw",
+  "aliases": [],
+  "fdc_id": 170393,
+  "kcal": 41,
+  "protein_g": 0.9,
+  "carbs_g": 9.6,
+  "fat_g": 0.2,
+  "fiber_g": 2.8,
+  "sodium_mg": 69.0,
+  "portions": [
+   {
+    "label": "1 medium",
+    "grams": 61
+   },
+   {
+    "label": "1 cup chopped",
+    "grams": 128
+   }
+  ],
+  "group": "vegetable",
+  "visual_cue": "1 medium = ~61 g"
+ },
+ {
+  "id": "carrots-baby",
+  "name": "Baby carrots",
+  "aliases": [],
+  "fdc_id": 168568,
+  "kcal": 35,
+  "protein_g": 0.6,
+  "carbs_g": 8.2,
+  "fat_g": 0.1,
+  "fiber_g": 2.9,
+  "sodium_mg": 78.0,
+  "portions": [
+   {
+    "label": "1 baby carrot",
+    "grams": 15
+   }
+  ],
+  "group": "vegetable",
+  "visual_cue": "1 baby carrot = ~15 g"
+ },
+ {
+  "id": "carrots-cooked",
+  "name": "Carrots, cooked",
+  "aliases": [],
+  "fdc_id": 170394,
+  "kcal": 35,
+  "protein_g": 0.8,
+  "carbs_g": 8.2,
+  "fat_g": 0.2,
+  "fiber_g": 3.0,
+  "sodium_mg": 58.0,
+  "portions": [
+   {
+    "label": "1/2 cup sliced",
+    "grams": 78
+   }
+  ],
+  "group": "vegetable",
+  "visual_cue": "1/2 cup sliced = ~78 g"
+ },
+ {
+  "id": "tomato-raw",
+  "name": "Tomato, raw",
+  "aliases": [
+   "tomato"
+  ],
+  "fdc_id": 2709719,
+  "kcal": 20,
+  "protein_g": 0.8,
+  "carbs_g": 4.0,
+  "fat_g": 0.3,
+  "fiber_g": 1.2,
+  "sodium_mg": 4.0,
+  "portions": [
+   {
+    "label": "1 medium",
+    "grams": 125
+   },
+   {
+    "label": "1 slice",
+    "grams": 20
+   },
+   {
+    "label": "1 cherry tomato",
+    "grams": 17
+   }
+  ],
+  "group": "vegetable",
+  "visual_cue": "1 medium = ~125 g"
+ },
+ {
+  "id": "cucumber",
+  "name": "Cucumber, raw",
+  "aliases": [],
+  "fdc_id": 2709784,
+  "kcal": 16,
+  "protein_g": 0.6,
+  "carbs_g": 3.0,
+  "fat_g": 0.2,
+  "fiber_g": 0.5,
+  "sodium_mg": 2.0,
+  "portions": [
+   {
+    "label": "1 cup sliced",
+    "grams": 120
+   },
+   {
+    "label": "1 whole cucumber",
+    "grams": 200
+   }
+  ],
+  "group": "vegetable",
+  "visual_cue": "1 cup sliced = ~120 g"
+ },
+ {
+  "id": "pepper-red",
+  "name": "Bell pepper, red, raw",
+  "aliases": [
+   "bell pepper",
+   "red pepper"
+  ],
+  "fdc_id": 170108,
+  "kcal": 26,
+  "protein_g": 1.0,
+  "carbs_g": 6.0,
+  "fat_g": 0.3,
+  "fiber_g": 2.1,
+  "sodium_mg": 4.0,
+  "portions": [
+   {
+    "label": "1 medium",
+    "grams": 119
+   },
+   {
+    "label": "1 cup chopped",
+    "grams": 149
+   }
+  ],
+  "group": "vegetable",
+  "visual_cue": "1 medium = ~119 g"
+ },
+ {
+  "id": "pepper-green",
+  "name": "Bell pepper, green, raw",
+  "aliases": [
+   "green pepper"
+  ],
+  "fdc_id": 170427,
+  "kcal": 20,
+  "protein_g": 0.9,
+  "carbs_g": 4.6,
+  "fat_g": 0.2,
+  "fiber_g": 1.7,
+  "sodium_mg": 3.0,
+  "portions": [
+   {
+    "label": "1 medium",
+    "grams": 119
+   },
+   {
+    "label": "1 cup chopped",
+    "grams": 149
+   }
+  ],
+  "group": "vegetable",
+  "visual_cue": "1 medium = ~119 g"
+ },
+ {
+  "id": "onion-raw",
+  "name": "Onion, raw",
+  "aliases": [],
+  "fdc_id": 170000,
+  "kcal": 40,
+  "protein_g": 1.1,
+  "carbs_g": 9.3,
+  "fat_g": 0.1,
+  "fiber_g": 1.7,
+  "sodium_mg": 4.0,
+  "portions": [
+   {
+    "label": "1 medium",
+    "grams": 110
+   },
+   {
+    "label": "1 cup chopped",
+    "grams": 160
+   }
+  ],
+  "group": "vegetable",
+  "visual_cue": "1 medium = ~110 g"
+ },
+ {
+  "id": "onion-cooked",
+  "name": "Onions, cooked (with fat)",
+  "aliases": [
+   "sauteed onions"
+  ],
+  "fdc_id": 2709951,
+  "kcal": 73,
+  "protein_g": 1.3,
+  "carbs_g": 10.6,
+  "fat_g": 3.1,
+  "fiber_g": 1.9,
+  "sodium_mg": 147.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 215
+   }
+  ],
+  "group": "vegetable",
+  "visual_cue": "1 cup = ~215 g"
+ },
+ {
+  "id": "mushrooms-raw",
+  "name": "Mushrooms, raw",
+  "aliases": [],
+  "fdc_id": 2709793,
+  "kcal": 31,
+  "protein_g": 2.9,
+  "carbs_g": 4.1,
+  "fat_g": 0.3,
+  "fiber_g": 1.7,
+  "sodium_mg": 6.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 70
+   }
+  ],
+  "group": "vegetable",
+  "visual_cue": "1 cup = ~70 g"
+ },
+ {
+  "id": "mushrooms-cooked",
+  "name": "Mushrooms, cooked",
+  "aliases": [],
+  "fdc_id": 169252,
+  "kcal": 28,
+  "protein_g": 2.2,
+  "carbs_g": 5.3,
+  "fat_g": 0.5,
+  "fiber_g": 2.2,
+  "sodium_mg": 2.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 156
+   }
+  ],
+  "group": "vegetable",
+  "visual_cue": "1 cup = ~156 g"
+ },
+ {
+  "id": "zucchini-raw",
+  "name": "Zucchini, raw",
+  "aliases": [],
+  "fdc_id": 169291,
+  "kcal": 17,
+  "protein_g": 1.2,
+  "carbs_g": 3.1,
+  "fat_g": 0.3,
+  "fiber_g": 1.0,
+  "sodium_mg": 8.0,
+  "portions": [
+   {
+    "label": "1 medium",
+    "grams": 196
+   },
+   {
+    "label": "1 cup chopped",
+    "grams": 124
+   }
+  ],
+  "group": "vegetable",
+  "visual_cue": "1 medium = ~196 g"
+ },
+ {
+  "id": "zucchini-cooked",
+  "name": "Zucchini, cooked",
+  "aliases": [],
+  "fdc_id": 169292,
+  "kcal": 15,
+  "protein_g": 1.1,
+  "carbs_g": 2.7,
+  "fat_g": 0.4,
+  "fiber_g": 1.0,
+  "sodium_mg": 3.0,
+  "portions": [
+   {
+    "label": "1 cup sliced",
+    "grams": 180
+   }
+  ],
+  "group": "vegetable",
+  "visual_cue": "1 cup sliced = ~180 g"
+ },
+ {
+  "id": "green-beans-cooked",
+  "name": "Green beans, cooked",
+  "aliases": [],
+  "fdc_id": 169141,
+  "kcal": 35,
+  "protein_g": 1.9,
+  "carbs_g": 7.9,
+  "fat_g": 0.3,
+  "fiber_g": 3.2,
+  "sodium_mg": 1.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 125
+   }
+  ],
+  "group": "vegetable",
+  "visual_cue": "1 cup = ~125 g"
+ },
+ {
+  "id": "corn-cooked",
+  "name": "Sweet corn, cooked",
+  "aliases": [
+   "corn"
+  ],
+  "fdc_id": 169999,
+  "kcal": 96,
+  "protein_g": 3.4,
+  "carbs_g": 21.0,
+  "fat_g": 1.5,
+  "fiber_g": 2.4,
+  "sodium_mg": 1.0,
+  "portions": [
+   {
+    "label": "1 cup kernels",
+    "grams": 149
+   },
+   {
+    "label": "1 ear",
+    "grams": 89
+   }
+  ],
+  "group": "vegetable",
+  "visual_cue": "1 cup kernels = ~149 g"
+ },
+ {
+  "id": "peas-cooked",
+  "name": "Green peas, cooked",
+  "aliases": [
+   "peas"
+  ],
+  "fdc_id": 170420,
+  "kcal": 84,
+  "protein_g": 5.4,
+  "carbs_g": 15.6,
+  "fat_g": 0.2,
+  "fiber_g": 5.5,
+  "sodium_mg": 3.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 160
+   }
+  ],
+  "group": "vegetable",
+  "visual_cue": "1 cup = ~160 g"
+ },
+ {
+  "id": "cauliflower-cooked",
+  "name": "Cauliflower, cooked",
+  "aliases": [],
+  "fdc_id": 170397,
+  "kcal": 23,
+  "protein_g": 1.8,
+  "carbs_g": 4.1,
+  "fat_g": 0.5,
+  "fiber_g": 2.3,
+  "sodium_mg": 15.0,
+  "portions": [
+   {
+    "label": "1/2 cup",
+    "grams": 62
+   }
+  ],
+  "group": "vegetable",
+  "visual_cue": "1/2 cup = ~62 g"
+ },
+ {
+  "id": "brussels-sprouts-cooked",
+  "name": "Brussels sprouts, cooked",
+  "aliases": [],
+  "fdc_id": 169971,
+  "kcal": 36,
+  "protein_g": 2.5,
+  "carbs_g": 7.1,
+  "fat_g": 0.5,
+  "fiber_g": 2.6,
+  "sodium_mg": 21.0,
+  "portions": [
+   {
+    "label": "1/2 cup",
+    "grams": 78
+   },
+   {
+    "label": "1 sprout",
+    "grams": 21
+   }
+  ],
+  "group": "vegetable",
+  "visual_cue": "1/2 cup = ~78 g"
+ },
+ {
+  "id": "asparagus-cooked",
+  "name": "Asparagus, cooked",
+  "aliases": [],
+  "fdc_id": 168390,
+  "kcal": 22,
+  "protein_g": 2.4,
+  "carbs_g": 4.1,
+  "fat_g": 0.2,
+  "fiber_g": 2.0,
+  "sodium_mg": 14.0,
+  "portions": [
+   {
+    "label": "4 spears",
+    "grams": 60
+   },
+   {
+    "label": "1/2 cup",
+    "grams": 90
+   }
+  ],
+  "group": "vegetable",
+  "visual_cue": "4 spears = ~60 g"
+ },
+ {
+  "id": "cabbage-raw",
+  "name": "Cabbage, raw",
+  "aliases": [],
+  "fdc_id": 169975,
+  "kcal": 25,
+  "protein_g": 1.3,
+  "carbs_g": 5.8,
+  "fat_g": 0.1,
+  "fiber_g": 2.5,
+  "sodium_mg": 18.0,
+  "portions": [
+   {
+    "label": "1 cup chopped",
+    "grams": 89
+   }
+  ],
+  "group": "vegetable",
+  "visual_cue": "1 cup chopped = ~89 g"
+ },
+ {
+  "id": "celery-raw",
+  "name": "Celery, raw",
+  "aliases": [],
+  "fdc_id": 169988,
+  "kcal": 14,
+  "protein_g": 0.7,
+  "carbs_g": 3.0,
+  "fat_g": 0.2,
+  "fiber_g": 1.6,
+  "sodium_mg": 80.0,
+  "portions": [
+   {
+    "label": "1 medium stalk",
+    "grams": 40
+   }
+  ],
+  "group": "vegetable",
+  "visual_cue": "1 medium stalk = ~40 g"
+ },
+ {
+  "id": "edamame",
+  "name": "Edamame, cooked",
+  "aliases": [],
+  "fdc_id": 2707436,
+  "kcal": 140,
+  "protein_g": 11.5,
+  "carbs_g": 8.6,
+  "fat_g": 7.6,
+  "fiber_g": 5.0,
+  "sodium_mg": 127.0,
+  "portions": [
+   {
+    "label": "1 cup shelled",
+    "grams": 160
+   }
+  ],
+  "group": "legume",
+  "visual_cue": "1 cup shelled = ~160 g"
+ },
+ {
+  "id": "mixed-veg-cooked",
+  "name": "Mixed vegetables, cooked",
+  "aliases": [],
+  "fdc_id": 2710015,
+  "kcal": 86,
+  "protein_g": 2.8,
+  "carbs_g": 12.7,
+  "fat_g": 2.7,
+  "fiber_g": 4.3,
+  "sodium_mg": 155.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 185
+   }
+  ],
+  "group": "vegetable",
+  "visual_cue": "1 cup = ~185 g"
+ },
+ {
+  "id": "stir-fry-veg",
+  "name": "Stir-fry vegetables, cooked with oil",
+  "aliases": [],
+  "fdc_id": 2710036,
+  "kcal": 71,
+  "protein_g": 2.0,
+  "carbs_g": 9.7,
+  "fat_g": 2.8,
+  "fiber_g": 2.8,
+  "sodium_mg": 146.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 132
+   }
+  ],
+  "group": "vegetable",
+  "visual_cue": "1 cup = ~132 g"
+ },
+ {
+  "id": "coleslaw",
+  "name": "Coleslaw",
+  "aliases": [],
+  "fdc_id": 2709815,
+  "kcal": 117,
+  "protein_g": 0.9,
+  "carbs_g": 10.4,
+  "fat_g": 8.0,
+  "fiber_g": 1.9,
+  "sodium_mg": 280.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 220
+   }
+  ],
+  "group": "vegetable",
+  "visual_cue": "1 cup = ~220 g"
+ },
+ {
+  "id": "kimchi",
+  "name": "Kimchi",
+  "aliases": [],
+  "fdc_id": 2710077,
+  "kcal": 15,
+  "protein_g": 1.1,
+  "carbs_g": 2.4,
+  "fat_g": 0.5,
+  "fiber_g": 1.6,
+  "sodium_mg": 498.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 150
+   }
+  ],
+  "group": "vegetable",
+  "visual_cue": "1 cup = ~150 g"
+ },
+ {
+  "id": "pickles-dill",
+  "name": "Dill pickle",
+  "aliases": [
+   "pickle"
+  ],
+  "fdc_id": 2710078,
+  "kcal": 14,
+  "protein_g": 0.5,
+  "carbs_g": 2.0,
+  "fat_g": 0.4,
+  "fiber_g": 1.0,
+  "sodium_mg": 808.0,
+  "portions": [
+   {
+    "label": "1 spear",
+    "grams": 40
+   }
+  ],
+  "group": "vegetable",
+  "visual_cue": "1 spear = ~40 g"
+ },
+ {
+  "id": "olives",
+  "name": "Olives, black",
+  "aliases": [],
+  "fdc_id": 2710090,
+  "kcal": 116,
+  "protein_g": 0.8,
+  "carbs_g": 6.0,
+  "fat_g": 10.9,
+  "fiber_g": 1.6,
+  "sodium_mg": 735.0,
+  "portions": [
+   {
+    "label": "1 olive",
+    "grams": 5
+   }
+  ],
+  "group": "fat",
+  "visual_cue": "1 olive = ~5 g"
+ },
+ {
+  "id": "salsa",
+  "name": "Salsa",
+  "aliases": [],
+  "fdc_id": 2709738,
+  "kcal": 34,
+  "protein_g": 1.4,
+  "carbs_g": 6.7,
+  "fat_g": 0.2,
+  "fiber_g": 1.8,
+  "sodium_mg": 656.0,
+  "portions": [
+   {
+    "label": "1 tbsp",
+    "grams": 16
+   }
+  ],
+  "group": "sauce",
+  "visual_cue": "2 tbsp = a ping-pong ball"
+ },
+ {
+  "id": "pico-de-gallo",
+  "name": "Pico de gallo",
+  "aliases": [],
+  "fdc_id": 2709737,
+  "kcal": 17,
+  "protein_g": 0.7,
+  "carbs_g": 3.7,
+  "fat_g": 0.1,
+  "fiber_g": 1.1,
+  "sodium_mg": 443.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 240
+   },
+   {
+    "label": "1 tbsp",
+    "grams": 15
+   }
+  ],
+  "group": "sauce",
+  "visual_cue": "1 cup = ~240 g"
+ },
+ {
+  "id": "guacamole",
+  "name": "Guacamole",
+  "aliases": [],
+  "fdc_id": 2709307,
+  "kcal": 155,
+  "protein_g": 1.9,
+  "carbs_g": 8.4,
+  "fat_g": 14.2,
+  "fiber_g": 6.5,
+  "sodium_mg": 344.0,
+  "portions": [
+   {
+    "label": "1 tbsp",
+    "grams": 15
+   },
+   {
+    "label": "1 individual cup",
+    "grams": 70
+   }
+  ],
+  "group": "fat",
+  "visual_cue": "2 tbsp = a ping-pong ball"
+ },
+ {
+  "id": "milk-whole",
+  "name": "Milk, whole",
+  "aliases": [],
+  "fdc_id": 2705385,
+  "kcal": 61,
+  "protein_g": 3.3,
+  "carbs_g": 4.6,
+  "fat_g": 3.2,
+  "fiber_g": 0.0,
+  "sodium_mg": 38.0,
+  "portions": [
+   {
+    "label": "1 cup (8 fl oz)",
+    "grams": 244
+   }
+  ],
+  "group": "dairy",
+  "visual_cue": "1 cup (8 fl oz) = ~244 g"
+ },
+ {
+  "id": "milk-2",
+  "name": "Milk, 2%",
+  "aliases": [
+   "reduced fat milk"
+  ],
+  "fdc_id": 2705386,
+  "kcal": 50,
+  "protein_g": 3.4,
+  "carbs_g": 4.9,
+  "fat_g": 1.9,
+  "fiber_g": 0.0,
+  "sodium_mg": 39.0,
+  "portions": [
+   {
+    "label": "1 cup (8 fl oz)",
+    "grams": 244
+   }
+  ],
+  "group": "dairy",
+  "visual_cue": "1 cup (8 fl oz) = ~244 g"
+ },
+ {
+  "id": "milk-1",
+  "name": "Milk, 1%",
+  "aliases": [
+   "low fat milk"
+  ],
+  "fdc_id": 2705387,
+  "kcal": 43,
+  "protein_g": 3.4,
+  "carbs_g": 5.2,
+  "fat_g": 0.9,
+  "fiber_g": 0.0,
+  "sodium_mg": 39.0,
+  "portions": [
+   {
+    "label": "1 cup (8 fl oz)",
+    "grams": 244
+   }
+  ],
+  "group": "dairy",
+  "visual_cue": "1 cup (8 fl oz) = ~244 g"
+ },
+ {
+  "id": "milk-skim",
+  "name": "Milk, skim",
+  "aliases": [
+   "fat free milk",
+   "nonfat milk"
+  ],
+  "fdc_id": 2705388,
+  "kcal": 34,
+  "protein_g": 3.4,
+  "carbs_g": 4.9,
+  "fat_g": 0.1,
+  "fiber_g": 0.0,
+  "sodium_mg": 41.0,
+  "portions": [
+   {
+    "label": "1 cup (8 fl oz)",
+    "grams": 244
+   }
+  ],
+  "group": "dairy",
+  "visual_cue": "1 cup (8 fl oz) = ~244 g"
+ },
+ {
+  "id": "milk-chocolate-2",
+  "name": "Chocolate milk, 2%",
+  "aliases": [],
+  "fdc_id": 2705468,
+  "kcal": 76,
+  "protein_g": 3.0,
+  "carbs_g": 12.1,
+  "fat_g": 1.9,
+  "fiber_g": 0.7,
+  "sodium_mg": 66.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 248
+   }
+  ],
+  "group": "dairy",
+  "visual_cue": "1 cup = ~248 g"
+ },
+ {
+  "id": "almond-milk-unsweetened",
+  "name": "Almond milk, unsweetened",
+  "aliases": [],
+  "fdc_id": 174832,
+  "kcal": 15,
+  "protein_g": 0.4,
+  "carbs_g": 1.3,
+  "fat_g": 1.0,
+  "fiber_g": 0.2,
+  "sodium_mg": 72.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 262
+   }
+  ],
+  "group": "drink",
+  "visual_cue": "1 cup = ~262 g"
+ },
+ {
+  "id": "oat-milk",
+  "name": "Oat milk",
+  "aliases": [],
+  "fdc_id": 2705412,
+  "kcal": 45,
+  "protein_g": 0.7,
+  "carbs_g": 5.4,
+  "fat_g": 2.3,
+  "fiber_g": 0.5,
+  "sodium_mg": 43.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 244
+   }
+  ],
+  "group": "drink",
+  "visual_cue": "1 cup = ~244 g"
+ },
+ {
+  "id": "soy-milk-unsweetened",
+  "name": "Soy milk, unsweetened",
+  "aliases": [],
+  "fdc_id": 2705405,
+  "kcal": 38,
+  "protein_g": 3.5,
+  "carbs_g": 1.3,
+  "fat_g": 2.1,
+  "fiber_g": 0.0,
+  "sodium_mg": 34.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 244
+   }
+  ],
+  "group": "drink",
+  "visual_cue": "1 cup = ~244 g"
+ },
+ {
+  "id": "yogurt-greek-nonfat",
+  "name": "Greek yogurt, plain, nonfat",
+  "aliases": [
+   "greek yogurt",
+   "0% greek yogurt"
+  ],
+  "fdc_id": 170894,
+  "kcal": 59,
+  "protein_g": 10.2,
+  "carbs_g": 3.6,
+  "fat_g": 0.4,
+  "fiber_g": 0.0,
+  "sodium_mg": 36.0,
+  "portions": [
+   {
+    "label": "1 container (6 oz)",
+    "grams": 170
+   }
+  ],
+  "group": "dairy",
+  "visual_cue": "1 container (6 oz) = ~170 g"
+ },
+ {
+  "id": "yogurt-greek-whole",
+  "name": "Greek yogurt, plain, whole milk",
+  "aliases": [
+   "full fat greek yogurt"
+  ],
+  "fdc_id": 171304,
+  "kcal": 97,
+  "protein_g": 9.0,
+  "carbs_g": 4.0,
+  "fat_g": 5.0,
+  "fiber_g": 0.0,
+  "sodium_mg": 35.0,
+  "portions": [
+   {
+    "label": "1 container (6 oz)",
+    "grams": 170
+   }
+  ],
+  "group": "dairy",
+  "visual_cue": "1 container (6 oz) = ~170 g"
+ },
+ {
+  "id": "yogurt-greek-fruit",
+  "name": "Greek yogurt, fruit, whole milk",
+  "aliases": [],
+  "fdc_id": 170905,
+  "kcal": 106,
+  "protein_g": 7.3,
+  "carbs_g": 12.3,
+  "fat_g": 3.0,
+  "fiber_g": 0.0,
+  "sodium_mg": 37.0,
+  "portions": [
+   {
+    "label": "1 container (5.3 oz)",
+    "grams": 150
+   }
+  ],
+  "group": "dairy",
+  "visual_cue": "1 container (5.3 oz) = ~150 g"
+ },
+ {
+  "id": "yogurt-plain-lowfat",
+  "name": "Yogurt, plain, low fat",
+  "aliases": [],
+  "fdc_id": 170886,
+  "kcal": 63,
+  "protein_g": 5.2,
+  "carbs_g": 7.0,
+  "fat_g": 1.6,
+  "fiber_g": 0.0,
+  "sodium_mg": 70.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 245
+   }
+  ],
+  "group": "dairy",
+  "visual_cue": "1 cup = ~245 g"
+ },
+ {
+  "id": "yogurt-fruit-lowfat",
+  "name": "Yogurt, fruit, low fat",
+  "aliases": [],
+  "fdc_id": 170889,
+  "kcal": 99,
+  "protein_g": 4.0,
+  "carbs_g": 18.6,
+  "fat_g": 1.1,
+  "fiber_g": 0.0,
+  "sodium_mg": 53.0,
+  "portions": [
+   {
+    "label": "1 container",
+    "grams": 170
+   }
+  ],
+  "group": "dairy",
+  "visual_cue": "1 container = ~170 g"
+ },
+ {
+  "id": "cottage-cheese-2",
+  "name": "Cottage cheese, 2%",
+  "aliases": [
+   "cottage cheese"
+  ],
+  "fdc_id": 172182,
+  "kcal": 81,
+  "protein_g": 10.4,
+  "carbs_g": 4.8,
+  "fat_g": 2.3,
+  "fiber_g": 0.0,
+  "sodium_mg": 308.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 226
+   },
+   {
+    "label": "1/2 cup",
+    "grams": 113
+   }
+  ],
+  "group": "dairy",
+  "visual_cue": "1 cup = ~226 g"
+ },
+ {
+  "id": "cottage-cheese-4",
+  "name": "Cottage cheese, 4% (creamed)",
+  "aliases": [
+   "full fat cottage cheese"
+  ],
+  "fdc_id": 172179,
+  "kcal": 98,
+  "protein_g": 11.1,
+  "carbs_g": 3.4,
+  "fat_g": 4.3,
+  "fiber_g": 0.0,
+  "sodium_mg": 315.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 210
+   }
+  ],
+  "group": "dairy",
+  "visual_cue": "1 cup = ~210 g"
+ },
+ {
+  "id": "kefir",
+  "name": "Kefir, plain",
+  "aliases": [],
+  "fdc_id": 2705394,
+  "kcal": 52,
+  "protein_g": 3.6,
+  "carbs_g": 7.5,
+  "fat_g": 1.0,
+  "fiber_g": 0.0,
+  "sodium_mg": 38.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 244
+   }
+  ],
+  "group": "dairy",
+  "visual_cue": "1 cup = ~244 g"
+ },
+ {
+  "id": "cheese-cheddar",
+  "name": "Cheddar cheese",
+  "aliases": [
+   "cheese"
+  ],
+  "fdc_id": 2705709,
+  "kcal": 409,
+  "protein_g": 23.3,
+  "carbs_g": 2.4,
+  "fat_g": 34.0,
+  "fiber_g": 0.0,
+  "sodium_mg": 654.0,
+  "portions": [
+   {
+    "label": "1 slice",
+    "grams": 21
+   },
+   {
+    "label": "1 cup shredded",
+    "grams": 113
+   },
+   {
+    "label": "1 oz",
+    "grams": 28
+   }
+  ],
+  "group": "dairy",
+  "visual_cue": "1 oz = two dice / a thumb"
+ },
+ {
+  "id": "cheese-mozzarella-part-skim",
+  "name": "Mozzarella, part-skim, low moisture",
+  "aliases": [
+   "mozzarella",
+   "string cheese"
+  ],
+  "fdc_id": 171244,
+  "kcal": 295,
+  "protein_g": 23.8,
+  "carbs_g": 5.6,
+  "fat_g": 19.8,
+  "fiber_g": 0.0,
+  "sodium_mg": 666.0,
+  "portions": [
+   {
+    "label": "1 oz (1 string cheese)",
+    "grams": 28
+   }
+  ],
+  "group": "dairy",
+  "visual_cue": "1 oz = a thumb"
+ },
+ {
+  "id": "cheese-parmesan-grated",
+  "name": "Parmesan, grated",
+  "aliases": [
+   "parmesan"
+  ],
+  "fdc_id": 171247,
+  "kcal": 420,
+  "protein_g": 28.4,
+  "carbs_g": 13.9,
+  "fat_g": 27.8,
+  "fiber_g": 0.0,
+  "sodium_mg": 1804.0,
+  "portions": [
+   {
+    "label": "1 tbsp",
+    "grams": 5
+   }
+  ],
+  "group": "dairy",
+  "visual_cue": "1 tbsp = ~5 g"
+ },
+ {
+  "id": "cheese-american",
+  "name": "American cheese",
+  "aliases": [],
+  "fdc_id": 2705764,
+  "kcal": 340,
+  "protein_g": 16.8,
+  "carbs_g": 7.2,
+  "fat_g": 27.2,
+  "fiber_g": 0.0,
+  "sodium_mg": 1430.0,
+  "portions": [
+   {
+    "label": "1 slice",
+    "grams": 21
+   }
+  ],
+  "group": "dairy",
+  "visual_cue": "1 slice = ~21 g"
+ },
+ {
+  "id": "cheese-swiss",
+  "name": "Swiss cheese",
+  "aliases": [],
+  "fdc_id": 171251,
+  "kcal": 393,
+  "protein_g": 27.0,
+  "carbs_g": 1.4,
+  "fat_g": 31.0,
+  "fiber_g": 0.0,
+  "sodium_mg": 187.0,
+  "portions": [
+   {
+    "label": "1 slice",
+    "grams": 28
+   }
+  ],
+  "group": "dairy",
+  "visual_cue": "1 slice = ~28 g"
+ },
+ {
+  "id": "cheese-provolone",
+  "name": "Provolone",
+  "aliases": [],
+  "fdc_id": 170850,
+  "kcal": 351,
+  "protein_g": 25.6,
+  "carbs_g": 2.1,
+  "fat_g": 26.6,
+  "fiber_g": 0.0,
+  "sodium_mg": 727.0,
+  "portions": [
+   {
+    "label": "1 slice",
+    "grams": 28
+   }
+  ],
+  "group": "dairy",
+  "visual_cue": "1 slice = ~28 g"
+ },
+ {
+  "id": "cheese-feta",
+  "name": "Feta",
+  "aliases": [],
+  "fdc_id": 173420,
+  "kcal": 265,
+  "protein_g": 14.2,
+  "carbs_g": 3.9,
+  "fat_g": 21.5,
+  "fiber_g": 0.0,
+  "sodium_mg": 1139.0,
+  "portions": [
+   {
+    "label": "1 cup crumbled",
+    "grams": 150
+   },
+   {
+    "label": "1 oz",
+    "grams": 28
+   }
+  ],
+  "group": "dairy",
+  "visual_cue": "1 cup crumbled = ~150 g"
+ },
+ {
+  "id": "cream-cheese",
+  "name": "Cream cheese",
+  "aliases": [],
+  "fdc_id": 173418,
+  "kcal": 350,
+  "protein_g": 6.2,
+  "carbs_g": 5.5,
+  "fat_g": 34.4,
+  "fiber_g": 0.0,
+  "sodium_mg": 314.0,
+  "portions": [
+   {
+    "label": "1 tbsp",
+    "grams": 14.5
+   }
+  ],
+  "group": "dairy",
+  "visual_cue": "1 tbsp = ~14.5 g"
+ },
+ {
+  "id": "sour-cream",
+  "name": "Sour cream",
+  "aliases": [],
+  "fdc_id": 2705614,
+  "kcal": 196,
+  "protein_g": 3.1,
+  "carbs_g": 5.6,
+  "fat_g": 18.0,
+  "fiber_g": 0.0,
+  "sodium_mg": 50.0,
+  "portions": [
+   {
+    "label": "1 tbsp",
+    "grams": 15
+   }
+  ],
+  "group": "dairy",
+  "visual_cue": "1 tbsp = ~15 g"
+ },
+ {
+  "id": "cream-heavy",
+  "name": "Heavy cream",
+  "aliases": [
+   "whipping cream"
+  ],
+  "fdc_id": 2705597,
+  "kcal": 343,
+  "protein_g": 2.0,
+  "carbs_g": 3.8,
+  "fat_g": 35.6,
+  "fiber_g": 0.0,
+  "sodium_mg": 21.0,
+  "portions": [
+   {
+    "label": "1 tbsp",
+    "grams": 15
+   },
+   {
+    "label": "1 fl oz",
+    "grams": 30
+   }
+  ],
+  "group": "dairy",
+  "visual_cue": "1 tbsp = ~15 g"
+ },
+ {
+  "id": "half-and-half",
+  "name": "Half and half",
+  "aliases": [],
+  "fdc_id": 2705594,
+  "kcal": 131,
+  "protein_g": 3.1,
+  "carbs_g": 4.3,
+  "fat_g": 11.5,
+  "fiber_g": 0.0,
+  "sodium_mg": 61.0,
+  "portions": [
+   {
+    "label": "1 single-serve cup (1/2 fl oz)",
+    "grams": 15
+   },
+   {
+    "label": "1 fl oz",
+    "grams": 30
+   }
+  ],
+  "group": "dairy",
+  "visual_cue": "1 single-serve cup (1/2 fl oz) = ~15 g"
+ },
+ {
+  "id": "coffee-creamer",
+  "name": "Coffee creamer, liquid",
+  "aliases": [
+   "creamer"
+  ],
+  "fdc_id": 2705600,
+  "kcal": 136,
+  "protein_g": 1.0,
+  "carbs_g": 11.4,
+  "fat_g": 10.0,
+  "fiber_g": 0.0,
+  "sodium_mg": 67.0,
+  "portions": [
+   {
+    "label": "1 single-serve cup",
+    "grams": 15
+   },
+   {
+    "label": "1 fl oz",
+    "grams": 30
+   }
+  ],
+  "group": "dairy",
+  "visual_cue": "a single-serve cup = ~1 tbsp"
+ },
+ {
+  "id": "whipped-cream-can",
+  "name": "Whipped cream, aerosol",
+  "aliases": [
+   "reddi wip"
+  ],
+  "fdc_id": 170860,
+  "kcal": 257,
+  "protein_g": 3.2,
+  "carbs_g": 12.5,
+  "fat_g": 22.2,
+  "fiber_g": 0.0,
+  "sodium_mg": 8.0,
+  "portions": [
+   {
+    "label": "1 tbsp",
+    "grams": 3
+   }
+  ],
+  "group": "dairy",
+  "visual_cue": "1 tbsp = ~3 g"
+ },
+ {
+  "id": "butter",
+  "name": "Butter, salted",
+  "aliases": [],
+  "fdc_id": 173410,
+  "kcal": 717,
+  "protein_g": 0.8,
+  "carbs_g": 0.1,
+  "fat_g": 81.1,
+  "fiber_g": 0.0,
+  "sodium_mg": 643.0,
+  "portions": [
+   {
+    "label": "1 tbsp",
+    "grams": 14.2
+   },
+   {
+    "label": "1 pat",
+    "grams": 5
+   }
+  ],
+  "group": "fat",
+  "visual_cue": "1 tbsp = the top of your thumb"
+ },
+ {
+  "id": "olive-oil",
+  "name": "Olive oil",
+  "aliases": [
+   "evoo"
+  ],
+  "fdc_id": 2710186,
+  "kcal": 900,
+  "protein_g": 0.0,
+  "carbs_g": 0.0,
+  "fat_g": 100.0,
+  "fiber_g": 0.0,
+  "sodium_mg": 2.0,
+  "portions": [
+   {
+    "label": "1 tbsp",
+    "grams": 14
+   }
+  ],
+  "group": "fat",
+  "visual_cue": "1 tbsp = 14 g = the top of your thumb"
+ },
+ {
+  "id": "canola-oil",
+  "name": "Canola / vegetable oil",
+  "aliases": [
+   "vegetable oil"
+  ],
+  "fdc_id": 172336,
+  "kcal": 884,
+  "protein_g": 0.0,
+  "carbs_g": 0.0,
+  "fat_g": 100.0,
+  "fiber_g": 0.0,
+  "sodium_mg": 0.0,
+  "portions": [
+   {
+    "label": "1 tbsp",
+    "grams": 14
+   }
+  ],
+  "group": "fat",
+  "visual_cue": "1 tbsp = ~14 g"
+ },
+ {
+  "id": "coconut-oil",
+  "name": "Coconut oil",
+  "aliases": [],
+  "fdc_id": 171412,
+  "kcal": 892,
+  "protein_g": 0.0,
+  "carbs_g": 0.0,
+  "fat_g": 99.1,
+  "fiber_g": 0.0,
+  "sodium_mg": 0.0,
+  "portions": [
+   {
+    "label": "1 tbsp",
+    "grams": 13.6
+   }
+  ],
+  "group": "fat",
+  "visual_cue": "1 tbsp = ~13.6 g"
+ },
+ {
+  "id": "mayonnaise",
+  "name": "Mayonnaise",
+  "aliases": [
+   "mayo"
+  ],
+  "fdc_id": 2710204,
+  "kcal": 680,
+  "protein_g": 1.0,
+  "carbs_g": 0.6,
+  "fat_g": 74.8,
+  "fiber_g": 0.0,
+  "sodium_mg": 635.0,
+  "portions": [
+   {
+    "label": "1 tbsp",
+    "grams": 13.8
+   }
+  ],
+  "group": "sauce",
+  "visual_cue": "1 tbsp = ~13.8 g"
+ },
+ {
+  "id": "mayonnaise-light",
+  "name": "Mayonnaise, light",
+  "aliases": [],
+  "fdc_id": 2710220,
+  "kcal": 238,
+  "protein_g": 0.4,
+  "carbs_g": 9.2,
+  "fat_g": 22.2,
+  "fiber_g": 0.0,
+  "sodium_mg": 827.0,
+  "portions": [
+   {
+    "label": "1 tbsp",
+    "grams": 15.6
+   }
+  ],
+  "group": "sauce",
+  "visual_cue": "1 tbsp = ~15.6 g"
+ },
+ {
+  "id": "peanut-butter",
+  "name": "Peanut butter, smooth",
+  "aliases": [
+   "pb"
+  ],
+  "fdc_id": 174266,
+  "kcal": 598,
+  "protein_g": 22.2,
+  "carbs_g": 22.3,
+  "fat_g": 51.4,
+  "fiber_g": 5.0,
+  "sodium_mg": 426.0,
+  "portions": [
+   {
+    "label": "1 tbsp",
+    "grams": 16
+   },
+   {
+    "label": "2 tbsp",
+    "grams": 32
+   }
+  ],
+  "group": "nut_seed",
+  "visual_cue": "1 tbsp = the top of your thumb; 2 tbsp = a ping-pong ball"
+ },
+ {
+  "id": "almond-butter",
+  "name": "Almond butter",
+  "aliases": [],
+  "fdc_id": 2707533,
+  "kcal": 641,
+  "protein_g": 20.7,
+  "carbs_g": 21.1,
+  "fat_g": 52.7,
+  "fiber_g": 9.6,
+  "sodium_mg": 232.0,
+  "portions": [
+   {
+    "label": "1 tbsp",
+    "grams": 16
+   }
+  ],
+  "group": "nut_seed",
+  "visual_cue": "1 tbsp = ~16 g"
+ },
+ {
+  "id": "almonds",
+  "name": "Almonds, dry roasted",
+  "aliases": [],
+  "fdc_id": 170158,
+  "kcal": 598,
+  "protein_g": 21.0,
+  "carbs_g": 21.0,
+  "fat_g": 52.5,
+  "fiber_g": 10.9,
+  "sodium_mg": 3.0,
+  "portions": [
+   {
+    "label": "1 oz (22 almonds)",
+    "grams": 28.35
+   },
+   {
+    "label": "1 cup",
+    "grams": 138
+   }
+  ],
+  "group": "nut_seed",
+  "visual_cue": "1 oz = a small handful"
+ },
+ {
+  "id": "walnuts",
+  "name": "Walnuts",
+  "aliases": [],
+  "fdc_id": 170187,
+  "kcal": 654,
+  "protein_g": 15.2,
+  "carbs_g": 13.7,
+  "fat_g": 65.2,
+  "fiber_g": 6.7,
+  "sodium_mg": 2.0,
+  "portions": [
+   {
+    "label": "1 oz (14 halves)",
+    "grams": 28.35
+   },
+   {
+    "label": "1 cup chopped",
+    "grams": 117
+   }
+  ],
+  "group": "nut_seed",
+  "visual_cue": "1 oz (14 halves) = ~28.35 g"
+ },
+ {
+  "id": "cashews",
+  "name": "Cashews, dry roasted",
+  "aliases": [],
+  "fdc_id": 170571,
+  "kcal": 574,
+  "protein_g": 15.3,
+  "carbs_g": 32.7,
+  "fat_g": 46.4,
+  "fiber_g": 3.0,
+  "sodium_mg": 16.0,
+  "portions": [
+   {
+    "label": "1 oz",
+    "grams": 28.35
+   },
+   {
+    "label": "1 cup",
+    "grams": 137
+   }
+  ],
+  "group": "nut_seed",
+  "visual_cue": "1 oz = ~28.35 g"
+ },
+ {
+  "id": "peanuts",
+  "name": "Peanuts, dry roasted",
+  "aliases": [],
+  "fdc_id": 173806,
+  "kcal": 587,
+  "protein_g": 24.4,
+  "carbs_g": 21.3,
+  "fat_g": 49.7,
+  "fiber_g": 8.4,
+  "sodium_mg": 6.0,
+  "portions": [
+   {
+    "label": "1 oz",
+    "grams": 28
+   },
+   {
+    "label": "1 cup",
+    "grams": 146
+   }
+  ],
+  "group": "nut_seed",
+  "visual_cue": "1 oz = ~28 g"
+ },
+ {
+  "id": "pistachios",
+  "name": "Pistachios, dry roasted",
+  "aliases": [],
+  "fdc_id": 170185,
+  "kcal": 572,
+  "protein_g": 21.1,
+  "carbs_g": 28.3,
+  "fat_g": 45.8,
+  "fiber_g": 10.3,
+  "sodium_mg": 6.0,
+  "portions": [
+   {
+    "label": "1 oz (49 kernels)",
+    "grams": 28.35
+   }
+  ],
+  "group": "nut_seed",
+  "visual_cue": "1 oz (49 kernels) = ~28.35 g"
+ },
+ {
+  "id": "pecans",
+  "name": "Pecans",
+  "aliases": [],
+  "fdc_id": 170182,
+  "kcal": 691,
+  "protein_g": 9.2,
+  "carbs_g": 13.9,
+  "fat_g": 72.0,
+  "fiber_g": 9.6,
+  "sodium_mg": 0.0,
+  "portions": [
+   {
+    "label": "1 oz (19 halves)",
+    "grams": 28.35
+   }
+  ],
+  "group": "nut_seed",
+  "visual_cue": "1 oz (19 halves) = ~28.35 g"
+ },
+ {
+  "id": "mixed-nuts",
+  "name": "Mixed nuts, dry roasted, salted",
+  "aliases": [],
+  "fdc_id": 168599,
+  "kcal": 594,
+  "protein_g": 17.3,
+  "carbs_g": 25.4,
+  "fat_g": 51.5,
+  "fiber_g": 9.0,
+  "sodium_mg": 345.0,
+  "portions": [
+   {
+    "label": "1 oz",
+    "grams": 28
+   }
+  ],
+  "group": "nut_seed",
+  "visual_cue": "1 oz = ~28 g"
+ },
+ {
+  "id": "trail-mix",
+  "name": "Trail mix with chocolate",
+  "aliases": [],
+  "fdc_id": 2707577,
+  "kcal": 503,
+  "protein_g": 11.7,
+  "carbs_g": 48.3,
+  "fat_g": 32.3,
+  "fiber_g": 5.9,
+  "sodium_mg": 146.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 140
+   },
+   {
+    "label": "1 oz",
+    "grams": 28
+   }
+  ],
+  "group": "snack",
+  "visual_cue": "1 cup = ~140 g"
+ },
+ {
+  "id": "chia-seeds",
+  "name": "Chia seeds",
+  "aliases": [],
+  "fdc_id": 170554,
+  "kcal": 486,
+  "protein_g": 16.5,
+  "carbs_g": 42.1,
+  "fat_g": 30.7,
+  "fiber_g": 34.4,
+  "sodium_mg": 16.0,
+  "portions": [
+   {
+    "label": "1 oz (about 2 tbsp)",
+    "grams": 28.35
+   }
+  ],
+  "group": "nut_seed",
+  "visual_cue": "1 oz (about 2 tbsp) = ~28.35 g"
+ },
+ {
+  "id": "flaxseed",
+  "name": "Flaxseed",
+  "aliases": [],
+  "fdc_id": 169414,
+  "kcal": 534,
+  "protein_g": 18.3,
+  "carbs_g": 28.9,
+  "fat_g": 42.2,
+  "fiber_g": 27.3,
+  "sodium_mg": 30.0,
+  "portions": [
+   {
+    "label": "1 tbsp ground",
+    "grams": 7
+   }
+  ],
+  "group": "nut_seed",
+  "visual_cue": "1 tbsp ground = ~7 g"
+ },
+ {
+  "id": "sunflower-seeds",
+  "name": "Sunflower seed kernels, roasted",
+  "aliases": [],
+  "fdc_id": 170563,
+  "kcal": 582,
+  "protein_g": 19.3,
+  "carbs_g": 24.1,
+  "fat_g": 49.8,
+  "fiber_g": 11.1,
+  "sodium_mg": 3.0,
+  "portions": [
+   {
+    "label": "1 oz",
+    "grams": 28
+   }
+  ],
+  "group": "nut_seed",
+  "visual_cue": "1 oz = ~28 g"
+ },
+ {
+  "id": "pumpkin-seeds",
+  "name": "Pumpkin seeds",
+  "aliases": [
+   "pepitas"
+  ],
+  "fdc_id": 2707581,
+  "kcal": 574,
+  "protein_g": 29.8,
+  "carbs_g": 14.7,
+  "fat_g": 49.0,
+  "fiber_g": 6.5,
+  "sodium_mg": 18.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 144
+   },
+   {
+    "label": "1 oz",
+    "grams": 28
+   }
+  ],
+  "group": "nut_seed",
+  "visual_cue": "1 cup = ~144 g"
+ },
+ {
+  "id": "hummus",
+  "name": "Hummus",
+  "aliases": [],
+  "fdc_id": 2707402,
+  "kcal": 243,
+  "protein_g": 7.3,
+  "carbs_g": 14.9,
+  "fat_g": 17.1,
+  "fiber_g": 5.4,
+  "sodium_mg": 438.0,
+  "portions": [
+   {
+    "label": "1 tbsp",
+    "grams": 15
+   }
+  ],
+  "group": "legume",
+  "visual_cue": "2 tbsp = a ping-pong ball"
+ },
+ {
+  "id": "black-beans",
+  "name": "Black beans, cooked",
+  "aliases": [],
+  "fdc_id": 173735,
+  "kcal": 132,
+  "protein_g": 8.9,
+  "carbs_g": 23.7,
+  "fat_g": 0.5,
+  "fiber_g": 8.7,
+  "sodium_mg": 1.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 172
+   },
+   {
+    "label": "1/2 cup",
+    "grams": 86
+   }
+  ],
+  "group": "legume",
+  "visual_cue": "1 cup = ~172 g"
+ },
+ {
+  "id": "kidney-beans",
+  "name": "Kidney beans, cooked",
+  "aliases": [],
+  "fdc_id": 175194,
+  "kcal": 127,
+  "protein_g": 8.7,
+  "carbs_g": 22.8,
+  "fat_g": 0.5,
+  "fiber_g": 7.4,
+  "sodium_mg": 2.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 177
+   }
+  ],
+  "group": "legume",
+  "visual_cue": "1 cup = ~177 g"
+ },
+ {
+  "id": "pinto-beans",
+  "name": "Pinto beans, cooked",
+  "aliases": [],
+  "fdc_id": 175200,
+  "kcal": 143,
+  "protein_g": 9.0,
+  "carbs_g": 26.2,
+  "fat_g": 0.7,
+  "fiber_g": 9.0,
+  "sodium_mg": 1.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 171
+   }
+  ],
+  "group": "legume",
+  "visual_cue": "1 cup = ~171 g"
+ },
+ {
+  "id": "chickpeas",
+  "name": "Chickpeas, cooked",
+  "aliases": [
+   "garbanzo beans"
+  ],
+  "fdc_id": 173757,
+  "kcal": 164,
+  "protein_g": 8.9,
+  "carbs_g": 27.4,
+  "fat_g": 2.6,
+  "fiber_g": 7.6,
+  "sodium_mg": 7.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 164
+   }
+  ],
+  "group": "legume",
+  "visual_cue": "1 cup = ~164 g"
+ },
+ {
+  "id": "lentils",
+  "name": "Lentils, cooked",
+  "aliases": [],
+  "fdc_id": 172421,
+  "kcal": 116,
+  "protein_g": 9.0,
+  "carbs_g": 20.1,
+  "fat_g": 0.4,
+  "fiber_g": 7.9,
+  "sodium_mg": 2.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 198
+   }
+  ],
+  "group": "legume",
+  "visual_cue": "1 cup = ~198 g"
+ },
+ {
+  "id": "refried-beans",
+  "name": "Refried beans",
+  "aliases": [],
+  "fdc_id": 2707396,
+  "kcal": 90,
+  "protein_g": 5.0,
+  "carbs_g": 13.6,
+  "fat_g": 2.0,
+  "fiber_g": 3.7,
+  "sodium_mg": 370.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 260
+   }
+  ],
+  "group": "legume",
+  "visual_cue": "1 cup = ~260 g"
+ },
+ {
+  "id": "baked-beans",
+  "name": "Baked beans",
+  "aliases": [],
+  "fdc_id": 2707390,
+  "kcal": 105,
+  "protein_g": 4.5,
+  "carbs_g": 21.6,
+  "fat_g": 0.9,
+  "fiber_g": 4.4,
+  "sodium_mg": 391.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 260
+   }
+  ],
+  "group": "legume",
+  "visual_cue": "1 cup = ~260 g"
+ },
+ {
+  "id": "ketchup",
+  "name": "Ketchup",
+  "aliases": [],
+  "fdc_id": 2709733,
+  "kcal": 109,
+  "protein_g": 1.1,
+  "carbs_g": 27.1,
+  "fat_g": 0.3,
+  "fiber_g": 0.3,
+  "sodium_mg": 928.0,
+  "portions": [
+   {
+    "label": "1 tbsp",
+    "grams": 17
+   },
+   {
+    "label": "1 packet",
+    "grams": 10
+   }
+  ],
+  "group": "sauce",
+  "visual_cue": "1 tbsp = ~17 g"
+ },
+ {
+  "id": "mustard",
+  "name": "Mustard, yellow",
+  "aliases": [],
+  "fdc_id": 2710085,
+  "kcal": 69,
+  "protein_g": 4.2,
+  "carbs_g": 5.3,
+  "fat_g": 3.4,
+  "fiber_g": 4.3,
+  "sodium_mg": 1100.0,
+  "portions": [
+   {
+    "label": "1 packet or tsp",
+    "grams": 5
+   },
+   {
+    "label": "1 tbsp",
+    "grams": 15
+   }
+  ],
+  "group": "sauce",
+  "visual_cue": "1 packet or tsp = ~5 g"
+ },
+ {
+  "id": "bbq-sauce",
+  "name": "Barbecue sauce",
+  "aliases": [
+   "bbq sauce"
+  ],
+  "fdc_id": 2709750,
+  "kcal": 172,
+  "protein_g": 0.8,
+  "carbs_g": 40.8,
+  "fat_g": 0.6,
+  "fiber_g": 0.9,
+  "sodium_mg": 1027.0,
+  "portions": [
+   {
+    "label": "1 tbsp",
+    "grams": 17
+   }
+  ],
+  "group": "sauce",
+  "visual_cue": "1 tbsp = ~17 g"
+ },
+ {
+  "id": "ranch-dressing",
+  "name": "Ranch dressing",
+  "aliases": [
+   "ranch"
+  ],
+  "fdc_id": 2710212,
+  "kcal": 430,
+  "protein_g": 1.3,
+  "carbs_g": 5.9,
+  "fat_g": 44.5,
+  "fiber_g": 0.0,
+  "sodium_mg": 810.0,
+  "portions": [
+   {
+    "label": "1 tbsp",
+    "grams": 15
+   },
+   {
+    "label": "1 dipping cup",
+    "grams": 70
+   }
+  ],
+  "group": "sauce",
+  "visual_cue": "USDA dipping cup = ~70 g (about 4-5 tbsp)"
+ },
+ {
+  "id": "italian-dressing",
+  "name": "Italian dressing",
+  "aliases": [],
+  "fdc_id": 171019,
+  "kcal": 240,
+  "protein_g": 0.4,
+  "carbs_g": 12.1,
+  "fat_g": 21.1,
+  "fiber_g": 0.0,
+  "sodium_mg": 993.0,
+  "portions": [
+   {
+    "label": "1 tbsp",
+    "grams": 14.7
+   }
+  ],
+  "group": "sauce",
+  "visual_cue": "1 tbsp = ~14.7 g"
+ },
+ {
+  "id": "caesar-dressing",
+  "name": "Caesar dressing",
+  "aliases": [],
+  "fdc_id": 2710199,
+  "kcal": 542,
+  "protein_g": 2.2,
+  "carbs_g": 3.3,
+  "fat_g": 57.9,
+  "fiber_g": 0.5,
+  "sodium_mg": 1209.0,
+  "portions": [
+   {
+    "label": "1 tbsp",
+    "grams": 14.7
+   }
+  ],
+  "group": "sauce",
+  "visual_cue": "1 tbsp = ~14.7 g"
+ },
+ {
+  "id": "honey-mustard",
+  "name": "Honey mustard dressing",
+  "aliases": [],
+  "fdc_id": 2710202,
+  "kcal": 464,
+  "protein_g": 0.9,
+  "carbs_g": 23.3,
+  "fat_g": 40.8,
+  "fiber_g": 0.4,
+  "sodium_mg": 512.0,
+  "portions": [
+   {
+    "label": "1 tbsp",
+    "grams": 15.6
+   }
+  ],
+  "group": "sauce",
+  "visual_cue": "1 tbsp = ~15.6 g"
+ },
+ {
+  "id": "balsamic-vinegar",
+  "name": "Balsamic vinegar",
+  "aliases": [],
+  "fdc_id": 172241,
+  "kcal": 88,
+  "protein_g": 0.5,
+  "carbs_g": 17.0,
+  "fat_g": 0.0,
+  "fiber_g": 0,
+  "sodium_mg": 23.0,
+  "portions": [
+   {
+    "label": "1 tbsp",
+    "grams": 16
+   }
+  ],
+  "group": "sauce",
+  "visual_cue": "1 tbsp = ~16 g"
+ },
+ {
+  "id": "soy-sauce",
+  "name": "Soy sauce",
+  "aliases": [],
+  "fdc_id": 2707442,
+  "kcal": 53,
+  "protein_g": 8.1,
+  "carbs_g": 4.9,
+  "fat_g": 0.6,
+  "fiber_g": 0.8,
+  "sodium_mg": 5493.0,
+  "portions": [
+   {
+    "label": "1 tbsp",
+    "grams": 16
+   }
+  ],
+  "group": "sauce",
+  "visual_cue": "1 tbsp = ~16 g"
+ },
+ {
+  "id": "sriracha",
+  "name": "Sriracha",
+  "aliases": [],
+  "fdc_id": 171186,
+  "kcal": 93,
+  "protein_g": 1.9,
+  "carbs_g": 19.2,
+  "fat_g": 0.9,
+  "fiber_g": 2.2,
+  "sodium_mg": 2124.0,
+  "portions": [
+   {
+    "label": "1 tsp",
+    "grams": 6.5
+   }
+  ],
+  "group": "sauce",
+  "visual_cue": "1 tsp = ~6.5 g"
+ },
+ {
+  "id": "hot-sauce",
+  "name": "Hot sauce",
+  "aliases": [
+   "tabasco",
+   "franks"
+  ],
+  "fdc_id": 2710093,
+  "kcal": 12,
+  "protein_g": 1.3,
+  "carbs_g": 0.8,
+  "fat_g": 0.8,
+  "fiber_g": 0.6,
+  "sodium_mg": 633.0,
+  "portions": [
+   {
+    "label": "1 packet",
+    "grams": 9
+   },
+   {
+    "label": "1 tbsp",
+    "grams": 16
+   }
+  ],
+  "group": "sauce",
+  "visual_cue": "1 packet = ~9 g"
+ },
+ {
+  "id": "teriyaki-sauce",
+  "name": "Teriyaki sauce",
+  "aliases": [],
+  "fdc_id": 2707445,
+  "kcal": 89,
+  "protein_g": 5.9,
+  "carbs_g": 15.6,
+  "fat_g": 0.0,
+  "fiber_g": 0.1,
+  "sodium_mg": 3833.0,
+  "portions": [
+   {
+    "label": "1 tbsp",
+    "grams": 16
+   }
+  ],
+  "group": "sauce",
+  "visual_cue": "1 tbsp = ~16 g"
+ },
+ {
+  "id": "buffalo-sauce",
+  "name": "Buffalo sauce",
+  "aliases": [],
+  "fdc_id": 2709751,
+  "kcal": 11,
+  "protein_g": 1.2,
+  "carbs_g": 0.8,
+  "fat_g": 0.7,
+  "fiber_g": 0.6,
+  "sodium_mg": 2917.0,
+  "portions": [
+   {
+    "label": "1 tbsp",
+    "grams": 16
+   }
+  ],
+  "group": "sauce",
+  "visual_cue": "1 tbsp = ~16 g"
+ },
+ {
+  "id": "marinara",
+  "name": "Marinara / spaghetti sauce",
+  "aliases": [
+   "pasta sauce"
+  ],
+  "fdc_id": 2709745,
+  "kcal": 51,
+  "protein_g": 1.4,
+  "carbs_g": 8.1,
+  "fat_g": 1.5,
+  "fiber_g": 1.8,
+  "sodium_mg": 419.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 260
+   },
+   {
+    "label": "1/2 cup",
+    "grams": 130
+   }
+  ],
+  "group": "sauce",
+  "visual_cue": "1 cup = ~260 g"
+ },
+ {
+  "id": "alfredo-sauce",
+  "name": "Alfredo sauce",
+  "aliases": [],
+  "fdc_id": 2705809,
+  "kcal": 150,
+  "protein_g": 2.1,
+  "carbs_g": 1.8,
+  "fat_g": 15.0,
+  "fiber_g": 0.0,
+  "sodium_mg": 552.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 260
+   }
+  ],
+  "group": "sauce",
+  "visual_cue": "1 cup = ~260 g"
+ },
+ {
+  "id": "pesto",
+  "name": "Pesto",
+  "aliases": [],
+  "fdc_id": 2710175,
+  "kcal": 580,
+  "protein_g": 8.6,
+  "carbs_g": 5.7,
+  "fat_g": 59.2,
+  "fiber_g": 1.0,
+  "sodium_mg": 988.0,
+  "portions": [
+   {
+    "label": "1 tbsp",
+    "grams": 16
+   }
+  ],
+  "group": "sauce",
+  "visual_cue": "1 tbsp = ~16 g"
+ },
+ {
+  "id": "gravy",
+  "name": "Gravy, beef/brown",
+  "aliases": [],
+  "fdc_id": 2707145,
+  "kcal": 53,
+  "protein_g": 3.8,
+  "carbs_g": 4.8,
+  "fat_g": 2.4,
+  "fiber_g": 0.4,
+  "sodium_mg": 633.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 240
+   }
+  ],
+  "group": "sauce",
+  "visual_cue": "1 cup = ~240 g"
+ },
+ {
+  "id": "cheese-sauce",
+  "name": "Cheese sauce / queso dip",
+  "aliases": [
+   "queso"
+  ],
+  "fdc_id": 2705808,
+  "kcal": 163,
+  "protein_g": 3.1,
+  "carbs_g": 7.9,
+  "fat_g": 13.3,
+  "fiber_g": 0.3,
+  "sodium_mg": 656.0,
+  "portions": [
+   {
+    "label": "1 tbsp",
+    "grams": 16
+   }
+  ],
+  "group": "sauce",
+  "visual_cue": "1 tbsp = ~16 g"
+ },
+ {
+  "id": "tartar-sauce",
+  "name": "Tartar sauce",
+  "aliases": [],
+  "fdc_id": 2710173,
+  "kcal": 211,
+  "protein_g": 1.0,
+  "carbs_g": 13.3,
+  "fat_g": 16.7,
+  "fiber_g": 0.5,
+  "sodium_mg": 667.0,
+  "portions": [
+   {
+    "label": "1 tbsp",
+    "grams": 14
+   }
+  ],
+  "group": "sauce",
+  "visual_cue": "1 tbsp = ~14 g"
+ },
+ {
+  "id": "sweet-sour-sauce",
+  "name": "Sweet and sour sauce",
+  "aliases": [],
+  "fdc_id": 2710296,
+  "kcal": 154,
+  "protein_g": 0.3,
+  "carbs_g": 38.2,
+  "fat_g": 0.0,
+  "fiber_g": 0.1,
+  "sodium_mg": 539.0,
+  "portions": [
+   {
+    "label": "1 tbsp",
+    "grams": 16
+   }
+  ],
+  "group": "sauce",
+  "visual_cue": "1 tbsp = ~16 g"
+ },
+ {
+  "id": "honey",
+  "name": "Honey",
+  "aliases": [],
+  "fdc_id": 169640,
+  "kcal": 304,
+  "protein_g": 0.3,
+  "carbs_g": 82.4,
+  "fat_g": 0.0,
+  "fiber_g": 0.2,
+  "sodium_mg": 4.0,
+  "portions": [
+   {
+    "label": "1 tbsp",
+    "grams": 21
+   }
+  ],
+  "group": "sauce",
+  "visual_cue": "1 tbsp = ~21 g"
+ },
+ {
+  "id": "maple-syrup",
+  "name": "Maple syrup",
+  "aliases": [],
+  "fdc_id": 169661,
+  "kcal": 260,
+  "protein_g": 0.0,
+  "carbs_g": 67.0,
+  "fat_g": 0.1,
+  "fiber_g": 0.0,
+  "sodium_mg": 12.0,
+  "portions": [
+   {
+    "label": "1 tbsp",
+    "grams": 20
+   }
+  ],
+  "group": "sauce",
+  "visual_cue": "1 tbsp = ~20 g"
+ },
+ {
+  "id": "pancake-syrup",
+  "name": "Pancake syrup",
+  "aliases": [],
+  "fdc_id": 2710273,
+  "kcal": 265,
+  "protein_g": 0.0,
+  "carbs_g": 69.6,
+  "fat_g": 0.1,
+  "fiber_g": 0.0,
+  "sodium_mg": 61.0,
+  "portions": [
+   {
+    "label": "1 tbsp",
+    "grams": 20
+   }
+  ],
+  "group": "sauce",
+  "visual_cue": "1 tbsp = ~20 g"
+ },
+ {
+  "id": "jelly",
+  "name": "Jelly / jam",
+  "aliases": [
+   "jam"
+  ],
+  "fdc_id": 2710300,
+  "kcal": 266,
+  "protein_g": 0.1,
+  "carbs_g": 70.0,
+  "fat_g": 0.0,
+  "fiber_g": 1.0,
+  "sodium_mg": 30.0,
+  "portions": [
+   {
+    "label": "1 tbsp",
+    "grams": 20
+   }
+  ],
+  "group": "sauce",
+  "visual_cue": "1 tbsp = ~20 g"
+ },
+ {
+  "id": "sugar",
+  "name": "Sugar, white",
+  "aliases": [],
+  "fdc_id": 2710258,
+  "kcal": 401,
+  "protein_g": 0.0,
+  "carbs_g": 99.6,
+  "fat_g": 0.3,
+  "fiber_g": 0.0,
+  "sodium_mg": 1.0,
+  "portions": [
+   {
+    "label": "1 tsp",
+    "grams": 4.2
+   }
+  ],
+  "group": "sauce",
+  "visual_cue": "1 tsp = ~4.2 g"
+ },
+ {
+  "id": "hazelnut-spread",
+  "name": "Chocolate hazelnut spread",
+  "aliases": [
+   "nutella"
+  ],
+  "fdc_id": 168000,
+  "kcal": 539,
+  "protein_g": 5.4,
+  "carbs_g": 62.4,
+  "fat_g": 29.7,
+  "fiber_g": 5.4,
+  "sodium_mg": 41.0,
+  "portions": [
+   {
+    "label": "2 tbsp",
+    "grams": 37
+   }
+  ],
+  "group": "sauce",
+  "visual_cue": "2 tbsp = ~37 g"
+ },
+ {
+  "id": "whipped-topping",
+  "name": "Whipped topping",
+  "aliases": [
+   "cool whip"
+  ],
+  "fdc_id": 2705611,
+  "kcal": 318,
+  "protein_g": 1.2,
+  "carbs_g": 23.1,
+  "fat_g": 25.3,
+  "fiber_g": 0.0,
+  "sodium_mg": 25.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 75
+   }
+  ],
+  "group": "dairy",
+  "visual_cue": "1 cup = ~75 g"
+ },
+ {
+  "id": "tzatziki",
+  "name": "Tzatziki",
+  "aliases": [],
+  "fdc_id": 2705448,
+  "kcal": 91,
+  "protein_g": 5.2,
+  "carbs_g": 4.1,
+  "fat_g": 6.0,
+  "fiber_g": 0.2,
+  "sodium_mg": 307.0,
+  "portions": [
+   {
+    "label": "1 tbsp",
+    "grams": 15
+   }
+  ],
+  "group": "sauce",
+  "visual_cue": "1 tbsp = ~15 g"
+ },
+ {
+  "id": "popcorn-air",
+  "name": "Popcorn, air-popped",
+  "aliases": [],
+  "fdc_id": 2708219,
+  "kcal": 385,
+  "protein_g": 12.9,
+  "carbs_g": 77.5,
+  "fat_g": 4.5,
+  "fiber_g": 14.4,
+  "sodium_mg": 162.0,
+  "portions": [
+   {
+    "label": "1 cup popped",
+    "grams": 8
+   }
+  ],
+  "group": "snack",
+  "visual_cue": "1 cup popped = ~8 g"
+ },
+ {
+  "id": "popcorn-microwave",
+  "name": "Popcorn, microwave, butter",
+  "aliases": [],
+  "fdc_id": 2708224,
+  "kcal": 518,
+  "protein_g": 9.1,
+  "carbs_g": 55.0,
+  "fat_g": 30.6,
+  "fiber_g": 10.2,
+  "sodium_mg": 764.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 11
+   }
+  ],
+  "group": "snack",
+  "visual_cue": "1 cup = ~11 g"
+ },
+ {
+  "id": "potato-chips",
+  "name": "Potato chips",
+  "aliases": [
+   "chips"
+  ],
+  "fdc_id": 2709422,
+  "kcal": 532,
+  "protein_g": 6.4,
+  "carbs_g": 53.8,
+  "fat_g": 34.0,
+  "fiber_g": 3.1,
+  "sodium_mg": 527.0,
+  "portions": [
+   {
+    "label": "1 oz (about 14 chips)",
+    "grams": 28
+   },
+   {
+    "label": "1 medium snack bag",
+    "grams": 57
+   }
+  ],
+  "group": "snack",
+  "visual_cue": "1 oz (about 14 chips) = ~28 g"
+ },
+ {
+  "id": "tortilla-chips",
+  "name": "Tortilla chips",
+  "aliases": [],
+  "fdc_id": 2708202,
+  "kcal": 472,
+  "protein_g": 7.1,
+  "carbs_g": 67.8,
+  "fat_g": 20.7,
+  "fiber_g": 5.4,
+  "sodium_mg": 328.0,
+  "portions": [
+   {
+    "label": "1 serving (about 10 chips)",
+    "grams": 30
+   },
+   {
+    "label": "1 medium snack bag",
+    "grams": 57
+   }
+  ],
+  "group": "snack",
+  "visual_cue": "one chip = ~3 g; USDA medium single-serve bag = 57 g"
+ },
+ {
+  "id": "pretzels",
+  "name": "Pretzels, hard",
+  "aliases": [],
+  "fdc_id": 2708247,
+  "kcal": 384,
+  "protein_g": 10.0,
+  "carbs_g": 80.4,
+  "fat_g": 2.9,
+  "fiber_g": 3.4,
+  "sodium_mg": 1120.0,
+  "portions": [
+   {
+    "label": "1 oz",
+    "grams": 28
+   }
+  ],
+  "group": "snack",
+  "visual_cue": "1 oz = ~28 g"
+ },
+ {
+  "id": "cheetos",
+  "name": "Cheese puffs",
+  "aliases": [
+   "cheetos"
+  ],
+  "fdc_id": 2708203,
+  "kcal": 567,
+  "protein_g": 5.5,
+  "carbs_g": 54.5,
+  "fat_g": 36.5,
+  "fiber_g": 0.8,
+  "sodium_mg": 928.0,
+  "portions": [
+   {
+    "label": "1 oz",
+    "grams": 28
+   }
+  ],
+  "group": "snack",
+  "visual_cue": "1 oz = ~28 g"
+ },
+ {
+  "id": "goldfish",
+  "name": "Goldfish crackers",
+  "aliases": [],
+  "fdc_id": 2708152,
+  "kcal": 489,
+  "protein_g": 10.9,
+  "carbs_g": 59.4,
+  "fat_g": 22.7,
+  "fiber_g": 2.3,
+  "sodium_mg": 973.0,
+  "portions": [
+   {
+    "label": "1 cracker",
+    "grams": 1
+   },
+   {
+    "label": "1 oz",
+    "grams": 28
+   }
+  ],
+  "group": "snack",
+  "visual_cue": "1 cracker = ~1 g"
+ },
+ {
+  "id": "rice-cake",
+  "name": "Rice cake",
+  "aliases": [],
+  "fdc_id": 2708162,
+  "kcal": 392,
+  "protein_g": 7.1,
+  "carbs_g": 81.1,
+  "fat_g": 4.3,
+  "fiber_g": 4.2,
+  "sodium_mg": 71.0,
+  "portions": [
+   {
+    "label": "1 cake",
+    "grams": 3
+   }
+  ],
+  "group": "snack",
+  "visual_cue": "1 cake = ~3 g"
+ },
+ {
+  "id": "granola-bar",
+  "name": "Granola bar, hard",
+  "aliases": [],
+  "fdc_id": 167542,
+  "kcal": 471,
+  "protein_g": 10.1,
+  "carbs_g": 64.4,
+  "fat_g": 19.8,
+  "fiber_g": 5.3,
+  "sodium_mg": 294.0,
+  "portions": [
+   {
+    "label": "1 bar",
+    "grams": 21
+   }
+  ],
+  "group": "snack",
+  "visual_cue": "1 bar = ~21 g"
+ },
+ {
+  "id": "protein-bar",
+  "name": "Protein bar",
+  "aliases": [],
+  "fdc_id": 2708122,
+  "kcal": 415,
+  "protein_g": 25.0,
+  "carbs_g": 50.5,
+  "fat_g": 12.5,
+  "fiber_g": 12.5,
+  "sodium_mg": 238.0,
+  "portions": [
+   {
+    "label": "1 bar",
+    "grams": 80
+   }
+  ],
+  "group": "snack",
+  "visual_cue": "1 bar = ~80 g"
+ },
+ {
+  "id": "clif-bar",
+  "name": "Clif Bar",
+  "aliases": [],
+  "fdc_id": 2708118,
+  "kcal": 346,
+  "protein_g": 14.7,
+  "carbs_g": 65.4,
+  "fat_g": 5.9,
+  "fiber_g": 7.4,
+  "sodium_mg": 195.0,
+  "portions": [
+   {
+    "label": "1 bar",
+    "grams": 68
+   }
+  ],
+  "group": "snack",
+  "visual_cue": "1 bar = ~68 g"
+ },
+ {
+  "id": "cookie-choc-chip",
+  "name": "Chocolate chip cookie",
+  "aliases": [
+   "cookie"
+  ],
+  "fdc_id": 2707909,
+  "kcal": 492,
+  "protein_g": 5.1,
+  "carbs_g": 65.4,
+  "fat_g": 24.7,
+  "fiber_g": 2.0,
+  "sodium_mg": 311.0,
+  "portions": [
+   {
+    "label": "1 medium",
+    "grams": 38
+   },
+   {
+    "label": "1 large (bakery)",
+    "grams": 56
+   }
+  ],
+  "group": "snack",
+  "visual_cue": "1 medium = ~38 g"
+ },
+ {
+  "id": "brownie",
+  "name": "Brownie",
+  "aliases": [],
+  "fdc_id": 2707904,
+  "kcal": 405,
+  "protein_g": 4.8,
+  "carbs_g": 63.9,
+  "fat_g": 16.3,
+  "fiber_g": 2.1,
+  "sodium_mg": 286.0,
+  "portions": [
+   {
+    "label": "1 small",
+    "grams": 30
+   },
+   {
+    "label": "1 large",
+    "grams": 90
+   }
+  ],
+  "group": "snack",
+  "visual_cue": "1 small = ~30 g"
+ },
+ {
+  "id": "doughnut",
+  "name": "Doughnut, glazed/plain",
+  "aliases": [
+   "donut"
+  ],
+  "fdc_id": 2708062,
+  "kcal": 426,
+  "protein_g": 5.5,
+  "carbs_g": 49.5,
+  "fat_g": 22.9,
+  "fiber_g": 1.8,
+  "sodium_mg": 378.0,
+  "portions": [
+   {
+    "label": "1 doughnut",
+    "grams": 75
+   }
+  ],
+  "group": "snack",
+  "visual_cue": "1 doughnut = ~75 g"
+ },
+ {
+  "id": "cinnamon-roll",
+  "name": "Cinnamon roll with icing",
+  "aliases": [],
+  "fdc_id": 167513,
+  "kcal": 330,
+  "protein_g": 4.3,
+  "carbs_g": 53.4,
+  "fat_g": 11.3,
+  "fiber_g": 1.4,
+  "sodium_mg": 780.0,
+  "portions": [
+   {
+    "label": "1 roll",
+    "grams": 44
+   }
+  ],
+  "group": "snack",
+  "visual_cue": "1 roll = ~44 g"
+ },
+ {
+  "id": "toaster-pastry",
+  "name": "Toaster pastry, fruit",
+  "aliases": [
+   "pop-tart"
+  ],
+  "fdc_id": 175035,
+  "kcal": 388,
+  "protein_g": 4.2,
+  "carbs_g": 70.3,
+  "fat_g": 9.9,
+  "fiber_g": 1.0,
+  "sodium_mg": 334.0,
+  "portions": [
+   {
+    "label": "1 pastry",
+    "grams": 54
+   }
+  ],
+  "group": "snack",
+  "visual_cue": "1 pastry = ~54 g"
+ },
+ {
+  "id": "danish",
+  "name": "Danish pastry, cheese",
+  "aliases": [],
+  "fdc_id": 172754,
+  "kcal": 374,
+  "protein_g": 8.0,
+  "carbs_g": 37.2,
+  "fat_g": 21.9,
+  "fiber_g": 1.0,
+  "sodium_mg": 417.0,
+  "portions": [
+   {
+    "label": "1 pastry",
+    "grams": 71
+   }
+  ],
+  "group": "snack",
+  "visual_cue": "1 pastry = ~71 g"
+ },
+ {
+  "id": "cheesecake",
+  "name": "Cheesecake",
+  "aliases": [],
+  "fdc_id": 2707861,
+  "kcal": 399,
+  "protein_g": 5.3,
+  "carbs_g": 34.8,
+  "fat_g": 26.5,
+  "fiber_g": 0.5,
+  "sodium_mg": 277.0,
+  "portions": [
+   {
+    "label": "1 slice",
+    "grams": 175
+   }
+  ],
+  "group": "snack",
+  "visual_cue": "1 slice = ~175 g"
+ },
+ {
+  "id": "apple-pie",
+  "name": "Apple pie",
+  "aliases": [],
+  "fdc_id": 2707995,
+  "kcal": 296,
+  "protein_g": 2.7,
+  "carbs_g": 37.5,
+  "fat_g": 15.3,
+  "fiber_g": 1.8,
+  "sodium_mg": 217.0,
+  "portions": [
+   {
+    "label": "1 small slice",
+    "grams": 75
+   },
+   {
+    "label": "1 large slice",
+    "grams": 250
+   }
+  ],
+  "group": "snack",
+  "visual_cue": "1 small slice = ~75 g"
+ },
+ {
+  "id": "cake-chocolate",
+  "name": "Cake or cupcake (generic)",
+  "aliases": [
+   "cupcake",
+   "birthday cake",
+   "chocolate cake"
+  ],
+  "fdc_id": 2707853,
+  "kcal": 352,
+  "protein_g": 2.8,
+  "carbs_g": 53.6,
+  "fat_g": 14.8,
+  "fiber_g": 1.0,
+  "sodium_mg": 304.0,
+  "portions": [
+   {
+    "label": "1 cupcake",
+    "grams": 90
+   },
+   {
+    "label": "1 slice",
+    "grams": 175
+   }
+  ],
+  "group": "snack",
+  "visual_cue": "1 cupcake = ~90 g"
+ },
+ {
+  "id": "ice-cream-vanilla",
+  "name": "Ice cream, vanilla",
+  "aliases": [],
+  "fdc_id": 2705630,
+  "kcal": 207,
+  "protein_g": 3.5,
+  "carbs_g": 23.6,
+  "fat_g": 11.0,
+  "fiber_g": 0.7,
+  "sodium_mg": 80.0,
+  "portions": [
+   {
+    "label": "1 scoop",
+    "grams": 120
+   },
+   {
+    "label": "1 cup",
+    "grams": 135
+   }
+  ],
+  "group": "dairy",
+  "visual_cue": "USDA scoop = ~120 g"
+ },
+ {
+  "id": "ice-cream-chocolate",
+  "name": "Ice cream, chocolate",
+  "aliases": [],
+  "fdc_id": 2705632,
+  "kcal": 216,
+  "protein_g": 3.8,
+  "carbs_g": 28.2,
+  "fat_g": 11.0,
+  "fiber_g": 1.2,
+  "sodium_mg": 76.0,
+  "portions": [
+   {
+    "label": "1 scoop",
+    "grams": 120
+   },
+   {
+    "label": "1 cup",
+    "grams": 135
+   }
+  ],
+  "group": "dairy",
+  "visual_cue": "1 scoop = ~120 g"
+ },
+ {
+  "id": "frozen-yogurt",
+  "name": "Frozen yogurt",
+  "aliases": [
+   "froyo"
+  ],
+  "fdc_id": 2705452,
+  "kcal": 127,
+  "protein_g": 3.0,
+  "carbs_g": 21.6,
+  "fat_g": 3.6,
+  "fiber_g": 0.0,
+  "sodium_mg": 63.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 175
+   }
+  ],
+  "group": "dairy",
+  "visual_cue": "1 cup = ~175 g"
+ },
+ {
+  "id": "dark-chocolate",
+  "name": "Dark chocolate",
+  "aliases": [],
+  "fdc_id": 2710336,
+  "kcal": 550,
+  "protein_g": 5.1,
+  "carbs_g": 60.0,
+  "fat_g": 32.2,
+  "fiber_g": 7.2,
+  "sodium_mg": 23.0,
+  "portions": [
+   {
+    "label": "1 square",
+    "grams": 8
+   },
+   {
+    "label": "1 regular bar",
+    "grams": 45
+   }
+  ],
+  "group": "snack",
+  "visual_cue": "1 square = ~8 g"
+ },
+ {
+  "id": "milk-chocolate",
+  "name": "Milk chocolate",
+  "aliases": [],
+  "fdc_id": 167587,
+  "kcal": 535,
+  "protein_g": 7.7,
+  "carbs_g": 59.4,
+  "fat_g": 29.7,
+  "fiber_g": 3.4,
+  "sodium_mg": 79.0,
+  "portions": [
+   {
+    "label": "1 bar (1.55 oz)",
+    "grams": 44
+   },
+   {
+    "label": "1 oz",
+    "grams": 28
+   }
+  ],
+  "group": "snack",
+  "visual_cue": "1 bar (1.55 oz) = ~44 g"
+ },
+ {
+  "id": "snickers",
+  "name": "Snickers bar",
+  "aliases": [],
+  "fdc_id": 169589,
+  "kcal": 491,
+  "protein_g": 7.5,
+  "carbs_g": 61.5,
+  "fat_g": 23.9,
+  "fiber_g": 2.3,
+  "sodium_mg": 239.0,
+  "portions": [
+   {
+    "label": "1 bar",
+    "grams": 57
+   }
+  ],
+  "group": "snack",
+  "visual_cue": "1 bar = ~57 g"
+ },
+ {
+  "id": "gummy-candy",
+  "name": "Gummy candy",
+  "aliases": [
+   "gummy bears"
+  ],
+  "fdc_id": 2710359,
+  "kcal": 396,
+  "protein_g": 0.0,
+  "carbs_g": 98.9,
+  "fat_g": 0.0,
+  "fiber_g": 0.1,
+  "sodium_mg": 44.0,
+  "portions": [
+   {
+    "label": "1 oz",
+    "grams": 28
+   }
+  ],
+  "group": "snack",
+  "visual_cue": "1 oz = ~28 g"
+ },
+ {
+  "id": "fruit-snacks",
+  "name": "Fruit snacks",
+  "aliases": [],
+  "fdc_id": 2710367,
+  "kcal": 371,
+  "protein_g": 0.1,
+  "carbs_g": 85.8,
+  "fat_g": 3.0,
+  "fiber_g": 0.0,
+  "sodium_mg": 317.0,
+  "portions": [
+   {
+    "label": "1 pouch",
+    "grams": 30
+   }
+  ],
+  "group": "snack",
+  "visual_cue": "1 pouch = ~30 g"
+ },
+ {
+  "id": "banana-chips",
+  "name": "Banana chips",
+  "aliases": [],
+  "fdc_id": 168849,
+  "kcal": 519,
+  "protein_g": 2.3,
+  "carbs_g": 58.4,
+  "fat_g": 33.6,
+  "fiber_g": 7.7,
+  "sodium_mg": 6.0,
+  "portions": [
+   {
+    "label": "1 oz",
+    "grams": 28
+   }
+  ],
+  "group": "snack",
+  "visual_cue": "1 oz = ~28 g"
+ },
+ {
+  "id": "beef-stick",
+  "name": "Beef stick, smoked",
+  "aliases": [
+   "slim jim"
+  ],
+  "fdc_id": 168850,
+  "kcal": 550,
+  "protein_g": 21.5,
+  "carbs_g": 5.4,
+  "fat_g": 49.6,
+  "fiber_g": 0,
+  "sodium_mg": 1531.0,
+  "portions": [
+   {
+    "label": "1 stick",
+    "grams": 20
+   }
+  ],
+  "group": "snack",
+  "visual_cue": "1 stick = ~20 g"
+ },
+ {
+  "id": "coffee-black",
+  "name": "Coffee, brewed, black",
+  "aliases": [
+   "coffee"
+  ],
+  "fdc_id": 2710375,
+  "kcal": 1,
+  "protein_g": 0.1,
+  "carbs_g": 0.0,
+  "fat_g": 0.0,
+  "fiber_g": 0.0,
+  "sodium_mg": 2.0,
+  "portions": [
+   {
+    "label": "1 cup (8 fl oz)",
+    "grams": 240
+   }
+  ],
+  "group": "drink",
+  "visual_cue": "1 cup (8 fl oz) = ~240 g"
+ },
+ {
+  "id": "coffee-latte",
+  "name": "Latte, whole milk",
+  "aliases": [
+   "latte"
+  ],
+  "fdc_id": 2710386,
+  "kcal": 43,
+  "protein_g": 2.8,
+  "carbs_g": 4.3,
+  "fat_g": 1.6,
+  "fiber_g": 0.0,
+  "sodium_mg": 35.0,
+  "portions": [
+   {
+    "label": "8 fl oz",
+    "grams": 240
+   },
+   {
+    "label": "12 fl oz (small/tall)",
+    "grams": 360
+   },
+   {
+    "label": "16 fl oz (medium/grande)",
+    "grams": 480
+   }
+  ],
+  "group": "drink",
+  "visual_cue": "8 fl oz = ~240 g"
+ },
+ {
+  "id": "coffee-latte-nonfat",
+  "name": "Latte, nonfat milk",
+  "aliases": [
+   "skinny latte"
+  ],
+  "fdc_id": 2710387,
+  "kcal": 30,
+  "protein_g": 2.9,
+  "carbs_g": 4.4,
+  "fat_g": 0.1,
+  "fiber_g": 0.0,
+  "sodium_mg": 36.0,
+  "portions": [
+   {
+    "label": "8 fl oz",
+    "grams": 240
+   },
+   {
+    "label": "12 fl oz",
+    "grams": 360
+   },
+   {
+    "label": "16 fl oz",
+    "grams": 480
+   }
+  ],
+  "group": "drink",
+  "visual_cue": "8 fl oz = ~240 g"
+ },
+ {
+  "id": "coffee-cappuccino",
+  "name": "Cappuccino",
+  "aliases": [],
+  "fdc_id": 2710472,
+  "kcal": 27,
+  "protein_g": 1.7,
+  "carbs_g": 2.8,
+  "fat_g": 1.0,
+  "fiber_g": 0.0,
+  "sodium_mg": 23.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 240
+   }
+  ],
+  "group": "drink",
+  "visual_cue": "1 cup = ~240 g"
+ },
+ {
+  "id": "tea-unsweetened",
+  "name": "Tea, brewed, unsweetened",
+  "aliases": [
+   "tea",
+   "herbal tea"
+  ],
+  "fdc_id": 2710502,
+  "kcal": 1,
+  "protein_g": 0.0,
+  "carbs_g": 0.2,
+  "fat_g": 0.0,
+  "fiber_g": 0.0,
+  "sodium_mg": 1.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 240
+   }
+  ],
+  "group": "drink",
+  "visual_cue": "1 cup = ~240 g"
+ },
+ {
+  "id": "iced-tea-sweet",
+  "name": "Iced tea, bottled, sweetened",
+  "aliases": [
+   "sweet tea"
+  ],
+  "fdc_id": 2710527,
+  "kcal": 45,
+  "protein_g": 0.0,
+  "carbs_g": 10.8,
+  "fat_g": 0.2,
+  "fiber_g": 0.0,
+  "sodium_mg": 3.0,
+  "portions": [
+   {
+    "label": "1 bottle (20 fl oz)",
+    "grams": 620
+   },
+   {
+    "label": "1 fl oz",
+    "grams": 31
+   }
+  ],
+  "group": "drink",
+  "visual_cue": "1 bottle (20 fl oz) = ~620 g"
+ },
+ {
+  "id": "orange-juice",
+  "name": "Orange juice, 100%",
+  "aliases": [
+   "oj"
+  ],
+  "fdc_id": 2709186,
+  "kcal": 47,
+  "protein_g": 0.8,
+  "carbs_g": 10.2,
+  "fat_g": 0.3,
+  "fiber_g": 0.3,
+  "sodium_mg": 2.0,
+  "portions": [
+   {
+    "label": "1 cup (8 fl oz)",
+    "grams": 248
+   },
+   {
+    "label": "1 juice box (6.75 fl oz)",
+    "grams": 209
+   }
+  ],
+  "group": "drink",
+  "visual_cue": "1 cup (8 fl oz) = ~248 g"
+ },
+ {
+  "id": "apple-juice",
+  "name": "Apple juice, 100%",
+  "aliases": [],
+  "fdc_id": 2709320,
+  "kcal": 48,
+  "protein_g": 0.1,
+  "carbs_g": 11.3,
+  "fat_g": 0.2,
+  "fiber_g": 0.2,
+  "sodium_mg": 5.0,
+  "portions": [
+   {
+    "label": "1 cup (8 fl oz)",
+    "grams": 248
+   },
+   {
+    "label": "1 juice box (6.75 fl oz)",
+    "grams": 209
+   }
+  ],
+  "group": "drink",
+  "visual_cue": "1 cup (8 fl oz) = ~248 g"
+ },
+ {
+  "id": "soda-cola",
+  "name": "Cola, regular",
+  "aliases": [
+   "soda",
+   "coke",
+   "pop"
+  ],
+  "fdc_id": 2710541,
+  "kcal": 42,
+  "protein_g": 0.0,
+  "carbs_g": 10.4,
+  "fat_g": 0.2,
+  "fiber_g": 0.0,
+  "sodium_mg": 3.0,
+  "portions": [
+   {
+    "label": "1 can (12 fl oz)",
+    "grams": 372
+   },
+   {
+    "label": "20 fl oz bottle",
+    "grams": 620
+   }
+  ],
+  "group": "drink",
+  "visual_cue": "1 can (12 fl oz) = ~372 g"
+ },
+ {
+  "id": "soda-diet",
+  "name": "Diet soda",
+  "aliases": [
+   "diet coke",
+   "coke zero"
+  ],
+  "fdc_id": 2710537,
+  "kcal": 2,
+  "protein_g": 0.1,
+  "carbs_g": 0.3,
+  "fat_g": 0.0,
+  "fiber_g": 0.0,
+  "sodium_mg": 8.0,
+  "portions": [
+   {
+    "label": "1 can (12 fl oz)",
+    "grams": 360
+   }
+  ],
+  "group": "drink",
+  "visual_cue": "1 can (12 fl oz) = ~360 g"
+ },
+ {
+  "id": "sports-drink",
+  "name": "Sports drink",
+  "aliases": [
+   "gatorade",
+   "powerade"
+  ],
+  "fdc_id": 2710771,
+  "kcal": 26,
+  "protein_g": 0.0,
+  "carbs_g": 6.4,
+  "fat_g": 0.0,
+  "fiber_g": 0.0,
+  "sodium_mg": 39.0,
+  "portions": [
+   {
+    "label": "1 bottle (20 fl oz)",
+    "grams": 620
+   },
+   {
+    "label": "1 cup",
+    "grams": 248
+   }
+  ],
+  "group": "drink",
+  "visual_cue": "1 bottle (20 fl oz) = ~620 g"
+ },
+ {
+  "id": "energy-drink",
+  "name": "Energy drink",
+  "aliases": [
+   "red bull",
+   "monster"
+  ],
+  "fdc_id": 2710756,
+  "kcal": 43,
+  "protein_g": 0.5,
+  "carbs_g": 10.2,
+  "fat_g": 0.0,
+  "fiber_g": 0.0,
+  "sodium_mg": 39.0,
+  "portions": [
+   {
+    "label": "1 small can (8 fl oz)",
+    "grams": 248
+   },
+   {
+    "label": "1 large can (16 fl oz)",
+    "grams": 496
+   }
+  ],
+  "group": "drink",
+  "visual_cue": "1 small can (8 fl oz) = ~248 g"
+ },
+ {
+  "id": "lemonade",
+  "name": "Lemonade",
+  "aliases": [],
+  "fdc_id": 2710570,
+  "kcal": 46,
+  "protein_g": 0.0,
+  "carbs_g": 12.1,
+  "fat_g": 0.0,
+  "fiber_g": 0.0,
+  "sodium_mg": 6.0,
+  "portions": [
+   {
+    "label": "1 cup (8 fl oz)",
+    "grams": 248
+   }
+  ],
+  "group": "drink",
+  "visual_cue": "1 cup (8 fl oz) = ~248 g"
+ },
+ {
+  "id": "fruit-smoothie",
+  "name": "Fruit smoothie",
+  "aliases": [
+   "smoothie"
+  ],
+  "fdc_id": 2705513,
+  "kcal": 66,
+  "protein_g": 2.3,
+  "carbs_g": 12.0,
+  "fat_g": 1.1,
+  "fiber_g": 1.1,
+  "sodium_mg": 28.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 216
+   },
+   {
+    "label": "1 small shop smoothie (20 fl oz)",
+    "grams": 540
+   }
+  ],
+  "group": "drink",
+  "visual_cue": "1 cup = ~216 g"
+ },
+ {
+  "id": "coconut-water",
+  "name": "Coconut water, unsweetened",
+  "aliases": [],
+  "fdc_id": 2707572,
+  "kcal": 18,
+  "protein_g": 0.2,
+  "carbs_g": 4.2,
+  "fat_g": 0.0,
+  "fiber_g": 0.0,
+  "sodium_mg": 26.0,
+  "portions": [
+   {
+    "label": "1 cup (8 fl oz)",
+    "grams": 240
+   }
+  ],
+  "group": "drink",
+  "visual_cue": "1 cup (8 fl oz) = ~240 g"
+ },
+ {
+  "id": "kombucha",
+  "name": "Kombucha",
+  "aliases": [],
+  "fdc_id": 2710509,
+  "kcal": 16,
+  "protein_g": 0.1,
+  "carbs_g": 4.0,
+  "fat_g": 0.0,
+  "fiber_g": 0.0,
+  "sodium_mg": 2.0,
+  "portions": [
+   {
+    "label": "1 bottle (12 fl oz)",
+    "grams": 372
+   }
+  ],
+  "group": "drink",
+  "visual_cue": "1 bottle (12 fl oz) = ~372 g"
+ },
+ {
+  "id": "hot-chocolate",
+  "name": "Hot chocolate",
+  "aliases": [
+   "cocoa"
+  ],
+  "fdc_id": 2705472,
+  "kcal": 72,
+  "protein_g": 1.8,
+  "carbs_g": 13.9,
+  "fat_g": 1.0,
+  "fiber_g": 0.2,
+  "sodium_mg": 66.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 248
+   }
+  ],
+  "group": "drink",
+  "visual_cue": "1 cup = ~248 g"
+ },
+ {
+  "id": "beer-regular",
+  "name": "Beer, regular",
+  "aliases": [
+   "beer"
+  ],
+  "fdc_id": 2710616,
+  "kcal": 43,
+  "protein_g": 0.5,
+  "carbs_g": 3.5,
+  "fat_g": 0.0,
+  "fiber_g": 0.0,
+  "sodium_mg": 4.0,
+  "portions": [
+   {
+    "label": "1 can (12 fl oz)",
+    "grams": 360
+   },
+   {
+    "label": "1 pint (16 fl oz)",
+    "grams": 480
+   }
+  ],
+  "group": "drink",
+  "visual_cue": "1 can (12 fl oz) = ~360 g"
+ },
+ {
+  "id": "beer-light",
+  "name": "Beer, light",
+  "aliases": [
+   "light beer"
+  ],
+  "fdc_id": 2710617,
+  "kcal": 29,
+  "protein_g": 0.2,
+  "carbs_g": 1.6,
+  "fat_g": 0.0,
+  "fiber_g": 0.0,
+  "sodium_mg": 4.0,
+  "portions": [
+   {
+    "label": "1 can (12 fl oz)",
+    "grams": 360
+   }
+  ],
+  "group": "drink",
+  "visual_cue": "1 can (12 fl oz) = ~360 g"
+ },
+ {
+  "id": "wine-red",
+  "name": "Wine, red",
+  "aliases": [
+   "red wine"
+  ],
+  "fdc_id": 2710688,
+  "kcal": 85,
+  "protein_g": 0.1,
+  "carbs_g": 2.6,
+  "fat_g": 0.0,
+  "fiber_g": 0.0,
+  "sodium_mg": 4.0,
+  "portions": [
+   {
+    "label": "1 glass (USDA typical, about 6 fl oz)",
+    "grams": 180
+   },
+   {
+    "label": "5 fl oz pour",
+    "grams": 150
+   }
+  ],
+  "group": "drink",
+  "visual_cue": "1 glass (USDA typical, about 6 fl oz) = ~180 g"
+ },
+ {
+  "id": "wine-white",
+  "name": "Wine, white",
+  "aliases": [
+   "white wine"
+  ],
+  "fdc_id": 2710689,
+  "kcal": 82,
+  "protein_g": 0.1,
+  "carbs_g": 2.6,
+  "fat_g": 0.0,
+  "fiber_g": 0.0,
+  "sodium_mg": 5.0,
+  "portions": [
+   {
+    "label": "1 glass (USDA typical, about 6 fl oz)",
+    "grams": 180
+   },
+   {
+    "label": "5 fl oz pour",
+    "grams": 150
+   }
+  ],
+  "group": "drink",
+  "visual_cue": "1 glass (USDA typical, about 6 fl oz) = ~180 g"
+ },
+ {
+  "id": "vodka",
+  "name": "Vodka (80 proof)",
+  "aliases": [
+   "liquor",
+   "spirits"
+  ],
+  "fdc_id": 2710704,
+  "kcal": 231,
+  "protein_g": 0.0,
+  "carbs_g": 0.0,
+  "fat_g": 0.0,
+  "fiber_g": 0.0,
+  "sodium_mg": 1.0,
+  "portions": [
+   {
+    "label": "1 shot (1.5 fl oz)",
+    "grams": 42
+   }
+  ],
+  "group": "drink",
+  "visual_cue": "1 shot (1.5 fl oz) = ~42 g"
+ },
+ {
+  "id": "whiskey",
+  "name": "Whiskey (80 proof)",
+  "aliases": [
+   "bourbon"
+  ],
+  "fdc_id": 2710700,
+  "kcal": 231,
+  "protein_g": 0.0,
+  "carbs_g": 0.0,
+  "fat_g": 0.0,
+  "fiber_g": 0.0,
+  "sodium_mg": 1.0,
+  "portions": [
+   {
+    "label": "1 shot (1.5 fl oz)",
+    "grams": 42
+   }
+  ],
+  "group": "drink",
+  "visual_cue": "1 shot (1.5 fl oz) = ~42 g"
+ },
+ {
+  "id": "tequila",
+  "name": "Tequila (80 proof)",
+  "aliases": [],
+  "fdc_id": 2710705,
+  "kcal": 231,
+  "protein_g": 0.0,
+  "carbs_g": 0.0,
+  "fat_g": 0.0,
+  "fiber_g": 0.0,
+  "sodium_mg": 1.0,
+  "portions": [
+   {
+    "label": "1 shot (1.5 fl oz)",
+    "grams": 42
+   }
+  ],
+  "group": "drink",
+  "visual_cue": "1 shot (1.5 fl oz) = ~42 g"
+ },
+ {
+  "id": "rum",
+  "name": "Rum (80 proof)",
+  "aliases": [],
+  "fdc_id": 2710703,
+  "kcal": 231,
+  "protein_g": 0.0,
+  "carbs_g": 0.0,
+  "fat_g": 0.0,
+  "fiber_g": 0.0,
+  "sodium_mg": 1.0,
+  "portions": [
+   {
+    "label": "1 shot (1.5 fl oz)",
+    "grams": 42
+   }
+  ],
+  "group": "drink",
+  "visual_cue": "1 shot (1.5 fl oz) = ~42 g"
+ },
+ {
+  "id": "gin",
+  "name": "Gin (80 proof)",
+  "aliases": [],
+  "fdc_id": 2710702,
+  "kcal": 231,
+  "protein_g": 0.0,
+  "carbs_g": 0.0,
+  "fat_g": 0.0,
+  "fiber_g": 0.0,
+  "sodium_mg": 1.0,
+  "portions": [
+   {
+    "label": "1 shot (1.5 fl oz)",
+    "grams": 42
+   }
+  ],
+  "group": "drink",
+  "visual_cue": "1 shot (1.5 fl oz) = ~42 g"
+ },
+ {
+  "id": "margarita",
+  "name": "Margarita",
+  "aliases": [],
+  "fdc_id": 2710638,
+  "kcal": 122,
+  "protein_g": 0.1,
+  "carbs_g": 16.1,
+  "fat_g": 0.1,
+  "fiber_g": 0.0,
+  "sodium_mg": 204.0,
+  "portions": [
+   {
+    "label": "1 cocktail",
+    "grams": 225
+   }
+  ],
+  "group": "drink",
+  "visual_cue": "1 cocktail = ~225 g"
+ },
+ {
+  "id": "hard-seltzer",
+  "name": "Hard seltzer",
+  "aliases": [
+   "white claw",
+   "truly"
+  ],
+  "fdc_id": 2710622,
+  "kcal": 24,
+  "protein_g": 0.1,
+  "carbs_g": 0.6,
+  "fat_g": 0.0,
+  "fiber_g": 0.0,
+  "sodium_mg": 17.0,
+  "portions": [
+   {
+    "label": "1 can (12 fl oz)",
+    "grams": 360
+   }
+  ],
+  "group": "drink",
+  "visual_cue": "1 can (12 fl oz) = ~360 g"
+ },
+ {
+  "id": "cocktail-rum-cola",
+  "name": "Rum and cola cocktail",
+  "aliases": [
+   "rum and coke"
+  ],
+  "fdc_id": 2710660,
+  "kcal": 89,
+  "protein_g": 0.0,
+  "carbs_g": 7.8,
+  "fat_g": 0.2,
+  "fiber_g": 0.0,
+  "sodium_mg": 3.0,
+  "portions": [
+   {
+    "label": "1 cocktail",
+    "grams": 225
+   }
+  ],
+  "group": "drink",
+  "visual_cue": "1 cocktail = ~225 g"
+ },
+ {
+  "id": "cocktail-vodka-soda",
+  "name": "Vodka soda cocktail",
+  "aliases": [],
+  "fdc_id": 2710664,
+  "kcal": 59,
+  "protein_g": 0.0,
+  "carbs_g": 0.0,
+  "fat_g": 0.0,
+  "fiber_g": 0.0,
+  "sodium_mg": 16.0,
+  "portions": [
+   {
+    "label": "1 cocktail",
+    "grams": 225
+   }
+  ],
+  "group": "drink",
+  "visual_cue": "1 cocktail = ~225 g"
+ },
+ {
+  "id": "sangria",
+  "name": "Sangria, red wine",
+  "aliases": [],
+  "fdc_id": 2710695,
+  "kcal": 85,
+  "protein_g": 0.0,
+  "carbs_g": 7.2,
+  "fat_g": 0.0,
+  "fiber_g": 0.0,
+  "sodium_mg": 10.0,
+  "portions": [
+   {
+    "label": "1 glass",
+    "grams": 228
+   }
+  ],
+  "group": "drink",
+  "visual_cue": "1 glass = ~228 g"
+ },
+ {
+  "id": "mimosa",
+  "name": "Mimosa (sparkling wine with orange juice)",
+  "aliases": [],
+  "fdc_id": 2710642,
+  "kcal": 64,
+  "protein_g": 0.4,
+  "carbs_g": 6.5,
+  "fat_g": 0.2,
+  "fiber_g": 0.2,
+  "sodium_mg": 4.0,
+  "portions": [
+   {
+    "label": "1 glass",
+    "grams": 180
+   }
+  ],
+  "group": "drink",
+  "visual_cue": "1 glass = ~180 g"
+ },
+ {
+  "id": "whey-protein-powder",
+  "name": "Whey protein powder",
+  "aliases": [
+   "protein powder",
+   "whey"
+  ],
+  "fdc_id": 173180,
+  "kcal": 352,
+  "protein_g": 78.1,
+  "carbs_g": 6.2,
+  "fat_g": 1.6,
+  "fiber_g": 3.1,
+  "sodium_mg": 156.0,
+  "portions": [
+   {
+    "label": "1 scoop (about 1/3 cup)",
+    "grams": 32
+   }
+  ],
+  "group": "protein",
+  "visual_cue": "USDA scoop = 32 g; brands vary, so check the label"
+ },
+ {
+  "id": "soy-protein-powder",
+  "name": "Soy protein powder",
+  "aliases": [],
+  "fdc_id": 173181,
+  "kcal": 388,
+  "protein_g": 55.6,
+  "carbs_g": 28.9,
+  "fat_g": 5.6,
+  "fiber_g": 6.7,
+  "sodium_mg": 733.0,
+  "portions": [
+   {
+    "label": "1 scoop",
+    "grams": 45
+   }
+  ],
+  "group": "protein",
+  "visual_cue": "1 scoop = ~45 g"
+ },
+ {
+  "id": "protein-shake-rtd",
+  "name": "Protein shake, ready-to-drink",
+  "aliases": [
+   "premier protein",
+   "protein drink"
+  ],
+  "fdc_id": 2710726,
+  "kcal": 61,
+  "protein_g": 6.6,
+  "carbs_g": 0.8,
+  "fat_g": 3.4,
+  "fiber_g": 0.4,
+  "sodium_mg": 72.0,
+  "portions": [
+   {
+    "label": "1 bottle (14 fl oz)",
+    "grams": 448
+   },
+   {
+    "label": "1 cup",
+    "grams": 256
+   }
+  ],
+  "group": "protein",
+  "visual_cue": "1 bottle (14 fl oz) = ~448 g"
+ },
+ {
+  "id": "pizza-cheese",
+  "name": "Pizza, cheese, restaurant, medium crust",
+  "aliases": [
+   "pizza",
+   "cheese pizza"
+  ],
+  "fdc_id": 2708616,
+  "kcal": 266,
+  "protein_g": 11.4,
+  "carbs_g": 33.3,
+  "fat_g": 9.7,
+  "fiber_g": 2.3,
+  "sodium_mg": 540.0,
+  "portions": [
+   {
+    "label": "1 slice, medium pizza",
+    "grams": 86
+   },
+   {
+    "label": "1 slice, large pizza",
+    "grams": 119
+   }
+  ],
+  "group": "restaurant",
+  "visual_cue": "USDA: a medium-pizza slice = 86 g, a large-pizza slice = 119 g"
+ },
+ {
+  "id": "pizza-pepperoni-chain",
+  "name": "Pizza, pepperoni, 14-in hand-tossed (Pizza Hut)",
+  "aliases": [
+   "pepperoni pizza"
+  ],
+  "fdc_id": 172052,
+  "kcal": 291,
+  "protein_g": 12.2,
+  "carbs_g": 32.1,
+  "fat_g": 12.6,
+  "fiber_g": 2.6,
+  "sodium_mg": 759.0,
+  "portions": [
+   {
+    "label": "1 slice",
+    "grams": 110
+   }
+  ],
+  "group": "restaurant",
+  "visual_cue": "1 slice = ~110 g"
+ },
+ {
+  "id": "pizza-dominos-cheese",
+  "name": "Domino's cheese pizza, 14-in hand-tossed",
+  "aliases": [
+   "dominos"
+  ],
+  "fdc_id": 173282,
+  "kcal": 257,
+  "protein_g": 10.8,
+  "carbs_g": 33.2,
+  "fat_g": 9.0,
+  "fiber_g": 2.2,
+  "sodium_mg": 523.0,
+  "portions": [
+   {
+    "label": "1 slice",
+    "grams": 108
+   }
+  ],
+  "group": "restaurant",
+  "visual_cue": "1 slice = ~108 g"
+ },
+ {
+  "id": "pizza-dominos-pepperoni",
+  "name": "Domino's pepperoni pizza, 14-in hand-tossed",
+  "aliases": [],
+  "fdc_id": 172044,
+  "kcal": 273,
+  "protein_g": 11.2,
+  "carbs_g": 31.9,
+  "fat_g": 11.2,
+  "fiber_g": 2.1,
+  "sodium_mg": 611.0,
+  "portions": [
+   {
+    "label": "1 slice",
+    "grams": 113
+   }
+  ],
+  "group": "restaurant",
+  "visual_cue": "1 slice = ~113 g"
+ },
+ {
+  "id": "cheeseburger-fast-food",
+  "name": "Cheeseburger, fast food, single patty",
+  "aliases": [
+   "cheeseburger"
+  ],
+  "fdc_id": 2706889,
+  "kcal": 299,
+  "protein_g": 16.4,
+  "carbs_g": 24.0,
+  "fat_g": 14.8,
+  "fiber_g": 0.8,
+  "sodium_mg": 510.0,
+  "portions": [
+   {
+    "label": "1 sandwich",
+    "grams": 115
+   }
+  ],
+  "group": "restaurant",
+  "visual_cue": "1 sandwich = ~115 g"
+ },
+ {
+  "id": "hamburger",
+  "name": "Hamburger, plain",
+  "aliases": [
+   "burger"
+  ],
+  "fdc_id": 2706920,
+  "kcal": 288,
+  "protein_g": 17.5,
+  "carbs_g": 20.7,
+  "fat_g": 14.4,
+  "fiber_g": 0.7,
+  "sodium_mg": 355.0,
+  "portions": [
+   {
+    "label": "1 sandwich",
+    "grams": 145
+   }
+  ],
+  "group": "restaurant",
+  "visual_cue": "1 sandwich = ~145 g"
+ },
+ {
+  "id": "mcd-big-mac",
+  "name": "McDonald's Big Mac",
+  "aliases": [
+   "big mac"
+  ],
+  "fdc_id": 170720,
+  "kcal": 257,
+  "protein_g": 11.8,
+  "carbs_g": 20.1,
+  "fat_g": 15.0,
+  "fiber_g": 1.6,
+  "sodium_mg": 460.0,
+  "portions": [
+   {
+    "label": "1 sandwich",
+    "grams": 219
+   }
+  ],
+  "group": "restaurant",
+  "visual_cue": "1 sandwich = ~219 g"
+ },
+ {
+  "id": "mcd-quarter-pounder-cheese",
+  "name": "McDonald's Quarter Pounder with Cheese",
+  "aliases": [
+   "qpc"
+  ],
+  "fdc_id": 170719,
+  "kcal": 258,
+  "protein_g": 14.6,
+  "carbs_g": 19.9,
+  "fat_g": 14.2,
+  "fiber_g": 1.4,
+  "sodium_mg": 579.0,
+  "portions": [
+   {
+    "label": "1 sandwich",
+    "grams": 199
+   }
+  ],
+  "group": "restaurant",
+  "visual_cue": "1 sandwich = ~199 g"
+ },
+ {
+  "id": "mcd-mcchicken",
+  "name": "McDonald's McChicken",
+  "aliases": [],
+  "fdc_id": 173305,
+  "kcal": 273,
+  "protein_g": 10.4,
+  "carbs_g": 28.0,
+  "fat_g": 13.2,
+  "fiber_g": 1.3,
+  "sodium_mg": 624.0,
+  "portions": [
+   {
+    "label": "1 sandwich",
+    "grams": 131
+   }
+  ],
+  "group": "restaurant",
+  "visual_cue": "1 sandwich = ~131 g"
+ },
+ {
+  "id": "mcd-fries",
+  "name": "McDonald's french fries",
+  "aliases": [],
+  "fdc_id": 170721,
+  "kcal": 323,
+  "protein_g": 3.4,
+  "carbs_g": 42.6,
+  "fat_g": 15.5,
+  "fiber_g": 3.9,
+  "sodium_mg": 189.0,
+  "portions": [
+   {
+    "label": "small",
+    "grams": 71
+   },
+   {
+    "label": "medium",
+    "grams": 117
+   },
+   {
+    "label": "large",
+    "grams": 154
+   }
+  ],
+  "group": "restaurant",
+  "visual_cue": "small = ~71 g"
+ },
+ {
+  "id": "mcd-egg-mcmuffin",
+  "name": "McDonald's Egg McMuffin",
+  "aliases": [],
+  "fdc_id": 173307,
+  "kcal": 228,
+  "protein_g": 13.6,
+  "carbs_g": 21.7,
+  "fat_g": 9.7,
+  "fiber_g": 1.1,
+  "sodium_mg": 617.0,
+  "portions": [
+   {
+    "label": "1 sandwich",
+    "grams": 126
+   }
+  ],
+  "group": "restaurant",
+  "visual_cue": "1 sandwich = ~126 g"
+ },
+ {
+  "id": "mcd-hash-brown",
+  "name": "McDonald's hash brown",
+  "aliases": [],
+  "fdc_id": 173298,
+  "kcal": 271,
+  "protein_g": 2.5,
+  "carbs_g": 28.6,
+  "fat_g": 16.3,
+  "fiber_g": 2.8,
+  "sodium_mg": 580.0,
+  "portions": [
+   {
+    "label": "1 patty",
+    "grams": 53
+   }
+  ],
+  "group": "restaurant",
+  "visual_cue": "1 patty = ~53 g"
+ },
+ {
+  "id": "bk-whopper",
+  "name": "Burger King Whopper with cheese",
+  "aliases": [
+   "whopper"
+  ],
+  "fdc_id": 170728,
+  "kcal": 250,
+  "protein_g": 11.2,
+  "carbs_g": 16.7,
+  "fat_g": 15.3,
+  "fiber_g": 1.0,
+  "sodium_mg": 453.0,
+  "portions": [
+   {
+    "label": "1 sandwich",
+    "grams": 316
+   }
+  ],
+  "group": "restaurant",
+  "visual_cue": "1 sandwich = ~316 g"
+ },
+ {
+  "id": "wendys-daves-single",
+  "name": "Wendy's Dave's Single",
+  "aliases": [],
+  "fdc_id": 170772,
+  "kcal": 268,
+  "protein_g": 13.7,
+  "carbs_g": 17.7,
+  "fat_g": 15.8,
+  "fiber_g": 1.1,
+  "sodium_mg": 473.0,
+  "portions": [
+   {
+    "label": "1 sandwich",
+    "grams": 215
+   }
+  ],
+  "group": "restaurant",
+  "visual_cue": "1 sandwich = ~215 g"
+ },
+ {
+  "id": "chickfila-sandwich",
+  "name": "Chick-fil-A chicken sandwich",
+  "aliases": [],
+  "fdc_id": 170790,
+  "kcal": 249,
+  "protein_g": 16.3,
+  "carbs_g": 20.9,
+  "fat_g": 11.2,
+  "fiber_g": 1.4,
+  "sodium_mg": 753.0,
+  "portions": [
+   {
+    "label": "1 sandwich",
+    "grams": 187
+   }
+  ],
+  "group": "restaurant",
+  "visual_cue": "1 sandwich = ~187 g"
+ },
+ {
+  "id": "kfc-original-breast",
+  "name": "KFC Original Recipe breast",
+  "aliases": [
+   "kfc"
+  ],
+  "fdc_id": 170744,
+  "kcal": 231,
+  "protein_g": 21.9,
+  "carbs_g": 6.3,
+  "fat_g": 13.1,
+  "fiber_g": 0,
+  "sodium_mg": 606.0,
+  "portions": [
+   {
+    "label": "1 breast (meat, skin and breading, bone removed)",
+    "grams": 212
+   }
+  ],
+  "group": "restaurant",
+  "visual_cue": "1 breast (meat, skin and breading, bone removed) = ~212 g"
+ },
+ {
+  "id": "popeyes-mild-breast",
+  "name": "Popeyes mild fried chicken breast",
+  "aliases": [
+   "popeyes"
+  ],
+  "fdc_id": 170353,
+  "kcal": 274,
+  "protein_g": 21.7,
+  "carbs_g": 9.8,
+  "fat_g": 16.5,
+  "fiber_g": 0.4,
+  "sodium_mg": 540.0,
+  "portions": [
+   {
+    "label": "1 breast (meat, skin and breading, bone removed)",
+    "grams": 194
+   }
+  ],
+  "group": "restaurant",
+  "visual_cue": "1 breast (meat, skin and breading, bone removed) = ~194 g"
+ },
+ {
+  "id": "taco-bell-crunchy-taco",
+  "name": "Taco Bell crunchy taco",
+  "aliases": [],
+  "fdc_id": 170332,
+  "kcal": 229,
+  "protein_g": 8.9,
+  "carbs_g": 19.9,
+  "fat_g": 12.7,
+  "fiber_g": 3.9,
+  "sodium_mg": 397.0,
+  "portions": [
+   {
+    "label": "1 taco",
+    "grams": 69
+   }
+  ],
+  "group": "restaurant",
+  "visual_cue": "1 taco = ~69 g"
+ },
+ {
+  "id": "taco-bell-burrito-supreme-beef",
+  "name": "Taco Bell Burrito Supreme, beef",
+  "aliases": [],
+  "fdc_id": 170735,
+  "kcal": 183,
+  "protein_g": 7.0,
+  "carbs_g": 23.4,
+  "fat_g": 6.8,
+  "fiber_g": 3.7,
+  "sodium_mg": 451.0,
+  "portions": [
+   {
+    "label": "1 burrito",
+    "grams": 241
+   }
+  ],
+  "group": "restaurant",
+  "visual_cue": "1 burrito = ~241 g"
+ },
+ {
+  "id": "subway-turkey-6",
+  "name": "Subway turkey sub on white with lettuce and tomato",
+  "aliases": [
+   "subway"
+  ],
+  "fdc_id": 170711,
+  "kcal": 147,
+  "protein_g": 9.1,
+  "carbs_g": 22.4,
+  "fat_g": 2.3,
+  "fiber_g": 1.3,
+  "sodium_mg": 317.0,
+  "portions": [
+   {
+    "label": "6-inch sub",
+    "grams": 184
+   },
+   {
+    "label": "footlong",
+    "grams": 367
+   }
+  ],
+  "group": "restaurant",
+  "visual_cue": "6-inch sub = ~184 g"
+ },
+ {
+  "id": "subway-italian-bmt-cold-cut",
+  "name": "Subway cold cut sub on white",
+  "aliases": [],
+  "fdc_id": 170315,
+  "kcal": 214,
+  "protein_g": 10.5,
+  "carbs_g": 20.4,
+  "fat_g": 10.0,
+  "fiber_g": 1.2,
+  "sodium_mg": 575.0,
+  "portions": [
+   {
+    "label": "6-inch sub",
+    "grams": 196
+   },
+   {
+    "label": "footlong",
+    "grams": 391
+   }
+  ],
+  "group": "restaurant",
+  "visual_cue": "6-inch sub = ~196 g"
+ },
+ {
+  "id": "chicken-sandwich-fried",
+  "name": "Fried chicken sandwich, fast food",
+  "aliases": [
+   "crispy chicken sandwich"
+  ],
+  "fdc_id": 2707008,
+  "kcal": 269,
+  "protein_g": 12.4,
+  "carbs_g": 28.1,
+  "fat_g": 11.7,
+  "fiber_g": 1.7,
+  "sodium_mg": 503.0,
+  "portions": [
+   {
+    "label": "1 sandwich",
+    "grams": 140
+   }
+  ],
+  "group": "restaurant",
+  "visual_cue": "1 sandwich = ~140 g"
+ },
+ {
+  "id": "hot-dog-sandwich",
+  "name": "Hot dog on bun",
+  "aliases": [
+   "hot dog"
+  ],
+  "fdc_id": 2707060,
+  "kcal": 296,
+  "protein_g": 10.8,
+  "carbs_g": 23.7,
+  "fat_g": 17.4,
+  "fiber_g": 0.8,
+  "sodium_mg": 681.0,
+  "portions": [
+   {
+    "label": "1 hot dog with bun",
+    "grams": 102
+   }
+  ],
+  "group": "restaurant",
+  "visual_cue": "1 hot dog with bun = ~102 g"
+ },
+ {
+  "id": "corn-dog",
+  "name": "Corn dog",
+  "aliases": [],
+  "fdc_id": 2707044,
+  "kcal": 250,
+  "protein_g": 8.6,
+  "carbs_g": 27.0,
+  "fat_g": 12.0,
+  "fiber_g": 1.0,
+  "sodium_mg": 668.0,
+  "portions": [
+   {
+    "label": "1 corn dog",
+    "grams": 88
+   }
+  ],
+  "group": "restaurant",
+  "visual_cue": "1 corn dog = ~88 g"
+ },
+ {
+  "id": "burrito-chicken",
+  "name": "Chicken burrito with cheese",
+  "aliases": [
+   "burrito"
+  ],
+  "fdc_id": 2708543,
+  "kcal": 244,
+  "protein_g": 13.7,
+  "carbs_g": 28.3,
+  "fat_g": 8.1,
+  "fiber_g": 2.0,
+  "sodium_mg": 456.0,
+  "portions": [
+   {
+    "label": "1 regular burrito",
+    "grams": 220
+   },
+   {
+    "label": "1 large burrito",
+    "grams": 330
+   }
+  ],
+  "group": "restaurant",
+  "visual_cue": "1 regular burrito = ~220 g"
+ },
+ {
+  "id": "burrito-bowl-chicken-rice",
+  "name": "Burrito bowl, chicken with rice",
+  "aliases": [
+   "chipotle bowl"
+  ],
+  "fdc_id": 2708561,
+  "kcal": 155,
+  "protein_g": 12.5,
+  "carbs_g": 14.2,
+  "fat_g": 5.0,
+  "fiber_g": 0.2,
+  "sodium_mg": 277.0,
+  "portions": [
+   {
+    "label": "1 bowl (USDA typical)",
+    "grams": 270
+   },
+   {
+    "label": "1 cup",
+    "grams": 120
+   }
+  ],
+  "group": "restaurant",
+  "visual_cue": "USDA typical bowl = 270 g; build-your-own chain bowls are often larger, so estimate each component"
+ },
+ {
+  "id": "taco-beef-corn",
+  "name": "Taco, corn tortilla, beef and cheese",
+  "aliases": [
+   "taco"
+  ],
+  "fdc_id": 2708515,
+  "kcal": 249,
+  "protein_g": 15.5,
+  "carbs_g": 15.3,
+  "fat_g": 13.9,
+  "fiber_g": 2.1,
+  "sodium_mg": 375.0,
+  "portions": [
+   {
+    "label": "1 taco",
+    "grams": 105
+   }
+  ],
+  "group": "restaurant",
+  "visual_cue": "1 taco = ~105 g"
+ },
+ {
+  "id": "quesadilla-chicken",
+  "name": "Chicken quesadilla",
+  "aliases": [
+   "quesadilla"
+  ],
+  "fdc_id": 2708593,
+  "kcal": 287,
+  "protein_g": 14.4,
+  "carbs_g": 27.3,
+  "fat_g": 13.0,
+  "fiber_g": 1.9,
+  "sodium_mg": 601.0,
+  "portions": [
+   {
+    "label": "1 whole quesadilla",
+    "grams": 140
+   },
+   {
+    "label": "1 wedge",
+    "grams": 35
+   }
+  ],
+  "group": "restaurant",
+  "visual_cue": "1 whole quesadilla = ~140 g"
+ },
+ {
+  "id": "nachos",
+  "name": "Nachos with cheese",
+  "aliases": [
+   "nachos"
+  ],
+  "fdc_id": 2708576,
+  "kcal": 265,
+  "protein_g": 7.6,
+  "carbs_g": 23.9,
+  "fat_g": 15.8,
+  "fiber_g": 1.7,
+  "sodium_mg": 488.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 135
+   }
+  ],
+  "group": "restaurant",
+  "visual_cue": "1 cup = ~135 g"
+ },
+ {
+  "id": "enchilada-beef",
+  "name": "Beef enchilada",
+  "aliases": [
+   "enchilada"
+  ],
+  "fdc_id": 2708566,
+  "kcal": 191,
+  "protein_g": 9.8,
+  "carbs_g": 14.6,
+  "fat_g": 10.5,
+  "fiber_g": 2.3,
+  "sodium_mg": 458.0,
+  "portions": [
+   {
+    "label": "1 enchilada",
+    "grams": 150
+   }
+  ],
+  "group": "restaurant",
+  "visual_cue": "1 enchilada = ~150 g"
+ },
+ {
+  "id": "fajita-chicken",
+  "name": "Chicken fajita (filled tortilla)",
+  "aliases": [
+   "fajitas"
+  ],
+  "fdc_id": 2708604,
+  "kcal": 206,
+  "protein_g": 11.3,
+  "carbs_g": 18.0,
+  "fat_g": 9.8,
+  "fiber_g": 1.5,
+  "sodium_mg": 451.0,
+  "portions": [
+   {
+    "label": "1 fajita",
+    "grams": 95
+   }
+  ],
+  "group": "restaurant",
+  "visual_cue": "1 fajita = ~95 g"
+ },
+ {
+  "id": "sushi-california-roll",
+  "name": "California roll",
+  "aliases": [
+   "sushi"
+  ],
+  "fdc_id": 2708961,
+  "kcal": 94,
+  "protein_g": 2.9,
+  "carbs_g": 18.4,
+  "fat_g": 0.7,
+  "fiber_g": 1.0,
+  "sodium_mg": 428.0,
+  "portions": [
+   {
+    "label": "1 piece",
+    "grams": 30
+   },
+   {
+    "label": "1 roll (6 pieces)",
+    "grams": 180
+   }
+  ],
+  "group": "restaurant",
+  "visual_cue": "one piece = ~30 g"
+ },
+ {
+  "id": "sushi-tuna-roll",
+  "name": "Tuna roll",
+  "aliases": [],
+  "fdc_id": 2708965,
+  "kcal": 97,
+  "protein_g": 7.4,
+  "carbs_g": 15.3,
+  "fat_g": 0.3,
+  "fiber_g": 0.7,
+  "sodium_mg": 342.0,
+  "portions": [
+   {
+    "label": "1 piece",
+    "grams": 30
+   },
+   {
+    "label": "1 roll (6 pieces)",
+    "grams": 180
+   }
+  ],
+  "group": "restaurant",
+  "visual_cue": "1 piece = ~30 g"
+ },
+ {
+  "id": "sushi-salmon-roll",
+  "name": "Salmon roll",
+  "aliases": [],
+  "fdc_id": 2708963,
+  "kcal": 103,
+  "protein_g": 6.9,
+  "carbs_g": 15.3,
+  "fat_g": 1.3,
+  "fiber_g": 0.7,
+  "sodium_mg": 350.0,
+  "portions": [
+   {
+    "label": "1 piece",
+    "grams": 30
+   },
+   {
+    "label": "1 roll (6 pieces)",
+    "grams": 180
+   }
+  ],
+  "group": "restaurant",
+  "visual_cue": "1 piece = ~30 g"
+ },
+ {
+  "id": "pad-thai",
+  "name": "Pad Thai with meat",
+  "aliases": [
+   "pad thai"
+  ],
+  "fdc_id": 2708808,
+  "kcal": 160,
+  "protein_g": 8.2,
+  "carbs_g": 14.7,
+  "fat_g": 7.9,
+  "fiber_g": 1.2,
+  "sodium_mg": 337.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 200
+   }
+  ],
+  "group": "restaurant",
+  "visual_cue": "1 cup = ~200 g"
+ },
+ {
+  "id": "general-tso",
+  "name": "General Tso's chicken",
+  "aliases": [],
+  "fdc_id": 167675,
+  "kcal": 295,
+  "protein_g": 12.9,
+  "carbs_g": 24.0,
+  "fat_g": 16.4,
+  "fiber_g": 0.9,
+  "sodium_mg": 435.0,
+  "portions": [
+   {
+    "label": "1 restaurant order",
+    "grams": 535
+   },
+   {
+    "label": "3 pieces",
+    "grams": 53
+   }
+  ],
+  "group": "restaurant",
+  "visual_cue": "1 restaurant order = ~535 g"
+ },
+ {
+  "id": "orange-chicken",
+  "name": "Orange chicken",
+  "aliases": [],
+  "fdc_id": 167679,
+  "kcal": 262,
+  "protein_g": 14.5,
+  "carbs_g": 22.5,
+  "fat_g": 12.7,
+  "fiber_g": 0.8,
+  "sodium_mg": 553.0,
+  "portions": [
+   {
+    "label": "1 restaurant order",
+    "grams": 648
+   },
+   {
+    "label": "3 pieces",
+    "grams": 63
+   }
+  ],
+  "group": "restaurant",
+  "visual_cue": "1 restaurant order = ~648 g"
+ },
+ {
+  "id": "sesame-chicken",
+  "name": "Sesame chicken",
+  "aliases": [],
+  "fdc_id": 168087,
+  "kcal": 293,
+  "protein_g": 14.3,
+  "carbs_g": 26.9,
+  "fat_g": 14.2,
+  "fiber_g": 0.7,
+  "sodium_mg": 482.0,
+  "portions": [
+   {
+    "label": "1 restaurant order",
+    "grams": 547
+   }
+  ],
+  "group": "restaurant",
+  "visual_cue": "1 restaurant order = ~547 g"
+ },
+ {
+  "id": "beef-broccoli",
+  "name": "Beef and broccoli",
+  "aliases": [],
+  "fdc_id": 2706738,
+  "kcal": 160,
+  "protein_g": 10.4,
+  "carbs_g": 5.1,
+  "fat_g": 10.6,
+  "fiber_g": 1.3,
+  "sodium_mg": 440.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 217
+   }
+  ],
+  "group": "restaurant",
+  "visual_cue": "1 cup = ~217 g"
+ },
+ {
+  "id": "lo-mein",
+  "name": "Lo mein with pork",
+  "aliases": [
+   "lo mein"
+  ],
+  "fdc_id": 2708801,
+  "kcal": 138,
+  "protein_g": 9.5,
+  "carbs_g": 16.2,
+  "fat_g": 3.8,
+  "fiber_g": 1.0,
+  "sodium_mg": 357.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 200
+   }
+  ],
+  "group": "restaurant",
+  "visual_cue": "1 cup = ~200 g"
+ },
+ {
+  "id": "egg-roll",
+  "name": "Egg roll, pork",
+  "aliases": [],
+  "fdc_id": 2708702,
+  "kcal": 272,
+  "protein_g": 7.6,
+  "carbs_g": 27.0,
+  "fat_g": 14.7,
+  "fiber_g": 2.0,
+  "sodium_mg": 447.0,
+  "portions": [
+   {
+    "label": "1 egg roll",
+    "grams": 64
+   }
+  ],
+  "group": "restaurant",
+  "visual_cue": "1 egg roll = ~64 g"
+ },
+ {
+  "id": "ramen-bowl",
+  "name": "Ramen bowl (restaurant)",
+  "aliases": [
+   "ramen"
+  ],
+  "fdc_id": 2709153,
+  "kcal": 127,
+  "protein_g": 7.1,
+  "carbs_g": 13.9,
+  "fat_g": 4.6,
+  "fiber_g": 0.9,
+  "sodium_mg": 333.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 245
+   }
+  ],
+  "group": "restaurant",
+  "visual_cue": "1 cup = ~245 g"
+ },
+ {
+  "id": "pho",
+  "name": "Pho with meat",
+  "aliases": [],
+  "fdc_id": 2707124,
+  "kcal": 77,
+  "protein_g": 5.8,
+  "carbs_g": 5.6,
+  "fat_g": 3.3,
+  "fiber_g": 0.4,
+  "sodium_mg": 365.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 245
+   }
+  ],
+  "group": "restaurant",
+  "visual_cue": "1 cup = ~245 g"
+ },
+ {
+  "id": "gyro",
+  "name": "Gyro sandwich",
+  "aliases": [],
+  "fdc_id": 2706962,
+  "kcal": 184,
+  "protein_g": 11.2,
+  "carbs_g": 18.8,
+  "fat_g": 6.8,
+  "fiber_g": 1.0,
+  "sodium_mg": 323.0,
+  "portions": [
+   {
+    "label": "1 gyro",
+    "grams": 200
+   }
+  ],
+  "group": "restaurant",
+  "visual_cue": "1 gyro = ~200 g"
+ },
+ {
+  "id": "falafel",
+  "name": "Falafel",
+  "aliases": [],
+  "fdc_id": 172455,
+  "kcal": 333,
+  "protein_g": 13.3,
+  "carbs_g": 31.8,
+  "fat_g": 17.8,
+  "fiber_g": 0,
+  "sodium_mg": 294.0,
+  "portions": [
+   {
+    "label": "1 patty (about 2 in)",
+    "grams": 17
+   }
+  ],
+  "group": "legume",
+  "visual_cue": "1 patty (about 2 in) = ~17 g"
+ },
+ {
+  "id": "lasagna-meat",
+  "name": "Lasagna with meat",
+  "aliases": [
+   "lasagna"
+  ],
+  "fdc_id": 2708750,
+  "kcal": 139,
+  "protein_g": 7.5,
+  "carbs_g": 16.2,
+  "fat_g": 5.0,
+  "fiber_g": 1.6,
+  "sodium_mg": 390.0,
+  "portions": [
+   {
+    "label": "1 piece",
+    "grams": 206
+   },
+   {
+    "label": "1 cup",
+    "grams": 250
+   }
+  ],
+  "group": "mixed",
+  "visual_cue": "1 piece = ~206 g"
+ },
+ {
+  "id": "mac-and-cheese",
+  "name": "Macaroni and cheese",
+  "aliases": [
+   "mac n cheese"
+  ],
+  "fdc_id": 2708811,
+  "kcal": 223,
+  "protein_g": 8.7,
+  "carbs_g": 23.1,
+  "fat_g": 10.5,
+  "fiber_g": 1.2,
+  "sodium_mg": 358.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 230
+   }
+  ],
+  "group": "mixed",
+  "visual_cue": "1 cup = ~230 g"
+ },
+ {
+  "id": "spaghetti-meat-sauce",
+  "name": "Spaghetti with meat sauce (Olive Garden)",
+  "aliases": [
+   "spaghetti bolognese"
+  ],
+  "fdc_id": 168085,
+  "kcal": 121,
+  "protein_g": 5.8,
+  "carbs_g": 17.2,
+  "fat_g": 3.3,
+  "fiber_g": 1.7,
+  "sodium_mg": 209.0,
+  "portions": [
+   {
+    "label": "1 restaurant serving",
+    "grams": 525
+   }
+  ],
+  "group": "restaurant",
+  "visual_cue": "1 restaurant serving = ~525 g"
+ },
+ {
+  "id": "chili",
+  "name": "Chili with meat and beans",
+  "aliases": [
+   "chili"
+  ],
+  "fdc_id": 2706373,
+  "kcal": 118,
+  "protein_g": 9.8,
+  "carbs_g": 10.2,
+  "fat_g": 4.3,
+  "fiber_g": 3.0,
+  "sodium_mg": 340.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 255
+   }
+  ],
+  "group": "mixed",
+  "visual_cue": "1 cup = ~255 g"
+ },
+ {
+  "id": "chicken-noodle-soup",
+  "name": "Chicken noodle soup",
+  "aliases": [],
+  "fdc_id": 2709149,
+  "kcal": 53,
+  "protein_g": 3.8,
+  "carbs_g": 6.2,
+  "fat_g": 1.4,
+  "fiber_g": 0.7,
+  "sodium_mg": 248.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 245
+   }
+  ],
+  "group": "mixed",
+  "visual_cue": "1 cup = ~245 g"
+ },
+ {
+  "id": "tomato-soup",
+  "name": "Tomato soup",
+  "aliases": [],
+  "fdc_id": 2709757,
+  "kcal": 19,
+  "protein_g": 0.7,
+  "carbs_g": 3.6,
+  "fat_g": 0.4,
+  "fiber_g": 0.9,
+  "sodium_mg": 244.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 245
+   }
+  ],
+  "group": "mixed",
+  "visual_cue": "1 cup = ~245 g"
+ },
+ {
+  "id": "clam-chowder",
+  "name": "New England clam chowder",
+  "aliases": [
+   "chowder"
+  ],
+  "fdc_id": 2707139,
+  "kcal": 93,
+  "protein_g": 3.1,
+  "carbs_g": 9.2,
+  "fat_g": 4.8,
+  "fiber_g": 1.0,
+  "sodium_mg": 247.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 255
+   }
+  ],
+  "group": "mixed",
+  "visual_cue": "1 cup = ~255 g"
+ },
+ {
+  "id": "beef-stew",
+  "name": "Beef stew, canned",
+  "aliases": [],
+  "fdc_id": 173330,
+  "kcal": 99,
+  "protein_g": 4.4,
+  "carbs_g": 7.8,
+  "fat_g": 5.5,
+  "fiber_g": 0.9,
+  "sodium_mg": 388.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 196
+   }
+  ],
+  "group": "mixed",
+  "visual_cue": "1 cup = ~196 g"
+ },
+ {
+  "id": "turkey-sandwich",
+  "name": "Turkey sandwich on wheat",
+  "aliases": [
+   "sandwich"
+  ],
+  "fdc_id": 2706983,
+  "kcal": 187,
+  "protein_g": 13.1,
+  "carbs_g": 24.6,
+  "fat_g": 3.9,
+  "fiber_g": 2.8,
+  "sodium_mg": 619.0,
+  "portions": [
+   {
+    "label": "1 sandwich",
+    "grams": 115
+   }
+  ],
+  "group": "mixed",
+  "visual_cue": "1 sandwich = ~115 g"
+ },
+ {
+  "id": "grilled-cheese",
+  "name": "Grilled cheese sandwich",
+  "aliases": [],
+  "fdc_id": 2705801,
+  "kcal": 343,
+  "protein_g": 11.0,
+  "carbs_g": 28.1,
+  "fat_g": 20.8,
+  "fiber_g": 1.2,
+  "sodium_mg": 822.0,
+  "portions": [
+   {
+    "label": "1 sandwich",
+    "grams": 116
+   }
+  ],
+  "group": "mixed",
+  "visual_cue": "1 sandwich = ~116 g"
+ },
+ {
+  "id": "pbj",
+  "name": "Peanut butter and jelly sandwich",
+  "aliases": [
+   "pb&j"
+  ],
+  "fdc_id": 2707554,
+  "kcal": 361,
+  "protein_g": 11.4,
+  "carbs_g": 45.2,
+  "fat_g": 16.6,
+  "fiber_g": 2.8,
+  "sodium_mg": 368.0,
+  "portions": [
+   {
+    "label": "1 sandwich",
+    "grams": 112
+   }
+  ],
+  "group": "mixed",
+  "visual_cue": "1 sandwich = ~112 g"
+ },
+ {
+  "id": "chicken-salad",
+  "name": "Chicken salad (mayo-based)",
+  "aliases": [],
+  "fdc_id": 2706221,
+  "kcal": 200,
+  "protein_g": 11.6,
+  "carbs_g": 7.4,
+  "fat_g": 13.5,
+  "fiber_g": 0.0,
+  "sodium_mg": 653.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 208
+   }
+  ],
+  "group": "mixed",
+  "visual_cue": "1 cup = ~208 g"
+ },
+ {
+  "id": "tuna-salad",
+  "name": "Tuna salad",
+  "aliases": [],
+  "fdc_id": 175160,
+  "kcal": 187,
+  "protein_g": 16.0,
+  "carbs_g": 9.4,
+  "fat_g": 9.3,
+  "fiber_g": 0.0,
+  "sodium_mg": 402.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 205
+   }
+  ],
+  "group": "mixed",
+  "visual_cue": "1 cup = ~205 g"
+ },
+ {
+  "id": "egg-salad",
+  "name": "Egg salad",
+  "aliases": [],
+  "fdc_id": 2707182,
+  "kcal": 257,
+  "protein_g": 10.3,
+  "carbs_g": 1.0,
+  "fat_g": 23.1,
+  "fiber_g": 0.0,
+  "sodium_mg": 378.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 222
+   }
+  ],
+  "group": "mixed",
+  "visual_cue": "1 cup = ~222 g"
+ },
+ {
+  "id": "caesar-salad-no-dressing",
+  "name": "Caesar salad, romaine, no dressing",
+  "aliases": [
+   "caesar salad"
+  ],
+  "fdc_id": 2709591,
+  "kcal": 77,
+  "protein_g": 4.0,
+  "carbs_g": 7.5,
+  "fat_g": 3.4,
+  "fiber_g": 1.8,
+  "sodium_mg": 238.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 79
+   }
+  ],
+  "group": "mixed",
+  "visual_cue": "1 cup = ~79 g"
+ },
+ {
+  "id": "sloppy-joe",
+  "name": "Sloppy joe on bun",
+  "aliases": [],
+  "fdc_id": 2706883,
+  "kcal": 185,
+  "protein_g": 11.3,
+  "carbs_g": 19.9,
+  "fat_g": 6.4,
+  "fiber_g": 1.1,
+  "sodium_mg": 360.0,
+  "portions": [
+   {
+    "label": "1 sandwich",
+    "grams": 185
+   }
+  ],
+  "group": "mixed",
+  "visual_cue": "1 sandwich = ~185 g"
+ },
+ {
+  "id": "pot-pie-chicken",
+  "name": "Chicken pot pie",
+  "aliases": [],
+  "fdc_id": 2706703,
+  "kcal": 255,
+  "protein_g": 9.2,
+  "carbs_g": 23.9,
+  "fat_g": 13.5,
+  "fiber_g": 2.0,
+  "sodium_mg": 375.0,
+  "portions": [
+   {
+    "label": "1 individual pie",
+    "grams": 250
+   },
+   {
+    "label": "1 cup",
+    "grams": 200
+   }
+  ],
+  "group": "mixed",
+  "visual_cue": "1 individual pie = ~250 g"
+ },
+ {
+  "id": "shepherds-pie",
+  "name": "Shepherd's pie",
+  "aliases": [],
+  "fdc_id": 2706594,
+  "kcal": 123,
+  "protein_g": 7.6,
+  "carbs_g": 8.7,
+  "fat_g": 6.3,
+  "fiber_g": 1.5,
+  "sodium_mg": 264.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 200
+   }
+  ],
+  "group": "mixed",
+  "visual_cue": "1 cup = ~200 g"
+ },
+ {
+  "id": "bibimbap",
+  "name": "Bibimbap",
+  "aliases": [],
+  "fdc_id": 2708950,
+  "kcal": 76,
+  "protein_g": 5.5,
+  "carbs_g": 8.1,
+  "fat_g": 2.4,
+  "fiber_g": 1.1,
+  "sodium_mg": 435.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 162
+   }
+  ],
+  "group": "mixed",
+  "visual_cue": "1 cup = ~162 g"
+ },
+ {
+  "id": "breakfast-burrito",
+  "name": "Breakfast burrito, egg, cheese, sausage",
+  "aliases": [],
+  "fdc_id": 170787,
+  "kcal": 277,
+  "protein_g": 11.1,
+  "carbs_g": 23.0,
+  "fat_g": 15.6,
+  "fiber_g": 1.2,
+  "sodium_mg": 744.0,
+  "portions": [
+   {
+    "label": "1 burrito",
+    "grams": 109
+   }
+  ],
+  "group": "restaurant",
+  "visual_cue": "1 burrito = ~109 g"
+ },
+ {
+  "id": "mozzarella-sticks",
+  "name": "Mozzarella sticks, fried",
+  "aliases": [],
+  "fdc_id": 2705817,
+  "kcal": 325,
+  "protein_g": 14.8,
+  "carbs_g": 25.1,
+  "fat_g": 18.3,
+  "fiber_g": 2.0,
+  "sodium_mg": 861.0,
+  "portions": [
+   {
+    "label": "1 stick",
+    "grams": 44
+   }
+  ],
+  "group": "restaurant",
+  "visual_cue": "1 stick = ~44 g"
+ },
+ {
+  "id": "onion-rings",
+  "name": "Onion rings",
+  "aliases": [],
+  "fdc_id": 2710055,
+  "kcal": 352,
+  "protein_g": 4.2,
+  "carbs_g": 39.9,
+  "fat_g": 19.8,
+  "fiber_g": 2.6,
+  "sodium_mg": 575.0,
+  "portions": [
+   {
+    "label": "1 cup",
+    "grams": 50
+   },
+   {
+    "label": "1 ring",
+    "grams": 10
+   }
+  ],
+  "group": "restaurant",
+  "visual_cue": "1 cup = ~50 g"
+ }
+]

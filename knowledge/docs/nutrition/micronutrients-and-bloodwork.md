@@ -12,7 +12,7 @@ last_reviewed: 2026-12-15
 - Iron is the shortfall that most often matters for training. About half of collegiate athletes have ferritin below 50 µg/L and roughly a quarter below 20 µg/L. Check ferritin with a full blood count once a year, or sooner if you get tired or your endurance drops. [Moderate] [S1, S5]
 - Take iron only when ferritin is low (below about 30 µg/L). Single morning doses on alternate days are absorbed better and cause fewer gut side effects than daily or split doses. [Moderate] [S8, S9, S10]
 - Meet the RDAs from food first: iron 8 mg/day (men, and women over 50) or 18 mg/day (women 19-50); magnesium 400-420 mg (men) or 310-320 mg (women); vitamin D 15 µg (600 IU); B12 2.4 µg. [Strong] [S20, S21, S22, S23]
-- Healthy adults under 75 gain little from vitamin D above the RDA or from routine vitamin D testing. The 2,000 IU/day VITAL trial did not reduce cancer, cardiovascular events or fractures. [Strong] [S12, S13, S14]
+- Healthy adults under 75 gain little from vitamin D above the RDA or from routine vitamin D testing. The 2,000 IU/day VITAL trial in adults over 50 did not reduce cancer, cardiovascular events or fractures. [Moderate] [S12, S13, S14]
 - For heart risk, ask for ApoB alongside the standard lipid panel, and get Lp(a) measured once in your life. An ApoB of about 130 mg/dL (1.3 g/L) or Lp(a) above 50 mg/dL (125 nmol/L) is a reason to talk to a doctor. [Strong] [S24, S26, S27]
 - An HbA1c of 5.7-6.4% (39-47 mmol/mol) suggests prediabetes, and 6.5% (48 mmol/mol) or higher, confirmed on repeat, suggests diabetes. Iron deficiency can push HbA1c up falsely. [Strong] [S28, S29]
 - Test thyroid function, B12 or testosterone because of symptoms or risk factors, not out of curiosity. Mildly abnormal results are common and often do not need treatment. [Moderate] [S30, S33, S36]
@@ -24,9 +24,9 @@ Iron, vitamin D, magnesium and, in people who eat few animal foods, vitamin B12 
 
 Among athletes, a meta-analysis of 17,519 collegiate athletes in 62 sports found that 53.9% had ferritin below 50 µg/L and 23.0% below 20 µg/L [S1]. Iron deficiency is reported in roughly 15-35% of female athletes [S3]. Training makes it worse in three ways: it raises iron needs, increases iron losses, and causes short spikes of hepcidin, a hormone that blocks iron absorption and rises after hard exercise [S10, S43].
 
-Vegans have lower serum B12 and higher homocysteine than omnivores, which shows functional B12 deficiency, not just low intake. B12 supplements correct every marker [S32].
+Vegans have lower serum B12 and higher homocysteine than omnivores, which points to functional B12 deficiency, not just low intake. Vegans who take B12 supplements have better values on every B12 marker than vegans who don't [S32].
 
-**What to do.** Ask whether your diet reliably covers iron, magnesium and B12 before buying a multivitamin. A cohort of 390,124 US adults followed for up to 27 years found no lower death rate among daily multivitamin users (hazard ratio 1.04) [Limited] [S38]. Fixing one known gap is better than taking everything at once.
+**What to do.** Ask whether your diet reliably covers iron, magnesium and B12 before buying a multivitamin. A cohort of 390,124 US adults followed for up to 27 years found no lower death rate among multivitamin users (hazard ratio 1.04, if anything slightly higher) [Limited] [S38]. Fixing one known gap is better than taking everything at once.
 
 ## Micronutrient RDAs and the best food sources
 RDAs are intakes that cover nearly all healthy people. They are not amounts you have to hit exactly every day.
@@ -51,7 +51,7 @@ Ferritin is the best single blood test for iron stores. Order it with a full blo
 - **30-50 µg/L:** a grey zone. Some hematologists argue that healthy physiology starts near 50 µg/L and that lab ranges based on population percentiles miss iron deficiency in women, 30-50% of whom have no iron in their bone marrow [S7]. Moving the cutoff from 15 to 30 to 45 µg/L roughly triples and then more than quadruples how often iron deficiency is diagnosed in primary care [S6]. This is still debated [Limited].
 - **High ferritin:** ferritin is an acute-phase protein that rises with inflammation and infection, so a normal value during or just after an illness can hide low stores [S5]. Ferritin above 300 µg/L (men) or 200 µg/L (women) together with transferrin saturation above 50% (men) or 45% (women) calls for hemochromatosis testing [S11].
 
-**What iron supplements do.** Oral iron raises ferritin clearly only when it starts low. In a meta-analysis of 13 trials (n=449), the gain was strong when baseline ferritin was 12 µg/L or below and minimal above that. Effective doses were 16-100 mg of elemental iron per day for 6-8 weeks, and shorter courses did not work [S2]. In active women, ferrous sulfate raised ferritin by about 12.6 ng/mL and hemoglobin by 0.42 g/dL [S3] [Moderate]. In iron-deficient athletes without anemia, iron treatment moderately improved VO2max (Hedges' g 0.61) [S4] [Moderate]. The newer 2024 meta-analysis found only a non-significant trend for VO2max [S2].
+**What iron supplements do.** Oral iron raises ferritin clearly only when it starts low. In a meta-analysis of 13 trials (n=449), the gain was strong when baseline ferritin was 12 µg/L or below and minimal above that. Effective doses were 16-100 mg of elemental iron per day for 6-8 weeks, and shorter courses did not work [S2]. In active women, ferrous sulfate raised ferritin by about 12.6 ng/mL and hemoglobin by 0.42 g/dL [S3] [Moderate]. In iron-deficient endurance athletes without anemia, iron treatment (oral or injected, 17 studies) moderately improved VO2max (Hedges' g 0.61) [S4] [Moderate]. The newer 2024 meta-analysis found only a non-significant trend for VO2max [S2].
 
 ## How to take iron if ferritin is low
 Iron should only be supplemented after ferritin is shown to be low. Iron does not help people whose stores are already full [S2], and long-term iron with normal or high ferritin is pointless and may do harm [S10].
@@ -59,18 +59,20 @@ Iron should only be supplemented after ferritin is shown to be low. Iron does no
 **What studies found.** In iron-depleted women given labelled iron, alternate-day dosing absorbed a larger share of each dose than consecutive-day dosing (21.8% vs 16.3%). Splitting the dose twice a day raised hepcidin without increasing absorption [S8]. In a 6-month trial of 150 women with ferritin of 30 µg/L or below, 100 mg every other day gave the same ferritin as 100 mg daily for the same total dose. Daily dosing caused about 1.56 times as many gut side effects on dosing days, and alternate-day dosing left fewer women iron-deficient at 6 months (3.0% vs 11.4%) [S9] [Moderate]. Athlete reviews suggest morning doses, ideally within about 30 minutes after a morning session, before the hepcidin rise from that exercise peaks, and lower or alternate-day doses for sensitive stomachs [S43] [Limited].
 
 **What to do.**
-- Take one dose of roughly 60-100 mg elemental iron in the morning on alternate days, for at least 8-12 weeks.
+- Take one dose of roughly 60-100 mg elemental iron in the morning on alternate days, for at least 8-12 weeks [Moderate] [S2, S8, S9].
+- These doses are above the 45 mg/day upper limit for healthy people, so take them only to treat a measured deficiency, ideally with a doctor's oversight, and stop once ferritin has recovered [S10, S20].
 - Retest ferritin after about 8-12 weeks, not sooner.
-- Eat iron-rich meals with a vitamin C source.
-- Don't take iron with tea, coffee or calcium.
+- Eat iron-rich meals with a vitamin C source, which strongly increases absorption of plant iron [S20].
+- Don't take iron with tea or coffee, which markedly reduce absorption, or with a calcium supplement [S20].
+- Keep iron tablets away from children. Iron overdose is dangerous for a child [Expert opinion].
 - Men and postmenopausal women with low ferritin should see a doctor to find the cause (for example blood loss from the gut) rather than just supplementing [Expert opinion].
 
 ## Vitamin D: test, supplement, or neither?
 Vitamin D is the most over-tested and over-promoted micronutrient for healthy adults.
 
-**What studies found.** In the VITAL trial (25,871 adults aged 50-55+, 5.3 years), 2,000 IU/day of vitamin D3 did not reduce invasive cancer (HR 0.96), major cardiovascular events (HR 0.97) [S12] or fractures (HR 0.98). The fracture result held even in people with low baseline vitamin D [S13]. A meta-analysis of 52 trials (75,454 people) found no effect on all-cause mortality (RR 0.98) but a 16% lower risk of cancer death [S16]. For muscle, vitamin D did not improve strength or power in athletes (11 trials, 436 athletes) [S17]. In 54 trials of non-athletes it showed no benefit, and possibly slight harm, on strength and physical performance [S18] [Strong].
+**What studies found.** In the VITAL trial (25,871 US men aged 50+ and women aged 55+, not selected for low vitamin D, median 5.3 years), 2,000 IU/day of vitamin D3 did not reduce invasive cancer (HR 0.96), major cardiovascular events (HR 0.97) [S12] or fractures (HR 0.98). The fracture result held even in people with low baseline vitamin D [S13]. A meta-analysis of 52 trials (75,454 people) found no effect on all-cause mortality (RR 0.98) but a 16% lower risk of cancer death [S16]. For muscle, vitamin D did not improve strength or power in athletes (11 trials, 436 athletes) [S17]. In 54 trials of non-athletes it showed no benefit, and possibly slight harm, on strength and physical performance [S18] [Strong].
 
-In 2024 the Endocrine Society advised against vitamin D above the RDA, and against routine 25-OH vitamin D testing, for healthy adults under 75. It reserves extra vitamin D for children, adults over 75, pregnancy and high-risk prediabetes [S14]. It no longer endorses its own earlier targets, which defined at least 30 ng/mL (75 nmol/L) as "sufficient" and 20-30 ng/mL as "insufficient" [S15]. Other groups disagree: the Linus Pauling Institute still suggests 2,000 IU/day and a target of at least 30 ng/mL [S22] [Expert opinion].
+In 2024 the Endocrine Society advised against vitamin D above the RDA, and against routine 25-OH vitamin D testing, for healthy adults under 75. It reserves extra vitamin D for children, adults over 75, pregnancy and high-risk prediabetes. These are conditional suggestions based on low-certainty evidence [S14]. It no longer endorses its own earlier targets, which defined at least 30 ng/mL (75 nmol/L) as "sufficient" and 20-30 ng/mL as "insufficient" [S15]. Other groups disagree: the Linus Pauling Institute still suggests 2,000 IU/day and a target of at least 30 ng/mL [S22] [Expert opinion].
 
 **How to read a 25-OH vitamin D result** (US Institute of Medicine cutoffs [S22]):
 - **Below 12 ng/mL (30 nmol/L):** deficient. Treat with a doctor.
@@ -82,11 +84,11 @@ In 2024 the Endocrine Society advised against vitamin D above the RDA, and again
 ## Lipids and ApoB: the heart tests worth asking for
 LDL particles cause atherosclerosis. The evidence comes from over 200 cohort studies, Mendelian randomization studies and trials covering more than 2 million people, and it shows that risk rises with both how high LDL is and how many years it stays high [S24] [Strong]. That makes a lipid panel in early adulthood worthwhile even for fit people.
 
-**Why ApoB.** Every particle that can cause atherosclerosis (LDL, VLDL, remnants, Lp(a)) carries one apolipoprotein B (ApoB) molecule, so ApoB counts particles rather than estimating the cholesterol inside them. In 389,529 UK Biobank adults not on lipid-lowering drugs, ApoB was the only lipid measure still linked to heart attack once ApoB, non-HDL cholesterol and triglycerides were analysed together (HR 1.27 per SD) [S25]. When LDL cholesterol and ApoB disagree, risk follows ApoB [S26] [Strong].
+**Why ApoB.** Every particle that can cause atherosclerosis (LDL, VLDL, remnants, Lp(a)) carries one apolipoprotein B (ApoB) molecule, so ApoB counts particles rather than estimating the cholesterol inside them. In 389,529 UK Biobank adults not on lipid-lowering drugs, ApoB was the only lipid measure still linked to heart attack once ApoB, non-HDL cholesterol and triglycerides were analysed together (HR 1.27 per SD) [S25]. When LDL cholesterol and ApoB disagree, risk generally follows ApoB (or non-HDL cholesterol) rather than LDL cholesterol [S26] [Strong].
 
 **How to read the numbers (US units).** An ApoB of 130 mg/dL (1.3 g/L), like an LDL cholesterol of 160 mg/dL (4.1 mmol/L), sits near the 90th percentile of untreated adults. The National Lipid Association treats both as risk enhancers that justify a talk about treatment. For reference, an untreated LDL-C of 100 mg/dL corresponds on average to an ApoB of about 83 mg/dL [S26] [Moderate].
 
-**Lp(a).** Lipoprotein(a) is more than 90% genetic, and about one in five people have levels high enough to raise risk [S44]. The European Atherosclerosis Society advises measuring it at least once in every adult. Below 30 mg/dL (75 nmol/L) rules out Lp(a) as a risk factor, and above 50 mg/dL (125 nmol/L) rules it in. Values above 180 mg/dL (430 nmol/L) carry lifetime risk similar to familial hypercholesterolemia [S27] [Strong]. Diet and training barely change Lp(a). A high result means controlling every other risk factor harder.
+**Lp(a).** Lipoprotein(a) is more than 90% genetic, and about one in five people have levels high enough to raise risk [S44]. The European Atherosclerosis Society advises measuring it at least once in every adult. Below 30 mg/dL (75 nmol/L) rules out Lp(a) as a risk factor, and above 50 mg/dL (125 nmol/L) rules it in. Values above 180 mg/dL (430 nmol/L) carry lifetime risk similar to familial hypercholesterolemia [S27] [Strong]. Lifestyle changes have minimal effect on Lp(a); a low-carbohydrate, high-fat diet may lower it by only about 10-15% [S27]. A high Lp(a) result means controlling every other risk factor harder.
 
 ## HbA1c and blood sugar: what the ranges mean
 HbA1c shows average blood glucose over roughly the past three months.
@@ -97,7 +99,7 @@ HbA1c shows average blood glucose over roughly the past three months.
 - **6.5% (48 mmol/mol) or higher:** meets the diabetes threshold. A repeat test or a second test confirms it unless classic symptoms are present.
 - Normal fasting glucose is below 100 mg/dL (5.6 mmol/L).
 
-**When HbA1c misleads.** HbA1c depends on how long red blood cells live. A 2026 meta-analysis found iron-deficiency anemia raised HbA1c by about 0.66 percentage points, and iron treatment lowered it by about 0.5 [S29] [Moderate]. Low iron stores without anemia may do the same, though fewer studies looked at this. An iron-deficient athlete with an HbA1c of 5.8% may not have prediabetes at all. Check ferritin first and repeat HbA1c after iron is restored, or use fasting glucose instead. Conditions that shorten red blood cell life, such as blood loss, can push HbA1c the other way [Expert opinion].
+**When HbA1c misleads.** HbA1c depends on how long red blood cells live. A 2026 meta-analysis found iron-deficiency anemia raised HbA1c by about 0.66 percentage points, and iron treatment lowered it by about 0.5 [S29] [Moderate]. Low iron stores without anemia may do the same, though fewer studies looked at this. An iron-deficient athlete with an HbA1c of 5.8% may not have prediabetes at all. Check ferritin first and repeat HbA1c after iron is restored, or use fasting glucose instead. Anemia from low B12 or folate can also push HbA1c up, and recent blood donation or heavy bleeding makes HbA1c unreliable [S28] [Moderate].
 
 ## Vitamin B12 testing: who needs it and how to read it
 Vitamin B12 deficiency affects about 2-3% of US adults. The main risks are a vegan or near-vegan diet, age over 50, metformin, long-term acid-suppressing drugs (PPIs) and malabsorption [S30].
@@ -107,9 +109,9 @@ Vitamin B12 deficiency affects about 2-3% of US adults. The main risks are a veg
 - **180-350 pg/mL (about 133-258 pmol/L):** borderline. Ask for a methylmalonic acid (MMA) test, which confirms deficiency if raised.
 - **Persistently above 1,000 pg/mL without supplements:** worth showing a doctor, because it has been linked to solid and blood cancers and higher cardiovascular death.
 
-Serum B12 alone is a weak marker. Vegans show functional deficiency on MMA and homocysteine even when serum B12 looks only mildly low [S32].
+Serum B12 alone is a weak marker. In vegans compared with omnivores, homocysteine is clearly raised and methylmalonic acid trends higher, signs of functional B12 deficiency that serum B12 can understate [S32].
 
-**What to do.** Vegans and strict vegetarians should take B12 by default rather than wait for a low test. Supplements correct every B12 marker in vegans [S32] [Strong]. Oral B12 works for most deficient adults and is non-inferior to injections. Injections are kept for severe deficiency or nerve symptoms [S30].
+**What to do.** Vegans and strict vegetarians should take B12 by default rather than wait for a low test. Vegans who supplement have better B12 markers across the board, and experts advise preventive B12 for high-risk groups [S32, S45] [Moderate]. Oral B12 works for most deficient adults and is non-inferior to injections. Injections are kept for severe deficiency or nerve symptoms [S30].
 
 **See a doctor for:** numbness, tingling, unsteady walking, memory change or a high MCV on a blood count. Symptoms of B12 deficiency may become irreversible if diagnosis and treatment come late [S45] [Moderate].
 
@@ -118,11 +120,11 @@ TSH (thyroid-stimulating hormone) is the screening test for thyroid function. It
 
 **What the ranges mean.**
 - **TSH above the lab range (roughly 4-5 mIU/L) with normal free T4:** subclinical hypothyroidism. It affects up to 10% of adults, is usually autoimmune, and TSH naturally drifts up with age [S31].
-- **Where risk is lowest:** in 134,346 adults, TSH between about 1.9 and 2.9 mIU/L and free T4 in the 20th-40th percentiles had the lowest cardiovascular and death risk. Low TSH and high free T4 carried more risk [S34] [Moderate].
+- **Where risk is lowest:** in 134,346 adults, TSH between about 1.9 and 2.9 mIU/L and free T4 in the 20th-40th percentiles had the lowest cardiovascular and death risk. Low TSH and high free T4 carried more risk, though for low TSH the increase was small (about 7-9%) [S34] [Moderate].
 
 **Evidence against treating mild results.** In 21 trials (2,192 adults), thyroid hormone for subclinical hypothyroidism normalised TSH but did not improve quality of life or tiredness [S33] [Strong]. Treatment is generally reserved for TSH of 10 mIU/L or higher, or for younger adults with symptoms [S31]. A single mildly high TSH should be rechecked, not treated.
 
-**Biotin warning.** Biotin (in hair, skin and nail supplements) can falsely shift thyroid results on some lab analysers. At 5-10 mg/day, the effect lasted 8 hours to 2 days after the last dose [S35] [Limited]. Stop biotin at least 2 days before thyroid tests and tell the lab you take it.
+**Biotin warning.** Biotin (in hair, skin and nail supplements) can falsely shift thyroid results on some lab analysers. In 10 healthy adults taking biotin at 5-10 mg/day for a week, the effect lasted 8 hours to 2 days after the last dose, on two of the three analysers tested [S35] [Limited]. Stop biotin at least 2 days before thyroid tests and tell the lab you take it. Biotin doses above 10 mg/day were not tested and may need a longer break.
 
 ## Testosterone: testing it and what the numbers mean
 Testosterone testing is useful in men who have symptoms such as low libido, erectile problems, loss of morning erections, low mood or unexplained loss of strength. It is not useful as a fitness score.
@@ -147,7 +149,7 @@ Testosterone testing is useful in men who have symptoms such as low libido, erec
 - **Menstruating women, endurance athletes and vegetarians** are most at risk of low iron. They should check ferritin yearly [S1, S3].
 - **Men and postmenopausal women with low ferritin or iron-deficiency anemia** need a doctor to look for the cause, especially blood loss from the gut [Expert opinion].
 - **People with high ferritin and high transferrin saturation** should not take iron and should be tested for hemochromatosis [S11].
-- **People taking metformin or PPIs, adults over 50 and vegans** should have B12 checked or take it routinely [S30].
+- **People taking metformin or PPIs and adults over 50** should have B12 checked if they also have a possible sign of deficiency, such as tiredness, numbness or a high MCV. Universal screening is not recommended [S30]. Vegans should take B12 routinely [S32, S45].
 - **People taking biotin** should stop it 2 days before thyroid or hormone tests [S35].
 - **See a doctor promptly for:**
   - hemoglobin below the lab range

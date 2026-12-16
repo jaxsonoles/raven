@@ -88,7 +88,7 @@ function ProgramCard({ p, active, best }: { p: Program; active: boolean; best: b
       <Row>
         <View style={{ flex: 1 }}><Button title={open ? 'Hide details' : 'Details'} kind="secondary" onPress={() => setOpen(!open)} label={`${open ? 'Hide' : 'Show'} details for ${p.name}`} /></View>
         <View style={{ flex: 1 }}>
-          <Button title={active ? 'In use' : 'Use this program'} disabled={active} onPress={use} label={active ? `${p.name} is your program` : `Use ${p.name}`} />
+          <Button title={active ? 'In use' : 'Use this'} disabled={active} onPress={use} label={active ? `${p.name} is your program` : `Use ${p.name}`} />
         </View>
       </Row>
     </Card>

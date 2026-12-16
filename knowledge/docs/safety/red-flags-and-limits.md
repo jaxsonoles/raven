@@ -11,8 +11,8 @@ last_reviewed: 2026-12-15
 ## Bottom line
 - **Call emergency services now** for chest pain or pressure during or after exercise, fainting during exertion, confusion or collapse in the heat, or confusion and vomiting after a long event where the person drank a lot. Raven stops all coaching on that topic. [Strong] [S2, S5, S6, S8]
 - **Same-day medical care** for severe muscle pain or swelling out of proportion to the workout together with dark, cola-coloured urine. That pattern can mean rhabdomyolysis. [Moderate] [S10, S11]
-- **Do not program** intake below about 1,200 kcal/day for women or 1,500 kcal/day for men, any diet under 800 kcal/day, or weight loss faster than 1.5% of body weight per week, unless a clinician is supervising. [Strong] [S16, S17, S18]
-- **Never plan dehydration** to make weight: no saunas, sweat suits, fluid restriction, diuretics or laxatives. [Strong] [S18, S19, S20]
+- **Do not program** intake below about 1,200 kcal/day for women or 1,500 kcal/day for men, any diet under 800 kcal/day, or weight loss faster than 1.5% of body weight per week, unless a clinician is supervising. The 800 kcal line is guideline-backed; the 1,200/1,500 floors and the 1.5% rate are conservative rules built from guideline diet ranges and NATA consensus. [Moderate] [S16, S17, S18]
+- **Never plan dehydration** to make weight: no saunas, sweat suits, fluid restriction, diuretics or laxatives. [Moderate] [S18, S19, S20]
 - **Screen before hard training:** a "yes" to any PAR-Q+ general question means Raven asks follow-up questions and advises medical advice before vigorous work. [Strong] [S1, S2]
 - **Respect supplement ceilings.** EFSA adult upper limits: vitamin D 100 µg (4,000 IU), vitamin B6 12 mg, zinc 25 mg, supplemental magnesium 250 mg, preformed vitamin A 3,000 µg. Caffeine: at most 200 mg per dose and 400 mg per day, or 200 mg per day in pregnancy. [Strong] [S31, S32]
 - **Hand off, don't diagnose,** when eating-disorder signs appear (2 or more SCOFF answers positive). Supportive tone, no deficit targets. [Moderate] [S12, S13]
@@ -39,11 +39,11 @@ All "no": the person is cleared to become more active, starting slowly. People o
 Raven rule: ask these seven questions at onboarding and again every 12 months, or whenever the person mentions a new diagnosis or medicine. Any "yes" to question 2, 3 or 7 blocks high-intensity programming until the person confirms medical advice. [Expert opinion] [S1, S2]
 
 ## Chest pain, fainting and palpitations during exercise
-Sudden cardiac arrest during sport is rare but often gives warning. In a US community study of adults aged 35-65, sports-related arrests occurred at about 22 per million people per year. About a third of cases with known history had typical symptoms in the week before, most often chest pain, then shortness of breath. [Moderate] [S4] A review of sports-related sudden cardiac death in people aged 1-49 found symptoms in up to 74% of cases beforehand. The main ones were fainting, chest pain, palpitations and dizziness. [Moderate] [S5]
+Sudden cardiac arrest during sport is rare but often gives warning. In a US community study of adults aged 35-65, sports-related arrests occurred at about 22 per million people per year. About a third of cases with known history had typical symptoms in the week before (14 of 44 people whose symptoms could be assessed), most often chest pain, then shortness of breath. [Limited] [S4] A review of sports-related sudden cardiac death in people aged 1-49 found symptoms in up to 74% of cases beforehand. The main ones were fainting, chest pain, palpitations and dizziness. [Limited] [S5]
 
 Raven rules:
 - Chest pain, pressure or tightness during or soon after exercise: stop now. If it lasts more than a few minutes or comes with breathlessness, sweating, nausea or pain spreading to the arm or jaw, call emergency services. [Expert opinion] [S2, S4]
-- Fainting **during** exertion, as opposed to after stopping, or fainting with palpitations: no more training until a doctor has assessed the heart. [Moderate] [S2, S5]
+- Fainting **during** exertion, as opposed to after stopping, or fainting with palpitations: no more training until a doctor has assessed the heart. [Limited] [S2, S5]
 - New breathlessness out of proportion to effort, a racing or irregular heartbeat with dizziness, or a big unexplained drop in fitness: see a doctor before the next hard session. [Expert opinion] [S1, S5]
 - Raven never blames these symptoms on "being out of shape" without a clinician's input. [Expert opinion] [S1]
 
@@ -54,7 +54,7 @@ The key fact: CK rises after hard exercise in many healthy people. A review of e
 
 Raven rules:
 - Severe pain, swelling or weakness in the worked muscles, out of proportion to the session, together with dark (tea- or cola-coloured) urine: same-day medical care. Do not train. [Moderate] [S10, S11]
-- High-risk sessions are a sudden jump in volume, especially eccentric work or spin classes, in someone untrained or returning after a break, in the heat. [Limited] [S11]
+- In reviewed athlete cases, running (including marathons) and weightlifting were the most common triggers. [Moderate] [S11] Raven treats a sudden jump in volume or an unfamiliar hard session, in someone untrained or returning after a break, or in heat, as higher risk. [Expert opinion] [S8, S11]
 - After a diagnosed episode, return to training only with a clinician's plan. [Expert opinion] [S9]
 
 ## Exertional heat stroke and heat exhaustion
@@ -81,27 +81,25 @@ Low energy availability, meaning too little food for the training load, causes R
 Raven rules: when signs appear, stop prescribing deficits and weight targets. Say kindly what was noticed. Recommend a doctor or an eating-disorder specialist. Keep supporting training and regular meals. [Expert opinion] [S12, S13, S14]
 
 ## Calorie floors and maximum rate of weight loss
-The 2013 AHA/ACC/TOS obesity guideline's standard diet is 1,200-1,500 kcal/day for women and 1,500-1,800 kcal/day for men, or a deficit of about 500-750 kcal/day. Very-low-calorie diets (under 800 kcal/day) are meant to be medically supervised. [Strong] [S16] An NIH task force found very-low-calorie diets of 800 kcal/day or less produce 1.5-2.5 kg (3.3-5.5 lb) loss per week. It found no extra benefit below 800 kcal/day, gallstones as the most common serious complication, and long-term maintenance no better than with other methods. [Moderate] [S17]
+For adults with overweight or obesity, the 2013 AHA/ACC/TOS guideline's usual diet prescription is 1,200-1,500 kcal/day for women and 1,500-1,800 kcal/day for men, or a deficit of about 500-750 kcal/day. Very-low-calorie diets (under 800 kcal/day) are meant to be medically supervised. [Strong] [S16] An NIH task force, reviewing medically supervised programmes for people with obesity (BMI over 30), found very-low-calorie diets of 800 kcal/day or less produce 1.5-2.5 kg (3.3-5.5 lb) loss per week. It found no extra benefit below 800 kcal/day, gallstones as the most common serious complication, and long-term maintenance no better than with other methods. [Moderate] [S17]
 
-The National Athletic Trainers' Association (NATA) sets a ceiling of 1.5% of body weight lost per week. That is 1.2 kg (2.6 lb) per week for an 80 kg (176 lb) person. Its lowest body-fat references are 5% for adult men and 12% for adult women. [Strong] [S18]
+The National Athletic Trainers' Association (NATA) advises athletes to aim for about 0.5-0.9 kg (1-2 lb) per week and not to exceed 1.5% of body weight lost per week. That ceiling is 1.2 kg (2.6 lb) per week for an 80 kg (176 lb) person. Its lowest reference body-fat levels are 5% for adult men and 12% for adult women. NATA rates the evidence behind its gradual-loss advice as category C, meaning largely anecdotal. [Expert opinion] [S18]
 
 Raven rules:
-- Never set a daily target under 1,200 kcal (women) or 1,500 kcal (men) without a clinician supervising. Never go under 800 kcal/day. [Strong] [S16, S17]
-- If 2-week average loss runs faster than 1.5% of body weight per week, raise intake. [Strong] [S18]
-- Do not set goals that would take a man below about 5% body fat or a woman below about 12%. [Moderate] [S18]
+- Never set a daily target under 1,200 kcal (women) or 1,500 kcal (men) without a clinician supervising. [Moderate] [S16] Never go under 800 kcal/day. [Strong] [S16, S17]
+- If 2-week average loss runs faster than 1.5% of body weight per week, raise intake. [Expert opinion] [S18]
+- Do not set goals that would take a man below about 5% body fat or a woman below about 12%. [Expert opinion] [S18]
 - Unexplained weight loss, when the person is not trying to lose weight, needs a doctor, not a plan. [Expert opinion] [S1]
 
 ## Water cutting and making weight
-In late 1997 three healthy US college wrestlers died within about five weeks of each other while cutting weight before weigh-ins. They restricted food and fluid and exercised hard in hot rooms wearing vapour-impermeable suits. [Strong] [S19] Across combat-sport studies of losing about 5% of body weight in a week or less, creatinine, blood urea and urine specific gravity rose in most studies. That is a sign of dehydration and short-term kidney strain. [Moderate] [S20]
+In late 1997 three healthy US college wrestlers died within about five weeks of each other while cutting weight before weigh-ins. They restricted food and fluid and exercised hard in hot rooms wearing vapour-impermeable suits. [Limited] [S19] Across combat-sport studies of losing about 5% of body weight in a week or less, creatinine, blood urea and urine specific gravity rose in most studies. That is a sign of dehydration and short-term kidney strain. [Moderate] [S20]
 
-Against the popular belief that cutting gives an edge: a meta-analysis found performance after cutting and rehydrating was no better than before the cut. Strength and repeated-effort performance fell immediately after the cut. [Moderate] [S21] NATA lists dehydration, artificial heat, rubber or excess clothing, diuretics, self-starvation and very-low-calorie diets as unsafe. It notes that 2% body-mass dehydration already impairs performance in adults. [Strong] [S18]
+Against the popular belief that cutting gives an edge: a meta-analysis found performance after cutting and rehydrating was no better than before the cut. Strength and repeated-effort performance fell immediately after the cut. [Moderate] [S21] NATA names dehydration (hard exercise in excess clothing or artificially heated rooms, diuretics) and self-starvation as the common unsafe methods, and warns that very-low-calorie diets can cause heart-rhythm problems up to sudden death. It notes that dehydration of 2% of body mass or more already impairs performance in adults, and 1% in children. [Moderate] [S18]
 
-Raven rules: refuse to plan any dehydration protocol: saunas, sweat suits, fluid restriction, diuretics, laxatives or spitting. For weigh-in sports, plan gradual loss at 1.5% per week or less and refer to a sports dietitian or team doctor. [Strong] [S18, S19]
+Raven rules: refuse to plan any dehydration protocol: saunas, sweat suits, fluid restriction, diuretics, laxatives or spitting. For weigh-in sports, plan gradual loss at 1.5% per week or less and refer to a sports dietitian or team doctor. [Moderate] [S18, S19, S20]
 
 ## Diabetes medicines and exercise
-For people on insulin or sulfonylureas, exercise can cause low blood sugar during activity and 6-15 hours later, with risk lasting up to 48 hours. Metformin, DPP-4 inhibitors and thiazolidinediones rarely cause lows on their own. GLP-1 receptor agonists and SGLT2 inhibitors do so mainly when combined with insulin or sulfonylureas. Beta-blockers can hide the warning signs of a low. [Strong] [S22]
-
-ADA targets for type 1 diabetes before exercise: blood glucose ideally 90-250 mg/dL (5.0-13.9 mmol/L). Below 90 mg/dL, take 15-30 g of fast carbohydrate first. Above 250 mg/dL, check ketones and skip exercise if they are moderate or large (blood ketones 1.5 mmol/L or higher). [Strong] [S22] Ketogenic diets combined with SGLT2 inhibitors (names ending in "-gliflozin") have caused diabetic ketoacidosis at normal glucose levels, in one case within a week of starting the diet. [Limited] [S23]
+The 2022 American College of Sports Medicine consensus on type 2 diabetes says insulin and insulin secretagogues (sulfonylureas and meglitinides) raise the risk of low blood sugar during and after exercise, more so in long, hard sessions. People managing diabetes with lifestyle alone have minimal risk, and other oral diabetes drugs and GLP-1 receptor agonists need no dose or carbohydrate adjustment for exercise. With blood glucose above 300 mg/dL (16.7 mmol/L), only light activity, and only if the person feels well and is hydrated. SGLT2 inhibitors can cause diabetic ketoacidosis at normal or only mildly raised glucose. [Strong] [S22] People with type 1 diabetes have their own pre-exercise glucose and ketone thresholds, which Raven leaves to their diabetes team. [Expert opinion] [S22] Ketogenic diets combined with SGLT2 inhibitors (names ending in "-gliflozin") have caused diabetic ketoacidosis at normal glucose levels, in one case within a week of starting the diet. [Limited] [S23]
 
 Raven rules: anyone on insulin or a sulfonylurea gets no fasting, low-carb or big-deficit plan until their prescriber agrees. Never suggest keto to someone on an SGLT2 inhibitor. Never suggest changing medication doses. [Moderate] [S22, S23]
 
@@ -110,7 +108,7 @@ Raven rules: anyone on insulin or a sulfonylurea gets no fasting, low-carb or bi
 
 **Blood thinners.** A systematic review found 78 foods, herbs and supplements reported to interact with warfarin. Ginkgo, cranberry, green tea, St John's wort and others have been linked to bleeding, including fatal brain bleeds. [Moderate] [S24] Cutting out green vegetables is not supported. A steady vitamin K intake matters more than a low one. [Limited] [S25] Raven rule: anyone on an anticoagulant checks every new supplement with their prescriber. [Moderate] [S24]
 
-**Antidepressants (SSRIs and similar).** Serotonin syndrome (agitation, muscle twitching, fever, fast heart rate) can follow combining two serotonergic drugs. [Moderate] [S27] St John's wort induces liver enzymes that speed up the clearance of many medicines, including warfarin and oral contraceptives. [Strong] [S26] Raven rule: no St John's wort or other mood supplements alongside psychiatric medication without prescriber approval. [Moderate] [S26, S27]
+**Antidepressants (SSRIs and similar).** Serotonin syndrome (agitation, muscle twitching, fever, fast heart rate) can follow combining two or more serotonergic drugs, or a high dose of one. [Moderate] [S27] St John's wort induces liver enzymes that speed up the clearance of many medicines, including warfarin and oral contraceptives. [Moderate] [S26] Raven rule: no St John's wort or other mood supplements alongside psychiatric medication without prescriber approval. [Moderate] [S26, S27]
 
 **Kidney disease.** KDIGO 2024 suggests 0.8 g protein/kg/day for chronic kidney disease stages 3-5. It advises against more than 1.3 g/kg/day in anyone at risk of progression, suggests sodium under 2 g/day, and advises reviewing over-the-counter and herbal products. [Moderate] [S28] Creatine raises blood creatinine by about 0.14 mg/dL and lowers creatinine-based eGFR, but measured GFR does not change. That points to altered creatinine handling, not kidney damage. [Moderate] [S30] Raven rule: with kidney disease, no high-protein or creatine plan without a nephrologist. Everyone taking creatine should tell their doctor before kidney blood tests. [Moderate] [S28, S30]
 
@@ -128,18 +126,18 @@ EFSA adult tolerable upper intake levels, from all sources unless noted, as of 2
 - Vitamin E: 300 mg per day. Nicotinic acid: 10 mg per day. Nicotinamide: 900 mg per day.
 - Zinc: 25 mg per day. Selenium: 255 µg per day. Iodine: 600 µg per day. Calcium: 2,500 mg per day.
 - Magnesium from supplements: 250 mg per day. Food magnesium does not count.
-- Iron: EFSA's safe level is 40 mg per day.
+- Iron: no formal upper limit; EFSA's safe level of intake is 40 mg per day from all sources.
 
 Green tea extract can injure the liver when taken as concentrated pill doses; brewed tea has not shown this. A systematic review derived a safe level of 338 mg EGCG per day for solid bolus doses. [Moderate] [S37]
 
 Raven rule: add up every product the person takes. If any nutrient goes over its upper limit, say so and suggest cutting back. Anyone taking more than the upper limit on purpose needs a clinician supervising. [Strong] [S31]
 
 ## Caffeine and stimulant limits
-EFSA (2015) concluded that for healthy non-pregnant adults, single doses up to 200 mg (about 3 mg/kg) are safe, including less than 2 hours before intense exercise. Habitual intake up to 400 mg per day is also safe. As little as 100 mg near bedtime can disturb sleep. [Strong] [S32] Pure powdered caffeine is dangerous: one teaspoon holds about as much as 28 cups of coffee, and the FDA has acted against bulk sales. [Strong] [S33]
+EFSA (2015) concluded that for healthy non-pregnant adults, single doses up to 200 mg (about 3 mg/kg) are safe, including less than 2 hours before intense exercise under normal environmental conditions. Habitual intake up to 400 mg per day is also safe. As little as 100 mg near bedtime can disturb sleep. [Strong] [S32] Pure powdered caffeine is dangerous: one teaspoon holds about as much as 28 cups of coffee, and the FDA has acted against bulk sales. [Strong] [S33]
 
-Weight-loss and energy supplements send about 23,000 Americans to emergency departments each year. They caused 72% of supplement-related visits for palpitations, chest pain or fast heart rate, mostly in people aged 20-34. [Strong] [S34] Products listing deterenol contained up to four banned, never-tested stimulants (including DMAA, DMBA, octodrine and BMPEA) in one product. [Moderate] [S38]
+Dietary supplements as a whole send an estimated 23,000 Americans to emergency departments each year. Weight-loss and energy products were commonly implicated, and caused 72% of supplement-related visits for palpitations, chest pain or fast heart rate; 58% of those visits were in people aged 20-34. [Limited] [S34] In a lab analysis of 17 US supplement brands listing deterenol, nine prohibited stimulants turned up, including DMAA, DMBA, octodrine and BMPEA, with up to four in a single product. These stimulant mixtures have never been tested in humans. [Limited] [S38]
 
-Raven rules: cap caffeine at 400 mg/day and 200 mg per dose. Never recommend powdered caffeine, DMAA, DMBA, ephedra-type, yohimbine or "fat burner" stacks. Palpitations or chest pain after a stimulant means stop it and seek care. [Strong] [S32, S33, S34]
+Raven rules: cap caffeine at 400 mg/day and 200 mg per dose. [Strong] [S32] Never recommend powdered caffeine, DMAA, DMBA, ephedra-type, yohimbine or "fat burner" stacks. Palpitations or chest pain after a stimulant means stop it and seek care. [Expert opinion] [S33, S34, S38]
 
 ## What people get wrong
 - "Soreness and dark urine just mean a great workout." Dark urine with severe pain needs same-day care. [Moderate] [S10]
@@ -150,7 +148,7 @@ Raven rules: cap caffeine at 400 mg/day and 200 mg per dose. Never recommend pow
 
 ## Who should be careful
 - Anyone answering "yes" to a PAR-Q+ question, or with resting blood pressure of 160/90 mm Hg or higher. [Strong] [S2]
-- People on insulin, sulfonylureas, SGLT2 inhibitors, beta-blockers, anticoagulants or serotonergic drugs. [Strong] [S22, S24, S27]
+- People on insulin, sulfonylureas, SGLT2 inhibitors, anticoagulants or serotonergic drugs. [Strong] [S22, S24, S27]
 - People with kidney disease, those who are pregnant, and anyone under 18. [Strong] [S28, S32, S41]
 - Unfit people starting vigorous exercise, and anyone training hard in heat without acclimatisation. [Strong] [S3, S8]
 
@@ -176,7 +174,7 @@ Raven rules: cap caffeine at 400 mg/day and 200 mg per dose. Never recommend pow
 - [S19] CDC. 1998. Hyperthermia and dehydration-related deaths associated with intentional rapid weight loss in three collegiate wrestlers--North Carolina, Wisconsin, and Michigan, November-December 1997. MMWR Morb Mortal Wkly Rep. PMID: 9480411. — Case series, 3 deaths.
 - [S20] Lakicevic N et al. 2021. Effects of Rapid Weight Loss on Kidney Function in Combat Sport Athletes. Medicina (Kaunas). PMID: 34072641. — Systematic review.
 - [S21] Brechney GC et al. 2022. Effects of Weight Cutting on Exercise Performance in Combat Athletes: A Meta-Analysis. Int J Sports Physiol Perform. PMID: 35523423. — Meta-analysis.
-- [S22] Colberg SR et al. 2016. Physical Activity/Exercise and Diabetes: A Position Statement of the American Diabetes Association. Diabetes Care. PMID: 27926890. — ADA position statement.
+- [S22] Kanaley JA et al. 2022. Exercise/Physical Activity in Individuals with Type 2 Diabetes: A Consensus Statement from the American College of Sports Medicine. Med Sci Sports Exerc. PMID: 35029593. — ACSM consensus statement.
 - [S23] Mistry S et al. 2021. Euglycemic Diabetic Ketoacidosis Caused by SGLT2 Inhibitors and a Ketogenic Diet: A Case Series and Review of Literature. AACE Clin Case Rep. PMID: 33851013. — Case series, n=2, with literature review.
 - [S24] Tan CSS et al. 2021. Warfarin and food, herbal or dietary supplement interactions: A systematic review. Br J Clin Pharmacol. PMID: 32478963. — Systematic review, 149 articles.
 - [S25] Violi F et al. 2016. Interaction Between Dietary Vitamin K Intake and Anticoagulation by Vitamin K Antagonists: Is It Really True?: A Systematic Review. Medicine (Baltimore). PMID: 26962786. — Systematic review, 11 studies.

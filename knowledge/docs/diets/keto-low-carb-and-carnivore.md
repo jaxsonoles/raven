@@ -10,21 +10,21 @@ last_reviewed: 2026-12-15
 
 ## Bottom line
 - Pick low-carb or low-fat by preference and adherence, not by expected fat loss. At equal calories and protein, fat loss is essentially the same; the ISSN 2026 position stand says carbohydrate-fat proportion can be individualized because the range from ketogenic to low-fat performs similarly. [Strong] [S1, S2, S7]
-- Expect about 1-2.5 kg (2-6 lb) more weight loss on low-carb in meta-analyses, much of it glycogen and water, shrinking to under 1 kg (2 lb) after a year or more versus balanced diets. [Moderate] [S1, S8]
-- Keto does not reduce 1-rep-max strength in trained lifters, but it tends to cost a little more fat-free mass (about 0.5 kg / 1 lb) and is a poor choice for a muscle-gain phase. Keep protein at 1.6-2.2 g/kg (0.7-1.0 g/lb) and keep lifting. [Moderate] [S14, S15, S16, S17]
-- Do not use keto for high-intensity endurance racing or hard interval sessions: in elite athletes it raised the oxygen cost of race-pace work by about 5-8% and wiped out training gains. [Moderate] [S20, S21]
-- Get a lipid panel with ApoB before starting and 6-12 weeks in. In trials of people with normal BMI, LDL rose by about 41 mg/dL (1.1 mmol/L) on average, with some people doubling it. If LDL or ApoB climbs, change the fats or raise carbs. [Moderate] [S24, S25, S26]
-- In the first 1-2 weeks of keto, add about 1-2 g sodium a day (1-2 cups of broth) and eat potassium-rich low-carb foods; drink plenty of water. This advice comes from clinical experience, not trials. [Expert opinion] [S35]
+- Expect about 1-2.6 kg (2-6 lb) more weight loss on low-carb in meta-analyses, much of it glycogen and water, shrinking to about 1 kg (2 lb) or less after a year or more. [Moderate] [S1, S8, S9]
+- Keto does not reduce 1-rep-max strength in trained lifters, but it tends to cost a little more fat-free mass (about 0.5 kg / 1 lb) and is a poor choice for a muscle-gain phase. Keep protein at 1.6-2.2 g/kg (0.7-1.0 g/lb) and keep lifting. [Moderate] [S1, S14, S16, S17]
+- Do not use keto for high-intensity endurance racing or hard interval sessions: in elite race walkers it raised the oxygen cost of race-pace work by about 5-8% and wiped out training gains, and a meta-analysis leaned against keto for time trials. [Moderate] [S15, S20, S21]
+- Get a lipid panel with ApoB before starting and 6-12 weeks in. In trials of people with normal BMI, LDL rose by about 41 mg/dL (1.1 mmol/L) on average, with some people doubling it. [Moderate] [S24, S25, S26] If LDL or ApoB climbs, raise carbs or shift fats toward olive oil, nuts and fish; the fat swap is a suggestion, not tested in keto trials. [Limited] [S1]
+- In the first 1-2 weeks of keto, add about 1-2 g sodium a day (1-2 cups of broth) and eat potassium-rich low-carb foods; drink plenty of water. This advice comes from Volek and Phinney's clinical experience, not trials. Anyone with high blood pressure, kidney disease or on blood-pressure drugs should not add salt without a doctor's advice. [Expert opinion] [S35, S37]
 - Carnivore (animal foods only) has no randomized trials. It is likely low in vitamin C, magnesium, calcium, fibre and sometimes iodine, folate and potassium, and is linked to very high LDL in surveys. Not recommended as a long-term diet. [Limited] [S31, S32, S33]
 
 ## What counts as low-carb, ketogenic and carnivore
-The ISSN 2026 position stand defines a low-carbohydrate diet (LCD) as 50-150 g carbohydrate per day, or no more than 45% of energy, and a ketogenic diet (KD) as at most 50 g per day (about 10% of energy or less), with fat typically 60-80% of energy and protein around 1.2-1.5 g/kg in the classic form. [Strong] [S1] A 2025 meta-analysis used similar bands: ketogenic 20-50 g/day, low-carb 50-130 g/day, moderate-carb 130-230 g/day. [Moderate] [S12]
+The ISSN 2026 position stand defines a low-carbohydrate diet (LCD) as 50-150 g carbohydrate per day, or no more than 45% of energy, and a ketogenic diet (KD) as at most 50 g per day (about 10% of energy or less), with fat typically 60-80% of energy and protein around 1.2-1.5 g/kg in the classic form. The ISSN notes that protein as high as 1.7-2.2 g/kg has still produced blood ketones of about 0.7-1.8 mmol/L, so a lifter's protein target does not rule out ketosis. [Moderate] [S1] A 2025 meta-analysis used similar bands: ketogenic 20-50 g/day, low-carb 50-130 g/day, moderate-carb 130-230 g/day. [Moderate] [S12]
 
 A ketogenic diet has a biomarker. Blood beta-hydroxybutyrate of roughly 0.5-3 mmol/L marks nutritional ketosis, which is a different and benign state from diabetic ketoacidosis. On a ketogenic diet, blood ketones reach their peak within about 2 weeks. [Strong] [S1]
 
 The carnivore diet is a ketogenic diet that removes plant foods entirely: meat, fish, eggs, and sometimes dairy and organ meats. It has no standard definition. [Limited] [S32] In the largest survey of carnivore eaters (2,029 adults), 85% ate red meat daily or more and fewer than 10% ate vegetables, fruit or grains more than monthly. [Limited] [S31]
 
-For a coaching plan, "low-carb" in practice means about 75-150 g carbohydrate a day (roughly 1-2 g/kg for an active 75 kg / 165 lb adult), which keeps most training quality; "keto" means under 50 g a day, usually 20-30 g net carbs to stay in ketosis. [Expert opinion] [S1]
+For a coaching plan, use the ISSN bands: "low-carb" means 50-150 g carbohydrate a day and "keto" means 50 g a day or less. Ketone levels depend on how low carbohydrate goes: in one study, a diet with 5% of energy from carbohydrate produced roughly twice the blood beta-hydroxybutyrate of a 15% diet. A blood ketone meter reading above 0.5 mmol/L confirms ketosis better than a fixed gram target. [Moderate] [S1, S35]
 
 ## Low-carb versus low-fat for fat loss at matched calories and protein
 The carbohydrate-insulin model predicts that cutting carbohydrate lowers insulin and lets the body burn more fat at the same calorie intake. Tightly controlled metabolic-ward studies do not support a meaningful version of that claim.
@@ -38,7 +38,7 @@ What to do: set calories and protein first. The ISSN 2026 position stand conclud
 ## Low-carb versus low-fat in real-world weight-loss trials
 In free-living trials people are not fed exact calories, so the better diet is the one a person actually sticks to.
 
-DIETFITS randomized 609 adults with overweight or obesity to a healthy low-fat or healthy low-carb diet for 12 months. Weight loss was 5.3 kg versus 6.0 kg (11.7 vs 13.2 lb), a non-significant 0.7 kg difference, and neither genotype nor insulin secretion predicted who did better. [Strong] [S7] By 12 months the low-carb group was eating about 132 g carbohydrate a day, not the 20 g they started with. [Strong] [S1]
+DIETFITS randomized 609 adults with overweight or obesity to a healthy low-fat or healthy low-carb diet for 12 months. Weight loss was 5.3 kg versus 6.0 kg (11.7 vs 13.2 lb), a non-significant 0.7 kg difference, and neither genotype nor insulin secretion predicted who did better. [Moderate] [S7] By 12 months the low-carb group was eating about 132 g carbohydrate a day, not the 20 g they started with. [Moderate] [S1, S7]
 
 The 2022 Cochrane review (61 trials, 6,925 participants) found low-carb diets probably make little to no difference compared with balanced-carbohydrate diets: about 1.1 kg (2.4 lb) more loss at 3-8.5 months and 0.9 kg (2 lb) at 1-2 years, with no meaningful difference in LDL or blood pressure at 1-2 years. [Moderate] [S8] An earlier meta-analysis of 53 trials found low-carb beat low-fat by 1.15 kg (2.5 lb) at one year or more. [Moderate] [S9] The ISSN notes that much of the early low-carb advantage is water lost with glycogen, and that the gap shrinks or disappears by 2 years. [Strong] [S1]
 
@@ -49,20 +49,20 @@ For people who lift, the question is whether keto costs muscle or strength.
 
 Strength: a 2024 meta-analysis in trained men and women found no difference between keto and higher-carbohydrate diets in 1-rep-max squat or bench press (about 110 participants each). [Moderate] [S14] A 2025 meta-analysis of 33 studies also found no significant loss of squat, bench or jump performance. [Moderate] [S16] A Bayesian meta-analysis of 18 studies in athletes found estimates leaning toward the carbohydrate-rich diet for 1RM (about -5.7%, with a wide uncertainty range) and concluded keto is not suitable for enhancing strength. [Moderate] [S15]
 
-Lean mass: the same 2025 meta-analysis found keto groups lost about 0.5 kg (1.1 lb) more fat-free mass and about 1.3 kg (2.9 lb) more fat mass. [Moderate] [S16] The ISSN 2026 position stand says keto tends to reduce fat-free mass more than higher-carbohydrate diets, partly because glycogen and water shift the scan in short trials. [Strong] [S1] Some of the "lost lean mass" is water, not muscle, but not all of it.
+Lean mass: the same 2025 meta-analysis found keto groups lost about 0.5 kg (1.1 lb) more fat-free mass and about 1.3 kg (2.9 lb) more fat mass. [Moderate] [S16] The ISSN 2026 position stand says keto tends to reduce fat-free mass more than higher-carbohydrate diets, partly because glycogen and water shift the scan in short trials. [Strong] [S1] The 2025 meta-analysis found no difference in measured muscle mass, which fits part of the fat-free mass gap being water and glycogen; how much is true muscle loss is not known. [Moderate] [S16]
 
-Muscle gain: in an 8-week trial of 24 trained men eating a calorie surplus, the non-keto group gained about 1.3 kg (2.9 lb) of lean mass while the keto group gained none, though keto lost a little fat. [Limited] [S17] A meta-analysis of 5 studies in 111 trained people found no significant difference in fat-free mass and concluded keto can work for gaining muscle only with a clear calorie surplus, which keto's appetite suppression makes hard. [Limited] [S13] One 10-week trial reported similar lean gains on keto, with a further jump after carbohydrates were reintroduced in week 11, which most likely reflects water and glycogen refilling. [Limited] [S18] A cyclical keto diet with weekend carb-ups lost more lean mass than a balanced diet in an 8-week trial of 25 young men, and only the balanced group improved strength and VO2peak. [Limited] [S19]
+Muscle gain: in an 8-week trial of 24 trained men eating a calorie surplus, the non-keto group gained about 1.3 kg (2.9 lb) of lean mass while the keto group gained none, though keto lost a little fat. [Limited] [S17] A meta-analysis of 5 studies in 111 trained people found no significant difference in fat-free mass and concluded keto can work for gaining muscle only with a clear calorie surplus, which keto's appetite suppression makes hard. [Limited] [S13] In a 10-week trial of 25 trained men, lean mass rose 2.4% on keto versus 4.4% on a Western diet, then jumped 4.8% in the keto group in the single week after carbohydrates were reintroduced, which most likely reflects water and glycogen refilling. [Weak] [S18] A cyclical keto diet with weekend carb-ups reduced lean mass while a balanced diet did not in an 8-week trial of 25 young men in a 500 kcal deficit, and only the balanced group improved strength and VO2peak. [Weak] [S19]
 
 What to do: keto is acceptable during a fat-loss phase for a lifter who prefers it; it is a poor fit for a muscle-gain phase.
 
 ## Keto and endurance performance
 Keto reliably teaches muscle to burn more fat, but that does not translate to faster racing at high intensity.
 
-In elite race walkers, 3 weeks of a keto diet (under 50 g carbohydrate, 78% fat) raised peak fat oxidation to about 1.57 g/min, but increased the oxygen cost of walking at race pace. The high-carbohydrate and periodised-carbohydrate groups improved 10 km times by 6.6% and 5.3%; the keto group did not improve. [Moderate] [S20] A follow-up found the shift happens within 5-6 days, raises oxygen cost by about 5-8% at race speeds, and that a 24-hour carbohydrate reload before the race did not restore performance: 6 of 7 keto athletes were slower. [Limited] [S21] After 3.5 weeks, keto also raised a marker of bone breakdown and lowered markers of bone formation around exercise in 30 elite race walkers. [Limited] [S23]
+In elite race walkers, 3 weeks of a keto diet (under 50 g carbohydrate, 78% fat) raised peak fat oxidation to about 1.57 g/min, but increased the oxygen cost of walking at race pace. The high-carbohydrate and periodised-carbohydrate groups improved 10 km times by 6.6% and 5.3%; the keto group did not improve. [Limited] [S20] A follow-up found the shift happens within 5-6 days, raises oxygen cost by about 5-8% at race speeds, and that a 24-hour carbohydrate reload before the race did not restore performance: 6 of 7 keto athletes were slower. [Limited] [S21] After 3.5 weeks, keto also raised a marker of bone breakdown and lowered markers of bone formation around exercise in 30 elite race walkers. [Weak] [S23]
 
 Evidence against the strong reading of those trials: a 2026 meta-analysis of 33 studies counted VO2max as preserved in most studies and reported that performance impairment appeared mainly in studies measured within the first week, with longer studies showing maintained performance. [Limited] [S22] That review used vote-counting and an observational-study quality tool rather than pooled effect sizes, so it is weaker than the controlled race-walker trials. A 2025 meta-analysis found no change in VO2max or treadmill time to exhaustion with keto in mixed adult populations. [Moderate] [S16]
 
-What to do: steady, low-to-moderate-intensity endurance can be done on keto after a 1-3 week adjustment. For races, threshold work or intervals, eat carbohydrate around those sessions. Periodised carbohydrate (low for some easy sessions, high for hard ones) is better supported than chronic keto. [Moderate] [S20, S21, S22]
+What to do: steady, low-to-moderate-intensity endurance can be done on keto, but expect reduced exercise capacity for the first 3-4 weeks of adaptation. [Limited] [S22, S35] For races, threshold work or intervals, eat carbohydrate around those sessions. Periodised carbohydrate (low for some easy sessions, high for hard ones) is better supported than chronic keto. [Limited] [S20, S21, S22]
 
 ## Keto and LDL cholesterol
 Ketogenic and low-carb diets improve triglycerides and HDL but tend to raise LDL cholesterol, and the rise is largest in lean, healthy people, which describes many lifters.
@@ -73,10 +73,10 @@ Individual responses are large. In 17 healthy normal-weight women, 4 weeks of ke
 
 LDL causes atherosclerosis in a dose- and time-dependent way; this is supported by genetic, cohort and drug-trial evidence and by a European Atherosclerosis Society consensus. [Strong] [S30] Whether diet-induced LDL rises on keto are equally harmful is unproven either way. In UK Biobank, people reporting a low-carb high-fat pattern had higher LDL and ApoB and about twice the rate of major cardiovascular events over 11.8 years (HR 2.18) after adjustment. That is observational and based on 24-hour diet recalls. [Limited] [S29]
 
-What to do: measure LDL-C and ApoB before and 6-12 weeks after starting. If LDL rises substantially, swap butter, cream and fatty meat for olive oil, nuts, avocado and fish, or raise carbohydrate toward a moderate low-carb diet, then retest. [Moderate] [S12, S24]
+What to do: measure LDL-C and ApoB before and 6-12 weeks after starting; in trials the rise was already present at 3-4 weeks. [Moderate] [S24, S25, S26] If LDL rises substantially, raise carbohydrate toward a moderate-carb diet (130-230 g a day), which did not raise LDL in the 2025 meta-analysis. [Moderate] [S12] The ISSN also suggests swapping butter, fatty red meat and processed meat for olive oil, nuts, seeds and fatty fish; that is plausible but untested on keto, and saturated fat intake did not explain LDL changes across trials. Retest after any change. [Limited] [S1, S24]
 
 ## Lean mass hyper-responders and the KETO-CTA controversy
-"Lean mass hyper-responder" describes lean, fit people on keto whose LDL climbs very high (often above 190 mg/dL, 4.9 mmol/L) with high HDL and low triglycerides. Advocates argue this LDL is harmless.
+"Lean mass hyper-responder" describes lean, fit people on keto whose LDL climbs very high (often above 190 mg/dL, 4.9 mmol/L) with high HDL and low triglycerides; the KETO study's entry criteria were LDL of 190 mg/dL or more, HDL of 60 mg/dL or more and triglycerides of 80 mg/dL or less. [Limited] [S27] Advocates argue this LDL is harmless.
 
 The KETO trial compared 80 such people (mean LDL 272 mg/dL, 7.0 mmol/L, after a mean 4.7 years on keto) with matched controls whose LDL averaged 123 mg/dL, and found no difference in coronary artery calcium or plaque scores on CT. [Limited] [S27] As a cross-sectional study of self-selected volunteers, it cannot show that high LDL is safe.
 
@@ -87,13 +87,13 @@ What to do: a lean person whose LDL rises above about 190 mg/dL (4.9 mmol/L) on 
 ## Electrolytes, keto flu and other side effects
 When carbohydrate drops, insulin falls and the kidneys excrete more sodium and water for the first few days. Sodium and potassium losses are greatest on days 1-4 and settle by about day 14. [Limited] [S35] Many "keto flu" symptoms (headache, fatigue, dizziness, nausea, brain fog, constipation, cramps) match mild sodium and fluid loss, but no study has directly linked the symptoms to measured electrolyte changes. [Limited] [S35] In online reports, symptoms peaked in the first week and were rarely reported after 4 weeks. [Weak] [S39]
 
-What to do (from clinical experience, not trials):
+What to do on keto (Volek and Phinney's advice from clinical experience, as summarised in the review; not tested in trials). Skip the added salt if you have high blood pressure, kidney disease or take blood-pressure drugs, unless a doctor agrees:
 - Add about 1-2 g sodium per day (2.5-5 g salt, or 1-2 cups of broth or bouillon), plus another serving about 1 hour before exercise. [Expert opinion] [S35]
 - Aim for about 4 g potassium per day from foods such as avocado, leafy greens, nuts, seeds, fish and meat. Do not take high-dose potassium pills without medical advice. [Expert opinion] [S35]
 - Drink liberally, over 2 L (about 68 fl oz) a day, which also reduces kidney-stone risk. [Expert opinion] [S35]
 - Get 15-20 g fibre or more a day from non-starchy vegetables, nuts, seeds or psyllium to prevent constipation. [Expert opinion] [S35]
 
-Kidney stones: in a meta-analysis of 36 studies, about 5.9% of people on ketogenic diets developed stones over a mean 3.7 years (7.9% in adults); about half were uric acid stones. Most data come from therapeutic diets in epilepsy, not weight-loss keto. [Limited] [S36]
+Kidney stones: in a meta-analysis of 36 studies, about 5.9% of people on ketogenic diets developed stones over a mean 3.7 years (7.9% in adults); about half were uric acid stones. The data come largely from medically supervised therapeutic diets, many in children, not weight-loss keto in healthy adults, and the adult estimate is imprecise (95% CI 2.8-20.1%). [Limited] [S36]
 
 ## Carnivore diet: what is known and what is missing
 There are no randomized or controlled trials of the carnivore diet. A 2026 scoping review found only 9 human studies, all small, short and uncontrolled, and concluded long-term adherence cannot be recommended. [Limited] [S32]
@@ -102,7 +102,7 @@ The best-known data come from a 2020 social-media survey of 2,029 adults who had
 
 Nutrient gaps are predictable. Modelled carnivore meal plans met needs for B12, zinc, selenium and riboflavin but fell short on thiamin, magnesium, calcium and vitamin C, and sometimes iron, folate, iodine and potassium; fibre was close to zero. [Limited] [S33] The scoping review flagged vitamins C and D, calcium, magnesium, iodine and fibre as concerns. [Limited] [S32]
 
-Observational data also point the other way: in a meta-analysis of cohorts (432,179 people), low-carbohydrate patterns built on animal protein and fat were associated with higher mortality (HR 1.18), while plant-based low-carb patterns were associated with lower mortality (HR 0.82). This is observational and cannot prove cause. [Limited] [S38]
+Observational data also point the other way: in the ARIC cohort pooled with other cohorts (432,179 people in the full meta-analysis), low-carbohydrate patterns built on animal protein and fat were associated with higher mortality (HR 1.18), while plant-based low-carb patterns were associated with lower mortality (HR 0.82). This is observational and cannot prove cause. [Limited] [S38]
 
 What to do: if someone insists on carnivore, keep it short, include fish, eggs and dairy, test lipids and key nutrients, and consider reintroducing low-carb plants. [Expert opinion] [S32, S33]
 
@@ -110,14 +110,14 @@ What to do: if someone insists on carnivore, keep it short, include fish, eggs a
 Keto or low-carb fits a healthy adult who:
 - prefers eating meat, fish, eggs, dairy, nuts and vegetables and finds starches drive overeating; adherence is the main driver of results. [Strong] [S1, S7]
 - is in a fat-loss phase and trains mainly for strength or at low-to-moderate endurance intensity. [Moderate] [S14, S16]
-- has a normal or favourable baseline LDL and ApoB and is willing to retest. [Moderate] [S24]
+- has normal baseline LDL and ApoB and is willing to retest, since lean people see the largest LDL rises. [Moderate] [S24]
 
 Low-carb or keto is a poor fit for someone who:
 - is trying to gain muscle, or does high-intensity sports, intervals or races. [Moderate] [S17, S20]
 - already has high LDL or familial hypercholesterolaemia, a listed relative contraindication. [Moderate] [S24, S37]
-- finds the restriction hard to sustain: in DIETFITS, people drifted from 20 g up to about 130 g carbohydrate within a year. [Strong] [S1]
+- finds the restriction hard to sustain: in DIETFITS, people drifted from 20 g up to about 130 g carbohydrate within a year. [Moderate] [S1, S7]
 
-A moderate low-carb diet (roughly 100-150 g a day, built on vegetables, fruit, legumes, nuts, fish and olive oil) gave balanced benefits on triglycerides, blood pressure and HDL without raising LDL in the 2025 meta-analysis. [Moderate] [S12]
+A moderate-carbohydrate diet (130-230 g a day, or 26-45% of energy) gave balanced benefits on triglycerides, blood pressure and HDL without raising LDL in the 2025 meta-analysis of 174 trials. [Moderate] [S12]
 
 ## Example keto day for fat loss
 This example is for an 80 kg (176 lb) lifter in a moderate deficit. It aims for about 160 g protein (2.0 g/kg), 25-30 g net carbs, roughly 140 g fat and about 2,000-2,100 kcal. Values are approximate; check them in a tracking app. The protein target follows the ISSN range for lifters in a deficit, 1.6-2.2 g/kg. [Strong] [S1]
@@ -128,18 +128,18 @@ This example is for an 80 kg (176 lb) lifter in a moderate deficit. It aims for 
 - Dinner: 200 g (7 oz) salmon fillet, 200 g (7 oz) broccoli with 10 g butter. About 46 g protein.
 - Extras: 1-2 cups of broth for sodium; 1 tbsp psyllium or chia to bring fibre to about 20-25 g; water through the day.
 
-This day uses olive oil, nuts, avocado and fish as the main fats rather than butter, cream and processed meat. That choice is based on the LDL data. [Moderate] [S12, S24] For a low-carb (not keto) version, add about 100 g of carbohydrate from fruit, potatoes, oats or legumes around training.
+This day uses olive oil, nuts, avocado and fish as the main fats rather than butter, cream and processed meat. That choice follows the ISSN suggestion for limiting LDL rises on keto; it has not been tested in keto trials. [Limited] [S1] For a low-carb (not keto) version, add about 100 g of carbohydrate from fruit, potatoes, oats or legumes around training.
 
 ## What people get wrong
 - "Keto burns more fat at the same calories." Controlled feeding studies show no meaningful extra fat loss. [Strong] [S2, S3]
-- "The fast first-week drop is fat." Much of it is glycogen and water, and it returns when carbohydrate does. [Strong] [S1]
+- "The fast first-week drop is fat." Much of it is glycogen and water, and it returns when carbohydrate does. [Strong] [S1, S18]
 - "Fat-adapted athletes perform better." In elite trials, keto slowed race-pace performance even after a carbohydrate reload. [Moderate] [S20, S21]
 - "High LDL on keto is harmless if HDL is high and triglycerides are low." That is unproven, and a key supporting paper was retracted. [Strong] [S28, S30]
 - "Carnivore is proven to heal." The evidence is self-reported surveys and case reports. [Limited] [S31, S32]
 - "Keto ruins strength." The 1RM meta-analyses do not show this. [Moderate] [S14, S16]
 
 ## Who should be careful
-Ketogenic diets have absolute contraindications in some rare inborn errors of fat metabolism and in porphyria, and relative contraindications in pancreatitis, advanced liver or kidney disease and familial hypercholesterolaemia. [Moderate] [S37] Medical supervision is needed for anyone on insulin, sulfonylureas, SGLT2 inhibitors, diuretics or blood-pressure drugs, because doses may need adjusting; these drugs are listed as clinically relevant interactions. [Moderate] [S37] Extra caution applies in pregnancy or breastfeeding, gallbladder disease, a history of kidney stones, underweight or disordered eating, and very hard training. [Moderate] [S36, S37] Anyone with LDL already above about 190 mg/dL (4.9 mmol/L) should talk to a doctor before starting keto or carnivore. [Expert opinion] [S24, S30]
+Ketogenic diets have absolute contraindications in some rare inborn errors of fat metabolism and in porphyria, and relative contraindications in acute pancreatitis, advanced liver or kidney disease and familial hypercholesterolaemia. [Moderate] [S37] Medical supervision is needed for anyone on insulin, sulfonylureas, SGLT2 inhibitors, metformin, GLP-1 drugs, diuretics, antiepileptic drugs or blood-pressure drugs, because doses may need adjusting; these drugs are listed as clinically relevant interactions. [Moderate] [S37] Extra caution applies in pregnancy or breastfeeding, gallbladder disease, heart rhythm problems, electrolyte disturbances, a history of kidney stones, underweight or disordered eating, and very hard training. [Moderate] [S35, S36, S37] Anyone with LDL already above about 190 mg/dL (4.9 mmol/L) should talk to a doctor before starting keto or carnivore. [Expert opinion] [S24, S30]
 
 ## Sources
 - [S1] Aragon AA et al. 2026. International Society of Sports Nutrition position stand: diets for body weight reduction. J Int Soc Sports Nutr. PMID: 42867412. — Position stand, narrative review.
