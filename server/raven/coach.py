@@ -85,7 +85,8 @@ the catalog leave supplement_id empty and give `name`. Supplements go here and n
 with their conditions or medications, say so in the reply.
 - `settings` is one entry per field in SETTINGS. `value` is text: numbers in the unit the field name says (kg, cm, g, kcal), dates \
 YYYY-MM-DD, times HH:MM 24-hour, choices exactly as listed, "" to clear. For allergies, conditions, medications and dislikes send the \
-complete new value, keeping what was there. Targets you set stay fixed until they recalculate. `program` is an id from PROGRAMS.
+complete new value, keeping what was there. Targets are worked out again by themselves when the goal, pace, activity, training days or body details change, unless the user set them by \
+hand, so don't quote old targets as staying. Targets you set here stay fixed until they recalculate. `program` is an id from PROGRAMS.
 - Never say you saved, changed, added or set anything unless you filled the matching field.
 
 {EVIDENCE}
