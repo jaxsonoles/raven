@@ -4,6 +4,7 @@ import { View } from 'react-native';
 import Svg, { Circle, Line, Path, Rect } from 'react-native-svg';
 
 import { niceDay } from '@/lib/dates';
+import { barLayout } from '@/lib/trends';
 import { Row, Spacer, Text } from './kit';
 import { useColors } from './theme';
 
@@ -52,12 +53,11 @@ export function BarChart({ bars, target, format, label }: { bars: Point[]; targe
   const [pick, setPick] = useState<number | null>(null);
   if (!bars.length) return null;
   const top = Math.max(...bars.map((b) => b.value), target ?? 0) * 1.08 || 1;
-  const gap = bars.length > 20 ? 2 : 4;
-  const bw = w ? Math.max(2, (w - gap * (bars.length - 1)) / bars.length) : 0;
+  const { bar: bw, empty, x, at: indexAt } = barLayout(bars.length, w);
   const y = (v: number) => H - (v / top) * (H - PAD);
   const i = pick ?? bars.length - 1;
   const at = bars[Math.min(i, bars.length - 1)]!;
-  const choose = (px: number) => setPick(Math.max(0, Math.min(bars.length - 1, Math.floor(px / (bw + gap)))));
+  const choose = (px: number) => setPick(indexAt(px));
   return (
     <View accessible accessibilityLabel={`${label}. ${bars.length} days, latest ${format(bars[bars.length - 1]!.value)}${target ? `, target ${format(target)}` : ''}.`}>
       <Row><Text bold>{format(at.value)}</Text><Text size="small" tone="dim">{niceDay(at.date)}</Text><Spacer />{target ? <Text size="small" tone="dim">target {format(target)}</Text> : null}</Row>
@@ -65,8 +65,9 @@ export function BarChart({ bars, target, format, label }: { bars: Point[]; targe
         onResponderGrant={(e) => choose(e.nativeEvent.locationX)} onResponderMove={(e) => choose(e.nativeEvent.locationX)}>
         {w > 0 ? (
           <Svg width={w} height={H} pointerEvents="none">
+            {Array.from({ length: empty }, (_, n) => <Rect key={n} x={x(n - empty)} y={H - 4} width={bw} height={4} rx={2} fill={c.line} />)}
             {bars.map((b, n) => (
-              <Rect key={b.date} x={n * (bw + gap)} y={y(b.value)} width={bw} height={Math.max(0, H - y(b.value))} rx={Math.min(4, bw / 2)}
+              <Rect key={b.date} x={x(n)} y={y(b.value)} width={bw} height={Math.max(0, H - y(b.value))} rx={Math.min(4, bw / 2)}
                 fill={n === i ? c.accent : c.dim} opacity={n === i ? 1 : 0.45} />
             ))}
             {target ? <Line x1={0} x2={w} y1={y(target)} y2={y(target)} stroke={c.text} strokeWidth={1.5} strokeDasharray="4 4" /> : null}
