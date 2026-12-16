@@ -5,8 +5,9 @@ import { Linking, Switch, View } from 'react-native';
 
 import { api, useQuery } from '@/api/client';
 import type { Reminders } from '@/api/types';
+import { useGym } from '@/lib/gym-arrival';
 import { askPermission, usePermission } from '@/lib/reminders-sync';
-import { attempt, Button, Card, Divided, ListRow, Loaded, Notice, Row, Screen, Text } from '@/ui/kit';
+import { attempt, Button, Card, confirm, Divided, ListRow, Loaded, Notice, Row, Screen, Text } from '@/ui/kit';
 import { TimeField } from '@/ui/time-field';
 import { space } from '@/ui/theme';
 
@@ -71,6 +72,7 @@ export default function RemindersScreen() {
                   </Divided>
                 </Card>
               ) : null}
+              {r.enabled && permission !== 'web' ? <GymCard /> : null}
               <Card>
                 <ListRow title="Supplements" detail="Set a time on each one" onPress={() => router.push('/supplements')} />
               </Card>
@@ -79,5 +81,38 @@ export default function RemindersScreen() {
         }}
       </Loaded>
     </Screen>
+  );
+}
+
+/** Set once, at the gym. After that iOS notices each arrival, and the switch turns it off without losing the place. */
+function GymCard() {
+  const { gym, always, setHere, setOn } = useGym();
+  const save = () => attempt(async () => {
+    if (gym && !(await confirm('Move your gym here?', 'Raven will remind you when you arrive where you are now.', 'Move'))) return;
+    await setHere();
+    await askPermission();
+  });
+  const turn = (on: boolean) => void attempt(async () => {
+    await setOn(on);
+    if (on) await askPermission();
+  });
+
+  return (
+    <Card>
+      <Row gap={space.m} style={{ minHeight: 52 }}>
+        <View style={{ flex: 1 }}>
+          <Text>At the gym</Text>
+          <Text size="small" tone="dim">{gym ? 'When you arrive' : "Set this while you're there"}</Text>
+        </View>
+        {gym ? <Switch value={gym.on} onValueChange={turn} accessibilityLabel="At the gym" /> : <Button title="I'm here" kind="secondary" small onPress={save} />}
+      </Row>
+      {gym?.on && always === false ? (
+        <>
+          <Text size="small">Set Location to Always, or Raven can't tell when you arrive.</Text>
+          <Button kind="secondary" title="Open Settings" onPress={() => Linking.openSettings()} />
+        </>
+      ) : null}
+      {gym?.on ? <Button title="Move it to where I am" kind="plain" small onPress={save} /> : null}
+    </Card>
   );
 }

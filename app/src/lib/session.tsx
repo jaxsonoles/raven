@@ -1,9 +1,11 @@
 /** The server connection and the profile, available everywhere. */
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { AppState } from 'react-native';
 
 import { api, clearCache, flushQueue, setConnection } from '@/api/client';
 import type { Profile } from '@/api/types';
 import { today } from './dates';
+import { forgetGym } from './gym-arrival';
 import { syncReminders } from './reminders-sync';
 import { load, loadConnection, save, saveConnection, type Connection } from './storage';
 
@@ -20,6 +22,23 @@ type Session = {
 const Ctx = createContext<Session | null>(null);
 const PROFILE = 'raven.profile';
 
+/**
+ * Arriving at the gym can start the app while the phone is locked, and the Keychain can't be read then.
+ * Wait for the app to be opened and try again, or it would stay blank.
+ */
+async function connectionOnceUnlocked(): Promise<Connection | null> {
+  for (;;) {
+    try {
+      return await loadConnection();
+    } catch {
+      if (AppState.currentState === 'active') return null;
+      await new Promise<void>((resolve) => {
+        const sub = AppState.addEventListener('change', (s) => { if (s === 'active') { sub.remove(); resolve(); } });
+      });
+    }
+  }
+}
+
 export function SessionProvider({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
   const [connected, setConnected] = useState(false);
@@ -33,7 +52,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     void (async () => {
-      const c = await loadConnection();
+      const c = await connectionOnceUnlocked();
       if (c) {
         setConnection(c);
         setProfile(await load<Profile>(PROFILE));
@@ -64,6 +83,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     setConnection(null);
     setConnected(false);
     setProfile(null);
+    await forgetGym();
     await syncReminders(); // with no connection this only takes ours off the phone
   }, []);
 

@@ -5,6 +5,7 @@ import { Platform, Share } from 'react-native';
 import { api, clearRefused, getConnection, loadRefused, usePending, useQuery, type Refused } from '@/api/client';
 import type { Memory, Reminders, Status, Targets, TargetsOut } from '@/api/types';
 import { today } from '@/lib/dates';
+import { useGym } from '@/lib/gym-arrival';
 import { draftFromProfile, toProfile, type ProfileDraft } from '@/lib/profile-draft';
 import { useSession } from '@/lib/session';
 import { parseNumber } from '@/lib/units';
@@ -46,8 +47,9 @@ export default function Settings() {
 function RemindersRow() {
   const router = useRouter();
   const query = useQuery<Reminders>('/reminders');
+  const { gym } = useGym();
   const r = query.data;
-  const on = r?.enabled ? [r.log_food, r.behind, r.weigh_in, r.workout].filter(Boolean).length : 0;
+  const on = r?.enabled ? [r.log_food, r.behind, r.weigh_in, r.workout, gym?.on].filter(Boolean).length : 0;
   const detail = !r ? '' : on ? `${on} on` : 'Off';
   return <Card><ListRow title="Reminders" detail={detail} onPress={() => router.push('/reminders')} /></Card>;
 }
