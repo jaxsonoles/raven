@@ -708,3 +708,45 @@ def test_mixed_supplement_reminder_reads_as_a_sentence(client):
     client.put("/api/stack/creatine", json={"remind_at": "08:00", "auto": True}, params={"date": D})
     client.put("/api/stack/custom-zinc", json={"name": "Zinc", "remind_at": "08:00"}, params={"date": D})
     assert plan(client)[0]["body"] == "Creatine already ticked for you."
+
+
+def test_an_impossible_birth_date_is_never_saved(client, monkeypatch):
+    client.put(f"/api/weights/{D}", json={"kg": 82})
+    fake_brain(monkeypatch, QueryPlan=QueryPlan(queries=[]), CoachReply=changed(settings=[setting("birth_date", "1990-02-30")]))
+    r = chat_to(client, "born 30 Feb 1990").json()
+    assert r["actions"] == [] and r["content"] == "Birth date wasn't changed: that isn't a real birth date."
+    assert client.get("/api/today", params={"date": D}).status_code == 200
+    assert client.put("/api/profile", json={"birth_date": "2999-01-01"}, params={"date": D}).status_code == 422
+
+
+def test_two_edits_to_one_supplement_make_one_card_with_a_working_undo(client, monkeypatch):
+    client.put("/api/stack/ashwagandha", json={}, params={"date": D})
+    fake_brain(monkeypatch, QueryPlan=QueryPlan(queries=[]), CoachReply=changed(
+        [stack_change("add", "creatine"), stack_change("update", "creatine", remind_at="08:00"), stack_change("update", "ashwagandha", auto=True)]))
+    r = chat_to(client, "creatine at 8, ashwagandha every day").json()
+    assert [(a["op"], a["id"], a["remind_at"], a.get("removed")) for a in r["actions"]] == [("add", "creatine", "08:00", None), ("update", "ashwagandha", None, None)]
+    assert undo(client, r, 0).status_code == 200 and undo(client, r, 1).status_code == 200
+    assert ticked(client, D) == {"ashwagandha": False}  # the automatic tick goes with it
+
+
+def test_setting_a_target_to_what_it_already_is_keeps_it_adapting(client, monkeypatch):
+    client.put(f"/api/weights/{D}", json={"kg": 82})
+    before = client.get("/api/targets", params={"date": D}).json()["targets"]
+    fake_brain(monkeypatch, QueryPlan=QueryPlan(queries=[]), CoachReply=changed(settings=[setting("kcal", str(before["kcal"]))]))
+    assert chat_to(client, "same calories").json()["actions"] == []
+    assert client.get("/api/targets", params={"date": D}).json()["targets"] == before
+
+
+def test_filling_never_undoes_what_another_request_just_did(client):
+    """Two screens load at once: the slower one must not re-tick a day or turn auto back on."""
+    from concurrent.futures import ThreadPoolExecutor
+    for n in range(15):
+        day = shift(D, n)
+        client.put("/api/stack/creatine", json={"auto": True}, params={"date": day})
+        with ThreadPoolExecutor(6) as pool:
+            reads = [pool.submit(client.get, "/api/stack", params={"date": day}) for _ in range(4)]
+            off = pool.submit(client.put, "/api/stack/creatine/taken", params={"date": day, "taken": False})
+            assert all(r.result().status_code == 200 for r in [*reads, off])
+        assert ticked(client, day) == {"creatine": False}
+        client.put("/api/stack/creatine", json={"auto": False}, params={"date": day})
+        assert client.get("/api/stack", params={"date": day}).json()[0]["auto"] is False

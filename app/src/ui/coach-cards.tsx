@@ -22,14 +22,14 @@ export async function undoAction(a: CoachAction): Promise<void> {
 // Settings changes already followed by a profile refresh, so reopening the chat doesn't refetch for old ones.
 const refreshed = new Set<string>();
 
-export function CoachCards({ actions, onUndo }: { actions: CoachAction[]; onUndo: (a: CoachAction) => Promise<unknown> }) {
+export function CoachCards({ messageKey, actions, onUndo }: { messageKey: string; actions: CoachAction[]; onUndo: (a: CoachAction) => Promise<unknown> }) {
   const { refreshProfile } = useSession();
   const units = useUnits();
   // A new settings change can switch units or anything else the app shows from the profile.
-  const fresh = actions.filter((a) => a.type === 'setting' && !a.removed && !refreshed.has(`${a.message_id}:${a.index}`));
+  const fresh = actions.filter((a) => a.type === 'setting' && !a.removed && !refreshed.has(`${messageKey}:${a.index}`));
   useEffect(() => {
     if (!fresh.length) return;
-    fresh.forEach((a) => a.type === 'setting' && refreshed.add(`${a.message_id}:${a.index}`));
+    fresh.forEach((a) => a.type === 'setting' && refreshed.add(`${messageKey}:${a.index}`));
     void refreshProfile();
   });
   const lines = changeLines(actions, units);

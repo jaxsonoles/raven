@@ -4,7 +4,7 @@ import { recommendationRoute } from './day-summary';
 
 /** Every notification the plan schedules has this id prefix. The rest timer's `raven-rest` is never touched. */
 export const PLAN_PREFIX = 'raven-plan-';
-export const SUPPLEMENT_CATEGORY = 'raven-supplement';
+export const SUPPLEMENT_CATEGORY = 'raven_supplement';
 export const TOOK_ACTION = 'took';
 export const notificationId = (p: Pick<PlannedReminder, 'id'>) => `${PLAN_PREFIX}${p.id}`;
 export const isOurs = (id: string) => id.startsWith(PLAN_PREFIX);

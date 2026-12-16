@@ -63,6 +63,7 @@ export default function Supplements() {
           ) : <Text tone="dim">Nothing yet.</Text>}
         </Loaded>
         <AddOwn taken={mine} />
+        <Button title="Reminders" kind="plain" small onPress={() => router.push('/reminders')} />
       </Card>
 
       <Card title="My plan">

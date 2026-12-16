@@ -2,9 +2,10 @@
 
 from __future__ import annotations
 
+from datetime import date as Day
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 Date = Field(pattern=r"^\d{4}-\d{2}-\d{2}$")
 HHMM = r"^([01]\d|2[0-3]):[0-5]\d$"
@@ -34,6 +35,18 @@ class Profile(BaseModel):
     medications: str = ""
     units: Literal["us", "metric"] = "us"
     onboarded: bool = False
+
+    @field_validator("birth_date")
+    @classmethod
+    def _real_date(cls, v: str) -> str:
+        """Age is worked out from it on every screen, so a 30 February must never be saved."""
+        try:
+            ok = Day(1900, 1, 1) <= Day.fromisoformat(v) <= Day.today()
+        except ValueError:
+            ok = False
+        if not ok:
+            raise ValueError("that isn't a real birth date")
+        return v
 
 
 class Targets(BaseModel):

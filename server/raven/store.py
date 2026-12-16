@@ -189,14 +189,17 @@ def fill_stack(conn: sqlite3.Connection, day: str) -> None:
     `day` is the user's own date; the server's UTC clock only caps it, against a phone with a wrong date.
     """
     last = min(date.fromisoformat(day), datetime.now(timezone.utc).date() + timedelta(days=1))
-    rows = conn.execute("SELECT supplement_id, auto_from FROM stack WHERE auto_from IS NOT NULL AND auto_from <= ?", (last.isoformat(),)).fetchall()
-    for r in rows:
+    due = lambda: conn.execute("SELECT supplement_id, auto_from FROM stack WHERE auto_from IS NOT NULL AND auto_from <= ?", (last.isoformat(),)).fetchall()  # noqa: E731
+    if not due():  # the usual case, which needs no write lock
+        return
+    # The app asks for several things at once. Look again under the lock, or a stale read could undo an un-tick or turn auto back on.
+    conn.execute("BEGIN IMMEDIATE")
+    for r in due():
         first = max(date.fromisoformat(r["auto_from"]), last - timedelta(days=120))
         days = [(first + timedelta(days=i)).isoformat() for i in range((last - first).days + 1)]
         conn.executemany("INSERT OR IGNORE INTO stack_log VALUES (?, ?, 1)", [(d, r["supplement_id"]) for d in days])
         conn.execute("UPDATE stack SET auto_from = ? WHERE supplement_id = ?", ((last + timedelta(days=1)).isoformat(), r["supplement_id"]))
-    if rows:
-        conn.commit()
+    conn.commit()
 
 
 def stack(conn: sqlite3.Connection, day: str, catalog: dict[str, dict]) -> list[dict]:
@@ -220,22 +223,23 @@ def save_stack(conn: sqlite3.Connection, catalog: dict[str, dict], sid: str, s: 
     item = catalog.get(sid)
     if not item and not CUSTOM_ID.fullmatch(sid):
         raise LookupError("No such supplement.")
-    old, sent = stack_row(conn, sid), s.model_fields_set
-    keep = lambda k, default: old[k] if old else default  # noqa: E731
-    name = "" if item else (s.name.strip() if "name" in sent else "") or keep("name", "")
-    if not item and not name:
-        raise ValueError("Give it a name.")
-    dose = (s.dose.strip() or (item["dose"] if item else "")) if "dose" in sent else keep("dose", item["dose"] if item else "")
-    timing = (s.timing.strip() or (item["timing"] if item else "")) if "timing" in sent else keep("timing", item["timing"] if item else "")
-    # Turning auto on starts today; leaving it on keeps its place, so a day already filled is never filled again.
-    auto_from = keep("auto_from", None)
-    if "auto" in sent:
-        auto_from = (auto_from or day) if s.auto else None
-    remind_at = s.remind_at if "remind_at" in sent else keep("remind_at", None)
-    conn.execute("""INSERT INTO stack (supplement_id, dose, timing, added, name, remind_at, auto_from) VALUES (?,?,?,?,?,?,?)
-                    ON CONFLICT(supplement_id) DO UPDATE SET dose = excluded.dose, timing = excluded.timing, name = excluded.name,
-                    remind_at = excluded.remind_at, auto_from = excluded.auto_from""", (sid, dose, timing, day, name, remind_at, auto_from))
-    conn.commit()
+    conn.execute("BEGIN IMMEDIATE")  # nothing may move auto_from between this read and the write
+    with conn:
+        old, sent = stack_row(conn, sid), s.model_fields_set
+        keep = lambda k, default: old[k] if old else default  # noqa: E731
+        name = "" if item else (s.name.strip() if "name" in sent else "") or keep("name", "")
+        if not item and not name:
+            raise ValueError("Give it a name.")
+        dose = (s.dose.strip() or (item["dose"] if item else "")) if "dose" in sent else keep("dose", item["dose"] if item else "")
+        timing = (s.timing.strip() or (item["timing"] if item else "")) if "timing" in sent else keep("timing", item["timing"] if item else "")
+        # Turning auto on starts today; leaving it on keeps its place, so a day already filled is never filled again.
+        auto_from = keep("auto_from", None)
+        if "auto" in sent:
+            auto_from = (auto_from or day) if s.auto else None
+        remind_at = s.remind_at if "remind_at" in sent else keep("remind_at", None)
+        conn.execute("""INSERT INTO stack (supplement_id, dose, timing, added, name, remind_at, auto_from) VALUES (?,?,?,?,?,?,?)
+                        ON CONFLICT(supplement_id) DO UPDATE SET dose = excluded.dose, timing = excluded.timing, name = excluded.name,
+                        remind_at = excluded.remind_at, auto_from = excluded.auto_from""", (sid, dose, timing, day, name, remind_at, auto_from))
 
 
 def restore_stack(conn: sqlite3.Connection, sid: str, row: dict | None) -> None:

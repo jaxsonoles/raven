@@ -542,6 +542,8 @@ def _setting_change(conn, kb: Knowledge, ch: SettingChange, day: str) -> tuple[d
             new = Targets.model_validate({**t.model_dump(), f: v, "date": day, "source": "manual", "notes": ["Set by you in the chat."]})
             if new.kcal < (floor := body.KCAL_FLOOR[store.profile(conn).sex]):
                 return None, f"Calories weren't changed: {floor:,} kcal is the lowest Raven sets without medical supervision."
+            if getattr(new, f) == before:  # already that: saving would quietly stop the targets adapting
+                return None, None
             store.save_targets(conn, new)
             replaced = t.model_dump()  # so an undo can bring back the formula or learned targets, not a manual copy of them
         elif f == "program":
@@ -555,7 +557,8 @@ def _setting_change(conn, kb: Knowledge, ch: SettingChange, day: str) -> tuple[d
             empty = None if f in ("body_fat_pct", "target_weight_kg") else v
             update_profile(conn, Profile.model_validate({**store.profile(conn).model_dump(), f: v or empty}), day)
     except ValidationError as e:
-        return None, f"{label} wasn't changed: {e.errors()[0]['msg'][:1].lower()}{e.errors()[0]['msg'][1:]}."
+        why = e.errors()[0]["msg"].removeprefix("Value error, ")
+        return None, f"{label} wasn't changed: {why[:1].lower()}{why[1:]}."
     after = store.setting_state(conn, f, day)
     if after == before:
         return None, None
@@ -623,7 +626,19 @@ def _stack_changes(conn, kb: Knowledge, changes: list[StackChange], day: str) ->
             actions.append({**a, "dose": row.get("dose", ""), "auto": row.get("auto_from") is not None, "remind_at": row.get("remind_at"),
                             "previous": before, "after": after})
             rows = {s["supplement_id"]: s for s in store.stack(conn, day, kb.supplements)}
-    return actions, notes
+    return _one_per_item(actions), notes
+
+
+def _one_per_item(actions: list[dict]) -> list[dict]:
+    """Several edits to one item in a reply become one, from how it was to how it ended up, so there's one Undo and it works."""
+    out: dict[tuple, dict] = {}
+    for a in actions:
+        key = (a["id"], a["op"] == "taken")
+        if key in out:
+            first = out[key]["previous"]
+            a = {**a, "previous": first, "op": a["op"] if a["op"] in ("taken", "remove") else "update" if first else "add"}
+        out[key] = a
+    return [a for a in out.values() if not store.same_state(a["previous"], a["after"])]
 
 
 def _cautions(conn, kb: Knowledge, actions: list[dict]) -> str:
@@ -657,6 +672,9 @@ def undo(conn, kb: Knowledge, message_id: int, index: int) -> None:
         conn.commit()
     elif a["type"] == "stack":
         store.restore_stack(conn, a["id"], a["previous"])
+        if a["after"] and a["after"]["auto_from"] and not (a["previous"] and a["previous"]["auto_from"]):  # and the tick that came with it
+            conn.execute("DELETE FROM stack_log WHERE date = ? AND supplement_id = ? AND auto = 1", (a["date"], a["id"]))
+            conn.commit()
     elif a["field"] in TARGETS:
         t = store.targets(conn, a["date"]).model_copy(update={a["field"]: a["previous"]})
         # Once every number is back to targets this message replaced, bring those back as they were, formula or learned.

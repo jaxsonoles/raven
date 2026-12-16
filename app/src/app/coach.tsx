@@ -581,7 +581,7 @@ function Reply({ m, onSources, onUndo }: { m: ChatMessage; onSources: () => void
   return (
     <View style={{ gap: space.s }}>
       {text ? <Markdown text={text} /> : null}
-      <CoachCards actions={readActions(m.actions, m.id)} onUndo={onUndo} />
+      <CoachCards messageKey={messageKey(m)} actions={readActions(m.actions, m.id)} onUndo={onUndo} />
       {m.citations.length ? (
         <Pressable accessibilityRole="button" accessibilityLabel="Show the sources for this answer" hitSlop={13} onPress={onSources}
           style={({ pressed }) => ({ alignSelf: 'flex-start', opacity: pressed ? 0.6 : 1 })}>

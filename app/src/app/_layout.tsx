@@ -20,7 +20,7 @@ export default function Root() {
 function Routes() {
   const c = useColors();
   const { ready, connected, profile } = useSession();
-  useReminderSync(connected && !!profile?.onboarded);
+  useReminderSync(ready && connected && !!profile?.onboarded);
   if (!ready) return null;
   const usable = connected && !!profile?.onboarded;
   const modal = { presentation: 'modal' } as const;

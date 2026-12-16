@@ -32,9 +32,10 @@ const sync = oneAtATime(async () => {
   for (const p of plan) {
     const date = fireDate(p);
     if (date.getTime() <= Date.now()) continue;
+    // iOS refuses a notification whose data holds a null, so `to` is left out instead.
     await Notifications.scheduleNotificationAsync({
       identifier: notificationId(p),
-      content: { title: p.title, body: p.body, sound: true, data: { to: p.to ?? null, date: p.date, supplement_ids: p.supplement_ids ?? [] },
+      content: { title: p.title, body: p.body, sound: true, data: { ...(p.to ? { to: p.to } : null), date: p.date, supplement_ids: p.supplement_ids ?? [] },
         ...(p.kind === 'supplement' ? { categoryIdentifier: SUPPLEMENT_CATEGORY } : {}) },
       trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date },
     }).catch(() => {});
@@ -81,9 +82,9 @@ function respond(r: Notifications.NotificationResponse) {
   Notifications.clearLastNotificationResponse();
   const what = onResponse({ id: req.identifier, action: r.actionIdentifier, data: req.content.data });
   if (!what) return;
-  for (const id of what.tick?.ids ?? []) {
-    void api.offline('PUT', `/stack/${encodeURIComponent(id)}/taken`, undefined, { date: what.tick!.date, taken: true }).catch(() => {});
-  }
+  void (async () => {
+    for (const id of what.tick?.ids ?? []) await api.offline('PUT', `/stack/${encodeURIComponent(id)}/taken`, undefined, { date: what.tick!.date, taken: true }).catch(() => {});
+  })();
   setTimeout(() => router.navigate(what.href as Href), 0); // after the navigator has mounted, on a cold start
 }
 
