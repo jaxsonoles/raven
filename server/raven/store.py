@@ -3,11 +3,12 @@
 from __future__ import annotations
 
 import json
+import re
 import sqlite3
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 
 from .db import kv_get, kv_set, now
-from .models import FoodItem, Meal, MealIn, Profile, ProgramIn, SetIn, Targets, Workout, WorkoutIn
+from .models import FoodItem, Meal, MealIn, Profile, ProgramIn, Reminders, SetIn, StackIn, Targets, Workout, WorkoutIn
 
 MACROS = ("kcal", "protein_g", "carbs_g", "fat_g", "fiber_g")
 
@@ -19,6 +20,15 @@ def profile(conn: sqlite3.Connection) -> Profile:
 
 def save_profile(conn: sqlite3.Connection, p: Profile) -> None:
     kv_set(conn, "profile", p.model_dump_json())
+
+
+def reminders(conn: sqlite3.Connection) -> Reminders:
+    raw = kv_get(conn, "reminders")
+    return Reminders.model_validate_json(raw) if raw else Reminders()
+
+
+def save_reminders(conn: sqlite3.Connection, r: Reminders) -> None:
+    kv_set(conn, "reminders", r.model_dump_json())
 
 
 # --- weight and targets -----------------------------------------------------------
@@ -164,9 +174,114 @@ def delete_program(conn: sqlite3.Connection, pid: str) -> bool:
 
 
 # --- supplements, metrics, memory -------------------------------------------------------
-def stack(conn: sqlite3.Connection, day: str) -> list[dict]:
-    taken = {r[0] for r in conn.execute("SELECT supplement_id FROM stack_log WHERE date = ?", (day,))}
-    return [{**dict(r), "taken": r["supplement_id"] in taken} for r in conn.execute("SELECT * FROM stack ORDER BY added, supplement_id")]
+CUSTOM_ID = re.compile(r"custom-[a-z0-9-]{1,50}")
+
+
+def custom_id(name: str) -> str:
+    """The id for the user's own supplement. Same rule as customId() in the app, so a name always gives the same id."""
+    return "custom-" + (re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")[:40].strip("-") or "item")
+
+
+def fill_stack(conn: sqlite3.Connection, day: str) -> None:
+    """Tick every auto item for each day from its `auto_from` to `day`, then move `auto_from` past it.
+
+    So days the app wasn't opened are filled in, while a day already filled and then un-ticked stays un-ticked.
+    `day` is the user's own date; the server's UTC clock only caps it, against a phone with a wrong date.
+    """
+    last = min(date.fromisoformat(day), datetime.now(timezone.utc).date() + timedelta(days=1))
+    rows = conn.execute("SELECT supplement_id, auto_from FROM stack WHERE auto_from IS NOT NULL AND auto_from <= ?", (last.isoformat(),)).fetchall()
+    for r in rows:
+        first = max(date.fromisoformat(r["auto_from"]), last - timedelta(days=120))
+        days = [(first + timedelta(days=i)).isoformat() for i in range((last - first).days + 1)]
+        conn.executemany("INSERT OR IGNORE INTO stack_log VALUES (?, ?, 1)", [(d, r["supplement_id"]) for d in days])
+        conn.execute("UPDATE stack SET auto_from = ? WHERE supplement_id = ?", ((last + timedelta(days=1)).isoformat(), r["supplement_id"]))
+    if rows:
+        conn.commit()
+
+
+def stack(conn: sqlite3.Connection, day: str, catalog: dict[str, dict]) -> list[dict]:
+    """The stack as it stands on `day`, auto ticks filled in. `by_hand` is False for a tick made automatically."""
+    fill_stack(conn, day)
+    log = {r["supplement_id"]: not r["auto"] for r in conn.execute("SELECT supplement_id, auto FROM stack_log WHERE date = ?", (day,))}
+    return [{"supplement_id": r["supplement_id"], "name": catalog.get(r["supplement_id"], {}).get("name") or r["name"] or r["supplement_id"],
+             "dose": r["dose"], "timing": r["timing"], "added": r["added"], "taken": r["supplement_id"] in log, "by_hand": log.get(r["supplement_id"], False),
+             "auto": r["auto_from"] is not None, "remind_at": r["remind_at"]}
+            for r in conn.execute("SELECT * FROM stack ORDER BY added, supplement_id")]
+
+
+def stack_row(conn: sqlite3.Connection, sid: str) -> dict | None:
+    r = conn.execute("SELECT * FROM stack WHERE supplement_id = ?", (sid,)).fetchone()
+    return dict(r) if r else None
+
+
+def save_stack(conn: sqlite3.Connection, catalog: dict[str, dict], sid: str, s: StackIn, day: str) -> None:
+    """Add or change an item: a catalog id, or custom-... with a name. Only the fields sent change.
+    Raises LookupError for an unknown id and ValueError for an item of your own with no name."""
+    item = catalog.get(sid)
+    if not item and not CUSTOM_ID.fullmatch(sid):
+        raise LookupError("No such supplement.")
+    old, sent = stack_row(conn, sid), s.model_fields_set
+    keep = lambda k, default: old[k] if old else default  # noqa: E731
+    name = "" if item else (s.name.strip() if "name" in sent else "") or keep("name", "")
+    if not item and not name:
+        raise ValueError("Give it a name.")
+    dose = (s.dose.strip() or (item["dose"] if item else "")) if "dose" in sent else keep("dose", item["dose"] if item else "")
+    timing = (s.timing.strip() or (item["timing"] if item else "")) if "timing" in sent else keep("timing", item["timing"] if item else "")
+    # Turning auto on starts today; leaving it on keeps its place, so a day already filled is never filled again.
+    auto_from = keep("auto_from", None)
+    if "auto" in sent:
+        auto_from = (auto_from or day) if s.auto else None
+    remind_at = s.remind_at if "remind_at" in sent else keep("remind_at", None)
+    conn.execute("""INSERT INTO stack (supplement_id, dose, timing, added, name, remind_at, auto_from) VALUES (?,?,?,?,?,?,?)
+                    ON CONFLICT(supplement_id) DO UPDATE SET dose = excluded.dose, timing = excluded.timing, name = excluded.name,
+                    remind_at = excluded.remind_at, auto_from = excluded.auto_from""", (sid, dose, timing, day, name, remind_at, auto_from))
+    conn.commit()
+
+
+def restore_stack(conn: sqlite3.Connection, sid: str, row: dict | None) -> None:
+    """Put an item back exactly as it was, or take it off if it wasn't there."""
+    if row is None:
+        conn.execute("DELETE FROM stack WHERE supplement_id = ?", (sid,))
+    else:
+        conn.execute("INSERT OR REPLACE INTO stack (supplement_id, dose, timing, added, name, remind_at, auto_from) VALUES (?,?,?,?,?,?,?)",
+                     (sid, row["dose"], row["timing"], row["added"], row["name"], row["remind_at"], row["auto_from"]))
+    conn.commit()
+
+
+def stack_state(conn: sqlite3.Connection, a: dict):
+    """What a coach change to the stack looks like now: the item's row, or for a tick, the log row's `auto` (None if not ticked)."""
+    if a["op"] == "taken":
+        r = conn.execute("SELECT auto FROM stack_log WHERE date = ? AND supplement_id = ?", (a["date"], a["id"])).fetchone()
+        return r["auto"] if r else None
+    return stack_row(conn, a["id"])
+
+
+def setting_state(conn: sqlite3.Connection, field: str, day: str):
+    """A setting's raw value now: a profile field, a target on `day`, a reminder, or the stored program (with when it started)."""
+    if field in MACROS:
+        t = targets(conn, day)
+        return getattr(t, field) if t else None
+    if field == "program":
+        return kv_get(conn, "program")
+    if field.startswith("reminder"):
+        return getattr(reminders(conn), "enabled" if field == "reminders_enabled" else field.removeprefix("reminder_"))
+    return getattr(profile(conn), field)
+
+
+def same_state(a, b) -> bool:
+    """Stack rows compare on what the user sees: `auto_from` moves on every day while auto is on."""
+    norm = lambda x: {**{k: x[k] for k in ("name", "dose", "timing", "remind_at")}, "auto": x["auto_from"] is not None} if isinstance(x, dict) else x  # noqa: E731
+    return norm(a) == norm(b)
+
+
+def tick(conn: sqlite3.Connection, day: str, sid: str, taken: bool) -> None:
+    """Fills first, so an un-tick that arrives before the day was ever read still sticks."""
+    fill_stack(conn, day)
+    if taken:
+        conn.execute("INSERT INTO stack_log VALUES (?, ?, 0) ON CONFLICT(date, supplement_id) DO UPDATE SET auto = 0", (day, sid))
+    else:
+        conn.execute("DELETE FROM stack_log WHERE date = ? AND supplement_id = ?", (day, sid))
+    conn.commit()
 
 
 def metrics(conn: sqlite3.Connection, start: str, end: str) -> list[dict]:
@@ -210,8 +325,12 @@ def chat_reply(conn: sqlite3.Connection, meal_id: str) -> dict | None:
     return chat(conn, "id = ?", (r["id"],), 1)[0] if r else None
 
 
-def _action(conn: sqlite3.Connection, a: dict) -> dict | None:
+def _action(conn: sqlite3.Connection, a: dict, index: int) -> dict | None:
     """A stored action filled in from what is saved now, so later edits and deletions show."""
+    if a.get("type") in ("stack", "setting"):  # shown as stored; "removed" once undone or changed since
+        state = stack_state(conn, a) if a["type"] == "stack" else setting_state(conn, a["field"], a["date"])
+        shown = {k: v for k, v in a.items() if k not in ("previous", "after", "replaced")} | {"index": index}
+        return shown if same_state(state, a["after"]) else {**shown, "removed": True}
     if a.get("type") == "meal":
         r = conn.execute("SELECT id, date, slot, title, kcal, protein_g, carbs_g, fat_g FROM meals WHERE id = ?", (a["id"],)).fetchone()
         return {"type": "meal", **dict(r)} if r else {"type": "meal", "id": a["id"], "removed": True}
@@ -229,12 +348,13 @@ def chat(conn: sqlite3.Connection, where: str = "1", args: tuple = (), limit: in
     seen: set[tuple] = set()
     for r in rows:
         actions = []
-        for a in json.loads(r["actions"]):
-            key = (a.get("type"), a.get("id") or a.get("date"))
+        for i, a in enumerate(json.loads(r["actions"])):
+            t = a.get("type")
+            key = (t, a.get("field")) if t == "setting" else (t, a.get("id"), a.get("op") == "taken") if t == "stack" else (t, a.get("id") or a.get("date"))
             if key in seen:
                 continue
             seen.add(key)
-            if filled := _action(conn, a):
+            if filled := _action(conn, a, i):
                 actions.append(filled)
         r["citations"], r["actions"] = json.loads(r["citations"]), actions
     return rows[::-1]
