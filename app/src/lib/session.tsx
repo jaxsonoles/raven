@@ -4,6 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 import { api, clearCache, flushQueue, setConnection } from '@/api/client';
 import type { Profile } from '@/api/types';
 import { today } from './dates';
+import { syncReminders } from './reminders-sync';
 import { load, loadConnection, save, saveConnection, type Connection } from './storage';
 
 type Session = {
@@ -13,6 +14,8 @@ type Session = {
   connect: (c: Connection) => Promise<void>;
   disconnect: () => Promise<void>;
   saveProfile: (p: Profile) => Promise<void>;
+  /** Read the profile again, after the coach changed it. */
+  refreshProfile: () => Promise<void>;
 };
 const Ctx = createContext<Session | null>(null);
 const PROFILE = 'raven.profile';
@@ -61,6 +64,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     setConnection(null);
     setConnected(false);
     setProfile(null);
+    await syncReminders(); // with no connection this only takes ours off the phone
   }, []);
 
   const saveProfile = useCallback(async (p: Profile) => {
@@ -69,7 +73,9 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     await save(PROFILE, saved);
   }, []);
 
-  const value = useMemo(() => ({ ready, connected, profile, connect, disconnect, saveProfile }), [ready, connected, profile, connect, disconnect, saveProfile]);
+  const refreshProfile = useCallback(() => refresh().catch(() => {}), [refresh]);
+  const value = useMemo(() => ({ ready, connected, profile, connect, disconnect, saveProfile, refreshProfile }),
+    [ready, connected, profile, connect, disconnect, saveProfile, refreshProfile]);
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
 

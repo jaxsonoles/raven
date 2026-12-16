@@ -22,7 +22,7 @@ def recommendations(conn: sqlite3.Connection, kb: Knowledge, day: str, hour: int
 
     ws = store.weights(conn, body.shift(day, -60), day)
     if not ws:
-        out.append(Recommendation(kind="weight", title="Log your weight", detail="Your calorie and protein targets are built from it."))
+        out.append(Recommendation(kind="weight", title="Log your weight", detail="Your targets are built from it."))
         return out
 
     targets, learned = current_targets(conn, day)
@@ -33,7 +33,7 @@ def recommendations(conn: sqlite3.Connection, kb: Knowledge, day: str, hour: int
     if len(recent) >= 6 and body.days_between(recent[0][0], recent[-1][0]) >= 13:
         weekly = body.slope_kg_per_day(recent) * 7
         if weekly < -0.01 * recent[-1][1]:
-            add("safety", "You're losing weight fast", "Your trend is down more than 1% of body weight a week. Eat 200 to 300 kcal more a day, and see a doctor if you aren't trying to lose weight.")
+            add("safety", "You're losing weight fast", "Over 1% of body weight a week. Eat 200 to 300 kcal more a day, and see a doctor if you aren't trying to lose weight.")
 
     # Lifters past the beginner stage do better with an easier week every 6 to 8.
     streak = 0
@@ -42,23 +42,20 @@ def recommendations(conn: sqlite3.Connection, kb: Knowledge, day: str, hour: int
     if p.experience != "beginner" and streak >= 7:
         add("recovery", "Consider a lighter week", f"{streak}+ straight weeks of training. If lifts are stalling or joints ache, halve your sets for a week and keep the weights.")
 
-    active = store.active_program(conn)
     trained = store.workouts(conn, "date = ? AND finished_at IS NOT NULL", (day,), 1)
-    if not active:
-        add("workout", "Pick a training program", f"{p.days_per_week} days a week is set in your profile. Choose a plan that fits.", "programs")
-    elif not trained and active[0] in (every := store.programs(conn, kb.programs)):
-        prog = every[active[0]]
-        n = len(store.workouts(conn, "date > ? AND finished_at IS NOT NULL", (body.shift(day, -7),), 14))
-        name = prog["days"][training.next_day_index(conn, prog, active[1])]["name"]
+    if not store.active_program(conn):
+        add("workout", "Pick a training program", f"{p.days_per_week} days a week, from your profile.", "programs")
+    elif not trained and (nxt := training.next_session(conn, kb, day)):
+        prog, name, n = nxt
         if n < prog["days_per_week"]:
-            add("workout", f"Next up: {name}", f"{n} of {prog['days_per_week']} sessions done in the last 7 days. About {prog['minutes']} minutes.")
+            add("workout", f"Next up: {name}", f"{n} of {prog['days_per_week']} done this week · about {prog['minutes']} min")
         else:
-            add("recovery", "Rest day earned", f"You've done {n} sessions in 7 days. An easy walk is plenty.")
+            add("recovery", "Rest day earned", f"{n} sessions in 7 days. An easy walk is plenty.")
 
     if targets:
         left_p, left_k = targets.protein_g - eaten["protein_g"], targets.kcal - eaten["kcal"]
         if hour >= 11 and not eaten["kcal"]:
-            add("food", "Nothing logged yet today", "Take a photo or just type what you've had. Rough is fine.")
+            add("food", "Nothing logged yet today", "A photo or a few words is enough.")
         elif hour >= 11 and left_p > 25:
             meals_left = 1 if hour >= 18 else 2 if hour >= 14 else 3
             each = left_p / meals_left
@@ -70,17 +67,17 @@ def recommendations(conn: sqlite3.Connection, kb: Knowledge, day: str, hour: int
                 tip = f"Make your next meal count: {PROTEIN_IDEAS}."
             add("food", f"{left_p:.0f} g protein to go", tip)
         if hour >= 19 and left_k > 0.35 * targets.kcal and eaten["kcal"]:
-            add("food", f"{left_k:.0f} kcal still open", "If you've eaten more than you logged, add it. If not, don't skip dinner.")
+            add("food", f"{left_k:.0f} kcal still open", "Log anything missing, and don't skip dinner.")
         if hour >= 15 and eaten["kcal"] and eaten["fiber_g"] < targets.fiber_g * 0.4:
             add("food", "Low on fiber today", "Add beans, berries, oats or a big serving of vegetables.")
     if body.days_between(ws[-1][0], day) >= 3:
-        add("weight", "Weigh in tomorrow morning", "After the bathroom, before food. Three or more a week gives a trend you can trust.")
-    due = [s for s in store.stack(conn, day) if not s["taken"]]
-    if due:
-        names = ", ".join(kb.supplements.get(s["supplement_id"], {}).get("name", s["supplement_id"]) for s in due)
-        add("supplement", "Supplements left today", names)
-    if not store.stack(conn, day) and len(ws) >= 3:
-        add("supplement", "Get your supplement plan", "A short list matched to your goal, diet and health notes.")
+        add("weight", "Weigh in tomorrow morning", "After the bathroom, before food.")
+    # Items logged every day are already ticked, so only the rest, or one un-ticked by hand, show here.
+    stack = store.stack(conn, day, kb.supplements)
+    if due := [s["name"] for s in stack if not s["taken"]]:
+        add("supplement", "Supplements left today", ", ".join(due))
+    if not stack and len(ws) >= 3:
+        add("supplement", "Get your supplement plan", "Matched to your goal, diet and health.")
     if learned and not learned.ready and len(ws) >= 3:
         add("setup", "Calories are still calibrating", learned.message)
     return out

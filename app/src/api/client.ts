@@ -171,10 +171,17 @@ export const api = {
 // --- cached reads ---------------------------------------------------------------------------------
 const memory = new Map<string, unknown>();
 const readers = new Set<() => void>();
+const writers = new Set<() => void>();
 /** After any write, visible screens refetch. */
 function bump<T>(value: T): T {
   readers.forEach((r) => r());
+  writers.forEach((w) => w());
   return value;
+}
+/** Called after every write, sent or queued. Reminders are planned again from it. */
+export function onWrite(w: () => void): () => void {
+  writers.add(w);
+  return () => { writers.delete(w); };
 }
 
 export type Query<T> = { data: T | null; error: string | null; loading: boolean; stale: boolean; reload: () => Promise<void> };

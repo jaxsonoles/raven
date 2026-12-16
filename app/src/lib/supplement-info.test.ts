@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { byTier, cautions, filterSupplements, monthlyCost } from './supplement-info';
+import { byTier, cautions, customId, filterSupplements, monthlyCost, shortDose } from './supplement-info';
 
 const s = (name: string, tier: 1 | 2 | 3 | 4, best_for: string[] = [], summary = '') => ({ name, tier, best_for, summary, category: 'health' });
 
@@ -24,4 +24,18 @@ describe('supplements', () => {
     expect(monthlyCost(null)).toBe('');
     expect(monthlyCost(9.6)).toBe('about $10/month');
   });
+});
+
+it('makes the same id for your own supplement as the server does', () => {
+  expect(customId('  Fish oil (EPA/DHA)! ')).toBe('custom-fish-oil-epa-dha');
+  expect(customId('Magnesium glycinate')).toBe('custom-magnesium-glycinate');
+  expect(customId('!!!')).toBe('custom-item');
+  expect(customId(`${'a'.repeat(39)} b`)).toBe(`custom-${'a'.repeat(39)}`);
+});
+
+it('shortens a catalog dose to its first clause', () => {
+  expect(shortDose('3-5 g/day (about 0.1 g/kg); very large people 5-10 g/day.')).toBe('3-5 g/day');
+  expect(shortDose('1-2 g EPA+DHA daily. Take with food.')).toBe('1-2 g EPA+DHA daily');
+  expect(shortDose('200 mg')).toBe('200 mg');
+  expect(shortDose('')).toBe('');
 });

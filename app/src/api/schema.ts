@@ -56,6 +56,47 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/reminders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Reminders */
+        get: operations["get_reminders_api_reminders_get"];
+        /**
+         * Put Reminders
+         * @description Only the fields sent change.
+         */
+        put: operations["put_reminders_api_reminders_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/reminders/plan": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Reminder Plan
+         * @description Notifications for the phone to schedule, from its own date and time. Replaces whatever it planned before.
+         */
+        get: operations["reminder_plan_api_reminders_plan_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/targets": {
         parameters: {
             query?: never;
@@ -523,7 +564,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Get Stack */
+        /**
+         * Get Stack
+         * @description Items set to log every day are ticked for each day up to `date`, the phone's own date.
+         */
         get: operations["get_stack_api_stack_get"];
         put?: never;
         post?: never;
@@ -541,7 +585,10 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        /** Put Stack */
+        /**
+         * Put Stack
+         * @description A catalog id, or custom-... with a `name` for one of your own. Fields left out keep their value.
+         */
         put: operations["put_stack_api_stack__sid__put"];
         post?: never;
         /** Delete Stack */
@@ -600,6 +647,26 @@ export interface paths {
          * @description Food or weight it reports is saved at once. Send a new `meal_id` with each message and the same one on a retry.
          */
         post: operations["ask_coach_api_coach_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/coach/undo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Undo Coach
+         * @description Undo a supplement or settings change the coach made. Safe to send twice. Meals and weights are undone through their own routes.
+         */
+        post: operations["undo_coach_api_coach_undo_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1187,6 +1254,34 @@ export interface components {
             /** Last Date */
             last_date?: string | null;
         };
+        /**
+         * PlannedReminder
+         * @description One phone notification. `to` is the screen a tap opens; null is Today.
+         */
+        PlannedReminder: {
+            /** Id */
+            id: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "supplement" | "log_food" | "behind" | "weigh_in" | "workout";
+            /** Date */
+            date: string;
+            /** Time */
+            time: string;
+            /** Title */
+            title: string;
+            /** Body */
+            body: string;
+            /** To */
+            to?: ("programs" | "train" | "log_food" | "supplements" | "coach" | "progress") | null;
+            /**
+             * Supplement Ids
+             * @default []
+             */
+            supplement_ids: string[];
+        };
         /** PlannedWorkout */
         PlannedWorkout: {
             /** Name */
@@ -1378,6 +1473,37 @@ export interface components {
             /** To */
             to?: ("programs" | "train" | "log_food" | "supplements" | "coach" | "progress") | null;
         };
+        /**
+         * Reminders
+         * @description Phone notifications. Each time is HH:MM on the phone's clock, or null for off.
+         */
+        Reminders: {
+            /**
+             * Enabled
+             * @default true
+             */
+            enabled: boolean;
+            /**
+             * Log Food
+             * @default 13:00
+             */
+            log_food: string | null;
+            /**
+             * Behind
+             * @default 18:30
+             */
+            behind: string | null;
+            /**
+             * Weigh In
+             * @default 08:00
+             */
+            weigh_in: string | null;
+            /**
+             * Workout
+             * @default 16:30
+             */
+            workout: string | null;
+        };
         /** ReviewOut */
         ReviewOut: {
             /** Headline */
@@ -1431,7 +1557,10 @@ export interface components {
             /** Distance M */
             distance_m?: number | null;
         };
-        /** StackIn */
+        /**
+         * StackIn
+         * @description Fields left out keep their current value, so an old queued `{}` changes nothing.
+         */
         StackIn: {
             /**
              * Dose
@@ -1443,6 +1572,34 @@ export interface components {
              * @default
              */
             timing: string;
+            /**
+             * Name
+             * @default
+             */
+            name: string;
+            /** Auto */
+            auto?: boolean | null;
+            /** Remind At */
+            remind_at?: string | null;
+        };
+        /** StackItem */
+        StackItem: {
+            /** Supplement Id */
+            supplement_id: string;
+            /** Name */
+            name: string;
+            /** Dose */
+            dose: string;
+            /** Timing */
+            timing: string;
+            /** Added */
+            added: string;
+            /** Taken */
+            taken: boolean;
+            /** Auto */
+            auto: boolean;
+            /** Remind At */
+            remind_at: string | null;
         };
         /** SupplementPick */
         SupplementPick: {
@@ -1551,9 +1708,7 @@ export interface components {
             /** Workouts */
             workouts: components["schemas"]["Workout"][];
             /** Supplements */
-            supplements: {
-                [key: string]: unknown;
-            }[];
+            supplements: components["schemas"]["StackItem"][];
             /** Metrics */
             metrics: {
                 [key: string]: unknown;
@@ -1562,6 +1717,13 @@ export interface components {
             recommendations: components["schemas"]["Recommendation"][];
             /** Complete */
             complete: boolean;
+        };
+        /** UndoIn */
+        UndoIn: {
+            /** Message Id */
+            message_id: number;
+            /** Index */
+            index: number;
         };
         /** ValidationError */
         ValidationError: {
@@ -1750,6 +1912,91 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Profile"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_reminders_api_reminders_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Reminders"];
+                };
+            };
+        };
+    };
+    put_reminders_api_reminders_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Reminders"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Reminders"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    reminder_plan_api_reminders_plan_get: {
+        parameters: {
+            query: {
+                date: string;
+                time: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlannedReminder"][];
                 };
             };
             /** @description Validation Error */
@@ -2788,9 +3035,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": {
-                        [key: string]: unknown;
-                    }[];
+                    "application/json": components["schemas"]["StackItem"][];
                 };
             };
             /** @description Validation Error */
@@ -2827,9 +3072,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": {
-                        [key: string]: unknown;
-                    }[];
+                    "application/json": components["schemas"]["StackItem"][];
                 };
             };
             /** @description Validation Error */
@@ -2862,9 +3105,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": {
-                        [key: string]: unknown;
-                    }[];
+                    "application/json": components["schemas"]["StackItem"][];
                 };
             };
             /** @description Validation Error */
@@ -2898,9 +3139,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": {
-                        [key: string]: unknown;
-                    }[];
+                    "application/json": components["schemas"]["StackItem"][];
                 };
             };
             /** @description Validation Error */
@@ -2975,6 +3214,39 @@ export interface operations {
         requestBody: {
             content: {
                 "multipart/form-data": components["schemas"]["Body_ask_coach_api_coach_post"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChatMessage"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    undo_coach_api_coach_undo_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UndoIn"];
             };
         };
         responses: {

@@ -53,6 +53,14 @@ MIGRATIONS = [
     """
     CREATE TABLE custom_programs (id TEXT PRIMARY KEY, body TEXT NOT NULL, updated_at TEXT NOT NULL);
     """,
+    # `name` is for the user's own items (ids start custom-). `auto_from` is null when off, else the next day to tick by itself.
+    # `stack_log.auto` marks a tick made that way, so a reminder can tell it from one the user made.
+    """
+    ALTER TABLE stack ADD COLUMN name TEXT NOT NULL DEFAULT '';
+    ALTER TABLE stack ADD COLUMN remind_at TEXT;
+    ALTER TABLE stack ADD COLUMN auto_from TEXT;
+    ALTER TABLE stack_log ADD COLUMN auto INTEGER NOT NULL DEFAULT 0;
+    """,
 ]
 
 
