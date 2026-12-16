@@ -4,6 +4,24 @@ Last checked: 2026-12-15. Every claim links the official page it came from. Expo
 now labels its services "Expo Build / Expo Submit / Expo Update (formerly EAS ...)"
 on its [pricing page](https://expo.dev/pricing); the CLI is still `eas`.
 
+## Raven: the short version
+
+`app/app.json` and `app/eas.json` are already set up (bundle id
+`com.jaxsonoles.raven`, camera and photo permissions, export-compliance flag,
+build numbers). `npx expo-doctor` passes. What's left needs your Apple login:
+
+```sh
+cd ~/.t3/projects/raven/app
+eas whoami            # the Expo account that will own the app; `eas login` to switch
+eas init              # creates the project and writes its id to app.json; commit that
+eas update:configure  # optional: lets JS-only changes skip a new build
+eas build --platform ios --profile production --auto-submit   # asks for your Apple login the first time
+```
+
+Then in App Store Connect > TestFlight, add yourself to an internal group and
+install from the TestFlight app. With Tailscale on, run `python -m raven pair`
+on the server and scan the second code with the iPhone camera.
+
 ## 0. What you need
 
 - A paid Apple Developer Program membership ($99/yr). Required to build for the

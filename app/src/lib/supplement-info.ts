@@ -12,7 +12,7 @@ export const EVIDENCE: Record<Supplement['evidence'], string> = {
   Strong: 'Strong evidence: many good trials agree.',
   Moderate: 'Moderate evidence: several trials, mostly consistent.',
   Limited: 'Limited evidence: few or small studies so far.',
-  Weak: 'Optional at best: little good research, or results conflict.',
+  Weak: 'Weak evidence: little good research, or results conflict.',
 };
 
 export const PRIORITY: Record<'start_now' | 'consider' | 'ask_doctor_first', string> = {

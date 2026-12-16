@@ -977,7 +977,7 @@ export interface components {
         MenuPick: {
             /**
              * Name
-             * @description Dish name exactly as printed on the menu
+             * @description Dish name as printed, without its number or price
              */
             name: string;
             /**
