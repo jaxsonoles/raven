@@ -169,6 +169,7 @@ function TypeIt({ catalog, onDone }: { catalog: Exercise[] | null; onDone: () =>
       <Card>
         <Field label="Workout" value={text} onChangeText={setText} multiline placeholder="bench 185 3x5, squat 225 5 5 4" maxLength={5000} />
         <Button title={busy ? 'Reading…' : 'Read'} onPress={read} busy={busy} disabled={!text.trim()} />
+        {busy ? <Text size="small" tone="dim">Up to a minute.</Text> : null}
       </Card>
     );
   }

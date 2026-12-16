@@ -64,7 +64,7 @@ export default function LogFood() {
 
   const read = async (picked: PickedPhoto[] = photos, caption: string = text) => {
     if (!picked.length && !caption.trim()) return tell('Nothing to read yet', 'Add a photo or describe what you had.');
-    const d = await parse({ text: caption.trim() }, picked.length ? 'Reading photo…' : 'Estimating…', picked);
+    const d = await parse({ text: caption.trim() }, picked.length ? 'Reading photo… up to a minute' : 'Estimating… up to a minute', picked);
     if (!d) return;
     if (!d.is_food) { setNotFood(true); return; }
     setPlate({ title: d.title, slot: d.slot, items: d.items, source: picked.length ? 'photo' : 'text', photo: d.photo ?? null, note: '' });
@@ -92,7 +92,7 @@ export default function LogFood() {
     const reply = correction.trim();
     if (!plate || !reply) return;
     const message = estimate?.question ? `Question: ${estimate.question}\nAnswer: ${reply}` : reply;
-    const d = await parse({ text: message, draft: JSON.stringify(plate.items), ...(plate.photo ? { photo: plate.photo } : {}) }, 'Updating…');
+    const d = await parse({ text: message, draft: JSON.stringify(plate.items), ...(plate.photo ? { photo: plate.photo } : {}) }, 'Updating… up to a minute');
     if (!d) return;
     if (!d.is_food || !d.items.length) return tell("That didn't change anything", 'Try saying it another way, or open Edit details.');
     setPlate((p) => (p ? { ...p, title: d.title || p.title, items: d.items, photo: d.photo ?? p.photo } : p));
@@ -158,6 +158,7 @@ export default function LogFood() {
         <Text size="title">{about}</Text>
         {likely ? <Text tone="dim">{likely} kcal</Text> : null}
         <Text tone="dim">{gramsLine(t)}</Text>
+        {estimate && plate.source === 'photo' ? <Text size="small" tone="dim">Photos often miss oil and sauces.</Text> : null}
         {prefill?.basis ? <Text size="small" tone="dim">{prefill.basis}</Text> : null}
         {plate.note ? <Text size="small" tone="dim">{plate.note}</Text> : null}
       </Card>

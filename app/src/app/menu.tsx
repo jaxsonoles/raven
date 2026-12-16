@@ -86,7 +86,7 @@ export default function Menu() {
 
   return (
     <Screen footer={<Button title="Scan menu" onPress={scan} busy={busy} disabled={!ready} />}>
-      {busy ? <Busy wording="Reading menu…" /> : null}
+      {busy ? <Busy wording="Reading menu… up to a minute" /> : null}
       <Photos photos={photos} max={MAX_PAGES} onAdd={addPhotos} onRemove={(i) => setPhotos((p) => p.filter((_, n) => n !== i))} />
       <Field label="Paste menu" value={text} onChangeText={setText} multiline editable={!busy} />
       <Field label="Note (optional)" placeholder="Splitting an appetizer" value={note} onChangeText={setNote} editable={!busy} />

@@ -20,7 +20,7 @@ const STEPS: { title: string; sections: Section[] }[] = [
   { title: 'Basics', sections: ['basics'] },
   { title: 'Goal & training', sections: ['goal', 'training'] },
   { title: 'Food', sections: ['food'] },
-  { title: 'Health notes', sections: ['health'] },
+  { title: 'Health notes (optional)', sections: ['health'] },
 ];
 
 function weightProblem(text: string, units: Profile['units']): string | null {

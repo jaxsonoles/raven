@@ -21,7 +21,7 @@ const KIT: Record<string, string> = { gym: 'gym', dumbbells: 'dumbbells', bodywe
 function fitReasons(p: Program, me: Profile | null): string[] {
   if (!me) return [];
   const out: string[] = [];
-  if (p.days_per_week === me.days_per_week) out.push(`${p.days_per_week}d/wk`);
+  if (p.days_per_week === me.days_per_week) out.push(`${p.days_per_week} days/wk`);
   if (p.goals.includes(me.goal)) out.push(GOALS[me.goal] ?? words(me.goal));
   if (p.level === me.experience) out.push(p.level);
   if (p.equipment === me.equipment) out.push(KIT[p.equipment] ?? p.equipment);
@@ -71,7 +71,7 @@ function ProgramCard({ p, active, best }: { p: Program; active: boolean; best: b
     <Card>
       {active ? <Text size="small" tone="accent" bold>Active</Text> : best ? <Text size="small" tone="dim" bold>Best fit</Text> : null}
       <Text size="heading">{p.name}</Text>
-      <Text size="small" tone="dim">{[`${p.days_per_week}d/wk`, `${p.minutes} min`, p.schedule, p.custom ? '' : words(p.level)].filter(Boolean).join(' · ')}</Text>
+      <Text size="small" tone="dim">{[`${p.days_per_week} days/wk`, `${p.minutes} min`, p.schedule, p.custom ? '' : words(p.level)].filter(Boolean).join(' · ')}</Text>
       {p.custom ? <Text>{p.days.map((d) => d.name).join(' · ')}</Text> : <Text lines={open ? undefined : 2}>{p.summary}</Text>}
       {why.length ? <Text size="small" tone="dim">Matches: {why.join(' · ')}</Text> : null}
       {open ? (

@@ -46,7 +46,7 @@ export default function Review() {
           );
         }}
       </Loaded>
-      {writing ? <Notice>Writing review…</Notice> : null}
+      {writing ? <Notice>Writing review… up to a minute</Notice> : null}
       <Button title="Generate review" label="Write this week's review" onPress={write} busy={writing} />
       <CiteSheet citations={cites} onClose={() => setCites(null)} />
     </Screen>

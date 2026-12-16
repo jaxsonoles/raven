@@ -365,7 +365,8 @@ export default function Coach() {
       ) : null}
       {messages.map((m) => {
         const k = messageKey(m);
-        const animate = initialKeys !== null && !initialKeys.has(k);
+        // Your own message already came in as the sending bubble, and its key changes once it's saved.
+        const animate = m.role !== 'user' && initialKeys !== null && !initialKeys.has(k);
         return (
           <MessageEnter key={k} animate={animate}>
             {m.role === 'user'
@@ -443,13 +444,16 @@ export default function Coach() {
     },
     onContentSizeChange: (_w: number, h: number) => {
       scrollMetrics.current.contentH = h;
+      const landed = didInitialScroll.current;
       jumpIfInitial();
+      if (landed && atBottomRef.current) scroll.current?.scrollToEnd({ animated: !reduced }); // a card or long reply grew after the scroll
     },
-    contentContainerStyle: { padding: space.l, gap: space.l, width: '100%' as const, maxWidth: 640, alignSelf: 'center' as const, flexGrow: 1 },
+    // No flexGrow on the phone: stretched content counts as scrollable, so the keyboard would push a short chat under the header.
+    contentContainerStyle: { padding: space.l, gap: space.l, width: '100%' as const, maxWidth: 640, alignSelf: 'center' as const, ...(Platform.OS === 'web' ? { flexGrow: 1 } : null) },
   };
 
   return (
-    <View style={styles.root} pointerEvents={closing ? 'none' : 'auto'}>
+    <View style={styles.root} pointerEvents={closing ? 'none' : 'auto'} accessibilityViewIsModal onAccessibilityEscape={() => close()}>
       <Animated.View style={[StyleSheet.absoluteFill, styles.backdrop, backdropStyle]}>
         <Pressable accessibilityRole="button" accessibilityLabel="Close the coach" style={StyleSheet.absoluteFill} onPress={() => close()} />
       </Animated.View>
@@ -591,6 +595,8 @@ const styles = StyleSheet.create({
   backdrop: { backgroundColor: '#000' },
   sheet: {
     flex: 1,
+    marginBottom: -40, // reaches past the screen, so pulling it up never shows a gap below
+    paddingBottom: 40,
     borderTopLeftRadius: 24,
     borderTopRightRadius: 24,
     borderTopWidth: StyleSheet.hairlineWidth,

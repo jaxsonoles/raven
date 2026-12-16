@@ -53,13 +53,13 @@ export function ProfileForm({ draft, onChange, sections = ALL_SECTIONS }: { draf
         <Card title="Goal">
           <Choice label="Goal" options={GOALS} value={draft.goal} onChange={set('goal')} />
           <Choice label="Pace" options={PACES} value={draft.pace} onChange={set('pace')} />
-          <Field label={`Target weight (${weightUnit(draft.units)})`} value={draft.targetWeight} onChangeText={set('targetWeight')} keyboardType="decimal-pad" />
+          <Field label={`Target weight in ${weightUnit(draft.units)} (optional)`} value={draft.targetWeight} onChangeText={set('targetWeight')} keyboardType="decimal-pad" />
         </Card>
       ) : null}
 
       {show('training') ? (
         <Card title="Training">
-          <Choice label="Daily activity" options={ACTIVITY} value={draft.activity} onChange={set('activity')} />
+          <Choice label="Activity outside the gym" options={ACTIVITY} value={draft.activity} onChange={set('activity')} />
           <Choice label="Experience" options={EXPERIENCE} value={draft.experience} onChange={set('experience')} />
           <Choice label="Days / week" options={DAYS} value={draft.days_per_week} onChange={set('days_per_week')} />
           <Choice label="Session length" options={minutes} value={draft.session_minutes} onChange={set('session_minutes')} />
@@ -78,7 +78,7 @@ export function ProfileForm({ draft, onChange, sections = ALL_SECTIONS }: { draf
 
       {show('health') ? (
         <Card title="Health notes">
-          <Text size="small" tone="dim">Checked before suggesting supplements.</Text>
+          <Text size="small" tone="dim">Checked before suggesting supplements. Stays on your server.</Text>
           <Field label="Conditions" value={draft.conditions} onChangeText={set('conditions')} placeholder="high blood pressure, pregnancy" multiline />
           <Field label="Medications" value={draft.medications} onChangeText={set('medications')} placeholder="blood thinners, SSRIs" multiline />
         </Card>

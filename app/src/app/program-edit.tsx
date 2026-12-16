@@ -104,6 +104,7 @@ export default function ProgramEdit() {
           <Field value={text} onChangeText={setText} multiline maxLength={5000} accessibilityLabel="Your program as text"
             placeholder={'Push: bench 4x5, incline db 3x8-10\nPull: deadlift 3x5, rows 4x8'} />
           <Button title={reading ? 'Reading…' : 'Import'} kind="secondary" onPress={read} busy={reading} disabled={!text.trim()} />
+          {reading ? <Text size="small" tone="dim">Up to a minute.</Text> : null}
           {unmatched.length ? <Notice>Skipped: {unmatched.join(', ')}. Add below or create under Exercises.</Notice> : null}
         </Card>
 
@@ -135,7 +136,7 @@ export default function ProgramEdit() {
           </Card>
         ))}
         {days.length < MAX_DAYS ? <Button title="+ Add day" kind="secondary" onPress={() => setDays((all) => [...all, blankDay(all.length + 1)])} /> : null}
-        <Text size="small" tone="dim">Rest is m:ss.</Text>
+        <Text size="small" tone="dim">Rest is m:ss. Weight goes up when every set hits the top of its rep range.</Text>
       </Screen>
 
       <Modal visible={picking !== null} animationType="slide" presentationStyle="pageSheet" onRequestClose={() => setPicking(null)}>
