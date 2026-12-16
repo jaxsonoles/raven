@@ -88,7 +88,7 @@ export function Button({ title, onPress, kind = 'primary', busy, disabled, small
     <Pressable accessibilityRole="button" accessibilityLabel={label ?? title} accessibilityState={{ disabled: off, busy: loading }} disabled={off}
       onPress={() => { const r = onPress(); if (r instanceof Promise) { setWorking(true); void r.finally(() => setWorking(false)); } }}
       style={({ pressed }) => ({
-        minHeight: small ? 36 : 48, paddingHorizontal: kind === 'plain' ? space.s : space.l, borderRadius: radius, alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: space.s,
+        minHeight: small ? 40 : 48, paddingHorizontal: kind === 'plain' ? space.s : space.l, borderRadius: radius, alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: space.s,
         backgroundColor: kind === 'primary' ? c.accent : kind === 'plain' ? 'transparent' : c.field, opacity: disabled ? 0.45 : pressed ? 0.7 : 1,
       })}>
       {loading ? <ActivityIndicator size="small" color={c[fg]} /> : null}
@@ -130,7 +130,7 @@ export function Choice<T extends string | number>({ label, options, value, onCha
   );
 }
 
-export function Check({ on, onPress, label, size = 32 }: { on: boolean; onPress: () => void; label: string; size?: number }) {
+export function Check({ on, onPress, label, size = 40 }: { on: boolean; onPress: () => void; label: string; size?: number }) {
   const c = useColors();
   return (
     <Pressable accessibilityRole="checkbox" accessibilityState={{ checked: on }} accessibilityLabel={label} hitSlop={8} onPress={onPress}

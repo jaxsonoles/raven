@@ -22,8 +22,11 @@ export type Citation = S['Citation'];
 export type SupplementPlan = S['SupplementPlanOut'];
 export type Review = S['ReviewOut'];
 export type Recommendation = S['Recommendation'];
-export type Today = Omit<S['Today'], 'supplements'> & { supplements: StackItem[] };
+export type Today = Omit<S['Today'], 'supplements' | 'metrics' | 'eaten'> & { supplements: StackItem[]; metrics: MetricRow[]; eaten: Macros };
 
+/** A row of daily_metrics: sleep, water, and later wearables. */
+export type MetricRow = { date: string; source: string; metric: string; value: number; unit: string };
+export type Memory = { id: number; text: string; created_at: string };
 export type StackItem = { supplement_id: string; name: string; dose: string; timing: string; added: string; taken: boolean };
 
 /** Rows from knowledge/structured/*.json. See SCHEMA.md there. */
@@ -59,7 +62,7 @@ export type Progress = {
   muscle_sets: Record<string, number>;
   lifts: { exercise_id: string; name: string; points: { date: string; e1rm_kg: number }[] }[];
   workouts: number;
-  metrics: { date: string; source: string; metric: string; value: number; unit: string }[];
+  metrics: MetricRow[];
 };
 export type Macros = { kcal: number; protein_g: number; carbs_g: number; fat_g: number; fiber_g: number };
 export type Status = { brain: string; model: string; docs: number; supplements: number; exercises: number; programs: number; foods: number };

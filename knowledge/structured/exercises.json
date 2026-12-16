@@ -1,0 +1,7590 @@
+[
+  {
+    "id": "bench-press",
+    "name": "Barbell bench press",
+    "aliases": [
+      "bench",
+      "flat bench",
+      "bb bench",
+      "bench press"
+    ],
+    "primary": [
+      "chest"
+    ],
+    "secondary": [
+      "front_delts",
+      "triceps"
+    ],
+    "equipment": [
+      "barbell",
+      "bench"
+    ],
+    "pattern": "horizontal_push",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": true,
+    "level": "intermediate",
+    "cues": [
+      "Feet flat, shoulder blades pulled back and down",
+      "Grip just wider than shoulders, wrists stacked over elbows",
+      "Lower to mid-chest with elbows about 45-70 degrees from the torso",
+      "Press up and slightly back toward the rack"
+    ],
+    "mistakes": [
+      "Bouncing the bar off the chest",
+      "Flaring elbows straight out to 90 degrees",
+      "Lifting the hips off the bench"
+    ],
+    "alternatives": [
+      "dumbbell-bench-press",
+      "smith-machine-bench-press",
+      "machine-chest-press",
+      "push-up"
+    ]
+  },
+  {
+    "id": "incline-bench-press",
+    "name": "Incline barbell bench press",
+    "aliases": [
+      "incline bench",
+      "incline press"
+    ],
+    "primary": [
+      "chest"
+    ],
+    "secondary": [
+      "front_delts",
+      "triceps"
+    ],
+    "equipment": [
+      "barbell",
+      "bench"
+    ],
+    "pattern": "horizontal_push",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": true,
+    "level": "intermediate",
+    "cues": [
+      "Set the bench to about 30-45 degrees",
+      "Lower to the upper chest just below the collarbone",
+      "Keep shoulder blades pinned to the bench",
+      "Press straight up over the shoulders"
+    ],
+    "mistakes": [
+      "Setting the bench so steep it becomes a shoulder press",
+      "Letting the bar drift toward the belly"
+    ],
+    "alternatives": [
+      "incline-dumbbell-press",
+      "smith-machine-incline-press",
+      "bench-press"
+    ]
+  },
+  {
+    "id": "decline-bench-press",
+    "name": "Decline barbell bench press",
+    "aliases": [
+      "decline bench",
+      "decline press"
+    ],
+    "primary": [
+      "chest"
+    ],
+    "secondary": [
+      "triceps",
+      "front_delts"
+    ],
+    "equipment": [
+      "barbell",
+      "bench"
+    ],
+    "pattern": "horizontal_push",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": true,
+    "level": "intermediate",
+    "cues": [
+      "Hook the feet securely before unracking",
+      "Lower to the lower chest",
+      "Use a spotter, since the bar path ends near the face and neck"
+    ],
+    "mistakes": [
+      "Unracking without a spotter",
+      "Bouncing the bar"
+    ],
+    "alternatives": [
+      "bench-press",
+      "dip",
+      "decline-dumbbell-press"
+    ]
+  },
+  {
+    "id": "close-grip-bench-press",
+    "name": "Close-grip bench press",
+    "aliases": [
+      "cgbp",
+      "close grip bench"
+    ],
+    "primary": [
+      "triceps"
+    ],
+    "secondary": [
+      "chest",
+      "front_delts"
+    ],
+    "equipment": [
+      "barbell",
+      "bench"
+    ],
+    "pattern": "horizontal_push",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": true,
+    "level": "intermediate",
+    "cues": [
+      "Hands about shoulder-width, not touching",
+      "Keep elbows tucked closer to the sides",
+      "Touch the lower chest and press back up"
+    ],
+    "mistakes": [
+      "Gripping so narrow the wrists bend painfully",
+      "Flaring the elbows"
+    ],
+    "alternatives": [
+      "dip",
+      "skull-crusher",
+      "bench-press"
+    ]
+  },
+  {
+    "id": "dumbbell-bench-press",
+    "name": "Dumbbell bench press",
+    "aliases": [
+      "db bench",
+      "dumbbell press",
+      "db press",
+      "flat db press"
+    ],
+    "primary": [
+      "chest"
+    ],
+    "secondary": [
+      "front_delts",
+      "triceps"
+    ],
+    "equipment": [
+      "dumbbell",
+      "bench"
+    ],
+    "pattern": "horizontal_push",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": true,
+    "level": "beginner",
+    "cues": [
+      "Kick the dumbbells up from the knees as you lie back",
+      "Shoulder blades back and down",
+      "Lower until the dumbbells are beside the chest with a slight elbow tuck",
+      "Press up, letting the dumbbells come a little closer at the top"
+    ],
+    "mistakes": [
+      "Dropping the dumbbells to the floor without control",
+      "Going so deep the shoulders roll forward"
+    ],
+    "alternatives": [
+      "bench-press",
+      "incline-dumbbell-press",
+      "machine-chest-press",
+      "push-up"
+    ]
+  },
+  {
+    "id": "incline-dumbbell-press",
+    "name": "Incline dumbbell press",
+    "aliases": [
+      "incline db press",
+      "incline db bench"
+    ],
+    "primary": [
+      "chest"
+    ],
+    "secondary": [
+      "front_delts",
+      "triceps"
+    ],
+    "equipment": [
+      "dumbbell",
+      "bench"
+    ],
+    "pattern": "horizontal_push",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": true,
+    "level": "beginner",
+    "cues": [
+      "Bench at about 30-45 degrees",
+      "Lower the dumbbells beside the upper chest",
+      "Press up and slightly in over the shoulders"
+    ],
+    "mistakes": [
+      "Bench too steep",
+      "Arching hard to turn it into a flat press"
+    ],
+    "alternatives": [
+      "incline-bench-press",
+      "smith-machine-incline-press",
+      "dumbbell-bench-press"
+    ]
+  },
+  {
+    "id": "decline-dumbbell-press",
+    "name": "Decline dumbbell press",
+    "aliases": [
+      "decline db press"
+    ],
+    "primary": [
+      "chest"
+    ],
+    "secondary": [
+      "triceps",
+      "front_delts"
+    ],
+    "equipment": [
+      "dumbbell",
+      "bench"
+    ],
+    "pattern": "horizontal_push",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": true,
+    "level": "intermediate",
+    "cues": [
+      "Hook the feet before lying back",
+      "Lower the dumbbells to the lower chest",
+      "Press up over the chest"
+    ],
+    "mistakes": [
+      "Losing control getting into position"
+    ],
+    "alternatives": [
+      "decline-bench-press",
+      "dip",
+      "dumbbell-bench-press"
+    ]
+  },
+  {
+    "id": "dumbbell-fly",
+    "name": "Dumbbell fly",
+    "aliases": [
+      "db fly",
+      "flyes",
+      "chest fly"
+    ],
+    "primary": [
+      "chest"
+    ],
+    "secondary": [
+      "front_delts"
+    ],
+    "equipment": [
+      "dumbbell",
+      "bench"
+    ],
+    "pattern": "isolation",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": false,
+    "level": "beginner",
+    "cues": [
+      "Keep a slight, fixed bend in the elbows",
+      "Open the arms wide until you feel a chest stretch",
+      "Bring the dumbbells together in a hugging arc"
+    ],
+    "mistakes": [
+      "Bending and straightening the elbows so it becomes a press",
+      "Going too heavy and too deep for the shoulders"
+    ],
+    "alternatives": [
+      "cable-fly",
+      "pec-deck",
+      "incline-dumbbell-fly"
+    ]
+  },
+  {
+    "id": "incline-dumbbell-fly",
+    "name": "Incline dumbbell fly",
+    "aliases": [
+      "incline fly"
+    ],
+    "primary": [
+      "chest"
+    ],
+    "secondary": [
+      "front_delts"
+    ],
+    "equipment": [
+      "dumbbell",
+      "bench"
+    ],
+    "pattern": "isolation",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": false,
+    "level": "intermediate",
+    "cues": [
+      "Bench at about 30 degrees",
+      "Slight fixed elbow bend",
+      "Stretch wide, then hug the weights up over the upper chest"
+    ],
+    "mistakes": [
+      "Overstretching at the bottom with heavy weight"
+    ],
+    "alternatives": [
+      "dumbbell-fly",
+      "low-to-high-cable-fly",
+      "pec-deck"
+    ]
+  },
+  {
+    "id": "cable-fly",
+    "name": "Cable fly",
+    "aliases": [
+      "cable crossover",
+      "standing cable fly",
+      "cable chest fly"
+    ],
+    "primary": [
+      "chest"
+    ],
+    "secondary": [
+      "front_delts"
+    ],
+    "equipment": [
+      "cable"
+    ],
+    "pattern": "isolation",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": false,
+    "level": "beginner",
+    "cues": [
+      "Set pulleys at about shoulder height and stagger the feet",
+      "Slight fixed elbow bend",
+      "Bring the hands together in front of the chest and squeeze"
+    ],
+    "mistakes": [
+      "Leaning so far forward the arms do the work",
+      "Letting the cables yank the arms back"
+    ],
+    "alternatives": [
+      "pec-deck",
+      "dumbbell-fly",
+      "low-to-high-cable-fly"
+    ]
+  },
+  {
+    "id": "low-to-high-cable-fly",
+    "name": "Low-to-high cable fly",
+    "aliases": [
+      "low cable fly",
+      "upper chest cable fly"
+    ],
+    "primary": [
+      "chest"
+    ],
+    "secondary": [
+      "front_delts"
+    ],
+    "equipment": [
+      "cable"
+    ],
+    "pattern": "isolation",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": false,
+    "level": "intermediate",
+    "cues": [
+      "Set pulleys low",
+      "Sweep the hands up and together to about chin height",
+      "Keep elbows softly bent the whole time"
+    ],
+    "mistakes": [
+      "Shrugging the shoulders up",
+      "Turning it into a front raise"
+    ],
+    "alternatives": [
+      "cable-fly",
+      "incline-dumbbell-fly",
+      "pec-deck"
+    ]
+  },
+  {
+    "id": "pec-deck",
+    "name": "Pec deck",
+    "aliases": [
+      "machine fly",
+      "pec fly",
+      "chest fly machine",
+      "butterfly"
+    ],
+    "primary": [
+      "chest"
+    ],
+    "secondary": [
+      "front_delts"
+    ],
+    "equipment": [
+      "machine"
+    ],
+    "pattern": "isolation",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": false,
+    "level": "beginner",
+    "cues": [
+      "Set the seat so the handles are at chest height",
+      "Keep the chest up and shoulders back",
+      "Squeeze the handles together and return slowly"
+    ],
+    "mistakes": [
+      "Seat too low or high",
+      "Letting the weight stack slam"
+    ],
+    "alternatives": [
+      "cable-fly",
+      "dumbbell-fly",
+      "reverse-pec-deck"
+    ]
+  },
+  {
+    "id": "machine-chest-press",
+    "name": "Machine chest press",
+    "aliases": [
+      "chest press",
+      "seated chest press",
+      "hammer strength press"
+    ],
+    "primary": [
+      "chest"
+    ],
+    "secondary": [
+      "front_delts",
+      "triceps"
+    ],
+    "equipment": [
+      "machine"
+    ],
+    "pattern": "horizontal_push",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": true,
+    "level": "beginner",
+    "cues": [
+      "Set the seat so the handles line up with mid-chest",
+      "Shoulder blades back against the pad",
+      "Press out without locking out hard, return under control"
+    ],
+    "mistakes": [
+      "Handles too high, loading the shoulders",
+      "Shoulders rolling forward at the end"
+    ],
+    "alternatives": [
+      "dumbbell-bench-press",
+      "bench-press",
+      "smith-machine-bench-press"
+    ]
+  },
+  {
+    "id": "smith-machine-bench-press",
+    "name": "Smith machine bench press",
+    "aliases": [
+      "smith bench",
+      "smith press"
+    ],
+    "primary": [
+      "chest"
+    ],
+    "secondary": [
+      "front_delts",
+      "triceps"
+    ],
+    "equipment": [
+      "smith",
+      "bench"
+    ],
+    "pattern": "horizontal_push",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": true,
+    "level": "beginner",
+    "cues": [
+      "Position the bench so the bar touches mid-chest",
+      "Shoulder blades back and down",
+      "Set the safety stops just below chest height"
+    ],
+    "mistakes": [
+      "Bench too far forward or back so the bar lands on the neck or belly"
+    ],
+    "alternatives": [
+      "bench-press",
+      "machine-chest-press",
+      "dumbbell-bench-press"
+    ]
+  },
+  {
+    "id": "smith-machine-incline-press",
+    "name": "Smith machine incline press",
+    "aliases": [
+      "smith incline",
+      "incline smith"
+    ],
+    "primary": [
+      "chest"
+    ],
+    "secondary": [
+      "front_delts",
+      "triceps"
+    ],
+    "equipment": [
+      "smith",
+      "bench"
+    ],
+    "pattern": "horizontal_push",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": true,
+    "level": "beginner",
+    "cues": [
+      "Bench at about 30 degrees",
+      "Bar touches the upper chest",
+      "Set safeties just above the chest"
+    ],
+    "mistakes": [
+      "Bar landing on the neck from a misplaced bench"
+    ],
+    "alternatives": [
+      "incline-bench-press",
+      "incline-dumbbell-press",
+      "machine-chest-press"
+    ]
+  },
+  {
+    "id": "push-up",
+    "name": "Push-up",
+    "aliases": [
+      "pushup",
+      "press-up",
+      "push ups"
+    ],
+    "primary": [
+      "chest"
+    ],
+    "secondary": [
+      "triceps",
+      "front_delts",
+      "abs"
+    ],
+    "equipment": [
+      "bodyweight"
+    ],
+    "pattern": "horizontal_push",
+    "tracking": "bodyweight_reps",
+    "unilateral": false,
+    "compound": true,
+    "level": "beginner",
+    "cues": [
+      "Hands just wider than shoulders, body in a straight line",
+      "Squeeze glutes and brace the abs",
+      "Lower until the chest is near the floor, elbows about 45 degrees",
+      "Push the floor away"
+    ],
+    "mistakes": [
+      "Sagging hips",
+      "Half reps",
+      "Flaring elbows straight out"
+    ],
+    "alternatives": [
+      "incline-push-up",
+      "dumbbell-bench-press",
+      "bench-press"
+    ]
+  },
+  {
+    "id": "incline-push-up",
+    "name": "Incline push-up",
+    "aliases": [
+      "hands-elevated push-up",
+      "bench push-up"
+    ],
+    "primary": [
+      "chest"
+    ],
+    "secondary": [
+      "triceps",
+      "front_delts"
+    ],
+    "equipment": [
+      "bodyweight",
+      "bench"
+    ],
+    "pattern": "horizontal_push",
+    "tracking": "bodyweight_reps",
+    "unilateral": false,
+    "compound": true,
+    "level": "beginner",
+    "cues": [
+      "Hands on a bench or bar; higher is easier",
+      "Body straight from head to heels",
+      "Lower the chest to the edge and press back"
+    ],
+    "mistakes": [
+      "Hips piking or sagging"
+    ],
+    "alternatives": [
+      "push-up",
+      "knee-push-up",
+      "machine-chest-press"
+    ]
+  },
+  {
+    "id": "knee-push-up",
+    "name": "Knee push-up",
+    "aliases": [
+      "kneeling push-up"
+    ],
+    "primary": [
+      "chest"
+    ],
+    "secondary": [
+      "triceps",
+      "front_delts"
+    ],
+    "equipment": [
+      "bodyweight"
+    ],
+    "pattern": "horizontal_push",
+    "tracking": "bodyweight_reps",
+    "unilateral": false,
+    "compound": true,
+    "level": "beginner",
+    "cues": [
+      "Knees down, straight line from knees to head",
+      "Lower chest toward the floor",
+      "Press back up fully"
+    ],
+    "mistakes": [
+      "Hips bent so only the head drops"
+    ],
+    "alternatives": [
+      "incline-push-up",
+      "push-up"
+    ]
+  },
+  {
+    "id": "decline-push-up",
+    "name": "Decline push-up",
+    "aliases": [
+      "feet-elevated push-up"
+    ],
+    "primary": [
+      "chest"
+    ],
+    "secondary": [
+      "front_delts",
+      "triceps"
+    ],
+    "equipment": [
+      "bodyweight",
+      "bench"
+    ],
+    "pattern": "horizontal_push",
+    "tracking": "bodyweight_reps",
+    "unilateral": false,
+    "compound": true,
+    "level": "intermediate",
+    "cues": [
+      "Feet on a bench, hands on the floor",
+      "Keep the body rigid",
+      "Lower the upper chest toward the floor"
+    ],
+    "mistakes": [
+      "Sagging lower back"
+    ],
+    "alternatives": [
+      "push-up",
+      "incline-dumbbell-press"
+    ]
+  },
+  {
+    "id": "dip",
+    "name": "Dip",
+    "aliases": [
+      "chest dip",
+      "parallel bar dip",
+      "dips"
+    ],
+    "primary": [
+      "chest",
+      "triceps"
+    ],
+    "secondary": [
+      "front_delts"
+    ],
+    "equipment": [
+      "dip_bars"
+    ],
+    "pattern": "vertical_push",
+    "tracking": "bodyweight_reps",
+    "unilateral": false,
+    "compound": true,
+    "level": "intermediate",
+    "cues": [
+      "Start with arms locked, shoulders down away from ears",
+      "Lean slightly forward for more chest",
+      "Lower until the upper arms are about parallel to the floor",
+      "Press back up to lockout"
+    ],
+    "mistakes": [
+      "Going so deep the shoulders hurt",
+      "Shrugging the shoulders up"
+    ],
+    "alternatives": [
+      "assisted-dip",
+      "bench-dip",
+      "close-grip-bench-press",
+      "decline-bench-press"
+    ]
+  },
+  {
+    "id": "assisted-dip",
+    "name": "Assisted dip machine",
+    "aliases": [
+      "assisted dips",
+      "dip machine"
+    ],
+    "primary": [
+      "chest",
+      "triceps"
+    ],
+    "secondary": [
+      "front_delts"
+    ],
+    "equipment": [
+      "machine"
+    ],
+    "pattern": "vertical_push",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": true,
+    "level": "beginner",
+    "cues": [
+      "More assistance weight makes it easier",
+      "Keep shoulders down",
+      "Lower to about upper arms parallel, then press"
+    ],
+    "mistakes": [
+      "Logging assistance as if it were added load"
+    ],
+    "alternatives": [
+      "dip",
+      "bench-dip",
+      "machine-chest-press"
+    ]
+  },
+  {
+    "id": "overhead-press",
+    "name": "Barbell overhead press",
+    "aliases": [
+      "ohp",
+      "military press",
+      "standing press",
+      "shoulder press",
+      "strict press"
+    ],
+    "primary": [
+      "front_delts"
+    ],
+    "secondary": [
+      "side_delts",
+      "triceps",
+      "upper_back",
+      "abs"
+    ],
+    "equipment": [
+      "barbell"
+    ],
+    "pattern": "vertical_push",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": true,
+    "level": "intermediate",
+    "cues": [
+      "Bar starts on the front of the shoulders, grip just outside shoulders",
+      "Squeeze glutes and brace so the lower back does not arch",
+      "Move the head back, press straight up, then bring the head through",
+      "Finish with the bar over mid-foot and arms locked"
+    ],
+    "mistakes": [
+      "Leaning back into a standing incline press",
+      "Pressing the bar out in front instead of straight up"
+    ],
+    "alternatives": [
+      "dumbbell-shoulder-press",
+      "machine-shoulder-press",
+      "push-press",
+      "landmine-press"
+    ]
+  },
+  {
+    "id": "push-press",
+    "name": "Push press",
+    "aliases": [
+      "push press"
+    ],
+    "primary": [
+      "front_delts"
+    ],
+    "secondary": [
+      "triceps",
+      "quads",
+      "side_delts"
+    ],
+    "equipment": [
+      "barbell"
+    ],
+    "pattern": "vertical_push",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": true,
+    "level": "advanced",
+    "cues": [
+      "Short quick dip at the knees with the torso upright",
+      "Drive hard through the legs",
+      "Use that drive to press the bar overhead and lock out"
+    ],
+    "mistakes": [
+      "Dipping too deep or letting the knees cave",
+      "Dipping forward onto the toes"
+    ],
+    "alternatives": [
+      "overhead-press",
+      "dumbbell-shoulder-press"
+    ]
+  },
+  {
+    "id": "dumbbell-shoulder-press",
+    "name": "Dumbbell shoulder press",
+    "aliases": [
+      "db shoulder press",
+      "seated dumbbell press",
+      "db ohp"
+    ],
+    "primary": [
+      "front_delts"
+    ],
+    "secondary": [
+      "side_delts",
+      "triceps"
+    ],
+    "equipment": [
+      "dumbbell",
+      "bench"
+    ],
+    "pattern": "vertical_push",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": true,
+    "level": "beginner",
+    "cues": [
+      "Seat upright with back supported",
+      "Start with dumbbells at about ear height",
+      "Press up until arms are straight, dumbbells close but not banging"
+    ],
+    "mistakes": [
+      "Arching the lower back off the pad",
+      "Cutting the range short"
+    ],
+    "alternatives": [
+      "overhead-press",
+      "machine-shoulder-press",
+      "arnold-press"
+    ]
+  },
+  {
+    "id": "arnold-press",
+    "name": "Arnold press",
+    "aliases": [
+      "arnold dumbbell press"
+    ],
+    "primary": [
+      "front_delts"
+    ],
+    "secondary": [
+      "side_delts",
+      "triceps"
+    ],
+    "equipment": [
+      "dumbbell",
+      "bench"
+    ],
+    "pattern": "vertical_push",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": true,
+    "level": "intermediate",
+    "cues": [
+      "Start with palms facing you at chin height",
+      "Rotate the palms forward as you press up",
+      "Reverse the rotation on the way down"
+    ],
+    "mistakes": [
+      "Rushing the rotation",
+      "Arching the back"
+    ],
+    "alternatives": [
+      "dumbbell-shoulder-press",
+      "machine-shoulder-press"
+    ]
+  },
+  {
+    "id": "machine-shoulder-press",
+    "name": "Machine shoulder press",
+    "aliases": [
+      "shoulder press machine",
+      "seated shoulder press"
+    ],
+    "primary": [
+      "front_delts"
+    ],
+    "secondary": [
+      "side_delts",
+      "triceps"
+    ],
+    "equipment": [
+      "machine"
+    ],
+    "pattern": "vertical_push",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": true,
+    "level": "beginner",
+    "cues": [
+      "Set the seat so handles start around shoulder height",
+      "Back flat on the pad",
+      "Press up and lower under control"
+    ],
+    "mistakes": [
+      "Seat too low so the range is huge and the shoulders pinch"
+    ],
+    "alternatives": [
+      "dumbbell-shoulder-press",
+      "overhead-press",
+      "smith-machine-shoulder-press"
+    ]
+  },
+  {
+    "id": "smith-machine-shoulder-press",
+    "name": "Smith machine shoulder press",
+    "aliases": [
+      "smith ohp",
+      "smith shoulder press"
+    ],
+    "primary": [
+      "front_delts"
+    ],
+    "secondary": [
+      "side_delts",
+      "triceps"
+    ],
+    "equipment": [
+      "smith",
+      "bench"
+    ],
+    "pattern": "vertical_push",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": true,
+    "level": "beginner",
+    "cues": [
+      "Place the bench so the bar passes just in front of the face",
+      "Lower to about chin level",
+      "Press to near lockout"
+    ],
+    "mistakes": [
+      "Bench placed so the bar hits the nose or chin"
+    ],
+    "alternatives": [
+      "machine-shoulder-press",
+      "overhead-press",
+      "dumbbell-shoulder-press"
+    ]
+  },
+  {
+    "id": "landmine-press",
+    "name": "Landmine press",
+    "aliases": [
+      "landmine shoulder press",
+      "single arm landmine press"
+    ],
+    "primary": [
+      "front_delts"
+    ],
+    "secondary": [
+      "chest",
+      "triceps",
+      "abs"
+    ],
+    "equipment": [
+      "barbell"
+    ],
+    "pattern": "vertical_push",
+    "tracking": "weight_reps",
+    "unilateral": true,
+    "compound": true,
+    "level": "beginner",
+    "cues": [
+      "Hold the bar end at shoulder height in a staggered stance",
+      "Brace and press up and forward",
+      "Lower back to the shoulder under control"
+    ],
+    "mistakes": [
+      "Twisting the torso to push"
+    ],
+    "alternatives": [
+      "dumbbell-shoulder-press",
+      "overhead-press",
+      "incline-dumbbell-press"
+    ]
+  },
+  {
+    "id": "lateral-raise",
+    "name": "Dumbbell lateral raise",
+    "aliases": [
+      "side raise",
+      "lat raise",
+      "side lateral raise",
+      "db lateral raise"
+    ],
+    "primary": [
+      "side_delts"
+    ],
+    "secondary": [
+      "traps"
+    ],
+    "equipment": [
+      "dumbbell"
+    ],
+    "pattern": "isolation",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": false,
+    "level": "beginner",
+    "cues": [
+      "Slight bend in the elbows, lean very slightly forward",
+      "Raise the arms out to the sides to about shoulder height",
+      "Lead with the elbows, not the hands",
+      "Lower slowly"
+    ],
+    "mistakes": [
+      "Swinging the body to heave the weight",
+      "Shrugging the shoulders up"
+    ],
+    "alternatives": [
+      "cable-lateral-raise",
+      "machine-lateral-raise",
+      "upright-row"
+    ]
+  },
+  {
+    "id": "cable-lateral-raise",
+    "name": "Cable lateral raise",
+    "aliases": [
+      "cable side raise",
+      "single arm cable lateral"
+    ],
+    "primary": [
+      "side_delts"
+    ],
+    "secondary": [
+      "traps"
+    ],
+    "equipment": [
+      "cable"
+    ],
+    "pattern": "isolation",
+    "tracking": "weight_reps",
+    "unilateral": true,
+    "compound": false,
+    "level": "beginner",
+    "cues": [
+      "Pulley low, cable crossing in front of the body",
+      "Raise the arm out to the side to shoulder height",
+      "Control the return"
+    ],
+    "mistakes": [
+      "Using body lean to swing the weight up"
+    ],
+    "alternatives": [
+      "lateral-raise",
+      "machine-lateral-raise"
+    ]
+  },
+  {
+    "id": "machine-lateral-raise",
+    "name": "Machine lateral raise",
+    "aliases": [
+      "lateral raise machine"
+    ],
+    "primary": [
+      "side_delts"
+    ],
+    "secondary": [
+      "traps"
+    ],
+    "equipment": [
+      "machine"
+    ],
+    "pattern": "isolation",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": false,
+    "level": "beginner",
+    "cues": [
+      "Line the shoulder up with the machine pivot",
+      "Push out with the elbows against the pads",
+      "Lower slowly"
+    ],
+    "mistakes": [
+      "Shrugging to move the pads"
+    ],
+    "alternatives": [
+      "lateral-raise",
+      "cable-lateral-raise"
+    ]
+  },
+  {
+    "id": "front-raise",
+    "name": "Dumbbell front raise",
+    "aliases": [
+      "front raise",
+      "front delt raise"
+    ],
+    "primary": [
+      "front_delts"
+    ],
+    "secondary": [
+      "chest"
+    ],
+    "equipment": [
+      "dumbbell"
+    ],
+    "pattern": "isolation",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": false,
+    "level": "beginner",
+    "cues": [
+      "Slight elbow bend",
+      "Raise the dumbbells in front to about shoulder height",
+      "Lower under control without swinging"
+    ],
+    "mistakes": [
+      "Swinging with the back",
+      "Lifting far above the head"
+    ],
+    "alternatives": [
+      "cable-front-raise",
+      "plate-front-raise",
+      "dumbbell-shoulder-press"
+    ]
+  },
+  {
+    "id": "cable-front-raise",
+    "name": "Cable front raise",
+    "aliases": [
+      "cable front raise"
+    ],
+    "primary": [
+      "front_delts"
+    ],
+    "secondary": [
+      "chest"
+    ],
+    "equipment": [
+      "cable"
+    ],
+    "pattern": "isolation",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": false,
+    "level": "beginner",
+    "cues": [
+      "Stand facing away from a low pulley, handle between the legs",
+      "Raise the arm to shoulder height",
+      "Lower slowly"
+    ],
+    "mistakes": [
+      "Leaning back to lift"
+    ],
+    "alternatives": [
+      "front-raise",
+      "plate-front-raise"
+    ]
+  },
+  {
+    "id": "plate-front-raise",
+    "name": "Plate front raise",
+    "aliases": [
+      "plate raise"
+    ],
+    "primary": [
+      "front_delts"
+    ],
+    "secondary": [
+      "chest",
+      "traps"
+    ],
+    "equipment": [
+      "none"
+    ],
+    "pattern": "isolation",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": false,
+    "level": "beginner",
+    "cues": [
+      "Hold a weight plate at the 3 and 9 o'clock positions",
+      "Raise to about eye level with soft elbows",
+      "Lower slowly"
+    ],
+    "mistakes": [
+      "Leaning back to swing the plate"
+    ],
+    "alternatives": [
+      "front-raise",
+      "cable-front-raise"
+    ]
+  },
+  {
+    "id": "rear-delt-fly",
+    "name": "Dumbbell rear delt fly",
+    "aliases": [
+      "reverse fly",
+      "bent over reverse fly",
+      "rear delt raise"
+    ],
+    "primary": [
+      "rear_delts"
+    ],
+    "secondary": [
+      "upper_back"
+    ],
+    "equipment": [
+      "dumbbell"
+    ],
+    "pattern": "isolation",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": false,
+    "level": "beginner",
+    "cues": [
+      "Hinge forward with a flat back or lie chest-down on an incline bench",
+      "Slight elbow bend, pinkies leading",
+      "Raise the arms out wide, then lower slowly"
+    ],
+    "mistakes": [
+      "Squeezing the shoulder blades so the traps take over",
+      "Using too much weight and swinging"
+    ],
+    "alternatives": [
+      "reverse-pec-deck",
+      "cable-rear-delt-fly",
+      "face-pull"
+    ]
+  },
+  {
+    "id": "reverse-pec-deck",
+    "name": "Reverse pec deck",
+    "aliases": [
+      "rear delt machine",
+      "reverse machine fly",
+      "rear delt fly machine"
+    ],
+    "primary": [
+      "rear_delts"
+    ],
+    "secondary": [
+      "upper_back"
+    ],
+    "equipment": [
+      "machine"
+    ],
+    "pattern": "isolation",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": false,
+    "level": "beginner",
+    "cues": [
+      "Face the pad, handles at shoulder height",
+      "Sweep the arms back and out in an arc",
+      "Keep the chest on the pad"
+    ],
+    "mistakes": [
+      "Shrugging",
+      "Bending the elbows to row the weight"
+    ],
+    "alternatives": [
+      "rear-delt-fly",
+      "face-pull",
+      "cable-rear-delt-fly"
+    ]
+  },
+  {
+    "id": "cable-rear-delt-fly",
+    "name": "Cable rear delt fly",
+    "aliases": [
+      "cable reverse fly",
+      "cable rear delt"
+    ],
+    "primary": [
+      "rear_delts"
+    ],
+    "secondary": [
+      "upper_back"
+    ],
+    "equipment": [
+      "cable"
+    ],
+    "pattern": "isolation",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": false,
+    "level": "intermediate",
+    "cues": [
+      "Pulleys at shoulder height, grab opposite cables",
+      "Pull the arms back and out wide",
+      "Keep the elbows softly bent"
+    ],
+    "mistakes": [
+      "Turning it into a row"
+    ],
+    "alternatives": [
+      "reverse-pec-deck",
+      "rear-delt-fly",
+      "face-pull"
+    ]
+  },
+  {
+    "id": "face-pull",
+    "name": "Face pull",
+    "aliases": [
+      "cable face pull",
+      "rope face pull"
+    ],
+    "primary": [
+      "rear_delts"
+    ],
+    "secondary": [
+      "upper_back",
+      "traps"
+    ],
+    "equipment": [
+      "cable"
+    ],
+    "pattern": "horizontal_pull",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": true,
+    "level": "beginner",
+    "cues": [
+      "Rope at upper chest to face height",
+      "Pull toward the face, separating the hands",
+      "Finish with elbows high and hands beside the ears"
+    ],
+    "mistakes": [
+      "Leaning back and using body weight",
+      "Pulling to the chest with low elbows"
+    ],
+    "alternatives": [
+      "reverse-pec-deck",
+      "band-pull-apart",
+      "rear-delt-fly"
+    ]
+  },
+  {
+    "id": "upright-row",
+    "name": "Upright row",
+    "aliases": [
+      "barbell upright row",
+      "cable upright row"
+    ],
+    "primary": [
+      "side_delts"
+    ],
+    "secondary": [
+      "traps",
+      "biceps"
+    ],
+    "equipment": [
+      "barbell",
+      "ez_bar",
+      "cable"
+    ],
+    "pattern": "vertical_pull",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": true,
+    "level": "intermediate",
+    "cues": [
+      "Grip about shoulder-width or wider",
+      "Pull the bar up close to the body, elbows leading",
+      "Stop around lower chest height"
+    ],
+    "mistakes": [
+      "Narrow grip and pulling to the chin, which pinches the shoulders for many people"
+    ],
+    "alternatives": [
+      "lateral-raise",
+      "cable-lateral-raise"
+    ]
+  },
+  {
+    "id": "band-pull-apart",
+    "name": "Band pull-apart",
+    "aliases": [
+      "pull apart",
+      "band pull apart"
+    ],
+    "primary": [
+      "rear_delts"
+    ],
+    "secondary": [
+      "upper_back"
+    ],
+    "equipment": [
+      "band"
+    ],
+    "pattern": "isolation",
+    "tracking": "reps",
+    "unilateral": false,
+    "compound": false,
+    "level": "beginner",
+    "cues": [
+      "Hold the band at shoulder height with straight arms",
+      "Pull it apart until it touches the chest",
+      "Return slowly"
+    ],
+    "mistakes": [
+      "Shrugging the shoulders",
+      "Bending the elbows"
+    ],
+    "alternatives": [
+      "face-pull",
+      "rear-delt-fly"
+    ]
+  },
+  {
+    "id": "deadlift",
+    "name": "Barbell deadlift",
+    "aliases": [
+      "deadlift",
+      "conventional deadlift",
+      "dl"
+    ],
+    "primary": [
+      "hamstrings",
+      "glutes",
+      "lower_back"
+    ],
+    "secondary": [
+      "upper_back",
+      "traps",
+      "forearms",
+      "quads",
+      "lats"
+    ],
+    "equipment": [
+      "barbell"
+    ],
+    "pattern": "hinge",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": true,
+    "level": "intermediate",
+    "cues": [
+      "Bar over mid-foot, shins close",
+      "Push hips back, grip just outside the legs, chest up",
+      "Brace hard and pull the slack out of the bar",
+      "Push the floor away and keep the bar dragging up the legs",
+      "Stand tall, then lower the same path"
+    ],
+    "mistakes": [
+      "Rounding the lower back",
+      "Letting the bar drift away from the body",
+      "Jerking the bar off the floor"
+    ],
+    "alternatives": [
+      "trap-bar-deadlift",
+      "romanian-deadlift",
+      "sumo-deadlift",
+      "kettlebell-deadlift"
+    ]
+  },
+  {
+    "id": "sumo-deadlift",
+    "name": "Sumo deadlift",
+    "aliases": [
+      "sumo"
+    ],
+    "primary": [
+      "glutes",
+      "quads",
+      "hamstrings"
+    ],
+    "secondary": [
+      "adductors",
+      "lower_back",
+      "upper_back",
+      "forearms"
+    ],
+    "equipment": [
+      "barbell"
+    ],
+    "pattern": "hinge",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": true,
+    "level": "intermediate",
+    "cues": [
+      "Wide stance, toes turned out, shins near the bar",
+      "Grip inside the knees with arms straight down",
+      "Push the knees out and the floor apart",
+      "Keep the chest up and stand tall"
+    ],
+    "mistakes": [
+      "Hips shooting up first",
+      "Knees caving in"
+    ],
+    "alternatives": [
+      "deadlift",
+      "trap-bar-deadlift",
+      "kettlebell-deadlift"
+    ]
+  },
+  {
+    "id": "trap-bar-deadlift",
+    "name": "Trap bar deadlift",
+    "aliases": [
+      "hex bar deadlift",
+      "hex bar"
+    ],
+    "primary": [
+      "quads",
+      "glutes",
+      "hamstrings"
+    ],
+    "secondary": [
+      "lower_back",
+      "upper_back",
+      "traps",
+      "forearms"
+    ],
+    "equipment": [
+      "trap_bar"
+    ],
+    "pattern": "hinge",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": true,
+    "level": "beginner",
+    "cues": [
+      "Stand in the center, handles in line with the ankles",
+      "Hips back, chest up, grip the handles",
+      "Brace and push the floor away",
+      "Stand tall without leaning back"
+    ],
+    "mistakes": [
+      "Rounding the back",
+      "Hyperextending at the top"
+    ],
+    "alternatives": [
+      "deadlift",
+      "romanian-deadlift",
+      "goblet-squat"
+    ]
+  },
+  {
+    "id": "romanian-deadlift",
+    "name": "Romanian deadlift",
+    "aliases": [
+      "rdl",
+      "romanian",
+      "barbell rdl"
+    ],
+    "primary": [
+      "hamstrings",
+      "glutes"
+    ],
+    "secondary": [
+      "lower_back",
+      "forearms",
+      "upper_back"
+    ],
+    "equipment": [
+      "barbell"
+    ],
+    "pattern": "hinge",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": true,
+    "level": "intermediate",
+    "cues": [
+      "Start standing, soft knees",
+      "Push the hips back and slide the bar down the thighs",
+      "Keep the back flat and the bar close",
+      "Stop when the hamstrings are stretched, usually around mid-shin, then drive the hips forward"
+    ],
+    "mistakes": [
+      "Rounding the back to reach lower",
+      "Bending the knees so it becomes a squat"
+    ],
+    "alternatives": [
+      "dumbbell-romanian-deadlift",
+      "stiff-leg-deadlift",
+      "good-morning",
+      "lying-leg-curl"
+    ]
+  },
+  {
+    "id": "dumbbell-romanian-deadlift",
+    "name": "Dumbbell Romanian deadlift",
+    "aliases": [
+      "db rdl",
+      "dumbbell rdl"
+    ],
+    "primary": [
+      "hamstrings",
+      "glutes"
+    ],
+    "secondary": [
+      "lower_back",
+      "forearms"
+    ],
+    "equipment": [
+      "dumbbell"
+    ],
+    "pattern": "hinge",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": true,
+    "level": "beginner",
+    "cues": [
+      "Dumbbells in front of the thighs, soft knees",
+      "Push the hips back, dumbbells close to the legs",
+      "Flat back, stop at a strong hamstring stretch",
+      "Drive the hips forward to stand"
+    ],
+    "mistakes": [
+      "Rounding the back",
+      "Letting the dumbbells drift forward"
+    ],
+    "alternatives": [
+      "romanian-deadlift",
+      "single-leg-romanian-deadlift",
+      "kettlebell-deadlift"
+    ]
+  },
+  {
+    "id": "single-leg-romanian-deadlift",
+    "name": "Single-leg Romanian deadlift",
+    "aliases": [
+      "single leg rdl",
+      "sl rdl",
+      "one leg rdl"
+    ],
+    "primary": [
+      "hamstrings",
+      "glutes"
+    ],
+    "secondary": [
+      "lower_back",
+      "abductors"
+    ],
+    "equipment": [
+      "dumbbell",
+      "kettlebell"
+    ],
+    "pattern": "hinge",
+    "tracking": "weight_reps",
+    "unilateral": true,
+    "compound": true,
+    "level": "intermediate",
+    "cues": [
+      "Stand on one leg with a soft knee",
+      "Hinge forward as the free leg reaches back",
+      "Keep the hips square to the floor",
+      "Return to standing by driving the hip forward"
+    ],
+    "mistakes": [
+      "Opening the hips toward the ceiling",
+      "Rounding the back to reach"
+    ],
+    "alternatives": [
+      "dumbbell-romanian-deadlift",
+      "romanian-deadlift",
+      "back-extension"
+    ]
+  },
+  {
+    "id": "stiff-leg-deadlift",
+    "name": "Stiff-leg deadlift",
+    "aliases": [
+      "sldl",
+      "stiff legged deadlift"
+    ],
+    "primary": [
+      "hamstrings"
+    ],
+    "secondary": [
+      "glutes",
+      "lower_back"
+    ],
+    "equipment": [
+      "barbell",
+      "dumbbell"
+    ],
+    "pattern": "hinge",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": true,
+    "level": "intermediate",
+    "cues": [
+      "Knees nearly straight but not locked",
+      "Hinge at the hips with a flat back",
+      "Lower to where the back stays flat, then stand"
+    ],
+    "mistakes": [
+      "Rounding the lower back to touch the floor"
+    ],
+    "alternatives": [
+      "romanian-deadlift",
+      "good-morning",
+      "lying-leg-curl"
+    ]
+  },
+  {
+    "id": "good-morning",
+    "name": "Good morning",
+    "aliases": [
+      "barbell good morning"
+    ],
+    "primary": [
+      "hamstrings",
+      "lower_back"
+    ],
+    "secondary": [
+      "glutes"
+    ],
+    "equipment": [
+      "barbell"
+    ],
+    "pattern": "hinge",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": true,
+    "level": "advanced",
+    "cues": [
+      "Bar on the upper back as in a squat",
+      "Soft knees, push the hips back",
+      "Lower the torso with a flat back until hamstrings are stretched",
+      "Drive the hips forward to stand"
+    ],
+    "mistakes": [
+      "Rounding the back",
+      "Using heavy loads before the pattern is solid"
+    ],
+    "alternatives": [
+      "romanian-deadlift",
+      "back-extension",
+      "stiff-leg-deadlift"
+    ]
+  },
+  {
+    "id": "rack-pull",
+    "name": "Rack pull",
+    "aliases": [
+      "block pull",
+      "partial deadlift"
+    ],
+    "primary": [
+      "upper_back",
+      "glutes",
+      "lower_back"
+    ],
+    "secondary": [
+      "traps",
+      "hamstrings",
+      "forearms"
+    ],
+    "equipment": [
+      "barbell"
+    ],
+    "pattern": "hinge",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": true,
+    "level": "intermediate",
+    "cues": [
+      "Set the bar on pins around knee height",
+      "Set up like a deadlift with a flat back",
+      "Drive the hips through to stand tall"
+    ],
+    "mistakes": [
+      "Leaning way back at lockout"
+    ],
+    "alternatives": [
+      "deadlift",
+      "trap-bar-deadlift"
+    ]
+  },
+  {
+    "id": "pull-up",
+    "name": "Pull-up",
+    "aliases": [
+      "pullup",
+      "pull ups",
+      "overhand pull-up"
+    ],
+    "primary": [
+      "lats"
+    ],
+    "secondary": [
+      "biceps",
+      "upper_back",
+      "rear_delts",
+      "forearms"
+    ],
+    "equipment": [
+      "pullup_bar"
+    ],
+    "pattern": "vertical_pull",
+    "tracking": "bodyweight_reps",
+    "unilateral": false,
+    "compound": true,
+    "level": "intermediate",
+    "cues": [
+      "Overhand grip a bit wider than shoulders",
+      "Start from a dead hang with shoulders engaged",
+      "Drive the elbows down toward the hips",
+      "Chin over the bar, then lower all the way"
+    ],
+    "mistakes": [
+      "Kipping or swinging",
+      "Half reps without full extension"
+    ],
+    "alternatives": [
+      "chin-up",
+      "assisted-pull-up",
+      "lat-pulldown",
+      "negative-pull-up"
+    ]
+  },
+  {
+    "id": "chin-up",
+    "name": "Chin-up",
+    "aliases": [
+      "chinup",
+      "chin ups",
+      "underhand pull-up"
+    ],
+    "primary": [
+      "lats",
+      "biceps"
+    ],
+    "secondary": [
+      "upper_back",
+      "forearms"
+    ],
+    "equipment": [
+      "pullup_bar"
+    ],
+    "pattern": "vertical_pull",
+    "tracking": "bodyweight_reps",
+    "unilateral": false,
+    "compound": true,
+    "level": "intermediate",
+    "cues": [
+      "Underhand grip about shoulder-width",
+      "Pull the chest toward the bar",
+      "Chin over the bar, lower to full hang"
+    ],
+    "mistakes": [
+      "Cutting the bottom range short",
+      "Craning the neck to get the chin over"
+    ],
+    "alternatives": [
+      "pull-up",
+      "assisted-pull-up",
+      "close-grip-lat-pulldown"
+    ]
+  },
+  {
+    "id": "neutral-grip-pull-up",
+    "name": "Neutral-grip pull-up",
+    "aliases": [
+      "hammer grip pull-up",
+      "parallel grip pull-up"
+    ],
+    "primary": [
+      "lats"
+    ],
+    "secondary": [
+      "biceps",
+      "upper_back",
+      "forearms"
+    ],
+    "equipment": [
+      "pullup_bar"
+    ],
+    "pattern": "vertical_pull",
+    "tracking": "bodyweight_reps",
+    "unilateral": false,
+    "compound": true,
+    "level": "intermediate",
+    "cues": [
+      "Palms facing each other on parallel handles",
+      "Pull the elbows down to the sides",
+      "Chin over the handles, lower fully"
+    ],
+    "mistakes": [
+      "Swinging"
+    ],
+    "alternatives": [
+      "pull-up",
+      "chin-up",
+      "lat-pulldown"
+    ]
+  },
+  {
+    "id": "assisted-pull-up",
+    "name": "Assisted pull-up machine",
+    "aliases": [
+      "assisted pullup",
+      "band assisted pull-up",
+      "assisted chin-up"
+    ],
+    "primary": [
+      "lats"
+    ],
+    "secondary": [
+      "biceps",
+      "upper_back"
+    ],
+    "equipment": [
+      "machine",
+      "band"
+    ],
+    "pattern": "vertical_pull",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": true,
+    "level": "beginner",
+    "cues": [
+      "More assistance makes it easier; reduce it over time",
+      "Full hang at the bottom",
+      "Pull until the chin clears the bar"
+    ],
+    "mistakes": [
+      "Using so much assistance the set is trivial"
+    ],
+    "alternatives": [
+      "lat-pulldown",
+      "negative-pull-up",
+      "pull-up"
+    ]
+  },
+  {
+    "id": "negative-pull-up",
+    "name": "Negative pull-up",
+    "aliases": [
+      "eccentric pull-up",
+      "pull-up negative"
+    ],
+    "primary": [
+      "lats"
+    ],
+    "secondary": [
+      "biceps",
+      "upper_back"
+    ],
+    "equipment": [
+      "pullup_bar"
+    ],
+    "pattern": "vertical_pull",
+    "tracking": "bodyweight_reps",
+    "unilateral": false,
+    "compound": true,
+    "level": "beginner",
+    "cues": [
+      "Jump or step to the top with the chin over the bar",
+      "Lower yourself slowly, about 3-5 seconds",
+      "Reach a full hang, then reset"
+    ],
+    "mistakes": [
+      "Dropping fast at the end"
+    ],
+    "alternatives": [
+      "assisted-pull-up",
+      "lat-pulldown",
+      "pull-up"
+    ]
+  },
+  {
+    "id": "lat-pulldown",
+    "name": "Lat pulldown",
+    "aliases": [
+      "pulldown",
+      "wide grip pulldown",
+      "lat pull down",
+      "cable pulldown"
+    ],
+    "primary": [
+      "lats"
+    ],
+    "secondary": [
+      "biceps",
+      "upper_back",
+      "rear_delts"
+    ],
+    "equipment": [
+      "cable",
+      "machine"
+    ],
+    "pattern": "vertical_pull",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": true,
+    "level": "beginner",
+    "cues": [
+      "Thighs locked under the pad, grip a bit wider than shoulders",
+      "Lean back slightly, chest up",
+      "Pull the bar to the upper chest by driving the elbows down",
+      "Let the arms extend fully at the top"
+    ],
+    "mistakes": [
+      "Leaning way back and rowing it",
+      "Pulling behind the neck"
+    ],
+    "alternatives": [
+      "pull-up",
+      "assisted-pull-up",
+      "close-grip-lat-pulldown",
+      "single-arm-lat-pulldown"
+    ]
+  },
+  {
+    "id": "close-grip-lat-pulldown",
+    "name": "Close-grip lat pulldown",
+    "aliases": [
+      "v-bar pulldown",
+      "neutral grip pulldown",
+      "close grip pulldown"
+    ],
+    "primary": [
+      "lats"
+    ],
+    "secondary": [
+      "biceps",
+      "upper_back"
+    ],
+    "equipment": [
+      "cable",
+      "machine"
+    ],
+    "pattern": "vertical_pull",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": true,
+    "level": "beginner",
+    "cues": [
+      "Use a V-handle or narrow neutral bar",
+      "Pull to the upper chest with elbows close to the sides",
+      "Full stretch at the top"
+    ],
+    "mistakes": [
+      "Swinging the torso"
+    ],
+    "alternatives": [
+      "lat-pulldown",
+      "chin-up",
+      "neutral-grip-pull-up"
+    ]
+  },
+  {
+    "id": "single-arm-lat-pulldown",
+    "name": "Single-arm lat pulldown",
+    "aliases": [
+      "one arm pulldown",
+      "single arm cable pulldown"
+    ],
+    "primary": [
+      "lats"
+    ],
+    "secondary": [
+      "biceps"
+    ],
+    "equipment": [
+      "cable"
+    ],
+    "pattern": "vertical_pull",
+    "tracking": "weight_reps",
+    "unilateral": true,
+    "compound": true,
+    "level": "intermediate",
+    "cues": [
+      "Kneel or sit facing a high pulley",
+      "Pull the elbow down to the hip",
+      "Let the arm stretch fully overhead"
+    ],
+    "mistakes": [
+      "Twisting the torso to move the weight"
+    ],
+    "alternatives": [
+      "lat-pulldown",
+      "straight-arm-pulldown"
+    ]
+  },
+  {
+    "id": "straight-arm-pulldown",
+    "name": "Straight-arm pulldown",
+    "aliases": [
+      "straight arm lat pulldown",
+      "cable pullover",
+      "lat prayer"
+    ],
+    "primary": [
+      "lats"
+    ],
+    "secondary": [
+      "triceps",
+      "abs"
+    ],
+    "equipment": [
+      "cable"
+    ],
+    "pattern": "isolation",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": false,
+    "level": "beginner",
+    "cues": [
+      "High pulley, bar or rope, hinge slightly forward",
+      "Arms nearly straight",
+      "Sweep the bar down to the thighs using the lats",
+      "Return slowly overhead"
+    ],
+    "mistakes": [
+      "Bending the elbows into a triceps pushdown"
+    ],
+    "alternatives": [
+      "dumbbell-pullover",
+      "lat-pulldown"
+    ]
+  },
+  {
+    "id": "dumbbell-pullover",
+    "name": "Dumbbell pullover",
+    "aliases": [
+      "pullover",
+      "db pullover"
+    ],
+    "primary": [
+      "lats",
+      "chest"
+    ],
+    "secondary": [
+      "triceps"
+    ],
+    "equipment": [
+      "dumbbell",
+      "bench"
+    ],
+    "pattern": "isolation",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": false,
+    "level": "intermediate",
+    "cues": [
+      "Lie across or along a bench holding one dumbbell over the chest",
+      "Keep a slight elbow bend",
+      "Lower the weight back behind the head to a comfortable stretch",
+      "Pull it back over the chest"
+    ],
+    "mistakes": [
+      "Going deeper than the shoulders tolerate"
+    ],
+    "alternatives": [
+      "straight-arm-pulldown",
+      "lat-pulldown"
+    ]
+  },
+  {
+    "id": "barbell-row",
+    "name": "Barbell row",
+    "aliases": [
+      "bent over row",
+      "bb row",
+      "bent-over barbell row",
+      "pendlay row"
+    ],
+    "primary": [
+      "upper_back",
+      "lats"
+    ],
+    "secondary": [
+      "rear_delts",
+      "biceps",
+      "lower_back",
+      "forearms"
+    ],
+    "equipment": [
+      "barbell"
+    ],
+    "pattern": "horizontal_pull",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": true,
+    "level": "intermediate",
+    "cues": [
+      "Hinge to about 30-45 degrees above horizontal with a flat back",
+      "Grip just outside the knees",
+      "Pull the bar to the lower chest or upper belly",
+      "Lower under control without standing up"
+    ],
+    "mistakes": [
+      "Standing more upright each rep",
+      "Jerking the weight with the hips",
+      "Rounding the lower back"
+    ],
+    "alternatives": [
+      "dumbbell-row",
+      "seated-cable-row",
+      "t-bar-row",
+      "chest-supported-row"
+    ]
+  },
+  {
+    "id": "dumbbell-row",
+    "name": "One-arm dumbbell row",
+    "aliases": [
+      "db row",
+      "single arm row",
+      "one arm row",
+      "bench row"
+    ],
+    "primary": [
+      "lats",
+      "upper_back"
+    ],
+    "secondary": [
+      "rear_delts",
+      "biceps"
+    ],
+    "equipment": [
+      "dumbbell",
+      "bench"
+    ],
+    "pattern": "horizontal_pull",
+    "tracking": "weight_reps",
+    "unilateral": true,
+    "compound": true,
+    "level": "beginner",
+    "cues": [
+      "One hand and knee on a bench, back flat",
+      "Pull the dumbbell toward the hip",
+      "Lower until the arm is fully extended"
+    ],
+    "mistakes": [
+      "Twisting the torso open to heave the weight",
+      "Shrugging instead of pulling with the back"
+    ],
+    "alternatives": [
+      "barbell-row",
+      "seated-cable-row",
+      "chest-supported-row"
+    ]
+  },
+  {
+    "id": "chest-supported-row",
+    "name": "Chest-supported dumbbell row",
+    "aliases": [
+      "incline dumbbell row",
+      "seal row",
+      "chest supported row"
+    ],
+    "primary": [
+      "upper_back",
+      "lats"
+    ],
+    "secondary": [
+      "rear_delts",
+      "biceps"
+    ],
+    "equipment": [
+      "dumbbell",
+      "bench"
+    ],
+    "pattern": "horizontal_pull",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": true,
+    "level": "beginner",
+    "cues": [
+      "Lie chest-down on an incline bench",
+      "Let the dumbbells hang straight down",
+      "Pull elbows back and squeeze the shoulder blades",
+      "Lower fully"
+    ],
+    "mistakes": [
+      "Lifting the chest off the pad"
+    ],
+    "alternatives": [
+      "machine-row",
+      "dumbbell-row",
+      "t-bar-row"
+    ]
+  },
+  {
+    "id": "t-bar-row",
+    "name": "T-bar row",
+    "aliases": [
+      "landmine row",
+      "t bar row"
+    ],
+    "primary": [
+      "upper_back",
+      "lats"
+    ],
+    "secondary": [
+      "rear_delts",
+      "biceps",
+      "lower_back"
+    ],
+    "equipment": [
+      "barbell",
+      "machine"
+    ],
+    "pattern": "horizontal_pull",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": true,
+    "level": "intermediate",
+    "cues": [
+      "Straddle the bar, hinge with a flat back",
+      "Pull the handle to the chest",
+      "Lower under control"
+    ],
+    "mistakes": [
+      "Rounding the back",
+      "Using leg drive to bounce the weight"
+    ],
+    "alternatives": [
+      "barbell-row",
+      "chest-supported-row",
+      "seated-cable-row"
+    ]
+  },
+  {
+    "id": "seated-cable-row",
+    "name": "Seated cable row",
+    "aliases": [
+      "cable row",
+      "low row",
+      "seated row"
+    ],
+    "primary": [
+      "upper_back",
+      "lats"
+    ],
+    "secondary": [
+      "rear_delts",
+      "biceps"
+    ],
+    "equipment": [
+      "cable"
+    ],
+    "pattern": "horizontal_pull",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": true,
+    "level": "beginner",
+    "cues": [
+      "Sit tall with knees slightly bent",
+      "Pull the handle to the belly, elbows back",
+      "Squeeze the shoulder blades, then let the arms reach forward"
+    ],
+    "mistakes": [
+      "Rocking back and forth to move the weight",
+      "Rounding forward at the end of each rep"
+    ],
+    "alternatives": [
+      "machine-row",
+      "dumbbell-row",
+      "barbell-row"
+    ]
+  },
+  {
+    "id": "machine-row",
+    "name": "Machine row",
+    "aliases": [
+      "seated row machine",
+      "hammer strength row",
+      "plate loaded row"
+    ],
+    "primary": [
+      "upper_back",
+      "lats"
+    ],
+    "secondary": [
+      "rear_delts",
+      "biceps"
+    ],
+    "equipment": [
+      "machine"
+    ],
+    "pattern": "horizontal_pull",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": true,
+    "level": "beginner",
+    "cues": [
+      "Chest against the pad",
+      "Pull the handles back, elbows driving behind you",
+      "Control the return to a full stretch"
+    ],
+    "mistakes": [
+      "Coming off the chest pad"
+    ],
+    "alternatives": [
+      "seated-cable-row",
+      "chest-supported-row"
+    ]
+  },
+  {
+    "id": "inverted-row",
+    "name": "Inverted row",
+    "aliases": [
+      "bodyweight row",
+      "australian pull-up",
+      "ring row"
+    ],
+    "primary": [
+      "upper_back",
+      "lats"
+    ],
+    "secondary": [
+      "biceps",
+      "rear_delts",
+      "abs"
+    ],
+    "equipment": [
+      "bodyweight",
+      "barbell",
+      "smith"
+    ],
+    "pattern": "horizontal_pull",
+    "tracking": "bodyweight_reps",
+    "unilateral": false,
+    "compound": true,
+    "level": "beginner",
+    "cues": [
+      "Hang under a bar set at about hip height, body straight",
+      "Pull the chest to the bar",
+      "Lower to straight arms; walk feet out to make it harder"
+    ],
+    "mistakes": [
+      "Hips sagging"
+    ],
+    "alternatives": [
+      "seated-cable-row",
+      "dumbbell-row",
+      "assisted-pull-up"
+    ]
+  },
+  {
+    "id": "meadows-row",
+    "name": "Meadows row",
+    "aliases": [
+      "landmine single arm row"
+    ],
+    "primary": [
+      "upper_back",
+      "lats"
+    ],
+    "secondary": [
+      "rear_delts",
+      "biceps"
+    ],
+    "equipment": [
+      "barbell"
+    ],
+    "pattern": "horizontal_pull",
+    "tracking": "weight_reps",
+    "unilateral": true,
+    "compound": true,
+    "level": "advanced",
+    "cues": [
+      "Stand side-on to a landmine bar end in a staggered stance",
+      "Overhand grip on the thick end",
+      "Row the elbow up and back"
+    ],
+    "mistakes": [
+      "Twisting the torso"
+    ],
+    "alternatives": [
+      "dumbbell-row",
+      "t-bar-row"
+    ]
+  },
+  {
+    "id": "back-extension",
+    "name": "Back extension",
+    "aliases": [
+      "hyperextension",
+      "45 degree back extension",
+      "roman chair"
+    ],
+    "primary": [
+      "lower_back",
+      "glutes"
+    ],
+    "secondary": [
+      "hamstrings"
+    ],
+    "equipment": [
+      "machine",
+      "bodyweight"
+    ],
+    "pattern": "hinge",
+    "tracking": "bodyweight_reps",
+    "unilateral": false,
+    "compound": true,
+    "level": "beginner",
+    "cues": [
+      "Pad just below the hip crease",
+      "Lower with a flat back",
+      "Rise until the body is in a straight line, not beyond"
+    ],
+    "mistakes": [
+      "Hyperextending at the top",
+      "Moving fast and jerky"
+    ],
+    "alternatives": [
+      "good-morning",
+      "romanian-deadlift",
+      "reverse-hyperextension"
+    ]
+  },
+  {
+    "id": "reverse-hyperextension",
+    "name": "Reverse hyperextension",
+    "aliases": [
+      "reverse hyper"
+    ],
+    "primary": [
+      "glutes",
+      "lower_back"
+    ],
+    "secondary": [
+      "hamstrings"
+    ],
+    "equipment": [
+      "machine",
+      "bench"
+    ],
+    "pattern": "hinge",
+    "tracking": "reps",
+    "unilateral": false,
+    "compound": true,
+    "level": "intermediate",
+    "cues": [
+      "Lie face-down with hips at the edge of the pad",
+      "Raise the legs to body height with glutes",
+      "Lower under control"
+    ],
+    "mistakes": [
+      "Swinging the legs with momentum"
+    ],
+    "alternatives": [
+      "back-extension",
+      "glute-bridge"
+    ]
+  },
+  {
+    "id": "barbell-shrug",
+    "name": "Barbell shrug",
+    "aliases": [
+      "shrug",
+      "shrugs"
+    ],
+    "primary": [
+      "traps"
+    ],
+    "secondary": [
+      "forearms"
+    ],
+    "equipment": [
+      "barbell"
+    ],
+    "pattern": "isolation",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": false,
+    "level": "beginner",
+    "cues": [
+      "Hold the bar at arm's length",
+      "Lift the shoulders straight up toward the ears",
+      "Pause, then lower fully"
+    ],
+    "mistakes": [
+      "Rolling the shoulders",
+      "Bending the elbows"
+    ],
+    "alternatives": [
+      "dumbbell-shrug",
+      "farmers-carry"
+    ]
+  },
+  {
+    "id": "dumbbell-shrug",
+    "name": "Dumbbell shrug",
+    "aliases": [
+      "db shrug"
+    ],
+    "primary": [
+      "traps"
+    ],
+    "secondary": [
+      "forearms"
+    ],
+    "equipment": [
+      "dumbbell"
+    ],
+    "pattern": "isolation",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": false,
+    "level": "beginner",
+    "cues": [
+      "Dumbbells at the sides",
+      "Shrug straight up, pause",
+      "Lower fully"
+    ],
+    "mistakes": [
+      "Rolling the shoulders in circles"
+    ],
+    "alternatives": [
+      "barbell-shrug",
+      "farmers-carry"
+    ]
+  },
+  {
+    "id": "barbell-curl",
+    "name": "Barbell curl",
+    "aliases": [
+      "bb curl",
+      "standing curl",
+      "biceps curl"
+    ],
+    "primary": [
+      "biceps"
+    ],
+    "secondary": [
+      "forearms"
+    ],
+    "equipment": [
+      "barbell"
+    ],
+    "pattern": "isolation",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": false,
+    "level": "beginner",
+    "cues": [
+      "Shoulder-width underhand grip",
+      "Elbows stay by the sides",
+      "Curl to the shoulders, lower slowly to full extension"
+    ],
+    "mistakes": [
+      "Swinging with the hips",
+      "Elbows drifting forward"
+    ],
+    "alternatives": [
+      "ez-bar-curl",
+      "dumbbell-curl",
+      "cable-curl"
+    ]
+  },
+  {
+    "id": "ez-bar-curl",
+    "name": "EZ-bar curl",
+    "aliases": [
+      "ez curl",
+      "ez bar curl"
+    ],
+    "primary": [
+      "biceps"
+    ],
+    "secondary": [
+      "forearms"
+    ],
+    "equipment": [
+      "ez_bar"
+    ],
+    "pattern": "isolation",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": false,
+    "level": "beginner",
+    "cues": [
+      "Grip the angled parts of the bar",
+      "Elbows pinned to the sides",
+      "Curl up and lower fully"
+    ],
+    "mistakes": [
+      "Swinging the torso"
+    ],
+    "alternatives": [
+      "barbell-curl",
+      "dumbbell-curl",
+      "preacher-curl"
+    ]
+  },
+  {
+    "id": "dumbbell-curl",
+    "name": "Dumbbell curl",
+    "aliases": [
+      "db curl",
+      "bicep curl",
+      "alternating curl"
+    ],
+    "primary": [
+      "biceps"
+    ],
+    "secondary": [
+      "forearms"
+    ],
+    "equipment": [
+      "dumbbell"
+    ],
+    "pattern": "isolation",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": false,
+    "level": "beginner",
+    "cues": [
+      "Palms forward, elbows at the sides",
+      "Curl to shoulder height without moving the upper arm",
+      "Lower to straight arms"
+    ],
+    "mistakes": [
+      "Swinging",
+      "Partial reps at the bottom"
+    ],
+    "alternatives": [
+      "barbell-curl",
+      "hammer-curl",
+      "cable-curl",
+      "incline-dumbbell-curl"
+    ]
+  },
+  {
+    "id": "hammer-curl",
+    "name": "Hammer curl",
+    "aliases": [
+      "neutral grip curl",
+      "db hammer curl"
+    ],
+    "primary": [
+      "biceps",
+      "forearms"
+    ],
+    "secondary": [],
+    "equipment": [
+      "dumbbell"
+    ],
+    "pattern": "isolation",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": false,
+    "level": "beginner",
+    "cues": [
+      "Palms face each other the whole time",
+      "Elbows by the sides",
+      "Curl up and lower under control"
+    ],
+    "mistakes": [
+      "Swinging the dumbbells"
+    ],
+    "alternatives": [
+      "dumbbell-curl",
+      "cable-rope-hammer-curl",
+      "reverse-curl"
+    ]
+  },
+  {
+    "id": "incline-dumbbell-curl",
+    "name": "Incline dumbbell curl",
+    "aliases": [
+      "incline curl"
+    ],
+    "primary": [
+      "biceps"
+    ],
+    "secondary": [
+      "forearms"
+    ],
+    "equipment": [
+      "dumbbell",
+      "bench"
+    ],
+    "pattern": "isolation",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": false,
+    "level": "intermediate",
+    "cues": [
+      "Bench at about 45-60 degrees, arms hanging straight down",
+      "Curl without letting the elbows move forward",
+      "Lower to a full stretch"
+    ],
+    "mistakes": [
+      "Elbows swinging forward"
+    ],
+    "alternatives": [
+      "dumbbell-curl",
+      "cable-curl",
+      "preacher-curl"
+    ]
+  },
+  {
+    "id": "preacher-curl",
+    "name": "Preacher curl",
+    "aliases": [
+      "preacher",
+      "ez bar preacher curl",
+      "machine preacher curl"
+    ],
+    "primary": [
+      "biceps"
+    ],
+    "secondary": [
+      "forearms"
+    ],
+    "equipment": [
+      "ez_bar",
+      "dumbbell",
+      "machine",
+      "bench"
+    ],
+    "pattern": "isolation",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": false,
+    "level": "beginner",
+    "cues": [
+      "Armpits snug over the top of the pad",
+      "Lower until arms are nearly straight",
+      "Curl up without lifting the elbows"
+    ],
+    "mistakes": [
+      "Dropping fast into the bottom, which strains the elbow",
+      "Lifting the elbows off the pad"
+    ],
+    "alternatives": [
+      "ez-bar-curl",
+      "concentration-curl",
+      "cable-curl"
+    ]
+  },
+  {
+    "id": "concentration-curl",
+    "name": "Concentration curl",
+    "aliases": [
+      "seated concentration curl"
+    ],
+    "primary": [
+      "biceps"
+    ],
+    "secondary": [
+      "forearms"
+    ],
+    "equipment": [
+      "dumbbell",
+      "bench"
+    ],
+    "pattern": "isolation",
+    "tracking": "weight_reps",
+    "unilateral": true,
+    "compound": false,
+    "level": "beginner",
+    "cues": [
+      "Sit, elbow braced on the inner thigh",
+      "Curl to the shoulder",
+      "Lower to full extension"
+    ],
+    "mistakes": [
+      "Using the shoulder to lift"
+    ],
+    "alternatives": [
+      "preacher-curl",
+      "dumbbell-curl"
+    ]
+  },
+  {
+    "id": "cable-curl",
+    "name": "Cable curl",
+    "aliases": [
+      "cable bicep curl",
+      "straight bar cable curl"
+    ],
+    "primary": [
+      "biceps"
+    ],
+    "secondary": [
+      "forearms"
+    ],
+    "equipment": [
+      "cable"
+    ],
+    "pattern": "isolation",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": false,
+    "level": "beginner",
+    "cues": [
+      "Low pulley, straight or EZ handle",
+      "Elbows by the sides",
+      "Curl up and lower slowly"
+    ],
+    "mistakes": [
+      "Leaning back"
+    ],
+    "alternatives": [
+      "barbell-curl",
+      "dumbbell-curl",
+      "bayesian-curl"
+    ]
+  },
+  {
+    "id": "bayesian-curl",
+    "name": "Bayesian cable curl",
+    "aliases": [
+      "behind the body cable curl",
+      "bayesian curl"
+    ],
+    "primary": [
+      "biceps"
+    ],
+    "secondary": [],
+    "equipment": [
+      "cable"
+    ],
+    "pattern": "isolation",
+    "tracking": "weight_reps",
+    "unilateral": true,
+    "compound": false,
+    "level": "intermediate",
+    "cues": [
+      "Face away from a low pulley, arm behind the body",
+      "Curl forward without moving the elbow much",
+      "Return to a full stretch"
+    ],
+    "mistakes": [
+      "Letting the elbow drift far forward"
+    ],
+    "alternatives": [
+      "incline-dumbbell-curl",
+      "cable-curl"
+    ]
+  },
+  {
+    "id": "cable-rope-hammer-curl",
+    "name": "Cable rope hammer curl",
+    "aliases": [
+      "rope curl",
+      "rope hammer curl"
+    ],
+    "primary": [
+      "biceps",
+      "forearms"
+    ],
+    "secondary": [],
+    "equipment": [
+      "cable"
+    ],
+    "pattern": "isolation",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": false,
+    "level": "beginner",
+    "cues": [
+      "Low pulley with a rope, neutral grip",
+      "Elbows by the sides",
+      "Curl up and lower slowly"
+    ],
+    "mistakes": [
+      "Swinging the body"
+    ],
+    "alternatives": [
+      "hammer-curl",
+      "cable-curl"
+    ]
+  },
+  {
+    "id": "reverse-curl",
+    "name": "Reverse curl",
+    "aliases": [
+      "reverse grip curl",
+      "overhand curl"
+    ],
+    "primary": [
+      "forearms"
+    ],
+    "secondary": [
+      "biceps"
+    ],
+    "equipment": [
+      "barbell",
+      "ez_bar",
+      "dumbbell"
+    ],
+    "pattern": "isolation",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": false,
+    "level": "beginner",
+    "cues": [
+      "Overhand grip",
+      "Elbows by the sides",
+      "Curl up and lower under control"
+    ],
+    "mistakes": [
+      "Using too much weight so the wrists bend back"
+    ],
+    "alternatives": [
+      "hammer-curl",
+      "wrist-curl"
+    ]
+  },
+  {
+    "id": "wrist-curl",
+    "name": "Wrist curl",
+    "aliases": [
+      "forearm curl"
+    ],
+    "primary": [
+      "forearms"
+    ],
+    "secondary": [],
+    "equipment": [
+      "barbell",
+      "dumbbell"
+    ],
+    "pattern": "isolation",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": false,
+    "level": "beginner",
+    "cues": [
+      "Forearms on the thighs or a bench, palms up",
+      "Let the bar roll to the fingers",
+      "Curl the wrists up"
+    ],
+    "mistakes": [
+      "Moving the forearms instead of the wrists"
+    ],
+    "alternatives": [
+      "reverse-wrist-curl",
+      "farmers-carry",
+      "dead-hang"
+    ]
+  },
+  {
+    "id": "reverse-wrist-curl",
+    "name": "Reverse wrist curl",
+    "aliases": [
+      "wrist extension"
+    ],
+    "primary": [
+      "forearms"
+    ],
+    "secondary": [],
+    "equipment": [
+      "barbell",
+      "dumbbell"
+    ],
+    "pattern": "isolation",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": false,
+    "level": "beginner",
+    "cues": [
+      "Forearms on the thighs, palms down",
+      "Lift the back of the hand up",
+      "Lower slowly"
+    ],
+    "mistakes": [
+      "Going too heavy"
+    ],
+    "alternatives": [
+      "wrist-curl",
+      "reverse-curl"
+    ]
+  },
+  {
+    "id": "triceps-pushdown",
+    "name": "Triceps pushdown",
+    "aliases": [
+      "tricep pushdown",
+      "cable pushdown",
+      "pressdown",
+      "bar pushdown"
+    ],
+    "primary": [
+      "triceps"
+    ],
+    "secondary": [],
+    "equipment": [
+      "cable"
+    ],
+    "pattern": "isolation",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": false,
+    "level": "beginner",
+    "cues": [
+      "High pulley, elbows pinned to the sides",
+      "Push down until the arms are straight",
+      "Let the forearms rise to about parallel, keeping elbows still"
+    ],
+    "mistakes": [
+      "Elbows flaring and the shoulders taking over",
+      "Leaning over the bar"
+    ],
+    "alternatives": [
+      "rope-pushdown",
+      "overhead-cable-triceps-extension",
+      "skull-crusher"
+    ]
+  },
+  {
+    "id": "rope-pushdown",
+    "name": "Rope pushdown",
+    "aliases": [
+      "rope tricep pushdown",
+      "rope pressdown"
+    ],
+    "primary": [
+      "triceps"
+    ],
+    "secondary": [],
+    "equipment": [
+      "cable"
+    ],
+    "pattern": "isolation",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": false,
+    "level": "beginner",
+    "cues": [
+      "Rope on a high pulley, elbows at the sides",
+      "Push down and spread the rope ends at the bottom",
+      "Return under control"
+    ],
+    "mistakes": [
+      "Elbows drifting forward"
+    ],
+    "alternatives": [
+      "triceps-pushdown",
+      "overhead-cable-triceps-extension"
+    ]
+  },
+  {
+    "id": "overhead-cable-triceps-extension",
+    "name": "Overhead cable triceps extension",
+    "aliases": [
+      "overhead rope extension",
+      "cable overhead extension"
+    ],
+    "primary": [
+      "triceps"
+    ],
+    "secondary": [],
+    "equipment": [
+      "cable"
+    ],
+    "pattern": "isolation",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": false,
+    "level": "beginner",
+    "cues": [
+      "Face away from the pulley, rope behind the head",
+      "Elbows point forward and stay put",
+      "Extend the arms forward and up, then stretch back"
+    ],
+    "mistakes": [
+      "Elbows flaring wide",
+      "Arching the lower back"
+    ],
+    "alternatives": [
+      "overhead-dumbbell-triceps-extension",
+      "skull-crusher",
+      "rope-pushdown"
+    ]
+  },
+  {
+    "id": "overhead-dumbbell-triceps-extension",
+    "name": "Overhead dumbbell triceps extension",
+    "aliases": [
+      "overhead tricep extension",
+      "french press",
+      "seated triceps extension"
+    ],
+    "primary": [
+      "triceps"
+    ],
+    "secondary": [],
+    "equipment": [
+      "dumbbell"
+    ],
+    "pattern": "isolation",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": false,
+    "level": "beginner",
+    "cues": [
+      "Hold one dumbbell overhead with both hands",
+      "Lower it behind the head, elbows pointing up",
+      "Extend back to straight arms"
+    ],
+    "mistakes": [
+      "Elbows flaring out",
+      "Arching the back"
+    ],
+    "alternatives": [
+      "overhead-cable-triceps-extension",
+      "skull-crusher"
+    ]
+  },
+  {
+    "id": "skull-crusher",
+    "name": "Skull crusher",
+    "aliases": [
+      "lying triceps extension",
+      "ez bar skull crusher",
+      "skullcrusher"
+    ],
+    "primary": [
+      "triceps"
+    ],
+    "secondary": [],
+    "equipment": [
+      "ez_bar",
+      "barbell",
+      "dumbbell",
+      "bench"
+    ],
+    "pattern": "isolation",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": false,
+    "level": "intermediate",
+    "cues": [
+      "Lie on a bench, bar over the shoulders",
+      "Bend at the elbows to lower the bar toward the forehead or just behind the head",
+      "Extend back up without moving the upper arms much"
+    ],
+    "mistakes": [
+      "Elbows flaring",
+      "Going too heavy and losing control near the face"
+    ],
+    "alternatives": [
+      "overhead-dumbbell-triceps-extension",
+      "triceps-pushdown",
+      "close-grip-bench-press"
+    ]
+  },
+  {
+    "id": "triceps-kickback",
+    "name": "Triceps kickback",
+    "aliases": [
+      "kickback",
+      "dumbbell kickback"
+    ],
+    "primary": [
+      "triceps"
+    ],
+    "secondary": [],
+    "equipment": [
+      "dumbbell",
+      "cable"
+    ],
+    "pattern": "isolation",
+    "tracking": "weight_reps",
+    "unilateral": true,
+    "compound": false,
+    "level": "beginner",
+    "cues": [
+      "Hinge forward, upper arm parallel to the floor",
+      "Straighten the arm back",
+      "Lower under control without moving the upper arm"
+    ],
+    "mistakes": [
+      "Swinging the upper arm"
+    ],
+    "alternatives": [
+      "triceps-pushdown",
+      "overhead-dumbbell-triceps-extension"
+    ]
+  },
+  {
+    "id": "bench-dip",
+    "name": "Bench dip",
+    "aliases": [
+      "tricep dip",
+      "chair dip"
+    ],
+    "primary": [
+      "triceps"
+    ],
+    "secondary": [
+      "chest",
+      "front_delts"
+    ],
+    "equipment": [
+      "bench",
+      "bodyweight"
+    ],
+    "pattern": "vertical_push",
+    "tracking": "bodyweight_reps",
+    "unilateral": false,
+    "compound": true,
+    "level": "beginner",
+    "cues": [
+      "Hands on the bench edge behind you, fingers forward",
+      "Lower until the elbows are about 90 degrees",
+      "Press back up"
+    ],
+    "mistakes": [
+      "Going too deep and straining the front of the shoulder"
+    ],
+    "alternatives": [
+      "dip",
+      "triceps-pushdown",
+      "assisted-dip"
+    ]
+  },
+  {
+    "id": "diamond-push-up",
+    "name": "Diamond push-up",
+    "aliases": [
+      "close grip push-up",
+      "triangle push-up"
+    ],
+    "primary": [
+      "triceps"
+    ],
+    "secondary": [
+      "chest",
+      "front_delts"
+    ],
+    "equipment": [
+      "bodyweight"
+    ],
+    "pattern": "horizontal_push",
+    "tracking": "bodyweight_reps",
+    "unilateral": false,
+    "compound": true,
+    "level": "intermediate",
+    "cues": [
+      "Hands close under the chest, thumbs and index fingers forming a diamond",
+      "Elbows stay close to the body",
+      "Lower the chest to the hands and press up"
+    ],
+    "mistakes": [
+      "Sagging hips",
+      "Flaring elbows"
+    ],
+    "alternatives": [
+      "push-up",
+      "close-grip-bench-press",
+      "bench-dip"
+    ]
+  },
+  {
+    "id": "back-squat",
+    "name": "Barbell back squat",
+    "aliases": [
+      "squat",
+      "back squat",
+      "bb squat",
+      "high bar squat",
+      "low bar squat"
+    ],
+    "primary": [
+      "quads",
+      "glutes"
+    ],
+    "secondary": [
+      "adductors",
+      "hamstrings",
+      "lower_back",
+      "abs"
+    ],
+    "equipment": [
+      "barbell"
+    ],
+    "pattern": "squat",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": true,
+    "level": "intermediate",
+    "cues": [
+      "Bar on the upper back, hands just outside the shoulders",
+      "Feet about shoulder-width, toes slightly out",
+      "Brace, then sit down between the hips with knees tracking over the toes",
+      "Go as deep as you can keep a neutral spine, then drive up"
+    ],
+    "mistakes": [
+      "Knees caving in",
+      "Heels lifting",
+      "Chest collapsing so it turns into a good morning"
+    ],
+    "alternatives": [
+      "front-squat",
+      "goblet-squat",
+      "hack-squat",
+      "leg-press"
+    ]
+  },
+  {
+    "id": "front-squat",
+    "name": "Front squat",
+    "aliases": [
+      "barbell front squat"
+    ],
+    "primary": [
+      "quads"
+    ],
+    "secondary": [
+      "glutes",
+      "upper_back",
+      "abs",
+      "adductors"
+    ],
+    "equipment": [
+      "barbell"
+    ],
+    "pattern": "squat",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": true,
+    "level": "advanced",
+    "cues": [
+      "Bar on the front of the shoulders, elbows high",
+      "Keep the torso upright",
+      "Sit straight down and drive up keeping the elbows up"
+    ],
+    "mistakes": [
+      "Elbows dropping so the bar rolls forward",
+      "Rounding the upper back"
+    ],
+    "alternatives": [
+      "back-squat",
+      "goblet-squat",
+      "hack-squat"
+    ]
+  },
+  {
+    "id": "goblet-squat",
+    "name": "Goblet squat",
+    "aliases": [
+      "dumbbell goblet squat",
+      "kettlebell goblet squat",
+      "kb goblet squat"
+    ],
+    "primary": [
+      "quads",
+      "glutes"
+    ],
+    "secondary": [
+      "adductors",
+      "abs",
+      "upper_back"
+    ],
+    "equipment": [
+      "dumbbell",
+      "kettlebell"
+    ],
+    "pattern": "squat",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": true,
+    "level": "beginner",
+    "cues": [
+      "Hold a dumbbell or kettlebell at the chest",
+      "Feet shoulder-width, toes slightly out",
+      "Sit down between the knees with the chest up",
+      "Drive through the whole foot to stand"
+    ],
+    "mistakes": [
+      "Heels lifting",
+      "Leaning forward and dropping the weight"
+    ],
+    "alternatives": [
+      "back-squat",
+      "leg-press",
+      "bodyweight-squat"
+    ]
+  },
+  {
+    "id": "bodyweight-squat",
+    "name": "Bodyweight squat",
+    "aliases": [
+      "air squat",
+      "squat bodyweight",
+      "free squat"
+    ],
+    "primary": [
+      "quads",
+      "glutes"
+    ],
+    "secondary": [
+      "adductors",
+      "hamstrings"
+    ],
+    "equipment": [
+      "bodyweight"
+    ],
+    "pattern": "squat",
+    "tracking": "bodyweight_reps",
+    "unilateral": false,
+    "compound": true,
+    "level": "beginner",
+    "cues": [
+      "Feet about shoulder-width",
+      "Arms forward for balance",
+      "Sit down with knees tracking the toes, then stand"
+    ],
+    "mistakes": [
+      "Heels lifting",
+      "Knees caving"
+    ],
+    "alternatives": [
+      "goblet-squat",
+      "box-squat",
+      "wall-sit"
+    ]
+  },
+  {
+    "id": "box-squat",
+    "name": "Box squat",
+    "aliases": [
+      "squat to box"
+    ],
+    "primary": [
+      "quads",
+      "glutes"
+    ],
+    "secondary": [
+      "hamstrings",
+      "adductors",
+      "lower_back"
+    ],
+    "equipment": [
+      "barbell",
+      "bench",
+      "bodyweight"
+    ],
+    "pattern": "squat",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": true,
+    "level": "beginner",
+    "cues": [
+      "Box or bench at about knee height behind you",
+      "Sit back until you lightly touch it",
+      "Stay braced and stand without rocking"
+    ],
+    "mistakes": [
+      "Plopping down and relaxing on the box"
+    ],
+    "alternatives": [
+      "back-squat",
+      "goblet-squat",
+      "bodyweight-squat"
+    ]
+  },
+  {
+    "id": "smith-machine-squat",
+    "name": "Smith machine squat",
+    "aliases": [
+      "smith squat"
+    ],
+    "primary": [
+      "quads",
+      "glutes"
+    ],
+    "secondary": [
+      "adductors",
+      "hamstrings"
+    ],
+    "equipment": [
+      "smith"
+    ],
+    "pattern": "squat",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": true,
+    "level": "beginner",
+    "cues": [
+      "Feet slightly in front of the bar",
+      "Set safeties just below your bottom position",
+      "Squat to depth with a neutral spine and drive up"
+    ],
+    "mistakes": [
+      "Feet directly under the bar so the knees and back are stressed awkwardly"
+    ],
+    "alternatives": [
+      "back-squat",
+      "hack-squat",
+      "leg-press"
+    ]
+  },
+  {
+    "id": "hack-squat",
+    "name": "Hack squat",
+    "aliases": [
+      "machine hack squat",
+      "hack"
+    ],
+    "primary": [
+      "quads"
+    ],
+    "secondary": [
+      "glutes",
+      "adductors"
+    ],
+    "equipment": [
+      "machine"
+    ],
+    "pattern": "squat",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": true,
+    "level": "beginner",
+    "cues": [
+      "Back flat on the pad, feet shoulder-width mid-platform",
+      "Lower until the thighs are at least parallel",
+      "Press through the whole foot"
+    ],
+    "mistakes": [
+      "Heels lifting",
+      "Locking the knees hard at the top"
+    ],
+    "alternatives": [
+      "leg-press",
+      "back-squat",
+      "pendulum-squat"
+    ]
+  },
+  {
+    "id": "pendulum-squat",
+    "name": "Pendulum squat",
+    "aliases": [
+      "pendulum"
+    ],
+    "primary": [
+      "quads"
+    ],
+    "secondary": [
+      "glutes"
+    ],
+    "equipment": [
+      "machine"
+    ],
+    "pattern": "squat",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": true,
+    "level": "intermediate",
+    "cues": [
+      "Shoulders under the pads, feet mid-platform",
+      "Lower deep with control",
+      "Drive up without locking out hard"
+    ],
+    "mistakes": [
+      "Cutting depth short"
+    ],
+    "alternatives": [
+      "hack-squat",
+      "leg-press"
+    ]
+  },
+  {
+    "id": "belt-squat",
+    "name": "Belt squat",
+    "aliases": [
+      "belt squat machine"
+    ],
+    "primary": [
+      "quads",
+      "glutes"
+    ],
+    "secondary": [
+      "adductors"
+    ],
+    "equipment": [
+      "machine"
+    ],
+    "pattern": "squat",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": true,
+    "level": "intermediate",
+    "cues": [
+      "Belt around the hips, feet on the platform",
+      "Torso upright",
+      "Squat deep and stand"
+    ],
+    "mistakes": [
+      "Leaning forward"
+    ],
+    "alternatives": [
+      "hack-squat",
+      "leg-press",
+      "goblet-squat"
+    ]
+  },
+  {
+    "id": "leg-press",
+    "name": "Leg press",
+    "aliases": [
+      "45 degree leg press",
+      "sled press",
+      "seated leg press"
+    ],
+    "primary": [
+      "quads",
+      "glutes"
+    ],
+    "secondary": [
+      "adductors",
+      "hamstrings"
+    ],
+    "equipment": [
+      "machine"
+    ],
+    "pattern": "squat",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": true,
+    "level": "beginner",
+    "cues": [
+      "Feet shoulder-width in the middle of the platform",
+      "Lower until the knees are near the chest without the lower back peeling off the pad",
+      "Press through the whole foot, do not slam the knees locked"
+    ],
+    "mistakes": [
+      "Lower back rounding off the pad at the bottom",
+      "Locking knees hard",
+      "Short reps with huge weight"
+    ],
+    "alternatives": [
+      "hack-squat",
+      "back-squat",
+      "goblet-squat",
+      "single-leg-press"
+    ]
+  },
+  {
+    "id": "single-leg-press",
+    "name": "Single-leg leg press",
+    "aliases": [
+      "one leg press"
+    ],
+    "primary": [
+      "quads",
+      "glutes"
+    ],
+    "secondary": [
+      "hamstrings"
+    ],
+    "equipment": [
+      "machine"
+    ],
+    "pattern": "squat",
+    "tracking": "weight_reps",
+    "unilateral": true,
+    "compound": true,
+    "level": "intermediate",
+    "cues": [
+      "One foot in the middle of the platform",
+      "Lower under control",
+      "Press without letting the knee cave"
+    ],
+    "mistakes": [
+      "Hips twisting on the seat"
+    ],
+    "alternatives": [
+      "leg-press",
+      "bulgarian-split-squat"
+    ]
+  },
+  {
+    "id": "leg-extension",
+    "name": "Leg extension",
+    "aliases": [
+      "quad extension",
+      "knee extension"
+    ],
+    "primary": [
+      "quads"
+    ],
+    "secondary": [],
+    "equipment": [
+      "machine"
+    ],
+    "pattern": "isolation",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": false,
+    "level": "beginner",
+    "cues": [
+      "Line up the knee with the machine pivot, pad on the lower shin",
+      "Extend until legs are straight",
+      "Lower slowly"
+    ],
+    "mistakes": [
+      "Kicking the weight up",
+      "Lifting the hips off the seat"
+    ],
+    "alternatives": [
+      "sissy-squat",
+      "leg-press",
+      "hack-squat"
+    ]
+  },
+  {
+    "id": "sissy-squat",
+    "name": "Sissy squat",
+    "aliases": [
+      "sissy squat"
+    ],
+    "primary": [
+      "quads"
+    ],
+    "secondary": [
+      "hip_flexors"
+    ],
+    "equipment": [
+      "bodyweight"
+    ],
+    "pattern": "squat",
+    "tracking": "bodyweight_reps",
+    "unilateral": false,
+    "compound": false,
+    "level": "advanced",
+    "cues": [
+      "Hold a support, rise onto the toes",
+      "Lean back as the knees travel forward",
+      "Lower only as far as the knees tolerate, then stand"
+    ],
+    "mistakes": [
+      "Going too deep too soon"
+    ],
+    "alternatives": [
+      "leg-extension",
+      "bodyweight-squat"
+    ]
+  },
+  {
+    "id": "lying-leg-curl",
+    "name": "Lying leg curl",
+    "aliases": [
+      "leg curl",
+      "hamstring curl",
+      "prone leg curl"
+    ],
+    "primary": [
+      "hamstrings"
+    ],
+    "secondary": [
+      "calves"
+    ],
+    "equipment": [
+      "machine"
+    ],
+    "pattern": "isolation",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": false,
+    "level": "beginner",
+    "cues": [
+      "Knees just off the bench edge, pad above the heels",
+      "Hips pressed into the bench",
+      "Curl the heels toward the glutes, lower slowly"
+    ],
+    "mistakes": [
+      "Hips lifting off the pad",
+      "Swinging the weight"
+    ],
+    "alternatives": [
+      "seated-leg-curl",
+      "nordic-curl",
+      "romanian-deadlift"
+    ]
+  },
+  {
+    "id": "seated-leg-curl",
+    "name": "Seated leg curl",
+    "aliases": [
+      "seated hamstring curl"
+    ],
+    "primary": [
+      "hamstrings"
+    ],
+    "secondary": [
+      "calves"
+    ],
+    "equipment": [
+      "machine"
+    ],
+    "pattern": "isolation",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": false,
+    "level": "beginner",
+    "cues": [
+      "Knee lined up with the pivot, thigh pad snug",
+      "Curl the heels down and back",
+      "Return slowly to straight legs"
+    ],
+    "mistakes": [
+      "Loose thigh pad",
+      "Cutting the stretch short"
+    ],
+    "alternatives": [
+      "lying-leg-curl",
+      "nordic-curl"
+    ]
+  },
+  {
+    "id": "nordic-curl",
+    "name": "Nordic hamstring curl",
+    "aliases": [
+      "nordic",
+      "nordics",
+      "nordic curl"
+    ],
+    "primary": [
+      "hamstrings"
+    ],
+    "secondary": [
+      "glutes",
+      "calves"
+    ],
+    "equipment": [
+      "bodyweight"
+    ],
+    "pattern": "isolation",
+    "tracking": "bodyweight_reps",
+    "unilateral": false,
+    "compound": false,
+    "level": "advanced",
+    "cues": [
+      "Kneel with heels anchored",
+      "Keep a straight line from knees to head",
+      "Lower forward as slowly as you can, catch with the hands, push back up"
+    ],
+    "mistakes": [
+      "Bending at the hips",
+      "Dropping fast"
+    ],
+    "alternatives": [
+      "lying-leg-curl",
+      "seated-leg-curl",
+      "stability-ball-hamstring-curl"
+    ]
+  },
+  {
+    "id": "stability-ball-hamstring-curl",
+    "name": "Stability ball hamstring curl",
+    "aliases": [
+      "swiss ball leg curl",
+      "ball leg curl"
+    ],
+    "primary": [
+      "hamstrings"
+    ],
+    "secondary": [
+      "glutes",
+      "abs"
+    ],
+    "equipment": [
+      "none"
+    ],
+    "pattern": "isolation",
+    "tracking": "reps",
+    "unilateral": false,
+    "compound": false,
+    "level": "beginner",
+    "cues": [
+      "Lie on your back, heels on the ball",
+      "Lift the hips into a bridge",
+      "Roll the ball in with the heels, then out, keeping hips up"
+    ],
+    "mistakes": [
+      "Hips dropping"
+    ],
+    "alternatives": [
+      "lying-leg-curl",
+      "glute-bridge"
+    ]
+  },
+  {
+    "id": "bulgarian-split-squat",
+    "name": "Bulgarian split squat",
+    "aliases": [
+      "bss",
+      "rear foot elevated split squat",
+      "rfess"
+    ],
+    "primary": [
+      "quads",
+      "glutes"
+    ],
+    "secondary": [
+      "adductors",
+      "hamstrings"
+    ],
+    "equipment": [
+      "dumbbell",
+      "bench"
+    ],
+    "pattern": "lunge",
+    "tracking": "weight_reps",
+    "unilateral": true,
+    "compound": true,
+    "level": "intermediate",
+    "cues": [
+      "Rear foot on a bench, front foot far enough forward to lower straight down",
+      "Lower until the back knee is near the floor",
+      "Drive through the front foot"
+    ],
+    "mistakes": [
+      "Front foot too close so the heel lifts",
+      "Wobbling knee"
+    ],
+    "alternatives": [
+      "split-squat",
+      "reverse-lunge",
+      "leg-press"
+    ]
+  },
+  {
+    "id": "split-squat",
+    "name": "Split squat",
+    "aliases": [
+      "static lunge",
+      "stationary lunge"
+    ],
+    "primary": [
+      "quads",
+      "glutes"
+    ],
+    "secondary": [
+      "adductors"
+    ],
+    "equipment": [
+      "dumbbell",
+      "bodyweight"
+    ],
+    "pattern": "lunge",
+    "tracking": "weight_reps",
+    "unilateral": true,
+    "compound": true,
+    "level": "beginner",
+    "cues": [
+      "Staggered stance, feet hip-width apart",
+      "Lower straight down until the back knee nears the floor",
+      "Stand back up without moving the feet"
+    ],
+    "mistakes": [
+      "Narrow tightrope stance",
+      "Leaning forward over the front knee too much"
+    ],
+    "alternatives": [
+      "bulgarian-split-squat",
+      "reverse-lunge"
+    ]
+  },
+  {
+    "id": "walking-lunge",
+    "name": "Walking lunge",
+    "aliases": [
+      "lunges",
+      "dumbbell walking lunge"
+    ],
+    "primary": [
+      "quads",
+      "glutes"
+    ],
+    "secondary": [
+      "adductors",
+      "hamstrings"
+    ],
+    "equipment": [
+      "dumbbell",
+      "bodyweight"
+    ],
+    "pattern": "lunge",
+    "tracking": "weight_reps",
+    "unilateral": true,
+    "compound": true,
+    "level": "beginner",
+    "cues": [
+      "Long step forward, lower the back knee toward the floor",
+      "Torso upright",
+      "Push off the front foot into the next step"
+    ],
+    "mistakes": [
+      "Short steps so the knee shoots far forward",
+      "Front knee caving"
+    ],
+    "alternatives": [
+      "reverse-lunge",
+      "bulgarian-split-squat",
+      "step-up"
+    ]
+  },
+  {
+    "id": "reverse-lunge",
+    "name": "Reverse lunge",
+    "aliases": [
+      "back lunge",
+      "dumbbell reverse lunge"
+    ],
+    "primary": [
+      "quads",
+      "glutes"
+    ],
+    "secondary": [
+      "hamstrings",
+      "adductors"
+    ],
+    "equipment": [
+      "dumbbell",
+      "bodyweight",
+      "barbell"
+    ],
+    "pattern": "lunge",
+    "tracking": "weight_reps",
+    "unilateral": true,
+    "compound": true,
+    "level": "beginner",
+    "cues": [
+      "Step back and lower the back knee toward the floor",
+      "Most weight on the front foot",
+      "Drive through the front heel to return"
+    ],
+    "mistakes": [
+      "Stepping back in a narrow line and losing balance"
+    ],
+    "alternatives": [
+      "walking-lunge",
+      "split-squat",
+      "step-up"
+    ]
+  },
+  {
+    "id": "step-up",
+    "name": "Step-up",
+    "aliases": [
+      "box step-up",
+      "dumbbell step-up"
+    ],
+    "primary": [
+      "quads",
+      "glutes"
+    ],
+    "secondary": [
+      "hamstrings"
+    ],
+    "equipment": [
+      "dumbbell",
+      "bench",
+      "bodyweight"
+    ],
+    "pattern": "lunge",
+    "tracking": "weight_reps",
+    "unilateral": true,
+    "compound": true,
+    "level": "beginner",
+    "cues": [
+      "Whole foot on a box about knee height",
+      "Drive through the top foot to stand",
+      "Do not push off the bottom foot"
+    ],
+    "mistakes": [
+      "Box too high",
+      "Pushing off with the trailing leg"
+    ],
+    "alternatives": [
+      "reverse-lunge",
+      "bulgarian-split-squat"
+    ]
+  },
+  {
+    "id": "hip-thrust",
+    "name": "Barbell hip thrust",
+    "aliases": [
+      "hip thrust",
+      "glute thrust",
+      "bb hip thrust"
+    ],
+    "primary": [
+      "glutes"
+    ],
+    "secondary": [
+      "hamstrings",
+      "quads"
+    ],
+    "equipment": [
+      "barbell",
+      "bench"
+    ],
+    "pattern": "hinge",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": true,
+    "level": "intermediate",
+    "cues": [
+      "Upper back on a bench edge, bar padded over the hips",
+      "Feet flat, shins vertical at the top",
+      "Tuck the chin and drive the hips up until the torso is level",
+      "Squeeze the glutes, lower under control"
+    ],
+    "mistakes": [
+      "Arching the lower back instead of extending the hips",
+      "Feet too far out"
+    ],
+    "alternatives": [
+      "glute-bridge",
+      "hip-thrust-machine",
+      "single-leg-hip-thrust"
+    ]
+  },
+  {
+    "id": "hip-thrust-machine",
+    "name": "Hip thrust machine",
+    "aliases": [
+      "glute drive",
+      "machine hip thrust"
+    ],
+    "primary": [
+      "glutes"
+    ],
+    "secondary": [
+      "hamstrings"
+    ],
+    "equipment": [
+      "machine"
+    ],
+    "pattern": "hinge",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": true,
+    "level": "beginner",
+    "cues": [
+      "Pad over the hips, back against the support",
+      "Drive the hips up to full extension",
+      "Pause and lower slowly"
+    ],
+    "mistakes": [
+      "Hyperextending the lower back"
+    ],
+    "alternatives": [
+      "hip-thrust",
+      "glute-bridge"
+    ]
+  },
+  {
+    "id": "glute-bridge",
+    "name": "Glute bridge",
+    "aliases": [
+      "bridge",
+      "floor bridge",
+      "barbell glute bridge"
+    ],
+    "primary": [
+      "glutes"
+    ],
+    "secondary": [
+      "hamstrings"
+    ],
+    "equipment": [
+      "bodyweight",
+      "barbell",
+      "dumbbell"
+    ],
+    "pattern": "hinge",
+    "tracking": "bodyweight_reps",
+    "unilateral": false,
+    "compound": true,
+    "level": "beginner",
+    "cues": [
+      "Lie on your back, feet flat near the hips",
+      "Drive the heels down and lift the hips",
+      "Squeeze the glutes at the top, lower slowly"
+    ],
+    "mistakes": [
+      "Arching the lower back"
+    ],
+    "alternatives": [
+      "hip-thrust",
+      "single-leg-hip-thrust"
+    ]
+  },
+  {
+    "id": "single-leg-hip-thrust",
+    "name": "Single-leg hip thrust",
+    "aliases": [
+      "single leg glute bridge",
+      "sl hip thrust"
+    ],
+    "primary": [
+      "glutes"
+    ],
+    "secondary": [
+      "hamstrings"
+    ],
+    "equipment": [
+      "bodyweight",
+      "bench"
+    ],
+    "pattern": "hinge",
+    "tracking": "bodyweight_reps",
+    "unilateral": true,
+    "compound": true,
+    "level": "intermediate",
+    "cues": [
+      "Upper back on a bench, one foot planted",
+      "Drive the hips up level",
+      "Keep the pelvis from tilting"
+    ],
+    "mistakes": [
+      "Hips rotating"
+    ],
+    "alternatives": [
+      "hip-thrust",
+      "glute-bridge"
+    ]
+  },
+  {
+    "id": "cable-pull-through",
+    "name": "Cable pull-through",
+    "aliases": [
+      "pull through",
+      "pull-through"
+    ],
+    "primary": [
+      "glutes",
+      "hamstrings"
+    ],
+    "secondary": [
+      "lower_back"
+    ],
+    "equipment": [
+      "cable"
+    ],
+    "pattern": "hinge",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": true,
+    "level": "beginner",
+    "cues": [
+      "Face away from a low pulley, rope between the legs",
+      "Hinge back with a flat back",
+      "Drive the hips forward to stand tall"
+    ],
+    "mistakes": [
+      "Squatting instead of hinging",
+      "Pulling with the arms"
+    ],
+    "alternatives": [
+      "kettlebell-swing",
+      "romanian-deadlift",
+      "hip-thrust"
+    ]
+  },
+  {
+    "id": "cable-glute-kickback",
+    "name": "Cable glute kickback",
+    "aliases": [
+      "glute kickback",
+      "cable kickback",
+      "donkey kick"
+    ],
+    "primary": [
+      "glutes"
+    ],
+    "secondary": [
+      "hamstrings"
+    ],
+    "equipment": [
+      "cable"
+    ],
+    "pattern": "isolation",
+    "tracking": "weight_reps",
+    "unilateral": true,
+    "compound": false,
+    "level": "beginner",
+    "cues": [
+      "Ankle strap on a low pulley, hinge slightly forward",
+      "Kick the leg back by squeezing the glute",
+      "Stop before the lower back arches"
+    ],
+    "mistakes": [
+      "Arching the lower back to get more range"
+    ],
+    "alternatives": [
+      "hip-thrust",
+      "glute-bridge"
+    ]
+  },
+  {
+    "id": "hip-abduction-machine",
+    "name": "Hip abduction machine",
+    "aliases": [
+      "abductor machine",
+      "outer thigh machine",
+      "abduction"
+    ],
+    "primary": [
+      "abductors",
+      "glutes"
+    ],
+    "secondary": [],
+    "equipment": [
+      "machine"
+    ],
+    "pattern": "isolation",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": false,
+    "level": "beginner",
+    "cues": [
+      "Sit tall, pads on the outer knees",
+      "Push the knees out",
+      "Return slowly"
+    ],
+    "mistakes": [
+      "Using momentum"
+    ],
+    "alternatives": [
+      "banded-lateral-walk",
+      "side-lying-hip-abduction"
+    ]
+  },
+  {
+    "id": "hip-adduction-machine",
+    "name": "Hip adduction machine",
+    "aliases": [
+      "adductor machine",
+      "inner thigh machine",
+      "adduction"
+    ],
+    "primary": [
+      "adductors"
+    ],
+    "secondary": [],
+    "equipment": [
+      "machine"
+    ],
+    "pattern": "isolation",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": false,
+    "level": "beginner",
+    "cues": [
+      "Pads on the inner knees",
+      "Squeeze the legs together",
+      "Return slowly to a comfortable stretch"
+    ],
+    "mistakes": [
+      "Starting too wide and straining the groin"
+    ],
+    "alternatives": [
+      "copenhagen-plank",
+      "sumo-deadlift"
+    ]
+  },
+  {
+    "id": "banded-lateral-walk",
+    "name": "Banded lateral walk",
+    "aliases": [
+      "monster walk",
+      "band walk",
+      "lateral band walk"
+    ],
+    "primary": [
+      "abductors",
+      "glutes"
+    ],
+    "secondary": [],
+    "equipment": [
+      "band"
+    ],
+    "pattern": "isolation",
+    "tracking": "reps",
+    "unilateral": false,
+    "compound": false,
+    "level": "beginner",
+    "cues": [
+      "Band above the knees or around the ankles",
+      "Half-squat, feet hip-width",
+      "Step sideways while keeping tension on the band"
+    ],
+    "mistakes": [
+      "Letting the feet come together",
+      "Standing up straight"
+    ],
+    "alternatives": [
+      "hip-abduction-machine",
+      "side-lying-hip-abduction"
+    ]
+  },
+  {
+    "id": "side-lying-hip-abduction",
+    "name": "Side-lying hip abduction",
+    "aliases": [
+      "side leg raise"
+    ],
+    "primary": [
+      "abductors",
+      "glutes"
+    ],
+    "secondary": [],
+    "equipment": [
+      "bodyweight"
+    ],
+    "pattern": "isolation",
+    "tracking": "reps",
+    "unilateral": true,
+    "compound": false,
+    "level": "beginner",
+    "cues": [
+      "Lie on your side, bottom knee bent",
+      "Lift the top leg slightly behind the body",
+      "Lower slowly"
+    ],
+    "mistakes": [
+      "Rolling the hips backward"
+    ],
+    "alternatives": [
+      "banded-lateral-walk",
+      "hip-abduction-machine"
+    ]
+  },
+  {
+    "id": "copenhagen-plank",
+    "name": "Copenhagen plank",
+    "aliases": [
+      "copenhagen adductor",
+      "side plank adductor"
+    ],
+    "primary": [
+      "adductors"
+    ],
+    "secondary": [
+      "obliques"
+    ],
+    "equipment": [
+      "bench",
+      "bodyweight"
+    ],
+    "pattern": "core",
+    "tracking": "time",
+    "unilateral": true,
+    "compound": false,
+    "level": "advanced",
+    "cues": [
+      "Side plank with the top leg on a bench",
+      "Lift the hips so the body is straight",
+      "Hold; bend the top knee to make it easier"
+    ],
+    "mistakes": [
+      "Hips sagging"
+    ],
+    "alternatives": [
+      "hip-adduction-machine",
+      "side-plank"
+    ]
+  },
+  {
+    "id": "standing-calf-raise",
+    "name": "Standing calf raise",
+    "aliases": [
+      "calf raise",
+      "standing calf machine"
+    ],
+    "primary": [
+      "calves"
+    ],
+    "secondary": [],
+    "equipment": [
+      "machine",
+      "smith",
+      "dumbbell"
+    ],
+    "pattern": "isolation",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": false,
+    "level": "beginner",
+    "cues": [
+      "Balls of the feet on a step",
+      "Lower until the heels are well below the step",
+      "Rise as high as possible, pause"
+    ],
+    "mistakes": [
+      "Bouncing at the bottom",
+      "Bending the knees to help"
+    ],
+    "alternatives": [
+      "seated-calf-raise",
+      "leg-press-calf-raise",
+      "single-leg-calf-raise"
+    ]
+  },
+  {
+    "id": "seated-calf-raise",
+    "name": "Seated calf raise",
+    "aliases": [
+      "seated calf"
+    ],
+    "primary": [
+      "calves"
+    ],
+    "secondary": [],
+    "equipment": [
+      "machine"
+    ],
+    "pattern": "isolation",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": false,
+    "level": "beginner",
+    "cues": [
+      "Pad on the lower thighs, balls of the feet on the platform",
+      "Lower to a full stretch",
+      "Rise high and pause"
+    ],
+    "mistakes": [
+      "Short bouncy reps"
+    ],
+    "alternatives": [
+      "standing-calf-raise",
+      "leg-press-calf-raise"
+    ]
+  },
+  {
+    "id": "leg-press-calf-raise",
+    "name": "Leg press calf raise",
+    "aliases": [
+      "calf press"
+    ],
+    "primary": [
+      "calves"
+    ],
+    "secondary": [],
+    "equipment": [
+      "machine"
+    ],
+    "pattern": "isolation",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": false,
+    "level": "beginner",
+    "cues": [
+      "Balls of the feet on the lower edge of the platform",
+      "Keep knees straight but not locked",
+      "Push through the toes, then stretch back"
+    ],
+    "mistakes": [
+      "Feet slipping off the platform"
+    ],
+    "alternatives": [
+      "standing-calf-raise",
+      "seated-calf-raise"
+    ]
+  },
+  {
+    "id": "single-leg-calf-raise",
+    "name": "Single-leg calf raise",
+    "aliases": [
+      "one leg calf raise"
+    ],
+    "primary": [
+      "calves"
+    ],
+    "secondary": [],
+    "equipment": [
+      "bodyweight",
+      "dumbbell"
+    ],
+    "pattern": "isolation",
+    "tracking": "bodyweight_reps",
+    "unilateral": true,
+    "compound": false,
+    "level": "beginner",
+    "cues": [
+      "One foot on a step, hold a support",
+      "Lower the heel fully",
+      "Rise as high as possible"
+    ],
+    "mistakes": [
+      "Rushing reps"
+    ],
+    "alternatives": [
+      "standing-calf-raise",
+      "seated-calf-raise"
+    ]
+  },
+  {
+    "id": "tibialis-raise",
+    "name": "Tibialis raise",
+    "aliases": [
+      "tib raise",
+      "toe raise"
+    ],
+    "primary": [
+      "calves"
+    ],
+    "secondary": [],
+    "equipment": [
+      "bodyweight"
+    ],
+    "pattern": "isolation",
+    "tracking": "bodyweight_reps",
+    "unilateral": false,
+    "compound": false,
+    "level": "beginner",
+    "cues": [
+      "Lean back against a wall, heels out in front",
+      "Lift the toes toward the shins",
+      "Lower slowly"
+    ],
+    "mistakes": [
+      "Using too short a range"
+    ],
+    "alternatives": [
+      "standing-calf-raise"
+    ]
+  },
+  {
+    "id": "wall-sit",
+    "name": "Wall sit",
+    "aliases": [
+      "wall squat"
+    ],
+    "primary": [
+      "quads"
+    ],
+    "secondary": [
+      "glutes"
+    ],
+    "equipment": [
+      "bodyweight"
+    ],
+    "pattern": "squat",
+    "tracking": "time",
+    "unilateral": false,
+    "compound": false,
+    "level": "beginner",
+    "cues": [
+      "Back flat against a wall",
+      "Slide down until thighs are about parallel",
+      "Hold with weight in the heels"
+    ],
+    "mistakes": [
+      "Hands pushing on the thighs"
+    ],
+    "alternatives": [
+      "bodyweight-squat",
+      "goblet-squat"
+    ]
+  },
+  {
+    "id": "kettlebell-swing",
+    "name": "Kettlebell swing",
+    "aliases": [
+      "kb swing",
+      "russian swing",
+      "two hand swing"
+    ],
+    "primary": [
+      "glutes",
+      "hamstrings"
+    ],
+    "secondary": [
+      "lower_back",
+      "abs",
+      "forearms",
+      "cardio"
+    ],
+    "equipment": [
+      "kettlebell"
+    ],
+    "pattern": "hinge",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": true,
+    "level": "intermediate",
+    "cues": [
+      "Hike the bell back between the legs like a football snap",
+      "Snap the hips forward hard so the bell floats to chest height",
+      "Arms are ropes, not lifters",
+      "Let the bell fall back and hinge to meet it"
+    ],
+    "mistakes": [
+      "Squatting the swing instead of hinging",
+      "Lifting the bell with the arms",
+      "Leaning back at the top"
+    ],
+    "alternatives": [
+      "cable-pull-through",
+      "kettlebell-deadlift",
+      "romanian-deadlift"
+    ]
+  },
+  {
+    "id": "kettlebell-deadlift",
+    "name": "Kettlebell deadlift",
+    "aliases": [
+      "kb deadlift"
+    ],
+    "primary": [
+      "glutes",
+      "hamstrings"
+    ],
+    "secondary": [
+      "quads",
+      "lower_back",
+      "forearms"
+    ],
+    "equipment": [
+      "kettlebell"
+    ],
+    "pattern": "hinge",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": true,
+    "level": "beginner",
+    "cues": [
+      "Bell between the feet",
+      "Push hips back with a flat back and grip the handle",
+      "Stand tall by driving the hips forward"
+    ],
+    "mistakes": [
+      "Rounding the back"
+    ],
+    "alternatives": [
+      "kettlebell-swing",
+      "trap-bar-deadlift",
+      "dumbbell-romanian-deadlift"
+    ]
+  },
+  {
+    "id": "turkish-get-up",
+    "name": "Turkish get-up",
+    "aliases": [
+      "tgu",
+      "get up"
+    ],
+    "primary": [
+      "abs",
+      "front_delts"
+    ],
+    "secondary": [
+      "glutes",
+      "obliques",
+      "triceps",
+      "upper_back"
+    ],
+    "equipment": [
+      "kettlebell",
+      "dumbbell"
+    ],
+    "pattern": "core",
+    "tracking": "weight_reps",
+    "unilateral": true,
+    "compound": true,
+    "level": "advanced",
+    "cues": [
+      "Keep the loaded arm locked and eyes on the bell",
+      "Roll to the elbow, then the hand, then bridge the hips",
+      "Sweep the leg under to kneel, then stand",
+      "Reverse each step slowly"
+    ],
+    "mistakes": [
+      "Bending the loaded arm",
+      "Rushing the transitions"
+    ],
+    "alternatives": [
+      "kettlebell-windmill",
+      "farmers-carry"
+    ]
+  },
+  {
+    "id": "kettlebell-clean",
+    "name": "Kettlebell clean",
+    "aliases": [
+      "kb clean"
+    ],
+    "primary": [
+      "glutes",
+      "hamstrings"
+    ],
+    "secondary": [
+      "upper_back",
+      "forearms",
+      "biceps"
+    ],
+    "equipment": [
+      "kettlebell"
+    ],
+    "pattern": "hinge",
+    "tracking": "weight_reps",
+    "unilateral": true,
+    "compound": true,
+    "level": "intermediate",
+    "cues": [
+      "Hike the bell back",
+      "Drive the hips and keep the elbow close",
+      "Let the bell roll around the wrist into the rack softly"
+    ],
+    "mistakes": [
+      "Flipping the bell so it bangs the forearm"
+    ],
+    "alternatives": [
+      "kettlebell-swing",
+      "dumbbell-hang-clean"
+    ]
+  },
+  {
+    "id": "kettlebell-snatch",
+    "name": "Kettlebell snatch",
+    "aliases": [
+      "kb snatch"
+    ],
+    "primary": [
+      "glutes",
+      "hamstrings",
+      "front_delts"
+    ],
+    "secondary": [
+      "upper_back",
+      "traps",
+      "forearms",
+      "cardio"
+    ],
+    "equipment": [
+      "kettlebell"
+    ],
+    "pattern": "hinge",
+    "tracking": "weight_reps",
+    "unilateral": true,
+    "compound": true,
+    "level": "advanced",
+    "cues": [
+      "Swing the bell back with a hinge",
+      "Drive the hips and pull the bell close up the body",
+      "Punch the hand through at the top to lock out overhead"
+    ],
+    "mistakes": [
+      "Letting the bell flop over and hit the wrist",
+      "Pressing it up instead of using the hips"
+    ],
+    "alternatives": [
+      "kettlebell-swing",
+      "kettlebell-clean"
+    ]
+  },
+  {
+    "id": "kettlebell-windmill",
+    "name": "Kettlebell windmill",
+    "aliases": [
+      "windmill"
+    ],
+    "primary": [
+      "obliques"
+    ],
+    "secondary": [
+      "hamstrings",
+      "glutes",
+      "front_delts"
+    ],
+    "equipment": [
+      "kettlebell"
+    ],
+    "pattern": "core",
+    "tracking": "weight_reps",
+    "unilateral": true,
+    "compound": false,
+    "level": "advanced",
+    "cues": [
+      "Bell locked overhead, feet angled away from it",
+      "Push the hip out to the bell side and hinge down",
+      "Keep eyes on the bell and arm vertical"
+    ],
+    "mistakes": [
+      "Bending the loaded arm",
+      "Rounding the back"
+    ],
+    "alternatives": [
+      "turkish-get-up",
+      "side-plank"
+    ]
+  },
+  {
+    "id": "kettlebell-press",
+    "name": "Kettlebell overhead press",
+    "aliases": [
+      "kb press",
+      "single arm kettlebell press"
+    ],
+    "primary": [
+      "front_delts"
+    ],
+    "secondary": [
+      "triceps",
+      "side_delts",
+      "abs"
+    ],
+    "equipment": [
+      "kettlebell"
+    ],
+    "pattern": "vertical_push",
+    "tracking": "weight_reps",
+    "unilateral": true,
+    "compound": true,
+    "level": "intermediate",
+    "cues": [
+      "Bell in the rack position",
+      "Brace and press up, rotating the palm forward",
+      "Lock out overhead, lower back to the rack"
+    ],
+    "mistakes": [
+      "Leaning away to press"
+    ],
+    "alternatives": [
+      "dumbbell-shoulder-press",
+      "landmine-press"
+    ]
+  },
+  {
+    "id": "dumbbell-thruster",
+    "name": "Dumbbell thruster",
+    "aliases": [
+      "thruster",
+      "db thruster"
+    ],
+    "primary": [
+      "quads",
+      "front_delts"
+    ],
+    "secondary": [
+      "glutes",
+      "triceps",
+      "cardio"
+    ],
+    "equipment": [
+      "dumbbell"
+    ],
+    "pattern": "squat",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": true,
+    "level": "intermediate",
+    "cues": [
+      "Dumbbells on the shoulders",
+      "Squat to depth",
+      "Drive up and use the momentum to press overhead"
+    ],
+    "mistakes": [
+      "Pressing before the legs finish",
+      "Knees caving"
+    ],
+    "alternatives": [
+      "goblet-squat",
+      "dumbbell-shoulder-press"
+    ]
+  },
+  {
+    "id": "dumbbell-hang-clean",
+    "name": "Dumbbell hang clean",
+    "aliases": [
+      "db clean",
+      "hang clean"
+    ],
+    "primary": [
+      "glutes",
+      "hamstrings",
+      "traps"
+    ],
+    "secondary": [
+      "quads",
+      "upper_back",
+      "forearms"
+    ],
+    "equipment": [
+      "dumbbell"
+    ],
+    "pattern": "hinge",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": true,
+    "level": "intermediate",
+    "cues": [
+      "Dumbbells at the thighs, slight hinge",
+      "Jump the hips forward and shrug",
+      "Pull under and catch on the shoulders"
+    ],
+    "mistakes": [
+      "Reverse-curling the weight up"
+    ],
+    "alternatives": [
+      "kettlebell-clean",
+      "dumbbell-romanian-deadlift"
+    ]
+  },
+  {
+    "id": "power-clean",
+    "name": "Power clean",
+    "aliases": [
+      "clean",
+      "barbell clean"
+    ],
+    "primary": [
+      "glutes",
+      "hamstrings",
+      "quads",
+      "traps"
+    ],
+    "secondary": [
+      "upper_back",
+      "calves",
+      "forearms"
+    ],
+    "equipment": [
+      "barbell"
+    ],
+    "pattern": "hinge",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": true,
+    "level": "advanced",
+    "cues": [
+      "Start like a deadlift with the bar over mid-foot",
+      "Push the floor away, bar close to the body",
+      "Extend the hips explosively and shrug",
+      "Pull under fast and catch on the front of the shoulders in a quarter squat"
+    ],
+    "mistakes": [
+      "Pulling early with the arms",
+      "Swinging the bar out in front"
+    ],
+    "alternatives": [
+      "dumbbell-hang-clean",
+      "kettlebell-clean",
+      "trap-bar-deadlift"
+    ]
+  },
+  {
+    "id": "burpee",
+    "name": "Burpee",
+    "aliases": [
+      "burpees"
+    ],
+    "primary": [
+      "quads",
+      "chest",
+      "cardio"
+    ],
+    "secondary": [
+      "glutes",
+      "triceps",
+      "abs",
+      "front_delts"
+    ],
+    "equipment": [
+      "bodyweight"
+    ],
+    "pattern": "cardio",
+    "tracking": "bodyweight_reps",
+    "unilateral": false,
+    "compound": true,
+    "level": "beginner",
+    "cues": [
+      "Squat down and place the hands",
+      "Jump or step the feet back to a plank",
+      "Return the feet and stand or jump"
+    ],
+    "mistakes": [
+      "Sagging hips in the plank",
+      "Landing stiff-legged"
+    ],
+    "alternatives": [
+      "mountain-climber",
+      "jumping-jack",
+      "push-up"
+    ]
+  },
+  {
+    "id": "box-jump",
+    "name": "Box jump",
+    "aliases": [
+      "box jumps"
+    ],
+    "primary": [
+      "quads",
+      "glutes"
+    ],
+    "secondary": [
+      "calves",
+      "hamstrings"
+    ],
+    "equipment": [
+      "bodyweight"
+    ],
+    "pattern": "squat",
+    "tracking": "bodyweight_reps",
+    "unilateral": false,
+    "compound": true,
+    "level": "intermediate",
+    "cues": [
+      "Swing the arms and jump up onto the box",
+      "Land softly with knees bent over the toes",
+      "Step down rather than jumping down"
+    ],
+    "mistakes": [
+      "Box so high you land in a deep squat",
+      "Jumping down repeatedly, which loads the Achilles"
+    ],
+    "alternatives": [
+      "jump-squat",
+      "step-up"
+    ]
+  },
+  {
+    "id": "jump-squat",
+    "name": "Jump squat",
+    "aliases": [
+      "squat jump"
+    ],
+    "primary": [
+      "quads",
+      "glutes"
+    ],
+    "secondary": [
+      "calves",
+      "cardio"
+    ],
+    "equipment": [
+      "bodyweight"
+    ],
+    "pattern": "squat",
+    "tracking": "bodyweight_reps",
+    "unilateral": false,
+    "compound": true,
+    "level": "beginner",
+    "cues": [
+      "Quarter to half squat",
+      "Explode up",
+      "Land softly and go straight into the next rep"
+    ],
+    "mistakes": [
+      "Knees caving on landing"
+    ],
+    "alternatives": [
+      "box-jump",
+      "bodyweight-squat"
+    ]
+  },
+  {
+    "id": "farmers-carry",
+    "name": "Farmer's carry",
+    "aliases": [
+      "farmers walk",
+      "farmer carry",
+      "loaded carry"
+    ],
+    "primary": [
+      "forearms",
+      "traps"
+    ],
+    "secondary": [
+      "abs",
+      "obliques",
+      "upper_back",
+      "glutes"
+    ],
+    "equipment": [
+      "dumbbell",
+      "kettlebell",
+      "trap_bar"
+    ],
+    "pattern": "carry",
+    "tracking": "distance_time",
+    "unilateral": false,
+    "compound": true,
+    "level": "beginner",
+    "cues": [
+      "Pick up heavy weights with a good deadlift",
+      "Stand tall, shoulders down and back",
+      "Walk with short controlled steps"
+    ],
+    "mistakes": [
+      "Leaning or shuffling",
+      "Shrugging"
+    ],
+    "alternatives": [
+      "suitcase-carry",
+      "barbell-shrug",
+      "dead-hang"
+    ]
+  },
+  {
+    "id": "suitcase-carry",
+    "name": "Suitcase carry",
+    "aliases": [
+      "single arm carry",
+      "one arm farmers carry"
+    ],
+    "primary": [
+      "obliques",
+      "forearms"
+    ],
+    "secondary": [
+      "abs",
+      "traps",
+      "glutes"
+    ],
+    "equipment": [
+      "dumbbell",
+      "kettlebell"
+    ],
+    "pattern": "carry",
+    "tracking": "distance_time",
+    "unilateral": true,
+    "compound": true,
+    "level": "beginner",
+    "cues": [
+      "Hold one weight at the side",
+      "Stay perfectly upright without leaning",
+      "Walk slowly, then switch hands"
+    ],
+    "mistakes": [
+      "Leaning toward or away from the weight"
+    ],
+    "alternatives": [
+      "farmers-carry",
+      "side-plank"
+    ]
+  },
+  {
+    "id": "sled-push",
+    "name": "Sled push",
+    "aliases": [
+      "prowler push",
+      "sled"
+    ],
+    "primary": [
+      "quads",
+      "glutes"
+    ],
+    "secondary": [
+      "calves",
+      "cardio",
+      "chest"
+    ],
+    "equipment": [
+      "machine"
+    ],
+    "pattern": "carry",
+    "tracking": "distance_time",
+    "unilateral": false,
+    "compound": true,
+    "level": "beginner",
+    "cues": [
+      "Hands on the poles, body leaning forward at about 45 degrees",
+      "Drive with short powerful steps",
+      "Keep the back flat"
+    ],
+    "mistakes": [
+      "Standing too upright"
+    ],
+    "alternatives": [
+      "walking-lunge",
+      "stair-climber"
+    ]
+  },
+  {
+    "id": "plank",
+    "name": "Plank",
+    "aliases": [
+      "front plank",
+      "forearm plank"
+    ],
+    "primary": [
+      "abs"
+    ],
+    "secondary": [
+      "obliques",
+      "glutes",
+      "front_delts"
+    ],
+    "equipment": [
+      "bodyweight"
+    ],
+    "pattern": "core",
+    "tracking": "time",
+    "unilateral": false,
+    "compound": false,
+    "level": "beginner",
+    "cues": [
+      "Forearms under the shoulders",
+      "Straight line from head to heels",
+      "Squeeze the glutes and pull the ribs down"
+    ],
+    "mistakes": [
+      "Hips sagging or piking up",
+      "Holding the breath"
+    ],
+    "alternatives": [
+      "side-plank",
+      "dead-bug",
+      "ab-wheel-rollout"
+    ]
+  },
+  {
+    "id": "side-plank",
+    "name": "Side plank",
+    "aliases": [
+      "side bridge"
+    ],
+    "primary": [
+      "obliques"
+    ],
+    "secondary": [
+      "abs",
+      "abductors"
+    ],
+    "equipment": [
+      "bodyweight"
+    ],
+    "pattern": "core",
+    "tracking": "time",
+    "unilateral": true,
+    "compound": false,
+    "level": "beginner",
+    "cues": [
+      "Elbow under the shoulder, feet stacked",
+      "Lift the hips so the body is straight",
+      "Hold without letting the hips drop"
+    ],
+    "mistakes": [
+      "Hips sagging",
+      "Rolling forward"
+    ],
+    "alternatives": [
+      "plank",
+      "suitcase-carry",
+      "copenhagen-plank"
+    ]
+  },
+  {
+    "id": "dead-bug",
+    "name": "Dead bug",
+    "aliases": [
+      "deadbug"
+    ],
+    "primary": [
+      "abs"
+    ],
+    "secondary": [
+      "hip_flexors"
+    ],
+    "equipment": [
+      "bodyweight"
+    ],
+    "pattern": "core",
+    "tracking": "reps",
+    "unilateral": false,
+    "compound": false,
+    "level": "beginner",
+    "cues": [
+      "Lie on your back, arms up, knees over hips",
+      "Press the lower back into the floor",
+      "Slowly lower opposite arm and leg, then switch"
+    ],
+    "mistakes": [
+      "Lower back arching off the floor"
+    ],
+    "alternatives": [
+      "bird-dog",
+      "plank",
+      "hollow-body-hold"
+    ]
+  },
+  {
+    "id": "bird-dog",
+    "name": "Bird dog",
+    "aliases": [
+      "bird dogs"
+    ],
+    "primary": [
+      "abs",
+      "lower_back"
+    ],
+    "secondary": [
+      "glutes"
+    ],
+    "equipment": [
+      "bodyweight"
+    ],
+    "pattern": "core",
+    "tracking": "reps",
+    "unilateral": false,
+    "compound": false,
+    "level": "beginner",
+    "cues": [
+      "On hands and knees, back flat",
+      "Reach opposite arm and leg out long",
+      "Pause without the hips rotating, then switch"
+    ],
+    "mistakes": [
+      "Arching the back to lift the leg higher"
+    ],
+    "alternatives": [
+      "dead-bug",
+      "plank"
+    ]
+  },
+  {
+    "id": "hollow-body-hold",
+    "name": "Hollow body hold",
+    "aliases": [
+      "hollow hold",
+      "hollow body"
+    ],
+    "primary": [
+      "abs"
+    ],
+    "secondary": [
+      "hip_flexors"
+    ],
+    "equipment": [
+      "bodyweight"
+    ],
+    "pattern": "core",
+    "tracking": "time",
+    "unilateral": false,
+    "compound": false,
+    "level": "intermediate",
+    "cues": [
+      "Lie on your back, press the lower back down",
+      "Lift shoulders and legs off the floor",
+      "Hold; bend the knees to make it easier"
+    ],
+    "mistakes": [
+      "Lower back lifting off the floor"
+    ],
+    "alternatives": [
+      "dead-bug",
+      "plank"
+    ]
+  },
+  {
+    "id": "crunch",
+    "name": "Crunch",
+    "aliases": [
+      "sit-up crunch",
+      "ab crunch"
+    ],
+    "primary": [
+      "abs"
+    ],
+    "secondary": [],
+    "equipment": [
+      "bodyweight"
+    ],
+    "pattern": "core",
+    "tracking": "reps",
+    "unilateral": false,
+    "compound": false,
+    "level": "beginner",
+    "cues": [
+      "Lie on your back, knees bent",
+      "Curl the ribs toward the pelvis",
+      "Lower slowly"
+    ],
+    "mistakes": [
+      "Yanking on the neck"
+    ],
+    "alternatives": [
+      "cable-crunch",
+      "sit-up",
+      "dead-bug"
+    ]
+  },
+  {
+    "id": "sit-up",
+    "name": "Sit-up",
+    "aliases": [
+      "situp",
+      "sit ups"
+    ],
+    "primary": [
+      "abs"
+    ],
+    "secondary": [
+      "hip_flexors"
+    ],
+    "equipment": [
+      "bodyweight"
+    ],
+    "pattern": "core",
+    "tracking": "reps",
+    "unilateral": false,
+    "compound": false,
+    "level": "beginner",
+    "cues": [
+      "Knees bent, feet flat",
+      "Curl up to sitting",
+      "Lower under control"
+    ],
+    "mistakes": [
+      "Pulling on the head"
+    ],
+    "alternatives": [
+      "crunch",
+      "cable-crunch"
+    ]
+  },
+  {
+    "id": "decline-sit-up",
+    "name": "Decline sit-up",
+    "aliases": [
+      "decline crunch"
+    ],
+    "primary": [
+      "abs"
+    ],
+    "secondary": [
+      "hip_flexors"
+    ],
+    "equipment": [
+      "bench"
+    ],
+    "pattern": "core",
+    "tracking": "reps",
+    "unilateral": false,
+    "compound": false,
+    "level": "intermediate",
+    "cues": [
+      "Hook the feet on a decline bench",
+      "Curl up to sitting",
+      "Lower slowly"
+    ],
+    "mistakes": [
+      "Jerking up with momentum"
+    ],
+    "alternatives": [
+      "sit-up",
+      "cable-crunch"
+    ]
+  },
+  {
+    "id": "cable-crunch",
+    "name": "Cable crunch",
+    "aliases": [
+      "kneeling cable crunch",
+      "rope crunch"
+    ],
+    "primary": [
+      "abs"
+    ],
+    "secondary": [
+      "obliques"
+    ],
+    "equipment": [
+      "cable"
+    ],
+    "pattern": "core",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": false,
+    "level": "beginner",
+    "cues": [
+      "Kneel facing a high pulley, rope beside the head",
+      "Curl the ribs down toward the hips",
+      "Keep the hips still"
+    ],
+    "mistakes": [
+      "Sitting back with the hips instead of flexing the spine"
+    ],
+    "alternatives": [
+      "crunch",
+      "ab-crunch-machine",
+      "hanging-leg-raise"
+    ]
+  },
+  {
+    "id": "ab-crunch-machine",
+    "name": "Ab crunch machine",
+    "aliases": [
+      "abdominal machine",
+      "crunch machine"
+    ],
+    "primary": [
+      "abs"
+    ],
+    "secondary": [],
+    "equipment": [
+      "machine"
+    ],
+    "pattern": "core",
+    "tracking": "weight_reps",
+    "unilateral": false,
+    "compound": false,
+    "level": "beginner",
+    "cues": [
+      "Adjust the seat so the pads sit on the chest or shoulders",
+      "Crunch down by curling the trunk",
+      "Return slowly"
+    ],
+    "mistakes": [
+      "Pulling with the arms"
+    ],
+    "alternatives": [
+      "cable-crunch",
+      "crunch"
+    ]
+  },
+  {
+    "id": "hanging-leg-raise",
+    "name": "Hanging leg raise",
+    "aliases": [
+      "leg raise",
+      "hanging knee raise",
+      "hanging leg raises"
+    ],
+    "primary": [
+      "abs",
+      "hip_flexors"
+    ],
+    "secondary": [
+      "obliques",
+      "forearms"
+    ],
+    "equipment": [
+      "pullup_bar"
+    ],
+    "pattern": "core",
+    "tracking": "bodyweight_reps",
+    "unilateral": false,
+    "compound": false,
+    "level": "intermediate",
+    "cues": [
+      "Hang with shoulders engaged",
+      "Lift the knees or straight legs while curling the pelvis up",
+      "Lower without swinging"
+    ],
+    "mistakes": [
+      "Swinging",
+      "Only lifting the legs without tilting the pelvis"
+    ],
+    "alternatives": [
+      "captains-chair-leg-raise",
+      "lying-leg-raise",
+      "reverse-crunch"
+    ]
+  },
+  {
+    "id": "captains-chair-leg-raise",
+    "name": "Captain's chair leg raise",
+    "aliases": [
+      "vkr",
+      "vertical knee raise",
+      "roman chair knee raise"
+    ],
+    "primary": [
+      "abs",
+      "hip_flexors"
+    ],
+    "secondary": [
+      "obliques"
+    ],
+    "equipment": [
+      "dip_bars",
+      "machine"
+    ],
+    "pattern": "core",
+    "tracking": "bodyweight_reps",
+    "unilateral": false,
+    "compound": false,
+    "level": "beginner",
+    "cues": [
+      "Back against the pad, forearms on the rests",
+      "Raise the knees toward the chest",
+      "Curl the pelvis up, then lower slowly"
+    ],
+    "mistakes": [
+      "Swinging the legs"
+    ],
+    "alternatives": [
+      "hanging-leg-raise",
+      "reverse-crunch"
+    ]
+  },
+  {
+    "id": "lying-leg-raise",
+    "name": "Lying leg raise",
+    "aliases": [
+      "leg lifts",
+      "floor leg raise"
+    ],
+    "primary": [
+      "abs",
+      "hip_flexors"
+    ],
+    "secondary": [],
+    "equipment": [
+      "bodyweight"
+    ],
+    "pattern": "core",
+    "tracking": "reps",
+    "unilateral": false,
+    "compound": false,
+    "level": "beginner",
+    "cues": [
+      "Lie flat, hands under the hips",
+      "Raise straight legs to vertical",
+      "Lower slowly without arching the back"
+    ],
+    "mistakes": [
+      "Lower back arching off the floor"
+    ],
+    "alternatives": [
+      "reverse-crunch",
+      "hanging-leg-raise",
+      "dead-bug"
+    ]
+  },
+  {
+    "id": "reverse-crunch",
+    "name": "Reverse crunch",
+    "aliases": [
+      "reverse crunches"
+    ],
+    "primary": [
+      "abs"
+    ],
+    "secondary": [
+      "hip_flexors"
+    ],
+    "equipment": [
+      "bodyweight",
+      "bench"
+    ],
+    "pattern": "core",
+    "tracking": "reps",
+    "unilateral": false,
+    "compound": false,
+    "level": "beginner",
+    "cues": [
+      "Lie on your back, knees bent at 90 degrees",
+      "Curl the hips up off the floor toward the ribs",
+      "Lower slowly"
+    ],
+    "mistakes": [
+      "Swinging the legs"
+    ],
+    "alternatives": [
+      "lying-leg-raise",
+      "hanging-leg-raise"
+    ]
+  },
+  {
+    "id": "ab-wheel-rollout",
+    "name": "Ab wheel rollout",
+    "aliases": [
+      "ab roller",
+      "rollout",
+      "ab wheel"
+    ],
+    "primary": [
+      "abs"
+    ],
+    "secondary": [
+      "lats",
+      "obliques",
+      "hip_flexors"
+    ],
+    "equipment": [
+      "none"
+    ],
+    "pattern": "core",
+    "tracking": "reps",
+    "unilateral": false,
+    "compound": false,
+    "level": "intermediate",
+    "cues": [
+      "Kneel holding the wheel under the shoulders",
+      "Roll forward while keeping the ribs down and hips extended",
+      "Go only as far as the back stays flat, then pull back"
+    ],
+    "mistakes": [
+      "Lower back sagging"
+    ],
+    "alternatives": [
+      "plank",
+      "stability-ball-rollout",
+      "dead-bug"
+    ]
+  },
+  {
+    "id": "stability-ball-rollout",
+    "name": "Stability ball rollout",
+    "aliases": [
+      "swiss ball rollout",
+      "stir the pot"
+    ],
+    "primary": [
+      "abs"
+    ],
+    "secondary": [
+      "lats",
+      "obliques"
+    ],
+    "equipment": [
+      "none"
+    ],
+    "pattern": "core",
+    "tracking": "reps",
+    "unilateral": false,
+    "compound": false,
+    "level": "beginner",
+    "cues": [
+      "Forearms on the ball, knees on the floor",
+      "Roll forward keeping a straight line from knees to head",
+      "Pull back"
+    ],
+    "mistakes": [
+      "Hips sagging"
+    ],
+    "alternatives": [
+      "ab-wheel-rollout",
+      "plank"
+    ]
+  },
+  {
+    "id": "pallof-press",
+    "name": "Pallof press",
+    "aliases": [
+      "anti-rotation press",
+      "cable pallof"
+    ],
+    "primary": [
+      "obliques",
+      "abs"
+    ],
+    "secondary": [],
+    "equipment": [
+      "cable",
+      "band"
+    ],
+    "pattern": "core",
+    "tracking": "reps",
+    "unilateral": true,
+    "compound": false,
+    "level": "beginner",
+    "cues": [
+      "Stand side-on to a cable at chest height",
+      "Press the handle straight out from the chest",
+      "Hold, resist the twist, then return"
+    ],
+    "mistakes": [
+      "Letting the torso rotate"
+    ],
+    "alternatives": [
+      "side-plank",
+      "suitcase-carry"
+    ]
+  },
+  {
+    "id": "russian-twist",
+    "name": "Russian twist",
+    "aliases": [
+      "seated twist"
+    ],
+    "primary": [
+      "obliques"
+    ],
+    "secondary": [
+      "abs",
+      "hip_flexors"
+    ],
+    "equipment": [
+      "bodyweight",
+      "dumbbell"
+    ],
+    "pattern": "core",
+    "tracking": "reps",
+    "unilateral": false,
+    "compound": false,
+    "level": "beginner",
+    "cues": [
+      "Sit leaning back with a long spine",
+      "Rotate the chest side to side",
+      "Feet down to make it easier"
+    ],
+    "mistakes": [
+      "Only moving the arms, not the torso",
+      "Rounding the back"
+    ],
+    "alternatives": [
+      "cable-woodchop",
+      "pallof-press"
+    ]
+  },
+  {
+    "id": "cable-woodchop",
+    "name": "Cable woodchop",
+    "aliases": [
+      "woodchop",
+      "wood chop"
+    ],
+    "primary": [
+      "obliques"
+    ],
+    "secondary": [
+      "abs",
+      "front_delts"
+    ],
+    "equipment": [
+      "cable"
+    ],
+    "pattern": "core",
+    "tracking": "weight_reps",
+    "unilateral": true,
+    "compound": false,
+    "level": "intermediate",
+    "cues": [
+      "Set the pulley high or low",
+      "Rotate through the hips and torso to pull diagonally across the body",
+      "Control the return"
+    ],
+    "mistakes": [
+      "Pulling with only the arms"
+    ],
+    "alternatives": [
+      "pallof-press",
+      "russian-twist"
+    ]
+  },
+  {
+    "id": "bicycle-crunch",
+    "name": "Bicycle crunch",
+    "aliases": [
+      "bicycle",
+      "bicycle kicks"
+    ],
+    "primary": [
+      "abs",
+      "obliques"
+    ],
+    "secondary": [
+      "hip_flexors"
+    ],
+    "equipment": [
+      "bodyweight"
+    ],
+    "pattern": "core",
+    "tracking": "reps",
+    "unilateral": false,
+    "compound": false,
+    "level": "beginner",
+    "cues": [
+      "Hands lightly behind the head",
+      "Rotate one shoulder toward the opposite knee as the other leg extends",
+      "Move slowly"
+    ],
+    "mistakes": [
+      "Yanking the neck",
+      "Racing through reps"
+    ],
+    "alternatives": [
+      "crunch",
+      "russian-twist"
+    ]
+  },
+  {
+    "id": "mountain-climber",
+    "name": "Mountain climber",
+    "aliases": [
+      "mountain climbers"
+    ],
+    "primary": [
+      "abs",
+      "cardio"
+    ],
+    "secondary": [
+      "hip_flexors",
+      "front_delts",
+      "quads"
+    ],
+    "equipment": [
+      "bodyweight"
+    ],
+    "pattern": "core",
+    "tracking": "time",
+    "unilateral": false,
+    "compound": false,
+    "level": "beginner",
+    "cues": [
+      "High plank, hands under shoulders",
+      "Drive the knees toward the chest alternately",
+      "Keep the hips level"
+    ],
+    "mistakes": [
+      "Hips piking up"
+    ],
+    "alternatives": [
+      "plank",
+      "burpee"
+    ]
+  },
+  {
+    "id": "dragon-flag",
+    "name": "Dragon flag",
+    "aliases": [
+      "dragon flags"
+    ],
+    "primary": [
+      "abs"
+    ],
+    "secondary": [
+      "hip_flexors",
+      "lats"
+    ],
+    "equipment": [
+      "bench"
+    ],
+    "pattern": "core",
+    "tracking": "bodyweight_reps",
+    "unilateral": false,
+    "compound": false,
+    "level": "advanced",
+    "cues": [
+      "Lie on a bench gripping behind the head",
+      "Lift the body up straight from the shoulders",
+      "Lower slowly keeping the body rigid"
+    ],
+    "mistakes": [
+      "Bending at the hips"
+    ],
+    "alternatives": [
+      "ab-wheel-rollout",
+      "lying-leg-raise"
+    ]
+  },
+  {
+    "id": "neck-curl",
+    "name": "Neck curl",
+    "aliases": [
+      "neck flexion",
+      "plate neck curl"
+    ],
+    "primary": [
+      "neck"
+    ],
+    "secondary": [],
+    "equipment": [
+      "bodyweight",
+      "none"
+    ],
+    "pattern": "isolation",
+    "tracking": "reps",
+    "unilateral": false,
+    "compound": false,
+    "level": "intermediate",
+    "cues": [
+      "Lie face-up with the head off a bench edge",
+      "Tuck the chin and lift the head",
+      "Lower slowly; start very light"
+    ],
+    "mistakes": [
+      "Using heavy weight early"
+    ],
+    "alternatives": [
+      "neck-extension"
+    ]
+  },
+  {
+    "id": "neck-extension",
+    "name": "Neck extension",
+    "aliases": [
+      "neck harness",
+      "prone neck extension"
+    ],
+    "primary": [
+      "neck"
+    ],
+    "secondary": [
+      "traps"
+    ],
+    "equipment": [
+      "bodyweight",
+      "none"
+    ],
+    "pattern": "isolation",
+    "tracking": "reps",
+    "unilateral": false,
+    "compound": false,
+    "level": "intermediate",
+    "cues": [
+      "Lie face-down with the head off a bench edge",
+      "Lift the head back to neutral",
+      "Lower slowly; start very light"
+    ],
+    "mistakes": [
+      "Jerky reps"
+    ],
+    "alternatives": [
+      "neck-curl",
+      "barbell-shrug"
+    ]
+  },
+  {
+    "id": "dead-hang",
+    "name": "Dead hang",
+    "aliases": [
+      "bar hang",
+      "passive hang"
+    ],
+    "primary": [
+      "forearms"
+    ],
+    "secondary": [
+      "lats"
+    ],
+    "equipment": [
+      "pullup_bar"
+    ],
+    "pattern": "isolation",
+    "tracking": "time",
+    "unilateral": false,
+    "compound": false,
+    "level": "beginner",
+    "cues": [
+      "Grip the bar overhead",
+      "Hang with arms straight",
+      "Breathe and hold"
+    ],
+    "mistakes": [
+      "Dropping without control at the end"
+    ],
+    "alternatives": [
+      "farmers-carry",
+      "wrist-curl"
+    ]
+  },
+  {
+    "id": "treadmill-walk",
+    "name": "Treadmill walk",
+    "aliases": [
+      "treadmill walking",
+      "treadmill"
+    ],
+    "primary": [
+      "cardio"
+    ],
+    "secondary": [
+      "quads",
+      "calves"
+    ],
+    "equipment": [
+      "cardio_machine"
+    ],
+    "pattern": "cardio",
+    "tracking": "distance_time",
+    "unilateral": false,
+    "compound": true,
+    "level": "beginner",
+    "cues": [
+      "Walk with a natural stride, not holding the rails",
+      "Stand tall and let the arms swing",
+      "Pick a pace you could keep a conversation at for easy days"
+    ],
+    "mistakes": [
+      "Holding the handrails, which reduces the work"
+    ],
+    "alternatives": [
+      "outdoor-walk",
+      "incline-treadmill-walk",
+      "elliptical"
+    ]
+  },
+  {
+    "id": "incline-treadmill-walk",
+    "name": "Incline treadmill walk",
+    "aliases": [
+      "incline walk",
+      "12-3-30",
+      "hill walk",
+      "incline walking"
+    ],
+    "primary": [
+      "cardio"
+    ],
+    "secondary": [
+      "glutes",
+      "calves",
+      "hamstrings"
+    ],
+    "equipment": [
+      "cardio_machine"
+    ],
+    "pattern": "cardio",
+    "tracking": "distance_time",
+    "unilateral": false,
+    "compound": true,
+    "level": "beginner",
+    "cues": [
+      "Raise the incline before the speed",
+      "Hands off the rails, upright posture",
+      "Shorter steps if the calves or shins get sore"
+    ],
+    "mistakes": [
+      "Hanging onto the rails and leaning back",
+      "Jumping to a steep incline in the first week"
+    ],
+    "alternatives": [
+      "treadmill-walk",
+      "stair-climber",
+      "hiking"
+    ]
+  },
+  {
+    "id": "treadmill-run",
+    "name": "Treadmill run",
+    "aliases": [
+      "treadmill running",
+      "treadmill jog"
+    ],
+    "primary": [
+      "cardio"
+    ],
+    "secondary": [
+      "quads",
+      "calves",
+      "hamstrings",
+      "glutes"
+    ],
+    "equipment": [
+      "cardio_machine"
+    ],
+    "pattern": "cardio",
+    "tracking": "distance_time",
+    "unilateral": false,
+    "compound": true,
+    "level": "beginner",
+    "cues": [
+      "Land with the foot under the body, not far in front",
+      "Quick light steps",
+      "A 1 percent incline roughly mimics outdoor running"
+    ],
+    "mistakes": [
+      "Building weekly mileage too fast"
+    ],
+    "alternatives": [
+      "outdoor-run",
+      "elliptical",
+      "stationary-bike"
+    ]
+  },
+  {
+    "id": "outdoor-run",
+    "name": "Outdoor run",
+    "aliases": [
+      "run",
+      "running",
+      "jog",
+      "jogging"
+    ],
+    "primary": [
+      "cardio"
+    ],
+    "secondary": [
+      "quads",
+      "calves",
+      "hamstrings",
+      "glutes"
+    ],
+    "equipment": [
+      "none"
+    ],
+    "pattern": "cardio",
+    "tracking": "distance_time",
+    "unilateral": false,
+    "compound": true,
+    "level": "beginner",
+    "cues": [
+      "Most runs at an easy, conversational pace",
+      "Land under the body with quick light steps",
+      "Increase weekly distance gradually"
+    ],
+    "mistakes": [
+      "Running every session hard",
+      "Big jumps in weekly mileage"
+    ],
+    "alternatives": [
+      "treadmill-run",
+      "outdoor-walk",
+      "cycling"
+    ]
+  },
+  {
+    "id": "sprints",
+    "name": "Sprints",
+    "aliases": [
+      "sprint intervals",
+      "hiit sprints",
+      "sprint"
+    ],
+    "primary": [
+      "cardio"
+    ],
+    "secondary": [
+      "hamstrings",
+      "glutes",
+      "quads",
+      "calves"
+    ],
+    "equipment": [
+      "none"
+    ],
+    "pattern": "cardio",
+    "tracking": "distance_time",
+    "unilateral": false,
+    "compound": true,
+    "level": "intermediate",
+    "cues": [
+      "Warm up thoroughly first",
+      "Run hard for short bursts with full recovery",
+      "Stay tall and drive the knees"
+    ],
+    "mistakes": [
+      "Sprinting cold",
+      "Doing too many reps the first time"
+    ],
+    "alternatives": [
+      "stationary-bike",
+      "rower",
+      "hill-sprints"
+    ]
+  },
+  {
+    "id": "hill-sprints",
+    "name": "Hill sprints",
+    "aliases": [
+      "hill repeats"
+    ],
+    "primary": [
+      "cardio"
+    ],
+    "secondary": [
+      "glutes",
+      "hamstrings",
+      "calves"
+    ],
+    "equipment": [
+      "none"
+    ],
+    "pattern": "cardio",
+    "tracking": "distance_time",
+    "unilateral": false,
+    "compound": true,
+    "level": "intermediate",
+    "cues": [
+      "Pick a moderate hill",
+      "Sprint up hard, walk down to recover",
+      "Lean slightly into the hill"
+    ],
+    "mistakes": [
+      "Going too long per rep"
+    ],
+    "alternatives": [
+      "sprints",
+      "incline-treadmill-walk"
+    ]
+  },
+  {
+    "id": "outdoor-walk",
+    "name": "Outdoor walk",
+    "aliases": [
+      "walk",
+      "walking",
+      "steps",
+      "stroll",
+      "brisk walk"
+    ],
+    "primary": [
+      "cardio"
+    ],
+    "secondary": [
+      "quads",
+      "calves"
+    ],
+    "equipment": [
+      "none"
+    ],
+    "pattern": "cardio",
+    "tracking": "distance_time",
+    "unilateral": false,
+    "compound": true,
+    "level": "beginner",
+    "cues": [
+      "Walk at a brisk pace that raises your breathing",
+      "Swing the arms naturally",
+      "Daily steps count toward activity"
+    ],
+    "mistakes": [
+      "Only counting long walks and ignoring daily steps"
+    ],
+    "alternatives": [
+      "treadmill-walk",
+      "hiking",
+      "rucking"
+    ]
+  },
+  {
+    "id": "hiking",
+    "name": "Hiking",
+    "aliases": [
+      "hike",
+      "trail walk"
+    ],
+    "primary": [
+      "cardio"
+    ],
+    "secondary": [
+      "glutes",
+      "quads",
+      "calves"
+    ],
+    "equipment": [
+      "none"
+    ],
+    "pattern": "cardio",
+    "tracking": "distance_time",
+    "unilateral": false,
+    "compound": true,
+    "level": "beginner",
+    "cues": [
+      "Shorten the stride on climbs",
+      "Use poles on steep or long descents if the knees complain",
+      "Carry water"
+    ],
+    "mistakes": [
+      "Overreaching distance on the first hike"
+    ],
+    "alternatives": [
+      "outdoor-walk",
+      "incline-treadmill-walk",
+      "rucking"
+    ]
+  },
+  {
+    "id": "rucking",
+    "name": "Rucking",
+    "aliases": [
+      "ruck",
+      "weighted walk",
+      "weighted vest walk"
+    ],
+    "primary": [
+      "cardio"
+    ],
+    "secondary": [
+      "glutes",
+      "quads",
+      "upper_back",
+      "calves"
+    ],
+    "equipment": [
+      "none"
+    ],
+    "pattern": "cardio",
+    "tracking": "distance_time",
+    "unilateral": false,
+    "compound": true,
+    "level": "beginner",
+    "cues": [
+      "Start with a light pack, around 10 percent of body weight",
+      "Pack sits high and tight on the back",
+      "Walk tall at a brisk pace"
+    ],
+    "mistakes": [
+      "Starting too heavy or too far"
+    ],
+    "alternatives": [
+      "outdoor-walk",
+      "hiking",
+      "incline-treadmill-walk"
+    ]
+  },
+  {
+    "id": "stationary-bike",
+    "name": "Stationary bike",
+    "aliases": [
+      "bike",
+      "exercise bike",
+      "upright bike",
+      "recumbent bike",
+      "spin bike"
+    ],
+    "primary": [
+      "cardio"
+    ],
+    "secondary": [
+      "quads",
+      "glutes",
+      "calves"
+    ],
+    "equipment": [
+      "cardio_machine"
+    ],
+    "pattern": "cardio",
+    "tracking": "distance_time",
+    "unilateral": false,
+    "compound": true,
+    "level": "beginner",
+    "cues": [
+      "Seat height so the knee is slightly bent at the bottom",
+      "Keep a smooth cadence",
+      "Add resistance rather than bouncing"
+    ],
+    "mistakes": [
+      "Seat too low, which strains the knees"
+    ],
+    "alternatives": [
+      "cycling",
+      "elliptical",
+      "assault-bike"
+    ]
+  },
+  {
+    "id": "cycling",
+    "name": "Outdoor cycling",
+    "aliases": [
+      "cycling",
+      "road bike",
+      "bike ride",
+      "biking"
+    ],
+    "primary": [
+      "cardio"
+    ],
+    "secondary": [
+      "quads",
+      "glutes",
+      "calves"
+    ],
+    "equipment": [
+      "none"
+    ],
+    "pattern": "cardio",
+    "tracking": "distance_time",
+    "unilateral": false,
+    "compound": true,
+    "level": "beginner",
+    "cues": [
+      "Get the seat height right",
+      "Wear a helmet",
+      "Spin a steady cadence, shift gears before hills"
+    ],
+    "mistakes": [
+      "Ignoring bike fit"
+    ],
+    "alternatives": [
+      "stationary-bike",
+      "assault-bike"
+    ]
+  },
+  {
+    "id": "assault-bike",
+    "name": "Air bike",
+    "aliases": [
+      "assault bike",
+      "airdyne",
+      "echo bike",
+      "fan bike"
+    ],
+    "primary": [
+      "cardio"
+    ],
+    "secondary": [
+      "quads",
+      "glutes",
+      "front_delts",
+      "upper_back"
+    ],
+    "equipment": [
+      "cardio_machine"
+    ],
+    "pattern": "cardio",
+    "tracking": "distance_time",
+    "unilateral": false,
+    "compound": true,
+    "level": "intermediate",
+    "cues": [
+      "Push and pull the handles while pedaling",
+      "Resistance rises with effort",
+      "Great for short hard intervals"
+    ],
+    "mistakes": [
+      "Starting an interval all-out and dying in 10 seconds"
+    ],
+    "alternatives": [
+      "stationary-bike",
+      "rower",
+      "sprints"
+    ]
+  },
+  {
+    "id": "rower",
+    "name": "Rowing machine",
+    "aliases": [
+      "rower",
+      "erg",
+      "rowing",
+      "concept2",
+      "row"
+    ],
+    "primary": [
+      "cardio"
+    ],
+    "secondary": [
+      "quads",
+      "glutes",
+      "upper_back",
+      "lats",
+      "biceps"
+    ],
+    "equipment": [
+      "cardio_machine"
+    ],
+    "pattern": "cardio",
+    "tracking": "distance_time",
+    "unilateral": false,
+    "compound": true,
+    "level": "beginner",
+    "cues": [
+      "Order is legs, then hips, then arms; reverse on the return",
+      "Damper around 3-5 for most people",
+      "Most power comes from the leg drive"
+    ],
+    "mistakes": [
+      "Pulling with the arms first",
+      "Rounding the back at the catch"
+    ],
+    "alternatives": [
+      "stationary-bike",
+      "ski-erg",
+      "elliptical"
+    ]
+  },
+  {
+    "id": "ski-erg",
+    "name": "Ski erg",
+    "aliases": [
+      "skierg",
+      "ski machine"
+    ],
+    "primary": [
+      "cardio"
+    ],
+    "secondary": [
+      "lats",
+      "triceps",
+      "abs",
+      "glutes"
+    ],
+    "equipment": [
+      "cardio_machine"
+    ],
+    "pattern": "cardio",
+    "tracking": "distance_time",
+    "unilateral": false,
+    "compound": true,
+    "level": "intermediate",
+    "cues": [
+      "Reach tall, then drive the handles down with a hip hinge",
+      "Finish with hands by the thighs",
+      "Return tall"
+    ],
+    "mistakes": [
+      "Only using the arms"
+    ],
+    "alternatives": [
+      "rower",
+      "assault-bike"
+    ]
+  },
+  {
+    "id": "stair-climber",
+    "name": "Stair climber",
+    "aliases": [
+      "stairmaster",
+      "stair machine",
+      "stepmill"
+    ],
+    "primary": [
+      "cardio"
+    ],
+    "secondary": [
+      "glutes",
+      "quads",
+      "calves"
+    ],
+    "equipment": [
+      "cardio_machine"
+    ],
+    "pattern": "cardio",
+    "tracking": "distance_time",
+    "unilateral": false,
+    "compound": true,
+    "level": "beginner",
+    "cues": [
+      "Stand tall and step with the whole foot",
+      "Light hands on the rails for balance only",
+      "Lower the speed rather than leaning on the rails"
+    ],
+    "mistakes": [
+      "Leaning heavily on the rails"
+    ],
+    "alternatives": [
+      "incline-treadmill-walk",
+      "stair-climbing",
+      "elliptical"
+    ]
+  },
+  {
+    "id": "stair-climbing",
+    "name": "Stair climbing",
+    "aliases": [
+      "stairs",
+      "stadium stairs",
+      "taking the stairs"
+    ],
+    "primary": [
+      "cardio"
+    ],
+    "secondary": [
+      "glutes",
+      "quads",
+      "calves"
+    ],
+    "equipment": [
+      "none"
+    ],
+    "pattern": "cardio",
+    "tracking": "distance_time",
+    "unilateral": false,
+    "compound": true,
+    "level": "beginner",
+    "cues": [
+      "Step with the whole foot",
+      "Use the handrail on the way down",
+      "Walk down to recover"
+    ],
+    "mistakes": [
+      "Running down stairs"
+    ],
+    "alternatives": [
+      "stair-climber",
+      "hiking"
+    ]
+  },
+  {
+    "id": "elliptical",
+    "name": "Elliptical",
+    "aliases": [
+      "cross trainer",
+      "elliptical trainer"
+    ],
+    "primary": [
+      "cardio"
+    ],
+    "secondary": [
+      "quads",
+      "glutes",
+      "hamstrings"
+    ],
+    "equipment": [
+      "cardio_machine"
+    ],
+    "pattern": "cardio",
+    "tracking": "distance_time",
+    "unilateral": false,
+    "compound": true,
+    "level": "beginner",
+    "cues": [
+      "Stand upright, feet flat on the pedals",
+      "Push and pull the handles",
+      "Raise resistance or incline to make it harder"
+    ],
+    "mistakes": [
+      "Low resistance spinning with little effort"
+    ],
+    "alternatives": [
+      "stationary-bike",
+      "treadmill-walk",
+      "stair-climber"
+    ]
+  },
+  {
+    "id": "swimming",
+    "name": "Swimming",
+    "aliases": [
+      "swim",
+      "laps",
+      "lap swimming",
+      "freestyle"
+    ],
+    "primary": [
+      "cardio"
+    ],
+    "secondary": [
+      "lats",
+      "front_delts",
+      "triceps",
+      "abs"
+    ],
+    "equipment": [
+      "none"
+    ],
+    "pattern": "cardio",
+    "tracking": "distance_time",
+    "unilateral": false,
+    "compound": true,
+    "level": "intermediate",
+    "cues": [
+      "Breathe out under water",
+      "Long body position, head in line",
+      "Rest between lengths as needed when starting"
+    ],
+    "mistakes": [
+      "Lifting the head to breathe so the hips sink"
+    ],
+    "alternatives": [
+      "rower",
+      "water-aerobics",
+      "stationary-bike"
+    ]
+  },
+  {
+    "id": "water-aerobics",
+    "name": "Water aerobics",
+    "aliases": [
+      "aqua aerobics",
+      "pool walking",
+      "water jogging"
+    ],
+    "primary": [
+      "cardio"
+    ],
+    "secondary": [
+      "quads",
+      "calves"
+    ],
+    "equipment": [
+      "none"
+    ],
+    "pattern": "cardio",
+    "tracking": "distance_time",
+    "unilateral": false,
+    "compound": true,
+    "level": "beginner",
+    "cues": [
+      "Waist to chest-deep water",
+      "Move against the water's resistance",
+      "Good option when joints are sore"
+    ],
+    "mistakes": [
+      "Going so easy the heart rate barely rises"
+    ],
+    "alternatives": [
+      "swimming",
+      "elliptical"
+    ]
+  },
+  {
+    "id": "jump-rope",
+    "name": "Jump rope",
+    "aliases": [
+      "skipping",
+      "skip rope",
+      "jumping rope"
+    ],
+    "primary": [
+      "cardio"
+    ],
+    "secondary": [
+      "calves",
+      "forearms"
+    ],
+    "equipment": [
+      "none"
+    ],
+    "pattern": "cardio",
+    "tracking": "time",
+    "unilateral": false,
+    "compound": true,
+    "level": "beginner",
+    "cues": [
+      "Small hops on the balls of the feet",
+      "Turn the rope with the wrists, elbows near the sides",
+      "Start with short rounds"
+    ],
+    "mistakes": [
+      "Jumping too high",
+      "Long sessions on day one, which overloads the calves"
+    ],
+    "alternatives": [
+      "jumping-jack",
+      "stationary-bike"
+    ]
+  },
+  {
+    "id": "jumping-jack",
+    "name": "Jumping jacks",
+    "aliases": [
+      "jumping jack",
+      "star jumps"
+    ],
+    "primary": [
+      "cardio"
+    ],
+    "secondary": [
+      "calves",
+      "side_delts"
+    ],
+    "equipment": [
+      "bodyweight"
+    ],
+    "pattern": "cardio",
+    "tracking": "time",
+    "unilateral": false,
+    "compound": true,
+    "level": "beginner",
+    "cues": [
+      "Jump the feet out as the arms go overhead",
+      "Land softly",
+      "Keep a steady rhythm"
+    ],
+    "mistakes": [
+      "Landing heavy on the heels"
+    ],
+    "alternatives": [
+      "jump-rope",
+      "burpee"
+    ]
+  },
+  {
+    "id": "dance-cardio",
+    "name": "Dance cardio",
+    "aliases": [
+      "dancing",
+      "zumba",
+      "dance class"
+    ],
+    "primary": [
+      "cardio"
+    ],
+    "secondary": [
+      "quads",
+      "calves"
+    ],
+    "equipment": [
+      "none"
+    ],
+    "pattern": "cardio",
+    "tracking": "time",
+    "unilateral": false,
+    "compound": true,
+    "level": "beginner",
+    "cues": [
+      "Pick a pace you can sustain",
+      "Stay light on the feet"
+    ],
+    "mistakes": [
+      "Sitting out the whole session"
+    ],
+    "alternatives": [
+      "jumping-jack",
+      "elliptical"
+    ]
+  },
+  {
+    "id": "sport-session",
+    "name": "Sports session",
+    "aliases": [
+      "pickleball",
+      "tennis",
+      "basketball",
+      "soccer",
+      "pickup game"
+    ],
+    "primary": [
+      "cardio"
+    ],
+    "secondary": [
+      "quads",
+      "calves",
+      "glutes"
+    ],
+    "equipment": [
+      "none"
+    ],
+    "pattern": "cardio",
+    "tracking": "time",
+    "unilateral": false,
+    "compound": true,
+    "level": "beginner",
+    "cues": [
+      "Warm up first",
+      "Log the time played",
+      "Count it as cardio and use rest days around hard games"
+    ],
+    "mistakes": [
+      "Skipping a warm-up before sprint-heavy sports"
+    ],
+    "alternatives": [
+      "sprints",
+      "outdoor-run"
+    ]
+  },
+  {
+    "id": "worlds-greatest-stretch",
+    "name": "World's greatest stretch",
+    "aliases": [
+      "wgs",
+      "lunge with rotation"
+    ],
+    "primary": [
+      "hip_flexors",
+      "hamstrings"
+    ],
+    "secondary": [],
+    "equipment": [
+      "bodyweight"
+    ],
+    "pattern": "mobility",
+    "tracking": "time",
+    "unilateral": true,
+    "compound": false,
+    "level": "beginner",
+    "cues": [
+      "Step into a deep lunge, hand inside the front foot",
+      "Rotate the inside arm up to the ceiling",
+      "Straighten the front leg to stretch the hamstring, then switch"
+    ],
+    "mistakes": [
+      "Rushing through positions"
+    ],
+    "alternatives": [
+      "hip-flexor-stretch",
+      "90-90-hip-switch"
+    ]
+  },
+  {
+    "id": "hip-flexor-stretch",
+    "name": "Half-kneeling hip flexor stretch",
+    "aliases": [
+      "couch stretch",
+      "kneeling hip flexor stretch"
+    ],
+    "primary": [
+      "hip_flexors"
+    ],
+    "secondary": [],
+    "equipment": [
+      "bodyweight"
+    ],
+    "pattern": "mobility",
+    "tracking": "time",
+    "unilateral": true,
+    "compound": false,
+    "level": "beginner",
+    "cues": [
+      "Half-kneel with the back knee padded",
+      "Squeeze the back-side glute and tuck the pelvis",
+      "Shift forward slightly until the front of the hip stretches"
+    ],
+    "mistakes": [
+      "Arching the lower back instead of tucking"
+    ],
+    "alternatives": [
+      "worlds-greatest-stretch",
+      "90-90-hip-switch"
+    ]
+  },
+  {
+    "id": "90-90-hip-switch",
+    "name": "90/90 hip switch",
+    "aliases": [
+      "90 90 stretch",
+      "hip 90/90"
+    ],
+    "primary": [
+      "glutes",
+      "hip_flexors"
+    ],
+    "secondary": [],
+    "equipment": [
+      "bodyweight"
+    ],
+    "pattern": "mobility",
+    "tracking": "time",
+    "unilateral": false,
+    "compound": false,
+    "level": "beginner",
+    "cues": [
+      "Sit with both knees bent to 90 degrees, one in front and one to the side",
+      "Sit tall and rotate both knees to the other side",
+      "Move slowly"
+    ],
+    "mistakes": [
+      "Collapsing the torso"
+    ],
+    "alternatives": [
+      "pigeon-stretch",
+      "worlds-greatest-stretch"
+    ]
+  },
+  {
+    "id": "pigeon-stretch",
+    "name": "Pigeon stretch",
+    "aliases": [
+      "pigeon pose",
+      "figure four stretch"
+    ],
+    "primary": [
+      "glutes"
+    ],
+    "secondary": [],
+    "equipment": [
+      "bodyweight"
+    ],
+    "pattern": "mobility",
+    "tracking": "time",
+    "unilateral": true,
+    "compound": false,
+    "level": "beginner",
+    "cues": [
+      "Front shin across the body, back leg long",
+      "Square the hips",
+      "Fold forward gently"
+    ],
+    "mistakes": [
+      "Forcing it if the front knee hurts; use a figure-four on your back instead"
+    ],
+    "alternatives": [
+      "90-90-hip-switch",
+      "hip-flexor-stretch"
+    ]
+  },
+  {
+    "id": "cat-cow",
+    "name": "Cat-cow",
+    "aliases": [
+      "cat camel",
+      "cat cow"
+    ],
+    "primary": [
+      "lower_back",
+      "abs"
+    ],
+    "secondary": [],
+    "equipment": [
+      "bodyweight"
+    ],
+    "pattern": "mobility",
+    "tracking": "time",
+    "unilateral": false,
+    "compound": false,
+    "level": "beginner",
+    "cues": [
+      "On hands and knees",
+      "Round the spine up, then let it sag gently",
+      "Move with the breath"
+    ],
+    "mistakes": [
+      "Forcing the end range"
+    ],
+    "alternatives": [
+      "thoracic-rotation",
+      "bird-dog"
+    ]
+  },
+  {
+    "id": "thoracic-rotation",
+    "name": "Thoracic rotation",
+    "aliases": [
+      "open book",
+      "t-spine rotation",
+      "open book stretch"
+    ],
+    "primary": [
+      "upper_back"
+    ],
+    "secondary": [],
+    "equipment": [
+      "bodyweight"
+    ],
+    "pattern": "mobility",
+    "tracking": "time",
+    "unilateral": false,
+    "compound": false,
+    "level": "beginner",
+    "cues": [
+      "Lie on your side, knees bent and stacked",
+      "Open the top arm across to the other side",
+      "Let the eyes follow the hand"
+    ],
+    "mistakes": [
+      "Knees lifting off the floor"
+    ],
+    "alternatives": [
+      "cat-cow",
+      "worlds-greatest-stretch"
+    ]
+  },
+  {
+    "id": "deep-squat-hold",
+    "name": "Deep squat hold",
+    "aliases": [
+      "squat hold",
+      "goblet squat hold",
+      "resting squat"
+    ],
+    "primary": [
+      "hip_flexors",
+      "adductors"
+    ],
+    "secondary": [],
+    "equipment": [
+      "bodyweight"
+    ],
+    "pattern": "mobility",
+    "tracking": "time",
+    "unilateral": false,
+    "compound": false,
+    "level": "beginner",
+    "cues": [
+      "Sit into the bottom of a squat",
+      "Hold onto something or a light weight for balance",
+      "Push the knees out with the elbows"
+    ],
+    "mistakes": [
+      "Heels lifting; elevate them on a plate if needed"
+    ],
+    "alternatives": [
+      "goblet-squat",
+      "90-90-hip-switch"
+    ]
+  },
+  {
+    "id": "shoulder-dislocate",
+    "name": "Band shoulder dislocates",
+    "aliases": [
+      "pass through",
+      "shoulder pass through",
+      "dislocates"
+    ],
+    "primary": [
+      "front_delts",
+      "chest"
+    ],
+    "secondary": [],
+    "equipment": [
+      "band"
+    ],
+    "pattern": "mobility",
+    "tracking": "time",
+    "unilateral": false,
+    "compound": false,
+    "level": "beginner",
+    "cues": [
+      "Wide grip on a band or stick",
+      "Keep arms straight and pass it overhead and behind",
+      "Widen the grip if it pinches"
+    ],
+    "mistakes": [
+      "Grip so narrow the elbows bend"
+    ],
+    "alternatives": [
+      "band-pull-apart",
+      "doorway-chest-stretch"
+    ]
+  },
+  {
+    "id": "doorway-chest-stretch",
+    "name": "Doorway chest stretch",
+    "aliases": [
+      "pec stretch",
+      "chest stretch"
+    ],
+    "primary": [
+      "chest"
+    ],
+    "secondary": [],
+    "equipment": [
+      "bodyweight"
+    ],
+    "pattern": "mobility",
+    "tracking": "time",
+    "unilateral": true,
+    "compound": false,
+    "level": "beginner",
+    "cues": [
+      "Forearm on a door frame at shoulder height",
+      "Step through gently until the chest stretches",
+      "Hold 30 seconds per side"
+    ],
+    "mistakes": [
+      "Pushing into pain or tingling"
+    ],
+    "alternatives": [
+      "shoulder-dislocate"
+    ]
+  },
+  {
+    "id": "hamstring-stretch",
+    "name": "Hamstring stretch",
+    "aliases": [
+      "standing hamstring stretch",
+      "toe touch stretch"
+    ],
+    "primary": [
+      "hamstrings"
+    ],
+    "secondary": [],
+    "equipment": [
+      "bodyweight"
+    ],
+    "pattern": "mobility",
+    "tracking": "time",
+    "unilateral": true,
+    "compound": false,
+    "level": "beginner",
+    "cues": [
+      "Heel on a low step, leg straight",
+      "Hinge forward from the hips with a flat back",
+      "Hold 30 seconds"
+    ],
+    "mistakes": [
+      "Rounding the back to reach the toes"
+    ],
+    "alternatives": [
+      "worlds-greatest-stretch",
+      "romanian-deadlift"
+    ]
+  },
+  {
+    "id": "ankle-mobility-drill",
+    "name": "Knee-to-wall ankle mobility",
+    "aliases": [
+      "ankle dorsiflexion drill",
+      "knee to wall"
+    ],
+    "primary": [
+      "calves"
+    ],
+    "secondary": [],
+    "equipment": [
+      "bodyweight"
+    ],
+    "pattern": "mobility",
+    "tracking": "time",
+    "unilateral": true,
+    "compound": false,
+    "level": "beginner",
+    "cues": [
+      "Foot a few inches from the wall",
+      "Drive the knee forward to touch the wall without the heel lifting",
+      "Move the foot back as it improves"
+    ],
+    "mistakes": [
+      "Heel lifting",
+      "Knee caving inward"
+    ],
+    "alternatives": [
+      "deep-squat-hold",
+      "standing-calf-raise"
+    ]
+  },
+  {
+    "id": "foam-rolling",
+    "name": "Foam rolling",
+    "aliases": [
+      "foam roll",
+      "smr",
+      "self myofascial release"
+    ],
+    "primary": [
+      "quads",
+      "upper_back"
+    ],
+    "secondary": [],
+    "equipment": [
+      "none"
+    ],
+    "pattern": "mobility",
+    "tracking": "time",
+    "unilateral": false,
+    "compound": false,
+    "level": "beginner",
+    "cues": [
+      "Roll slowly over the muscle for 30-90 seconds",
+      "Pause on tender spots, breathe",
+      "Avoid rolling directly on joints or the lower spine"
+    ],
+    "mistakes": [
+      "Rolling hard on bones or joints"
+    ],
+    "alternatives": [
+      "cat-cow",
+      "thoracic-rotation"
+    ]
+  }
+]

@@ -271,3 +271,4 @@ class Recommendation(BaseModel):
     kind: Literal["setup", "workout", "food", "weight", "supplement", "recovery", "safety"]
     title: str
     detail: str
+    to: Literal["programs", "train", "log_food", "supplements", "coach", "progress"] | None = None  # screen that acts on it

@@ -36,14 +36,14 @@ def load(name: str) -> list[dict]:
     return rows
 
 
-def need(name: str, r: dict, **types) -> None:
+def need(table: str, r: dict, /, **types) -> None:
     for k, t in types.items():
         if k not in r:
-            errs.append(f"{name}/{r.get('id')}: missing {k}")
+            errs.append(f"{table}/{r.get('id')}: missing {k}")
         elif not isinstance(r[k], t) or (isinstance(r[k], bool) and t is not bool):
-            errs.append(f"{name}/{r.get('id')}: {k} has wrong type")
+            errs.append(f"{table}/{r.get('id')}: {k} has wrong type")
         elif t is str and not r[k].strip():
-            errs.append(f"{name}/{r.get('id')}: {k} is empty")
+            errs.append(f"{table}/{r.get('id')}: {k} is empty")
 
 
 def within(name: str, r: dict, k: str, allowed: set) -> None:

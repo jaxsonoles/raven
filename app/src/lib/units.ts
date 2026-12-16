@@ -16,11 +16,23 @@ export const distanceUnit = (u: Units) => (u === 'us' ? 'mi' : 'km');
 export const fromMeters = (m: number, u: Units) => m / (u === 'us' ? 1609.344 : 1000);
 export const toMeters = (v: number, u: Units) => v * (u === 'us' ? 1609.344 : 1000);
 
+export function cmToFtIn(cm: number): { ft: number; inches: number } {
+  const total = Math.round(cm / 2.54);
+  return { ft: Math.floor(total / 12), inches: total % 12 };
+}
+export const ftInToCm = (ft: number, inches: number) => (ft * 12 + inches) * 2.54;
+
 export function showHeight(cm: number, u: Units): string {
   if (u === 'metric') return `${Math.round(cm)} cm`;
-  const inches = Math.round(cm / 2.54);
-  return `${Math.floor(inches / 12)}'${inches % 12}"`;
+  const { ft, inches } = cmToFtIn(cm);
+  return `${ft}'${inches}"`;
 }
+
+/** Water: a glass is 8 fl oz or 250 ml. */
+const ML_PER_OZ = 29.5735;
+export const waterStep = (u: Units) => (u === 'us' ? Math.round(8 * ML_PER_OZ) : 250);
+export const waterStepLabel = (u: Units) => (u === 'us' ? '8 oz' : '250 ml');
+export const showWater = (ml: number, u: Units) => (u === 'us' ? `${Math.round(ml / ML_PER_OZ)} oz` : `${Math.round(ml)} ml`);
 
 /** Reads what people type: "185", "185.5", "185,5". Anything else is null. */
 export function parseNumber(text: string): number | null {

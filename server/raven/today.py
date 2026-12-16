@@ -15,10 +15,14 @@ PROTEIN_IDEAS = "chicken breast, Greek yogurt, eggs, tuna, lean beef, tofu or a 
 def recommendations(conn: sqlite3.Connection, kb: Knowledge, day: str, hour: int) -> list[Recommendation]:
     p = store.profile(conn)
     out: list[Recommendation] = []
-    add = lambda kind, title, detail: out.append(Recommendation(kind=kind, title=title, detail=detail))  # noqa: E731
+    where = {"workout": "train", "food": "log_food", "supplement": "supplements", "safety": "coach", "recovery": "train", "setup": "progress"}
+
+    def add(kind, title, detail, to=None):
+        out.append(Recommendation(kind=kind, title=title, detail=detail, to=to or where.get(kind)))
+
     ws = store.weights(conn, body.shift(day, -60), day)
     if not ws:
-        add("setup", "Log your weight", "Your calorie and protein targets are built from it.")
+        out.append(Recommendation(kind="weight", title="Log your weight", detail="Your calorie and protein targets are built from it."))
         return out
 
     targets, learned = current_targets(conn, day)
@@ -41,7 +45,7 @@ def recommendations(conn: sqlite3.Connection, kb: Knowledge, day: str, hour: int
     active = store.active_program(conn)
     trained = store.workouts(conn, "date = ? AND finished_at IS NOT NULL", (day,), 1)
     if not active:
-        add("workout", "Pick a training program", f"{p.days_per_week} days a week is set in your profile. Choose a plan that fits it in Train.")
+        add("workout", "Pick a training program", f"{p.days_per_week} days a week is set in your profile. Choose a plan that fits.", "programs")
     elif not trained and active[0] in kb.programs:
         prog = kb.programs[active[0]]
         n = len(store.workouts(conn, "date > ? AND finished_at IS NOT NULL", (body.shift(day, -7),), 14))

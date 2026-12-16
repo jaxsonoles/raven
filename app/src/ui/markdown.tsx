@@ -7,7 +7,7 @@ import { space } from './theme';
 
 const INLINE = /(\*\*[^*]+\*\*|\*[^*\s][^*]*\*|`[^`]+`|\[[^\]]+\]\(https?:\/\/[^)\s]+\)|\[S?\d+(?:,\s*S?\d+)*\]|PMID: ?\d+|https?:\/\/[^\s)]+[^\s).,;])/g;
 
-function inline(text: string, onCite?: (n: string) => void): ReactNode[] {
+function inline(text: string, onCite?: (ns: string[]) => void): ReactNode[] {
   return text.split(INLINE).map((t, i) => {
     if (!t) return null;
     if (/^\*\*.+\*\*$/.test(t)) return <Text key={i} bold>{t.slice(2, -2)}</Text>;
@@ -15,14 +15,15 @@ function inline(text: string, onCite?: (n: string) => void): ReactNode[] {
     if (/^`.+`$/.test(t)) return <Text key={i}>{t.slice(1, -1)}</Text>;
     const link = /^\[([^\]]+)\]\((.+)\)$/.exec(t);
     if (link) return <Text key={i} tone="accent" onPress={() => void Linking.openURL(link[2]!)}>{link[1]}</Text>;
-    if (/^\[S?\d/.test(t)) return <Text key={i} size="small" tone="accent" onPress={onCite ? () => onCite(/\d+/.exec(t)![0]) : undefined}>{t}</Text>;
+    if (/^\[S?\d/.test(t)) return <Text key={i} size="small" tone="accent" onPress={onCite ? () => onCite(t.match(/\d+/g) ?? []) : undefined}>{t}</Text>;
     if (/^PMID/.test(t)) return <Text key={i} tone="accent" onPress={() => void Linking.openURL(`https://pubmed.ncbi.nlm.nih.gov/${/\d+/.exec(t)![0]}/`)}>{t}</Text>;
     if (/^https?:/.test(t)) return <Text key={i} tone="accent" onPress={() => void Linking.openURL(t)}>{t.replace(/^https?:\/\/(www\.)?/, '').slice(0, 48)}</Text>;
     return <Fragment key={i}>{t}</Fragment>;
   });
 }
 
-export function Markdown({ text, onCite }: { text: string; onCite?: (n: string) => void }) {
+/** `onCite` gets every number in the tapped citation: [1, 3] gives ['1', '3']. */
+export function Markdown({ text, onCite }: { text: string; onCite?: (ns: string[]) => void }) {
   const out: ReactNode[] = [];
   const lines = text.split('\n');
   let para: string[] = [];

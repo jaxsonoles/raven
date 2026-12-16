@@ -1244,6 +1244,8 @@ export interface components {
             title: string;
             /** Detail */
             detail: string;
+            /** To */
+            to?: ("programs" | "train" | "log_food" | "supplements" | "coach" | "progress") | null;
         };
         /** ReviewOut */
         ReviewOut: {
@@ -2321,7 +2323,8 @@ export interface operations {
     };
     next_workout_api_workouts_next_get: {
         parameters: {
-            query?: {
+            query: {
+                date: string;
                 day_index?: number | null;
                 program_id?: string | null;
             };

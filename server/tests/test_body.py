@@ -27,9 +27,10 @@ def test_protein_is_not_scaled_to_excess_weight():
 
 
 def test_trend_smooths_and_handles_gaps():
-    daily = body.weight_trend([("2026-06-01", 80), ("2026-06-02", 82)])
-    gap = body.weight_trend([("2026-06-01", 80), ("2026-06-15", 82)])
-    assert 80 < daily[-1][2] < 80.5
+    base = [("2026-06-01", 80), ("2026-06-02", 80), ("2026-06-03", 80)]
+    daily = body.weight_trend([*base, ("2026-06-04", 82)])
+    gap = body.weight_trend([*base, ("2026-06-17", 82)])
+    assert daily[-1][2] == pytest.approx(80.2)
     assert gap[-1][2] > 81  # two weeks later the old value should count for little
 
 
@@ -44,19 +45,27 @@ def simulate(intake, tdee, days=28, start=80.0):
 
 
 @pytest.mark.parametrize("true_tdee", [2300, 2700, 3000])
-def test_learned_tdee_recovers_the_truth_through_noise(true_tdee):
+def test_learned_tdee_closes_most_of_the_gap_through_noise(true_tdee):
     ws, food = simulate(2200, true_tdee)
-    e = body.learned_tdee(ws, food, formula=2600, day=DAY)
-    assert e.ready and abs(e.kcal - true_tdee) < 130
+    e = body.learned_tdee(ws, food, prior=2600, rmr=1800, day=DAY)
+    assert e.ready
+    assert abs(e.kcal - true_tdee) < 0.65 * abs(2600 - true_tdee) + 60
 
 
 def test_learned_tdee_waits_for_enough_data_and_ignores_empty_days():
     ws, food = simulate(2200, 2700)
-    assert not body.learned_tdee(ws[-5:], food, 2600, DAY).ready
-    few = {d: k for d, k in list(food.items())[:5]}
-    few |= {d: 150 for d in list(food)[5:]}  # one snack logged is not a full day
-    assert not body.learned_tdee(ws, few, 2600, DAY).ready
-    assert "food days" in body.learned_tdee(ws, few, 2600, DAY).message
+    assert not body.learned_tdee(ws[-5:], food, 2600, 1800, DAY).ready
+    sparse = {d: (k if i < 12 else 150) for i, (d, k) in enumerate(food.items())}  # one snack logged is not a full day
+    e = body.learned_tdee(ws, sparse, 2600, 1800, DAY)
+    assert not e.ready and "food days" in e.message
+
+
+def test_learned_tdee_refuses_implausible_or_noisy_data():
+    ws, food = simulate(2200, 2700)
+    half_logged = {d: 900 for d in food}
+    assert "don't add up" in body.learned_tdee(ws, half_logged, 2600, 1800, DAY).message
+    wild = [(d, kg + (3 if i % 2 else -3)) for i, (d, kg) in enumerate(ws)]
+    assert body.learned_tdee(wild, food, 2600, 1800, DAY) == body.Expenditure(2600, False, body.learned_tdee(wild, food, 2600, 1800, DAY).message)
 
 
 def test_deficit_is_capped_unless_fast_and_weekly_steps_are_small():

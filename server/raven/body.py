@@ -105,7 +105,8 @@ def weight_trend(weights: list[tuple[str, float]], alpha: float = 0.1) -> list[t
     out: list[tuple[str, float, float]] = []
     for day, kg in weights:
         if not out:
-            trend = kg
+            first = [x for _, x in weights[:3]]
+            trend = sum(first) / len(first)
         else:
             a = 1 - (1 - alpha) ** max(1, days_between(out[-1][0], day))
             trend = out[-1][2] + a * (kg - out[-1][2])
@@ -125,31 +126,38 @@ def slope_kg_per_day(points: list[tuple[str, float]]) -> float:
 class Expenditure:
     kcal: float
     ready: bool
-    weight_days: int
-    food_days: int
     message: str
 
 
-def learned_tdee(weights: list[tuple[str, float]], intake: dict[str, float], formula: float, day: str, window: int = 28) -> Expenditure:
-    """Expenditure = average intake − energy stored, over the last four weeks.
+def learned_tdee(weights: list[tuple[str, float]], intake: dict[str, float], prior: float, rmr: float, day: str, window: int = 21) -> Expenditure:
+    """Expenditure = average intake − energy stored, moved toward gradually.
 
-    Blended with the formula by how many days of food were logged, and clamped,
-    so a bad week of logging can't produce a silly target. Today is excluded
-    because it isn't finished.
+    The algorithm and thresholds come from knowledge/docs/tracking/body-composition-and-progress.md.
+    How far the estimate moves from `prior` depends on how precisely the weight slope is known, so noisy or
+    sparse weigh-ins can't swing a target. Today's food is excluded because the day isn't over.
     """
     start = shift(day, -window)
     w = [(d, kg) for d, kg in weights if start <= d <= day]
-    food = {d: k for d, k in intake.items() if start <= d < day and k >= 800}
     span = days_between(w[0][0], w[-1][0]) if len(w) > 1 else 0
-    if len(w) < 6 or span < 13 or len(food) < 10:
-        need = []
-        if len(w) < 6 or span < 13:
-            need.append(f"weigh-ins ({len(w)} so far; needs 6 or more across two weeks)")
-        if len(food) < 10:
-            need.append(f"full food days ({len(food)} of 10)")
-        return Expenditure(formula, False, len(w), len(food), "Still learning your real calorie burn. Needs more " + " and ".join(need) + ".")
-    raw = sum(food.values()) / len(food) - slope_kg_per_day(w) * KCAL_PER_KG
-    trust = min(1.0, len(food) / 21) * 0.9
-    kcal = trust * raw + (1 - trust) * formula
-    kcal = min(max(kcal, formula * 0.7), formula * 1.35)
-    return Expenditure(kcal, True, len(w), len(food), f"Learned from {len(food)} days of food and {len(w)} weigh-ins.")
+    food = {d: k for d, k in intake.items() if start <= d < day and k >= 800}
+    need = []
+    if len(w) < 7 or span < 13:
+        need.append(f"weigh-ins ({len(w)} so far; needs 7 or more across two weeks)")
+    if len(food) < 10:
+        need.append(f"full food days ({len(food)} of 10)")
+    if need:
+        return Expenditure(prior, False, "Still learning your real calorie burn. Needs more " + " and ".join(need) + ".")
+
+    slope = slope_kg_per_day(w)
+    xs = [days_between(w[0][0], d) for d, _ in w]
+    mx, my = sum(xs) / len(xs), sum(kg for _, kg in w) / len(w)
+    sd = (sum((kg - my - slope * (x - mx)) ** 2 for x, (_, kg) in zip(xs, w)) / (len(w) - 2)) ** 0.5
+    error = KCAL_PER_KG * sd / sum((x - mx) ** 2 for x in xs) ** 0.5
+    raw = sum(food.values()) / len(food) - slope * KCAL_PER_KG
+    if not 1.2 * rmr <= raw <= 2.4 * rmr:
+        return Expenditure(prior, False, "Your food log and weight trend don't add up yet, usually because some food isn't logged. Keeping the current estimate.")
+    if error > 200:
+        return Expenditure(prior, False, "Your weight is bouncing too much to read yet. More morning weigh-ins will settle it.")
+    # Two weekly steps of 0.5 (or 0.25), because targets change every two weeks.
+    trust, word = (0.75, "good") if error <= 100 and span >= 18 else (0.45, "fair")
+    return Expenditure(prior + trust * (raw - prior), True, f"Learned from {len(food)} days of food and {len(w)} weigh-ins. Confidence is {word}.")

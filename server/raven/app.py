@@ -11,7 +11,7 @@ import uuid
 from contextlib import asynccontextmanager
 from typing import Annotated, Iterator
 
-from fastapi import APIRouter, Depends, FastAPI, File, Form, HTTPException, Query, Request, UploadFile
+from fastapi import APIRouter, Depends, FastAPI, File, Form, HTTPException, Path, Query, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel, TypeAdapter, ValidationError
@@ -25,6 +25,7 @@ from .models import (ChatMessage, Citation, CustomExercise, FoodItem, Meal, Meal
 log = logging.getLogger("raven")
 MAX_UPLOAD = 20 * 1024 * 1024
 Day = Annotated[str, Query(pattern=r"^\d{4}-\d{2}-\d{2}$")]
+DayPath = Annotated[str, Path(pattern=r"^\d{4}-\d{2}-\d{2}$")]
 
 cfg = config.load()
 kb = Knowledge(cfg.knowledge_dir, cfg.data_dir / "knowledge.db")
@@ -162,7 +163,7 @@ def get_today(c: Conn, date: Day, hour: Annotated[int, Query(ge=0, le=23)] = 12)
 
 
 @api.put("/days/{date}/complete")
-def set_complete(date: str, c: Conn, complete: bool):
+def set_complete(date: DayPath, c: Conn, complete: bool):
     """Mark a day as not fully logged so it can't distort the calorie estimate."""
     c.execute("INSERT OR REPLACE INTO day_flags VALUES (?, ?)", (date, int(complete)))
     c.commit()
@@ -258,15 +259,14 @@ def delete_meal(meal_id: uuid.UUID, c: Conn):
 
 # --- weight and metrics --------------------------------------------------------------------------------
 @api.put("/weights/{date}")
-def put_weight(date: str, w: WeightIn, c: Conn) -> TargetsOut:
-    body.shift(date, 0)
+def put_weight(date: DayPath, w: WeightIn, c: Conn) -> TargetsOut:
     first = not store.weights(c)
     store.save_weight(c, date, w.kg, w.body_fat_pct)
     return _targets_out(c, date, recompute=first)
 
 
 @api.delete("/weights/{date}")
-def delete_weight(date: str, c: Conn):
+def delete_weight(date: DayPath, c: Conn):
     c.execute("DELETE FROM weights WHERE date = ?", (date,))
     c.commit()
     return {"ok": True}

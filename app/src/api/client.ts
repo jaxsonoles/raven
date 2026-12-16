@@ -59,8 +59,13 @@ async function request<T>(method: string, path: string, opts: { params?: Params;
 
 // --- offline write queue -----------------------------------------------------------------
 type Job = { method: 'PUT' | 'DELETE'; path: string; params?: Params; body?: unknown };
+/** A queued change the server turned down. Kept on the phone so it isn't silently gone. */
+export type Refused = Job & { error: string; at: string };
 const QUEUE = 'raven.queue';
+const REFUSED = 'raven.refused';
 let queue: Job[] | null = null;
+/** api.offline calls still waiting on their own job: a refusal goes straight back to the screen that asked. */
+const waiting = new Map<Job, (message: string) => void>();
 let flushing: Promise<void> | null = null;
 const watchers = new Set<() => void>();
 const changed = () => watchers.forEach((w) => w());
@@ -81,7 +86,9 @@ export function flushQueue(): Promise<void> {
       } catch (e) {
         // A wrong token or a server fault can be fixed, so keep waiting. Any other 4xx will never succeed.
         if (!(e instanceof ApiError) || e.status >= 500 || e.status === 401) break;
-        console.warn(`Dropped a queued change the server refused: ${job.method} ${job.path}: ${e.message}`);
+        const answer = waiting.get(job);
+        if (answer) answer(e.message);
+        else await save(REFUSED, [...((await load<Refused[]>(REFUSED)) ?? []), { ...job, error: e.message, at: new Date().toISOString() }].slice(-50));
       }
       q.shift();
       sent = true;
@@ -120,16 +127,27 @@ export const api = {
     return request<T>('POST', path, { form, timeoutMs: 200000 }).then(bump);
   },
   slowPost: <T>(path: string, body?: unknown, params?: Params) => request<T>('POST', path, { body: body ?? {}, params, timeoutMs: 200000 }).then(bump),
-  /** Saves now if there's signal, later if there isn't. Resolves true if it reached the server. */
+  /**
+   * Saves now if there's signal, later if there isn't. Resolves true if it reached the server.
+   * Throws if the server refused it right away, so the screen can keep what the user entered.
+   */
   offline: async (method: 'PUT' | 'DELETE', path: string, body?: unknown, params?: Params): Promise<boolean> => {
     const q = await jobs();
-    q.push({ method, path, body, params });
+    const job: Job = { method, path, body, params };
+    const out = { refused: null as string | null };
+    waiting.set(job, (message) => { out.refused = message; });
+    q.push(job);
     await save(QUEUE, q);
     changed();
-    // With no signal a request takes a while to give up. Don't make the user wait for that mid-workout.
-    await Promise.race([flushQueue(), new Promise((r) => setTimeout(r, 2500))]);
+    try {
+      // With no signal a request takes a while to give up. Don't make the user wait for that mid-workout.
+      await Promise.race([flushQueue(), new Promise((r) => setTimeout(r, 2500))]);
+    } finally {
+      waiting.delete(job);
+    }
     bump(null);
-    return q.length === 0;
+    if (out.refused !== null) throw new ApiError(out.refused, 422);
+    return !(queue ?? []).includes(job);
   },
 };
 
@@ -144,11 +162,17 @@ function bump<T>(value: T): T {
 
 export type Query<T> = { data: T | null; error: string | null; loading: boolean; stale: boolean; reload: () => Promise<void> };
 
-/** GET with a device cache. Refetches when the screen gains focus and after any write. Pass null to skip. */
-export function useQuery<T>(path: string | null, params?: Params): Query<T> {
-  const key = path === null ? null : `raven.cache:${url(path, params).split('/api')[1]}`;
+/**
+ * GET with a device cache. Refetches when the screen gains focus and after any write. Pass null to skip.
+ * `cacheParams` names the params that pick the cached copy (default: all), for params like the hour that
+ * shouldn't make a saved copy unreachable when there's no signal.
+ */
+export function useQuery<T>(path: string | null, params?: Params, cacheParams?: readonly string[]): Query<T> {
+  const keyed = cacheParams && params ? Object.fromEntries(Object.entries(params).filter(([k]) => cacheParams.includes(k))) : params;
+  const key = path === null ? null : `raven.cache:${url(path, keyed).split('/api')[1]}`;
   const [state, setState] = useState<{ key: string | null; data: T | null; error: string | null; loading: boolean; stale: boolean }>(
     { key, data: key ? ((memory.get(key) as T) ?? null) : null, error: null, loading: key !== null, stale: false });
+  const full = path === null ? null : url(path, params); // a param left out of the key still refetches when it changes
   const live = useRef(key);
   live.current = key;
   const args = useRef({ path, params });
@@ -180,14 +204,19 @@ export function useQuery<T>(path: string | null, params?: Params): Query<T> {
     readers.add(r);
     return () => { readers.delete(r); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [key, reload]));
+  }, [key, full, reload]));
 
   const current = state.key === key;
   return { data: current ? state.data : null, error: current ? state.error : null, loading: current ? state.loading : key !== null, stale: current && state.stale, reload };
 }
 
+/** Queued changes the server refused after the screen that made them had closed. */
+export const loadRefused = async () => (await load<Refused[]>(REFUSED)) ?? [];
+export const clearRefused = () => save(REFUSED, null);
+
 export async function clearCache(): Promise<void> {
   memory.clear();
   queue = [];
   await save(QUEUE, null);
+  await clearRefused();
 }
