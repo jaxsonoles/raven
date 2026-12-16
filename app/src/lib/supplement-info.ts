@@ -4,7 +4,7 @@ import type { Supplement } from '@/api/types';
 export const TIERS: Record<Supplement['tier'], { name: string; detail: string }> = {
   1: { name: 'Worth it', detail: 'Useful for most adults who train.' },
   2: { name: 'Worth it if…', detail: 'Useful when a specific situation applies to you.' },
-  3: { name: 'Weak evidence', detail: 'Mixed or thin research so far.' },
+  3: { name: 'Optional at best', detail: 'Small, mixed or unproven benefits. Most people can skip it.' },
   4: { name: 'Skip', detail: 'The evidence says it does little, or the risk outweighs it.' },
 };
 
@@ -12,7 +12,7 @@ export const EVIDENCE: Record<Supplement['evidence'], string> = {
   Strong: 'Strong evidence: many good trials agree.',
   Moderate: 'Moderate evidence: several trials, mostly consistent.',
   Limited: 'Limited evidence: few or small studies so far.',
-  Weak: 'Weak evidence: little good research, or results conflict.',
+  Weak: 'Optional at best: little good research, or results conflict.',
 };
 
 export const PRIORITY: Record<'start_now' | 'consider' | 'ask_doctor_first', string> = {

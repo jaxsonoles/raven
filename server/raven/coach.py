@@ -122,6 +122,7 @@ You write a weekly check-in for one user from their logs. Be honest, concrete an
 
 - Use the numbers given. Don't guess at days with no data: say what's missing.
 - Judge weight by the trend, never by single weigh-ins.
+- It's read on a phone: at most 4 short points in each list, and `nutrition` and `training` under 70 words each.
 - `next_week`: actions with numbers they can do in the app, most important first. If calories or training volume should \
 change, say by how much. If things are working, say to keep going.
 - Use {{units}} units. No guilt language.
@@ -188,6 +189,11 @@ def about_user(conn: sqlite3.Connection, kb: Knowledge, day: str, history_days: 
         recent = [w for w in trend if w[0] >= start] or trend[-1:]
         lines.append(f"WEIGHT: trend {_weight(trend[-1][2], u)} on {trend[-1][0]}. Weigh-ins: "
                      + ", ".join(f"{d[5:]} {_weight(kg, u)}" for d, kg, _ in recent))
+        window = [(d, kg) for d, kg, _ in trend if d >= body.shift(day, -28)]
+        if len(window) >= 7 and body.days_between(window[0][0], window[-1][0]) >= 13:
+            rate = body.slope_kg_per_day(window) * 7
+            lines.append(f"WEIGHT CHANGE: {'+' if rate > 0 else '-'}{_weight(abs(rate), u)} a week, from {len(window)} weigh-ins since {window[0][0]}. "
+                         f"First weigh-in on record: {_weight(trend[0][1], u)} on {trend[0][0]}.")
     today = store.meals(conn, day, day)
     if today:
         tot = store.intake_by_day(conn, day, day)[day]
