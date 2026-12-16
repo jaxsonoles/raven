@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { average, groupMetrics, humanize, setsGuide, signed } from './trends';
+import { average, barLayout, groupMetrics, humanize, setsGuide, signed } from './trends';
 
 describe('groupMetrics', () => {
   it('makes one sorted series per metric and source', () => {
@@ -31,5 +31,25 @@ describe('helpers', () => {
     expect(signed(0.44)).toBe('+0.4');
     expect(signed(-1.25, 1)).toBe('-1.3');
     expect(signed(-0.01)).toBe('0');
+  });
+});
+
+describe('barLayout', () => {
+  it('keeps a single day slim and on the right', () => {
+    const l = barLayout(1, 350);
+    expect(l.bar).toBe(24);
+    expect(l.empty).toBe(6);
+    expect(l.x(0)).toBe(313);
+    expect(l.at(0)).toBe(0);
+    expect(l.at(349)).toBe(0);
+  });
+
+  it('fits every bar in the chart and finds the one tapped', () => {
+    for (const n of [1, 3, 7, 30, 90, 365]) {
+      const l = barLayout(n, 330);
+      expect(l.x(0)).toBeGreaterThanOrEqual(0);
+      expect(l.x(n - 1) + l.bar).toBeLessThanOrEqual(330);
+      for (let i = 0; i < n; i++) expect(l.at(l.x(i) + l.bar / 2)).toBe(i);
+    }
   });
 });

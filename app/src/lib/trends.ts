@@ -44,4 +44,17 @@ export function signed(n: number, places = 1): string {
   return r > 0 ? `+${r}` : String(r === 0 ? 0 : r);
 }
 
+/** Bar positions in a chart `width` wide: newest on the right, at least a week of slots so a few days don't fill the chart. */
+export function barLayout(count: number, width: number) {
+  const slots = Math.max(7, count);
+  const slot = width / slots;
+  const bar = Math.min(24, slot * 0.75);
+  const empty = slots - count;
+  return {
+    bar, empty,
+    x: (i: number) => (empty + i) * slot + (slot - bar) / 2,
+    at: (px: number) => Math.max(0, Math.min(count - 1, Math.floor(px / slot) - empty)),
+  };
+}
+
 const trim = (n: number) => String(Number(n.toFixed(1)));
