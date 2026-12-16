@@ -6,20 +6,15 @@ import { Pressable, View } from 'react-native';
 import { api, useQuery } from '@/api/client';
 import type { Exercise, PlannedWorkout, Program, Workout, WorkoutDraft, WorkoutIn } from '@/api/types';
 import {
-  catalogInfo, counts, finishedSets, tooManySets, fromPlan, fromSets, loadActive, newWorkout, reducer, repeatWorkout, startActive, tickedProblem,
-  type Action, type ActiveWorkout,
+  catalogInfo, counts, finishedSets, tooManySets, fromSets, loadActive, newWorkout, reducer, tickedProblem, type Action, type ActiveWorkout,
 } from '@/lib/active-workout';
 import { addDays, niceDay, today } from '@/lib/dates';
 import { useUnits } from '@/lib/session';
 import { showLoad, showVolume, weightUnit } from '@/lib/units';
 import { SetsEditor } from '@/ui/exercise-picker';
-import { Button, Card, Choice, Field, Loaded, Notice, Row, Screen, Text, attempt, confirm, tell } from '@/ui/kit';
+import { Button, Card, Choice, Field, Loaded, Notice, Row, Screen, Text, attempt, tell } from '@/ui/kit';
+import { useStartWorkout } from '@/ui/start-workout';
 import { space, useColors } from '@/ui/theme';
-
-const askReplace = (current: ActiveWorkout) => {
-  const { done } = counts(current);
-  return confirm('Replace the workout in progress?', `${current.name} has ${done} ticked ${done === 1 ? 'set' : 'sets'}. Starting a new one deletes them.`, 'Replace');
-};
 
 export default function Train() {
   const units = useUnits();
@@ -30,24 +25,21 @@ export default function Train() {
   const next = useQuery<PlannedWorkout | null>('/workouts/next', { date: today(), day_index: day });
   const programs = useQuery<{ active: string | null; programs: Program[] }>('/programs');
   const history = useQuery<Workout[]>('/workouts', { limit: 30 });
-  const catalog = useQuery<Exercise[]>('/exercises');
+  const start = useStartWorkout();
+  const catalog = start.catalog;
   const [active, setActive] = useState<ActiveWorkout | null>(null);
   const [typing, setTyping] = useState(false);
 
   useFocusEffect(useCallback(() => { void loadActive().then(setActive); }, []));
 
-  const stamp = () => ({ id: Crypto.randomUUID(), now: new Date(), date: today(), units });
-  const go = (w: ActiveWorkout) => attempt(async () => {
-    if (await startActive(w, askReplace)) router.push('/workout');
-  });
-  const startPlan = (p: PlannedWorkout) => go(newWorkout(stamp(), p.name, p.exercises.map((x) => fromPlan(x, catalogInfo(x.exercise_id, catalog.data), units)), p));
-  const repeat = (w: Workout) => go(repeatWorkout(stamp(), w, catalog.data));
+  const startPlan = start.plan;
+  const repeat = start.repeat;
 
   const program = programs.data?.programs.find((p) => p.id === (next.data?.program_id ?? programs.data?.active));
   const ticked = active ? counts(active) : null;
 
   return (
-    <Screen onRefresh={() => Promise.all([next.reload(), history.reload(), programs.reload()])}>
+    <Screen title="Train" onRefresh={() => Promise.all([next.reload(), history.reload(), programs.reload()])}>
       {active && ticked ? (
         <Card>
           <Text size="heading">{active.name} is in progress</Text>
@@ -58,8 +50,9 @@ export default function Train() {
 
       <Loaded query={next} empty={(
         <Card title="No program yet">
-          <Text tone="dim">Pick a program and Raven will plan each session, with a weight for every exercise.</Text>
-          <Button title="Choose a program" kind={active ? 'secondary' : 'primary'} onPress={() => router.push('/programs')} />
+          <Text tone="dim">Add the program you already follow, or pick one of Raven's. Either way Raven plans each session, with a weight for every exercise.</Text>
+          <Button title="Add my own program" kind={active ? 'secondary' : 'primary'} onPress={() => router.push('/program-edit')} />
+          <Button title="Choose one of Raven's" kind="secondary" onPress={() => router.push('/programs')} />
         </Card>
       )}>
         {(plan) => (
@@ -90,7 +83,7 @@ export default function Train() {
       </Loaded>
 
       <Row>
-        <View style={{ flex: 1 }}><Button title="Empty workout" kind="secondary" onPress={() => go(newWorkout(stamp(), 'Workout', []))} /></View>
+        <View style={{ flex: 1 }}><Button title="Empty workout" kind="secondary" onPress={start.empty} /></View>
         <View style={{ flex: 1 }}><Button title="Type or say it" kind="secondary" onPress={() => setTyping(!typing)} label="Log a workout by typing or dictating it" /></View>
       </Row>
       {typing ? <TypeIt catalog={catalog.data} onDone={() => setTyping(false)} /> : null}

@@ -46,8 +46,8 @@ def recommendations(conn: sqlite3.Connection, kb: Knowledge, day: str, hour: int
     trained = store.workouts(conn, "date = ? AND finished_at IS NOT NULL", (day,), 1)
     if not active:
         add("workout", "Pick a training program", f"{p.days_per_week} days a week is set in your profile. Choose a plan that fits.", "programs")
-    elif not trained and active[0] in kb.programs:
-        prog = kb.programs[active[0]]
+    elif not trained and active[0] in (every := store.programs(conn, kb.programs)):
+        prog = every[active[0]]
         n = len(store.workouts(conn, "date > ? AND finished_at IS NOT NULL", (body.shift(day, -7),), 14))
         name = prog["days"][training.next_day_index(conn, prog, active[1])]["name"]
         if n < prog["days_per_week"]:

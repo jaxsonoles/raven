@@ -50,6 +50,9 @@ MIGRATIONS = [
       id INTEGER PRIMARY KEY, kind TEXT NOT NULL, provider TEXT NOT NULL, model TEXT NOT NULL, ms INTEGER NOT NULL,
       ok INTEGER NOT NULL, error TEXT NOT NULL DEFAULT '', created_at TEXT NOT NULL);
     """,
+    """
+    CREATE TABLE custom_programs (id TEXT PRIMARY KEY, body TEXT NOT NULL, updated_at TEXT NOT NULL);
+    """,
 ]
 
 

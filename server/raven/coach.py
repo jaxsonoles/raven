@@ -14,7 +14,7 @@ from .brain import BrainError, ask
 from .config import Config
 from .db import now
 from .knowledge import Chunk, Knowledge
-from .models import (Citation, CoachReply, FoodItem, MealDraft, MenuAdvice, QueryPlan, SupplementPlan, Targets, WeeklyReview, WorkoutDraft)
+from .models import (Citation, CoachReply, FoodItem, MealDraft, MenuAdvice, ProgramDraft, QueryPlan, SupplementPlan, Targets, WeeklyReview, WorkoutDraft)
 
 # Condensed from knowledge/docs/safety/red-flags-and-limits.md. Keep the two in step.
 SAFETY = """\
@@ -142,6 +142,18 @@ Exercises: id|name|aliases
 """
 
 
+PROGRAM = """\
+You turn a typed, pasted or dictated training program into days of exercises.
+- One day per training session, in the order given. Name each day the way the text does ("Push A", "Monday", "Upper"). At most 7 days.
+- Match each exercise to an id from the list. If nothing fits, put the name in `unmatched` and leave it out.
+- "4x5" is 4 sets of 5 reps. "3x8-10" is 3 sets, 8 to 10 reps. A single rep count means rep_min = rep_max.
+- If sets or reps are missing, use 3 sets of 8-12 for most lifts and 3 sets of 5 for heavy barbell squats, deadlifts and presses.
+- Give rest_sec only if the text states a rest time. Ignore weights; they are worked out from the user's logs.
+
+Exercises: id|name|aliases
+"""
+
+
 def prepare_image(raw: bytes, max_side: int = 1568) -> bytes:
     """Any phone photo → upright JPEG at the size the model reads, without EXIF location data."""
     try:
@@ -205,8 +217,9 @@ def about_user(conn: sqlite3.Connection, kb: Knowledge, day: str, history_days: 
     if days:
         lines.append("RECENT DAYS (kcal/protein/fiber g): " + ", ".join(f"{d[5:]} {t['kcal']:.0f}/{t['protein_g']:.0f}/{t['fiber_g']:.0f}" for d, t in days.items()))
     active = store.active_program(conn)
-    if active and active[0] in kb.programs:
-        prog = kb.programs[active[0]]
+    every = store.programs(conn, kb.programs)
+    if active and active[0] in every:
+        prog = every[active[0]]
         lines.append(f"PROGRAM: {prog['name']}. Next session: {prog['days'][training.next_day_index(conn, prog, active[1])]['name']}.")
     done = store.workouts(conn, "finished_at IS NOT NULL AND date >= ?", (start,), 10)
     for w in done:
@@ -301,6 +314,25 @@ def parse_workout(conn, cfg: Config, kb: Knowledge, text: str) -> WorkoutDraft:
     d = ask(conn, cfg, "workout", WorkoutDraft, system, text)
     d.unmatched += [s.exercise_id for s in d.sets if s.exercise_id not in kb.exercises]
     d.sets = [s for s in d.sets if s.exercise_id in kb.exercises]
+    return d
+
+
+def parse_program(conn, cfg: Config, kb: Knowledge, text: str) -> ProgramDraft:
+    custom = [json.loads(r["body"]) for r in conn.execute("SELECT body FROM custom_exercises")]
+    catalog = {e["id"]: e for e in [*kb.exercises.values(), *custom]}
+    listing = "\n".join(f"{e['id']}|{e['name']}|{', '.join(e.get('aliases', []))}" for e in catalog.values())
+    d = ask(conn, cfg, "program", ProgramDraft, PROGRAM + listing, text)
+    for day in d.days:
+        d.unmatched += [e.exercise_id for e in day.exercises if e.exercise_id not in catalog]
+        day.name = day.name.strip()[:60] or "Day"
+        day.exercises = [e for e in day.exercises if e.exercise_id in catalog][:15]
+        for e in day.exercises:  # the model's numbers, made safe for ProgramIn
+            e.sets = min(max(e.sets, 1), 10)
+            e.rep_min = min(max(e.rep_min, 1), 100)
+            e.rep_max = min(max(e.rep_max, e.rep_min), 100)
+            e.rest_sec = None if e.rest_sec is None else min(max(e.rest_sec, 15), 600)
+    d.days = [day for day in d.days if day.exercises][:7]
+    d.name = d.name.strip()[:80] or "My program"
     return d
 
 

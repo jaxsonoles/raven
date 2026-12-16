@@ -348,11 +348,49 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Programs */
+        /**
+         * Programs
+         * @description The user's own programs first, newest first, then the built-in ones by fit.
+         */
         get: operations["programs_api_programs_get"];
         put?: never;
         post?: never;
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/programs/parse": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Parse Program */
+        post: operations["parse_program_api_programs_parse_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/programs/{pid}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Put Program */
+        put: operations["put_program_api_programs__pid__put"];
+        post?: never;
+        /** Delete Program */
+        delete: operations["delete_program_api_programs__pid__delete"];
         options?: never;
         head?: never;
         patch?: never;
@@ -844,6 +882,32 @@ export interface components {
              */
             tracking: "weight_reps" | "reps" | "bodyweight_reps" | "time" | "distance_time";
         };
+        /** DraftDay */
+        DraftDay: {
+            /**
+             * Name
+             * @description Short, e.g. "Push A" or "Monday"
+             */
+            name: string;
+            /** Exercises */
+            exercises: components["schemas"]["DraftExercise"][];
+        };
+        /** DraftExercise */
+        DraftExercise: {
+            /** Exercise Id */
+            exercise_id: string;
+            /** Sets */
+            sets: number;
+            /** Rep Min */
+            rep_min: number;
+            /** Rep Max */
+            rep_max: number;
+            /**
+             * Rest Sec
+             * @description Only if the text gives a rest time
+             */
+            rest_sec?: number | null;
+        };
         /** FoodItem */
         FoodItem: {
             /** Name */
@@ -1232,6 +1296,66 @@ export interface components {
              * @default false
              */
             onboarded: boolean;
+        };
+        /** ProgramDayIn */
+        ProgramDayIn: {
+            /** Name */
+            name: string;
+            /** Exercises */
+            exercises: components["schemas"]["ProgramExerciseIn"][];
+        };
+        /**
+         * ProgramDraft
+         * @description A typed or pasted program turned into days. The server checks it before the app shows it.
+         */
+        ProgramDraft: {
+            /** Name */
+            name: string;
+            /** Days */
+            days: components["schemas"]["DraftDay"][];
+            /**
+             * Unmatched
+             * @description Exercises mentioned that are not in the exercise list
+             */
+            unmatched: string[];
+        };
+        /** ProgramExerciseIn */
+        ProgramExerciseIn: {
+            /** Exercise Id */
+            exercise_id: string;
+            /** Sets */
+            sets: number;
+            /** Rep Min */
+            rep_min: number;
+            /** Rep Max */
+            rep_max: number;
+            /** Rir */
+            rir?: number | null;
+            /**
+             * Rest Sec
+             * @default 120
+             */
+            rest_sec: number;
+            /**
+             * Note
+             * @default
+             */
+            note: string;
+        };
+        /**
+         * ProgramIn
+         * @description A program the user wrote. Built-in programs live in knowledge/structured/programs.json.
+         */
+        ProgramIn: {
+            /** Name */
+            name: string;
+            /**
+             * Schedule
+             * @default
+             */
+            schedule: string;
+            /** Days */
+            days: components["schemas"]["ProgramDayIn"][];
         };
         /** Recommendation */
         Recommendation: {
@@ -2286,6 +2410,107 @@ export interface operations {
                     "application/json": {
                         [key: string]: unknown;
                     };
+                };
+            };
+        };
+    };
+    parse_program_api_programs_parse_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WorkoutText"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProgramDraft"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    put_program_api_programs__pid__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                pid: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ProgramIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_program_api_programs__pid__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                pid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };

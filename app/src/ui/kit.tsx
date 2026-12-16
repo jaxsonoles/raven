@@ -10,34 +10,49 @@ import type { Query } from '@/api/client';
 import { radius, space, useColors } from './theme';
 
 type Tone = 'text' | 'dim' | 'accent' | 'good' | 'warn' | 'onAccent';
-type Size = 'small' | 'body' | 'heading' | 'title' | 'big';
+type Size = 'small' | 'body' | 'heading' | 'title' | 'big' | 'large';
 const sizes: Record<Size, TextStyle> = {
   small: { fontSize: 13, lineHeight: 18 }, body: { fontSize: 16, lineHeight: 22 }, heading: { fontSize: 17, lineHeight: 23, fontWeight: '600' },
-  title: { fontSize: 24, lineHeight: 30, fontWeight: '700' }, big: { fontSize: 34, lineHeight: 40, fontWeight: '700', fontVariant: ['tabular-nums'] },
+  title: { fontSize: 24, lineHeight: 30, fontWeight: '700' }, big: { fontSize: 30, lineHeight: 36, fontWeight: '700', letterSpacing: -0.5, fontVariant: ['tabular-nums'] },
+  large: { fontSize: 32, lineHeight: 38, fontWeight: '700', letterSpacing: -0.6 },
 };
 
 export function Text({ children, tone = 'text', size = 'body', bold, style, lines, onPress }: {
   children: ReactNode; tone?: Tone; size?: Size; bold?: boolean; style?: StyleProp<TextStyle>; lines?: number; onPress?: () => void;
 }) {
   const c = useColors();
-  const heading = size === 'title' || size === 'heading';
+  const heading = size === 'title' || size === 'heading' || size === 'large';
   return (
     <RNText onPress={onPress} numberOfLines={lines} accessibilityRole={heading ? 'header' : onPress ? 'link' : undefined}
       style={[sizes[size], { color: c[tone] }, bold && { fontWeight: '600' }, style]}>{children}</RNText>
   );
 }
 
-/** A scrolling page. `footer` stays pinned above the keyboard. */
-export function Screen({ children, query, footer, onRefresh }: { children: ReactNode; query?: Pick<Query<unknown>, 'reload'>; footer?: ReactNode; onRefresh?: () => Promise<unknown> }) {
+/**
+ * A scrolling page. `footer` stays pinned above the keyboard.
+ * `title` draws a large page title, for tab screens that have no navigation bar; `right` sits beside it.
+ */
+export function Screen({ children, query, footer, onRefresh, title, subtitle, right }: {
+  children: ReactNode; query?: Pick<Query<unknown>, 'reload'>; footer?: ReactNode; onRefresh?: () => Promise<unknown>; title?: string; subtitle?: ReactNode; right?: ReactNode;
+}) {
   const c = useColors();
   const inset = useSafeAreaInsets();
   const [busy, setBusy] = useState(false);
   const refresh = onRefresh ?? query?.reload;
   return (
-    <KeyboardAvoidingView style={{ flex: 1, backgroundColor: c.bg }} behavior={Platform.OS === 'ios' ? 'padding' : undefined} keyboardVerticalOffset={Platform.OS === 'ios' ? 90 : 0}>
+    <KeyboardAvoidingView style={{ flex: 1, backgroundColor: c.bg }} behavior={Platform.OS === 'ios' ? 'padding' : undefined} keyboardVerticalOffset={Platform.OS === 'ios' && !title ? 90 : 0}>
       <ScrollView keyboardShouldPersistTaps="handled" keyboardDismissMode="interactive"
-        contentContainerStyle={{ padding: space.l, gap: space.m, paddingBottom: space.xl * 2 + (footer ? 0 : inset.bottom), width: '100%', maxWidth: 640, alignSelf: 'center' }}
+        contentContainerStyle={{ padding: space.l, paddingTop: title ? inset.top + space.l : space.l, gap: space.m, paddingBottom: space.xl * 2 + (footer || title ? 0 : inset.bottom), width: '100%', maxWidth: 640, alignSelf: 'center' }}
         refreshControl={refresh ? <RefreshControl refreshing={busy} tintColor={c.dim} onRefresh={() => { setBusy(true); void Promise.resolve(refresh()).finally(() => setBusy(false)); }} /> : undefined}>
+        {title ? (
+          <Row style={{ alignItems: 'flex-end', marginBottom: space.xs }}>
+            <View style={{ flex: 1 }}>
+              {subtitle ? <Text size="small" tone="dim">{subtitle}</Text> : null}
+              <Text size="large">{title}</Text>
+            </View>
+            {right}
+          </Row>
+        ) : null}
         {children}
       </ScrollView>
       {footer ? <View style={{ padding: space.m, paddingBottom: space.m + inset.bottom, borderTopWidth: StyleSheet.hairlineWidth, borderColor: c.line, backgroundColor: c.card, width: '100%' }}>{footer}</View> : null}
@@ -47,7 +62,7 @@ export function Screen({ children, query, footer, onRefresh }: { children: React
 
 export function Card({ children, title, onPress, style }: { children?: ReactNode; title?: string; onPress?: () => void; style?: StyleProp<ViewStyle> }) {
   const c = useColors();
-  const box: ViewStyle = { backgroundColor: c.card, borderRadius: radius, padding: space.l, gap: space.s };
+  const box: ViewStyle = { backgroundColor: c.card, borderRadius: radius, borderWidth: 1, borderColor: c.edge, padding: space.l, gap: space.s };
   const inner = <>{title ? <Text size="heading">{title}</Text> : null}{children}</>;
   if (!onPress) return <View style={[box, style]}>{inner}</View>;
   return <Pressable accessibilityRole="button" onPress={onPress} style={({ pressed }) => [box, pressed && { opacity: 0.7 }, style]}>{inner}</Pressable>;
@@ -88,7 +103,7 @@ export function Button({ title, onPress, kind = 'primary', busy, disabled, small
     <Pressable accessibilityRole="button" accessibilityLabel={label ?? title} accessibilityState={{ disabled: off, busy: loading }} disabled={off}
       onPress={() => { const r = onPress(); if (r instanceof Promise) { setWorking(true); void r.finally(() => setWorking(false)); } }}
       style={({ pressed }) => ({
-        minHeight: small ? 40 : 48, paddingHorizontal: kind === 'plain' ? space.s : space.l, borderRadius: radius, alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: space.s,
+        minHeight: small ? 40 : 48, paddingHorizontal: kind === 'plain' ? space.s : space.l + 2, borderRadius: small ? 20 : 24, alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: space.s,
         backgroundColor: kind === 'primary' ? c.accent : kind === 'plain' ? 'transparent' : c.field, opacity: disabled ? 0.45 : pressed ? 0.7 : 1,
       })}>
       {loading ? <ActivityIndicator size="small" color={c[fg]} /> : null}
@@ -103,7 +118,7 @@ export function Field({ label, hint, style, ...input }: TextInputProps & { label
     <View style={{ gap: space.xs, flexShrink: 1 }}>
       {label ? <Text size="small" tone="dim">{label}</Text> : null}
       <TextInput accessibilityLabel={label ?? input.placeholder} placeholderTextColor={c.dim} selectTextOnFocus={input.keyboardType === 'decimal-pad' || input.keyboardType === 'number-pad'} {...input}
-        style={[{ backgroundColor: c.field, color: c.text, borderRadius: radius - 2, paddingHorizontal: space.m, paddingVertical: space.m, fontSize: 16, minHeight: input.multiline ? 88 : 46, textAlignVertical: input.multiline ? 'top' : 'center' }, style]} />
+        style={[{ backgroundColor: c.field, color: c.text, borderRadius: 14, paddingHorizontal: space.m, paddingVertical: space.m, fontSize: 16, minHeight: input.multiline ? 88 : 46, textAlignVertical: input.multiline ? 'top' : 'center' }, style]} />
       {hint ? <Text size="small" tone="dim">{hint}</Text> : null}
     </View>
   );
@@ -134,27 +149,46 @@ export function Check({ on, onPress, label, size = 40 }: { on: boolean; onPress:
   const c = useColors();
   return (
     <Pressable accessibilityRole="checkbox" accessibilityState={{ checked: on }} accessibilityLabel={label} hitSlop={8} onPress={onPress}
-      style={{ width: size, height: size, borderRadius: 8, alignItems: 'center', justifyContent: 'center', backgroundColor: on ? c.good : c.field, borderWidth: on ? 0 : 1, borderColor: c.line }}>
+      style={{ width: size, height: size, borderRadius: size / 2, alignItems: 'center', justifyContent: 'center', backgroundColor: on ? c.good : c.field, borderWidth: on ? 0 : 1, borderColor: c.line }}>
       <Text bold style={{ color: on ? c.card : c.dim }}>✓</Text>
     </Pressable>
   );
 }
 
+/** A segmented control: one of a few, side by side, like the iOS one. */
+export function Segmented<T extends string | number>({ options, value, onChange, label }: { options: readonly { value: T; label: string }[]; value: T; onChange: (v: T) => void; label: string }) {
+  const c = useColors();
+  return (
+    <View accessibilityRole="radiogroup" accessibilityLabel={label} style={{ flexDirection: 'row', backgroundColor: c.field, borderRadius: 12, padding: 2 }}>
+      {options.map((o) => {
+        const on = o.value === value;
+        return (
+          <Pressable key={String(o.value)} accessibilityRole="radio" accessibilityState={{ checked: on }} accessibilityLabel={o.label} onPress={() => onChange(o.value)}
+            style={{ flex: 1, minHeight: 36, borderRadius: 10, alignItems: 'center', justifyContent: 'center', backgroundColor: on ? c.card : 'transparent',
+              boxShadow: on ? '0 1px 3px rgba(0,0,0,0.12)' : undefined }}>
+            <Text size="small" bold={on}>{o.label}</Text>
+          </Pressable>
+        );
+      })}
+    </View>
+  );
+}
+
 /** Progress toward a target. Going over is shown the same calm way: it's information, not a failure. */
-export function Meter({ label, value, target, unit }: { label: string; value: number; target: number; unit: string }) {
+export function Meter({ label, value, target, unit, bare }: { label: string; value: number; target: number; unit: string; bare?: boolean }) {
   const c = useColors();
   const share = target > 0 ? Math.min(1, value / target) : 0;
   return (
     <View style={{ gap: 4 }} accessible accessibilityLabel={`${label}: ${Math.round(value)} of ${target} ${unit}`}>
-      <Row><Text size="small" bold>{label}</Text><Spacer /><Text size="small" tone="dim" style={{ fontVariant: ['tabular-nums'] }}>{Math.round(value)} / {target} {unit}</Text></Row>
-      <View style={{ height: 8, borderRadius: 4, backgroundColor: c.field, overflow: 'hidden' }}><View style={{ width: `${share * 100}%`, height: 8, borderRadius: 4, backgroundColor: c.accent }} /></View>
+      {bare ? null : <Row><Text size="small" bold>{label}</Text><Spacer /><Text size="small" tone="dim" style={{ fontVariant: ['tabular-nums'] }}>{Math.round(value)} / {target} {unit}</Text></Row>}
+      <View style={{ height: 6, borderRadius: 3, backgroundColor: c.field, overflow: 'hidden' }}><View style={{ width: `${share * 100}%`, height: 6, borderRadius: 3, backgroundColor: c.accent }} /></View>
     </View>
   );
 }
 
 export function Notice({ children, tone = 'dim' }: { children: ReactNode; tone?: Tone }) {
   const c = useColors();
-  return <View accessibilityRole={tone === 'warn' ? 'alert' : undefined} style={{ backgroundColor: c.field, borderRadius: radius, padding: space.m }}><Text size="small" tone={tone}>{children}</Text></View>;
+  return <View accessibilityRole={tone === 'warn' ? 'alert' : undefined} style={{ backgroundColor: c.field, borderRadius: 14, padding: space.m }}><Text size="small" tone={tone}>{children}</Text></View>;
 }
 
 /** Loading, error and empty in one place. Renders children once there is data, including cached data while offline. */

@@ -1,5 +1,6 @@
+import Ionicons from '@expo/vector-icons/Ionicons';
 import * as Crypto from 'expo-crypto';
-import { Tabs, useRouter } from 'expo-router';
+import { Stack, useRouter } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Alert, FlatList, Image, KeyboardAvoidingView, Platform, Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -14,9 +15,9 @@ import { useUnits } from '@/lib/session';
 import { load, save } from '@/lib/storage';
 import { showWeight } from '@/lib/units';
 import { CiteSheet, pickCitation } from '@/ui/cite-sheet';
-import { Button, Card, Field, Loaded, Notice, Row, Spacer, Text, attempt, confirm } from '@/ui/kit';
+import { Button, Field, Loaded, Notice, Row, Spacer, Text, attempt, confirm } from '@/ui/kit';
 import { Markdown } from '@/ui/markdown';
-import { radius, space, useColors } from '@/ui/theme';
+import { space, useColors } from '@/ui/theme';
 
 const HANDLED = 'raven.coach.handled';
 const MAX_PHOTOS = 4;
@@ -108,12 +109,15 @@ export default function Coach() {
 
   return (
     <KeyboardAvoidingView style={{ flex: 1, backgroundColor: c.bg }} behavior={Platform.OS === 'ios' ? 'padding' : undefined} keyboardVerticalOffset={Platform.OS === 'ios' ? 90 : 0}>
-      <Tabs.Screen options={{ headerRight: () => (
-        <Row style={{ paddingRight: space.s }}>
-          {messages.length && !sending ? <Button title="Clear" kind="plain" onPress={clear} label="Clear chat" /> : null}
-          <Button title="Library" kind="plain" onPress={() => router.push('/library')} label="Open the research library" />
-        </Row>
-      ) }} />
+      <Stack.Screen options={{
+        headerLeft: () => <Button title="Close" kind="plain" onPress={() => (router.canGoBack() ? router.back() : router.replace('/today'))} label="Close the coach" />,
+        headerRight: () => (
+          <Row gap={0}>
+            {messages.length && !sending ? <Button title="Clear" kind="plain" onPress={clear} label="Clear chat" /> : null}
+            <Button title="Library" kind="plain" onPress={() => router.push('/library')} label="Open the research library" />
+          </Row>
+        ),
+      }} />
       <FlatList
         ref={list}
         data={rows}
@@ -125,10 +129,19 @@ export default function Coach() {
         ListHeaderComponent={
           <Loaded query={history}>
             {(all) => (all.length === 0 && !sending && !extra.length ? (
-              <Card title="Ask your coach">
-                <Text tone="dim">Food, training, sleep or supplements. Answers use your logs and cite the research in your library.</Text>
-                {STARTERS.map((q) => <Button key={q} title={q} kind="secondary" onPress={() => send(q, [])} />)}
-              </Card>
+              <View style={{ gap: space.m, paddingTop: space.l }}>
+                <View style={{ alignSelf: 'flex-start', maxWidth: '88%', backgroundColor: c.field, borderRadius: 20, borderBottomLeftRadius: 6, paddingHorizontal: 14, paddingVertical: 10 }}>
+                  <Text>Ask about food, training, sleep or supplements, or tell me what you ate. Answers use your logs and cite the research in your library.</Text>
+                </View>
+                <View style={{ gap: space.s, alignItems: 'flex-start' }}>
+                  {STARTERS.map((q) => (
+                    <Pressable key={q} accessibilityRole="button" onPress={() => send(q, [])}
+                      style={({ pressed }) => ({ borderWidth: 1, borderColor: c.line, borderRadius: 18, paddingHorizontal: 14, paddingVertical: 9, opacity: pressed ? 0.6 : 1 })}>
+                      <Text size="small">{q}</Text>
+                    </Pressable>
+                  ))}
+                </View>
+              </View>
             ) : null)}
           </Loaded>
         }
@@ -149,7 +162,7 @@ export default function Coach() {
           );
         }}
       />
-      <View style={{ padding: space.m, paddingBottom: space.m + (Platform.OS === 'web' ? inset.bottom : 0), gap: space.s, borderTopWidth: StyleSheet.hairlineWidth, borderColor: c.line, backgroundColor: c.card }}>
+      <View style={{ padding: space.m, paddingBottom: space.m + inset.bottom, gap: space.s, borderTopWidth: StyleSheet.hairlineWidth, borderColor: c.line, backgroundColor: c.bg }}>
         <View style={{ width: '100%', maxWidth: 640, alignSelf: 'center', gap: space.s }}>
           {failed ? <Notice>Not sent. Your message is still here. Check your connection, then tap Send.</Notice> : null}
           {photos.length ? (
@@ -166,13 +179,14 @@ export default function Coach() {
             </Row>
           ) : null}
           <Row style={{ alignItems: 'flex-end' }}>
-            <Button title="Photo" kind="secondary" onPress={addPhoto} disabled={!!sending || photos.length >= MAX_PHOTOS} label="Add a photo" />
+            <RoundButton icon="camera-outline" label="Add a photo" onPress={addPhoto} disabled={!!sending || photos.length >= MAX_PHOTOS} />
             <View style={{ flex: 1 }}>
-              <Field value={text} onChangeText={setText} placeholder="Ask your coach" accessibilityLabel="Message to your coach" multiline maxLength={6000}
-                style={{ minHeight: 48, maxHeight: 140 }} />
+              <Field value={text} onChangeText={setText} placeholder="Ask or log anything" accessibilityLabel="Message to your coach" multiline maxLength={6000} autoFocus
+                style={{ minHeight: 44, maxHeight: 140, borderRadius: 22, paddingVertical: 11, backgroundColor: c.bg, borderWidth: 1, borderColor: c.line, outlineWidth: 0 }} />
             </View>
-            <Button title="Send" onPress={() => send(text, photos)} disabled={!canSend} busy={!!sending} label="Send message" />
+            <RoundButton icon="arrow-up" label="Send message" onPress={() => send(text, photos)} disabled={!canSend} busy={!!sending} filled />
           </Row>
+          {!text && !photos.length ? <Text size="small" tone="dim" style={{ textAlign: 'center' }}>Tap the microphone on your keyboard to talk instead.</Text> : null}
         </View>
       </View>
       <CiteSheet citations={cites} onClose={() => setCites(null)} />
@@ -180,13 +194,26 @@ export default function Coach() {
   );
 }
 
+function RoundButton({ icon, label, onPress, disabled, busy, filled }: {
+  icon: keyof typeof Ionicons.glyphMap; label: string; onPress: () => unknown; disabled?: boolean; busy?: boolean; filled?: boolean;
+}) {
+  const c = useColors();
+  return (
+    <Pressable accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ disabled: !!disabled, busy: !!busy }} disabled={disabled || busy} onPress={onPress}
+      style={({ pressed }) => ({ width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center',
+        backgroundColor: filled ? c.accent : c.field, opacity: disabled ? 0.4 : pressed ? 0.6 : 1 })}>
+      {busy ? <ActivityIndicator size="small" color={filled ? c.onAccent : c.text} /> : <Ionicons name={icon} size={20} color={filled ? c.onAccent : c.text} />}
+    </Pressable>
+  );
+}
+
 function UserBubble({ text, photos = 0 }: { text: string; photos?: number }) {
   const c = useColors();
   const label = photos ? `${photos} photo${photos > 1 ? 's' : ''}` : '';
   return (
-    <View style={{ alignSelf: 'flex-end', maxWidth: '85%', backgroundColor: c.field, borderRadius: radius, paddingHorizontal: space.m, paddingVertical: space.s }}>
-      {text ? <Text>{text}</Text> : null}
-      {label ? <Text size="small" tone="dim">{label}</Text> : null}
+    <View style={{ alignSelf: 'flex-end', maxWidth: '82%', backgroundColor: c.accent, borderRadius: 20, borderBottomRightRadius: 6, paddingHorizontal: 14, paddingVertical: 10 }}>
+      {text ? <Text style={{ color: c.onAccent }}>{text}</Text> : null}
+      {label ? <Text size="small" style={{ color: c.onAccent, opacity: 0.75 }}>{label}</Text> : null}
     </View>
   );
 }
@@ -194,15 +221,16 @@ function UserBubble({ text, photos = 0 }: { text: string; photos?: number }) {
 function Reply({ m, handled, onHandled, onCite, onSources }: {
   m: ChatMessage; handled: Record<string, string>; onHandled: (key: string, note: string) => Promise<void>; onCite: (ns: string[]) => void; onSources: () => void;
 }) {
+  const c = useColors();
   const actions = readActions(m.actions);
   return (
-    <Card>
+    <View style={{ alignSelf: 'flex-start', maxWidth: '92%', backgroundColor: c.field, borderRadius: 20, borderBottomLeftRadius: 6, paddingHorizontal: 14, paddingVertical: 10, gap: space.s }}>
       <Markdown text={m.content} onCite={onCite} />
       {m.citations.length ? (
         <Row><Button title={`Sources (${m.citations.length})`} kind="plain" onPress={onSources} label="Show the sources for this answer" /><Spacer /></Row>
       ) : null}
       {actions.map((a) => <Action key={a.type} a={a} m={m} done={handled[handledKey(m, a.type)]} onHandled={onHandled} />)}
-    </Card>
+    </View>
   );
 }
 
@@ -223,7 +251,7 @@ function Action({ a, m, done, onHandled }: { a: CoachAction; m: ChatMessage; don
     }
   };
 
-  const box = { backgroundColor: c.field, borderRadius: radius, padding: space.m, gap: space.s };
+  const box = { backgroundColor: c.bg, borderRadius: 14, padding: space.m, gap: space.s };
   if (a.type === 'log_weight') return <WeightCard a={a} done={done} box={box} label={showWeight(a.kg, units)}
     onSave={() => run(() => api.offline('PUT', `/weights/${today()}`, { kg: a.kg }), `Saved ${showWeight(a.kg, units)} for today.`)} />;
   return <FoodCard a={a} done={done} box={box} onLog={() => run(async () => {

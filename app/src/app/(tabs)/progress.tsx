@@ -2,13 +2,13 @@ import { useRouter } from 'expo-router';
 import { useState } from 'react';
 
 import { useQuery } from '@/api/client';
-import type { Progress as ProgressData } from '@/api/types';
+import type { Progress as ProgressData, TargetsOut } from '@/api/types';
 import { niceDay, today } from '@/lib/dates';
 import { useUnits } from '@/lib/session';
 import { average, groupMetrics, humanize, setsGuide, signed } from '@/lib/trends';
 import { fromKg, weightUnit } from '@/lib/units';
-import { LineChart } from '@/ui/chart';
-import { Card, Choice, Divided, ListRow, Loaded, Screen, Text } from '@/ui/kit';
+import { BarChart, LineChart } from '@/ui/chart';
+import { Card, Divided, ListRow, Loaded, Screen, Segmented, Text } from '@/ui/kit';
 
 const RANGES = [{ value: 30, label: '30 days' }, { value: 90, label: '90 days' }, { value: 365, label: '1 year' }] as const;
 const one = (n: number) => String(Number(n.toFixed(1)));
@@ -19,12 +19,13 @@ export default function Progress() {
   const units = useUnits();
   const [days, setDays] = useState<30 | 90 | 365>(90);
   const q = useQuery<ProgressData>('/progress', { date: today(), days });
+  const goal = useQuery<TargetsOut>('/targets', { date: today() }).data?.targets;
   const unit = weightUnit(units);
   const mass = (v: number) => `${one(v)} ${unit}`;
 
   return (
-    <Screen query={q}>
-      <Choice label="Period" options={RANGES} value={days} onChange={setDays} />
+    <Screen query={q} title="Progress">
+      <Segmented label="Period" options={RANGES} value={days} onChange={setDays} />
       <Loaded query={q}>
         {(p) => {
           const fullDays = p.intake.filter((d) => d.date !== today()); // today isn't over, so it would drag the line down
@@ -51,9 +52,9 @@ export default function Progress() {
                   <>
                     <Text>Average {kcal != null ? whole(kcal) : '–'} kcal and {protein != null ? whole(protein) : '–'} g protein over {fullDays.length} logged day{fullDays.length === 1 ? '' : 's'}.</Text>
                     <Text size="small" bold>Calories</Text>
-                    <LineChart label="Calories by day" format={(v) => `${whole(v)} kcal`} line={fullDays.map((d) => ({ date: d.date, value: d.kcal }))} />
+                    <BarChart label="Calories by day" format={(v) => `${whole(v)} kcal`} target={goal?.kcal} bars={fullDays.map((d) => ({ date: d.date, value: d.kcal }))} />
                     <Text size="small" bold>Protein</Text>
-                    <LineChart label="Protein by day" format={(v) => `${whole(v)} g`} line={fullDays.map((d) => ({ date: d.date, value: d.protein_g }))} />
+                    <BarChart label="Protein by day" format={(v) => `${whole(v)} g`} target={goal?.protein_g} bars={fullDays.map((d) => ({ date: d.date, value: d.protein_g }))} />
                   </>
                 ) : <Text tone="dim">No meals logged in this period.</Text>}
               </Card>

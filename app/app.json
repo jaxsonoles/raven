@@ -20,7 +20,7 @@
       "expo-router",
       "expo-secure-store",
       "expo-notifications",
-      ["expo-splash-screen", { "image": "./assets/splash.png", "imageWidth": 160, "backgroundColor": "#ffffff", "dark": { "backgroundColor": "#101012" } }],
+      ["expo-splash-screen", { "image": "./assets/splash.png", "imageWidth": 160, "backgroundColor": "#ffffff", "dark": { "backgroundColor": "#000000" } }],
       ["expo-image-picker", {
         "cameraPermission": "Raven uses the camera to read your meals and restaurant menus.",
         "photosPermission": "Raven lets you pick photos of meals and menus.",

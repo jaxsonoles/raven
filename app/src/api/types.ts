@@ -15,6 +15,8 @@ export type SetIn = S['SetIn'];
 export type Workout = S['Workout'];
 export type WorkoutIn = S['WorkoutIn'];
 export type WorkoutDraft = S['WorkoutDraft'];
+export type ProgramDraft = S['ProgramDraft'];
+export type ProgramIn = S['ProgramIn'];
 export type PlannedWorkout = S['PlannedWorkout'];
 export type PlannedExercise = S['PlannedExercise'];
 export type ChatMessage = S['ChatMessage'];
@@ -40,7 +42,7 @@ export type ProgramExercise = { exercise_id: string; sets: number; rep_min: numb
 export type Program = {
   id: string; name: string; goals: string[]; level: string; days_per_week: number; minutes: number; equipment: string;
   summary: string; progression: string; deload: string; schedule: string; days: { name: string; exercises: ProgramExercise[] }[];
-  doc: string; pmids: string[];
+  doc: string; pmids: string[]; custom?: boolean;
 };
 export type Supplement = {
   id: string; name: string; category: string; tier: 1 | 2 | 3 | 4; evidence: 'Strong' | 'Moderate' | 'Limited' | 'Weak';

@@ -9,7 +9,8 @@ from PIL import Image
 from raven import app as app_module
 from raven import coach, db
 from raven.brain import BrainError, strict_schema
-from raven.models import (CoachReply, FoodAction, FoodItem, MealDraft, MenuAdvice, QueryPlan, SetIn, SupplementPick, SupplementPlan, WorkoutDraft)
+from raven.models import (CoachReply, DraftDay, DraftExercise, FoodAction, FoodItem, MealDraft, MenuAdvice, ProgramDraft, QueryPlan, SetIn, SupplementPick,
+                          SupplementPlan, WorkoutDraft)
 
 D = "2026-06-30"
 AUTH = {"Authorization": "Bearer test-token"}
@@ -143,6 +144,42 @@ def test_program_progression(client):
     assert nxt(day_index=0)["exercises"][0]["suggested_weight_kg"] == pytest.approx(60 - 5 * 0.45359237)
     back = nxt(day_index=0, date="2099-03-01")["exercises"][0]  # eight weeks off
     assert back["suggested_weight_kg"] == pytest.approx(48) and "weeks" in back["reason"]
+
+
+def test_own_program(client):
+    day = lambda name, eid, **kw: {"name": name, "exercises": [{"exercise_id": eid, "sets": 4, "rep_min": 5, "rep_max": 5, **kw}]}  # noqa: E731
+    body = {"name": "My Split", "days": [day("Push", "bench-press", rest_sec=180), day("Legs", "squat")]}
+    assert client.put("/api/programs/two-day", json=body).status_code == 422  # built-in ids are not writable
+    assert client.put("/api/programs/custom-x", json=body | {"days": [day("Push", "nope")]}).status_code == 422
+    assert client.put("/api/programs/custom-x", json=body | {"days": [day("Push", "bench-press", rep_min=10, rep_max=6)]}).status_code == 422
+    saved = client.put("/api/programs/custom-x", json=body).json()
+    assert saved["days_per_week"] == 2 and saved["custom"] and saved["minutes"] == 15
+    listed = client.get("/api/programs").json()["programs"]
+    assert [p["id"] for p in listed] == ["custom-x", "two-day"]
+
+    client.post("/api/programs/custom-x/activate")
+    nxt = client.get("/api/workouts/next", params={"date": D}).json()
+    assert nxt["program_name"] == "My Split" and nxt["name"] == "Push" and nxt["exercises"][0]["rest_sec"] == 180
+    client.put(f"/api/weights/{D}", json={"kg": 82})
+    assert "Next up: Push" in [r["title"] for r in client.get("/api/today", params={"date": D}).json()["recommendations"]]
+
+    assert client.delete("/api/programs/two-day").status_code == 404
+    assert client.delete("/api/programs/custom-x").json() == {"ok": True}
+    assert client.get("/api/programs").json()["active"] is None
+    assert client.get("/api/workouts/next", params={"date": D}).json() is None
+
+
+def test_parse_program(client, monkeypatch):
+    draft = ProgramDraft(name=" Split ", unmatched=[], days=[
+        DraftDay(name="Push", exercises=[DraftExercise(exercise_id="bench-press", sets=40, rep_min=8, rep_max=6), DraftExercise(exercise_id="nope", sets=3, rep_min=8, rep_max=10)]),
+        DraftDay(name="Empty", exercises=[DraftExercise(exercise_id="nope2", sets=3, rep_min=8, rep_max=10)])])
+    calls = fake_brain(monkeypatch, ProgramDraft=draft)
+    got = client.post("/api/programs/parse", json={"text": "push: bench 4x5"}).json()
+    assert got["name"] == "Split" and [d["name"] for d in got["days"]] == ["Push"] and got["unmatched"] == ["nope", "nope2"]
+    assert got["days"][0]["exercises"] == [{"exercise_id": "bench-press", "sets": 10, "rep_min": 8, "rep_max": 8, "rest_sec": None}]
+    assert "bench-press|Bench Press" in calls[0]["system"]
+    assert client.put("/api/programs/custom-y", json={"name": got["name"], "days": [{"name": "Push", "exercises": [
+        {k: v for k, v in e.items() if v is not None} for e in got["days"][0]["exercises"]]}]}).status_code == 200
 
 
 def test_records_and_volume(client):

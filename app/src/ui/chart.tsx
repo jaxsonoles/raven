@@ -1,7 +1,7 @@
 /** Line chart with an optional dotted raw series behind a solid trend. Tap or drag to read a value. */
 import { useState } from 'react';
 import { View } from 'react-native';
-import Svg, { Circle, Line, Path } from 'react-native-svg';
+import Svg, { Circle, Line, Path, Rect } from 'react-native-svg';
 
 import { niceDay } from '@/lib/dates';
 import { Row, Spacer, Text } from './kit';
@@ -38,6 +38,39 @@ export function LineChart({ line, dots, format, label }: { line: Point[]; dots?:
             {dots?.map((p) => <Circle key={p.date} cx={x(p.date)} cy={y(p.value)} r={2.5} fill={c.dim} opacity={0.5} />)}
             <Path d={line.map((p, i) => `${i ? 'L' : 'M'}${x(p.date)},${y(p.value)}`).join('')} stroke={c.accent} strokeWidth={2.5} fill="none" strokeLinejoin="round" />
             <Circle cx={x(at.date)} cy={y(at.value)} r={5} fill={c.accent} stroke={c.card} strokeWidth={2} />
+          </Svg>
+        ) : null}
+      </View>
+    </View>
+  );
+}
+
+/** Daily amounts as bars from zero, with an optional dashed target. Tap or drag to read a day. */
+export function BarChart({ bars, target, format, label }: { bars: Point[]; target?: number | null; format: (v: number) => string; label: string }) {
+  const c = useColors();
+  const [w, setW] = useState(0);
+  const [pick, setPick] = useState<number | null>(null);
+  if (!bars.length) return null;
+  const top = Math.max(...bars.map((b) => b.value), target ?? 0) * 1.08 || 1;
+  const gap = bars.length > 20 ? 2 : 4;
+  const bw = w ? Math.max(2, (w - gap * (bars.length - 1)) / bars.length) : 0;
+  const y = (v: number) => H - (v / top) * (H - PAD);
+  const i = pick ?? bars.length - 1;
+  const at = bars[Math.min(i, bars.length - 1)]!;
+  const choose = (px: number) => setPick(Math.max(0, Math.min(bars.length - 1, Math.floor(px / (bw + gap)))));
+  return (
+    <View accessible accessibilityLabel={`${label}. ${bars.length} days, latest ${format(bars[bars.length - 1]!.value)}${target ? `, target ${format(target)}` : ''}.`}>
+      <Row><Text bold>{format(at.value)}</Text><Text size="small" tone="dim">{niceDay(at.date)}</Text><Spacer />{target ? <Text size="small" tone="dim">target {format(target)}</Text> : null}</Row>
+      <View onLayout={(e) => setW(e.nativeEvent.layout.width)} style={{ height: H }} onStartShouldSetResponder={() => true} onMoveShouldSetResponder={() => true}
+        onResponderGrant={(e) => choose(e.nativeEvent.locationX)} onResponderMove={(e) => choose(e.nativeEvent.locationX)}>
+        {w > 0 ? (
+          <Svg width={w} height={H} pointerEvents="none">
+            {bars.map((b, n) => (
+              <Rect key={b.date} x={n * (bw + gap)} y={y(b.value)} width={bw} height={Math.max(0, H - y(b.value))} rx={Math.min(4, bw / 2)}
+                fill={n === i ? c.accent : c.dim} opacity={n === i ? 1 : 0.45} />
+            ))}
+            {target ? <Line x1={0} x2={w} y1={y(target)} y2={y(target)} stroke={c.text} strokeWidth={1.5} strokeDasharray="4 4" /> : null}
+            <Line x1={0} x2={w} y1={H - 0.5} y2={H - 0.5} stroke={c.line} />
           </Svg>
         ) : null}
       </View>

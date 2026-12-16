@@ -26,7 +26,7 @@ export default function FoodTab() {
   });
 
   return (
-    <Screen onRefresh={() => Promise.all([meals.reload(), targets.reload(), recent.reload()])}>
+    <Screen title="Food" onRefresh={() => Promise.all([meals.reload(), targets.reload(), recent.reload()])}>
       <DayStepper date={date} onChange={setDate} />
 
       <Loaded query={meals}>

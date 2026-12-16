@@ -6,7 +6,7 @@ import json
 import sqlite3
 
 from .db import kv_get, kv_set, now
-from .models import FoodItem, Meal, MealIn, Profile, SetIn, Targets, Workout, WorkoutIn
+from .models import FoodItem, Meal, MealIn, Profile, ProgramIn, SetIn, Targets, Workout, WorkoutIn
 
 MACROS = ("kcal", "protein_g", "carbs_g", "fat_g", "fiber_g")
 
@@ -119,6 +119,42 @@ def active_program(conn: sqlite3.Connection) -> tuple[str, str] | None:
     """(program id, when it was started)"""
     raw = kv_get(conn, "program")
     return tuple(json.loads(raw)) if raw else None
+
+
+PROGRESSION = ("Double progression, per exercise. Add a rep to a set when you can. When every set reaches the top of the rep range, "
+               "the weight goes up by the smallest step next time. Fall well short of the bottom of the range and it steps back down.")
+
+
+def custom_programs(conn: sqlite3.Connection) -> list[dict]:
+    return [json.loads(r["body"]) for r in conn.execute("SELECT body FROM custom_programs ORDER BY updated_at DESC")]
+
+
+def programs(conn: sqlite3.Connection, built_in: dict[str, dict]) -> dict[str, dict]:
+    """Built-in programs plus the user's own, which have ids starting custom-."""
+    return {**built_in, **{p["id"]: p for p in custom_programs(conn)}}
+
+
+def save_program(conn: sqlite3.Connection, pid: str, p: ProgramIn) -> dict:
+    """Stored in the same shape as a built-in program, so planning and display treat both alike."""
+    days = [d.model_dump() for d in p.days]
+    # About 45 s a set plus the rest after it, averaged over the days.
+    minutes = sum(sum(e["sets"] * (45 + e["rest_sec"]) for e in d["exercises"]) for d in days) / len(days) / 60
+    row = {"id": pid, "name": p.name.strip(), "custom": True, "goals": [], "level": "custom", "days_per_week": len(days),
+           "minutes": max(5, round(minutes / 5) * 5), "equipment": "gym", "schedule": p.schedule.strip(),
+           "summary": f"Your own program, {len(days)} day{'s' if len(days) != 1 else ''}.", "progression": PROGRESSION,
+           "deload": "", "doc": "", "pmids": [], "days": days}
+    conn.execute("INSERT OR REPLACE INTO custom_programs VALUES (?, ?, ?)", (pid, json.dumps(row), now()))
+    conn.commit()
+    return row
+
+
+def delete_program(conn: sqlite3.Connection, pid: str) -> bool:
+    gone = conn.execute("DELETE FROM custom_programs WHERE id = ?", (pid,)).rowcount > 0
+    active = active_program(conn)
+    if gone and active and active[0] == pid:
+        kv_set(conn, "program", None)
+    conn.commit()
+    return gone
 
 
 # --- supplements, metrics, memory -------------------------------------------------------

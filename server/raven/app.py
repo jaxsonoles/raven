@@ -20,7 +20,7 @@ from . import body, coach, config, db, store, today, training
 from .brain import BrainError
 from .knowledge import Knowledge
 from .models import (ChatMessage, Citation, CustomExercise, FoodItem, Meal, MealDraft, MealIn, MenuAdvice, Metric, PlannedWorkout, Profile,
-                     Recommendation, StackIn, SupplementPlan, Targets, WeeklyReview, WeightIn, Workout, WorkoutDraft, WorkoutIn)
+                     ProgramDraft, ProgramIn, Recommendation, StackIn, SupplementPlan, Targets, WeeklyReview, WeightIn, Workout, WorkoutDraft, WorkoutIn)
 
 log = logging.getLogger("raven")
 MAX_UPLOAD = 20 * 1024 * 1024
@@ -314,20 +314,52 @@ def exercise_history(eid: str, c: Conn) -> list[dict]:
     return list(out.values())
 
 
+class WorkoutText(BaseModel):
+    text: str
+
+
 @api.get("/programs")
 def programs(c: Conn) -> dict:
+    """The user's own programs first, newest first, then the built-in ones by fit."""
     p = store.profile(c)
     active = store.active_program(c)
 
     def score(x: dict) -> int:
         kit = 0 if x["equipment"] == p.equipment else 1 if p.equipment == "gym" else 5
         return 3 * abs(x["days_per_week"] - p.days_per_week) + 2 * (p.goal not in x["goals"]) + 2 * (x["level"] != p.experience) + 3 * kit
-    return {"active": active[0] if active else None, "programs": sorted(kb.programs.values(), key=score)}
+    return {"active": active[0] if active else None, "programs": [*store.custom_programs(c), *sorted(kb.programs.values(), key=score)]}
+
+
+@api.post("/programs/parse")
+def parse_program(b: WorkoutText, c: Conn) -> ProgramDraft:
+    if not b.text.strip() or len(b.text) > 5000:
+        raise HTTPException(422, "Describe the program in up to 5,000 characters.")
+    return coach.parse_program(c, cfg, kb, b.text)
+
+
+@api.put("/programs/{pid}")
+def put_program(pid: str, b: ProgramIn, c: Conn) -> dict:
+    if not pid.startswith("custom-") or len(pid) > 60:
+        raise HTTPException(422, "Your own program ids start with custom-.")
+    problems = [f"{d.name}: {e.exercise_id} has more reps at the bottom of the range than the top." for d in b.days for e in d.exercises if e.rep_max < e.rep_min]
+    unknown = sorted({e.exercise_id for d in b.days for e in d.exercises if not training.exercise(c, kb, e.exercise_id)})
+    if unknown:
+        problems.append(f"Unknown exercise: {', '.join(unknown)}")
+    if problems:
+        raise HTTPException(422, " ".join(problems))
+    return store.save_program(c, pid, b)
+
+
+@api.delete("/programs/{pid}")
+def delete_program(pid: str, c: Conn):
+    if not store.delete_program(c, pid):
+        raise HTTPException(404, "No such program of yours.")
+    return {"ok": True}
 
 
 @api.post("/programs/{pid}/activate")
 def activate(pid: str, c: Conn):
-    if pid not in kb.programs:
+    if pid not in store.programs(c, kb.programs):
         raise HTTPException(404, "No such program.")
     db.kv_set(c, "program", json.dumps([pid, db.now()]))
     return {"ok": True}
@@ -337,9 +369,10 @@ def activate(pid: str, c: Conn):
 def next_workout(c: Conn, date: Day, day_index: int | None = None, program_id: str | None = None) -> PlannedWorkout | None:
     active = store.active_program(c)
     pid = program_id or (active[0] if active else None)
-    if pid not in kb.programs:
+    every = store.programs(c, kb.programs)
+    if pid not in every:
         return None
-    prog = kb.programs[pid]
+    prog = every[pid]
     index = day_index if day_index is not None else training.next_day_index(c, prog, active[1] if active else "")
     return training.plan_day(c, kb, store.profile(c), prog, index, date)
 
@@ -348,10 +381,6 @@ def next_workout(c: Conn, date: Day, day_index: int | None = None, program_id: s
 def last_sets(eid: str, c: Conn) -> dict:
     when, sets = training.last_session(c, eid)
     return {"date": when, "sets": sets}
-
-
-class WorkoutText(BaseModel):
-    text: str
 
 
 @api.post("/workouts/parse")

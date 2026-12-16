@@ -180,6 +180,48 @@ class WorkoutDraft(BaseModel):
     unmatched: list[str] = Field(description="Exercises mentioned that are not in the exercise list")
 
 
+class ProgramExerciseIn(BaseModel):
+    exercise_id: str = Field(min_length=1, max_length=60)
+    sets: int = Field(ge=1, le=10)
+    rep_min: int = Field(ge=1, le=100)
+    rep_max: int = Field(ge=1, le=100)
+    rir: float | None = Field(None, ge=0, le=5)
+    rest_sec: int = Field(120, ge=15, le=600)
+    note: str = Field("", max_length=200)
+
+
+class ProgramDayIn(BaseModel):
+    name: str = Field(min_length=1, max_length=60)
+    exercises: list[ProgramExerciseIn] = Field(min_length=1, max_length=15)
+
+
+class ProgramIn(BaseModel):
+    """A program the user wrote. Built-in programs live in knowledge/structured/programs.json."""
+    name: str = Field(min_length=1, max_length=80)
+    schedule: str = Field("", max_length=80)
+    days: list[ProgramDayIn] = Field(min_length=1, max_length=7)
+
+
+class DraftExercise(BaseModel):
+    exercise_id: str
+    sets: int
+    rep_min: int
+    rep_max: int
+    rest_sec: int | None = Field(None, description="Only if the text gives a rest time")
+
+
+class DraftDay(BaseModel):
+    name: str = Field(description='Short, e.g. "Push A" or "Monday"')
+    exercises: list[DraftExercise]
+
+
+class ProgramDraft(BaseModel):
+    """A typed or pasted program turned into days. The server checks it before the app shows it."""
+    name: str
+    days: list[DraftDay]
+    unmatched: list[str] = Field(description="Exercises mentioned that are not in the exercise list")
+
+
 class CustomExercise(BaseModel):
     name: str = Field(min_length=1, max_length=80)
     primary: list[str] = []

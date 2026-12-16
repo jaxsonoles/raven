@@ -28,6 +28,7 @@ function Routes() {
         <Stack.Protected guard={connected && !usable}><Stack.Screen name="onboarding" options={{ title: 'Set up Raven' }} /></Stack.Protected>
         <Stack.Protected guard={usable}>
           <Stack.Screen name="(tabs)" options={{ headerShown: false, title: 'Raven' }} />
+          <Stack.Screen name="coach" options={{ title: 'Raven', ...modal }} />
           <Stack.Screen name="log-food" options={{ title: 'Log food', ...modal }} />
           <Stack.Screen name="menu" options={{ title: 'Read a menu', ...modal }} />
           <Stack.Screen name="meal/[id]" options={{ title: 'Meal' }} />
@@ -37,6 +38,7 @@ function Routes() {
           <Stack.Screen name="exercises" options={{ title: 'Exercises' }} />
           <Stack.Screen name="exercise/[id]" options={{ title: 'Exercise' }} />
           <Stack.Screen name="programs" options={{ title: 'Programs' }} />
+          <Stack.Screen name="program-edit" options={{ title: 'Your program' }} />
           <Stack.Screen name="supplements" options={{ title: 'Supplements' }} />
           <Stack.Screen name="supplement/[id]" options={{ title: 'Supplement' }} />
           <Stack.Screen name="library/index" options={{ title: 'Library' }} />
