@@ -60,7 +60,7 @@ export default function Train() {
           <Card>
             <Text size="small" tone="dim">{plan.program_name}</Text>
             <Text size="title">{plan.name}</Text>
-            {plan.exercises.map((x) => {
+            {plan.exercises.map((x, i, all) => {
               const info = catalogInfo(x.exercise_id, catalog.data);
               const reps = x.rep_min === x.rep_max ? `${x.rep_min}` : `${x.rep_min}-${x.rep_max}`;
               // Rounded the way the logger shows it, so the plan and the workout agree (190 lb, not 189.9 lb).
@@ -68,7 +68,7 @@ export default function Train() {
               return (
                 <View key={x.exercise_id} style={{ gap: 2 }}>
                   <Text>{info.name} <Text tone="dim">{x.sets} × {reps}{info.tracking === 'time' ? ' s' : ''}{weight}</Text></Text>
-                  {x.reason ? <Text size="small" tone="dim">{x.reason}</Text> : null}
+                  {x.reason && x.reason !== all[i - 1]?.reason ? <Text size="small" tone="dim">{x.reason}</Text> : null}
                 </View>
               );
             })}

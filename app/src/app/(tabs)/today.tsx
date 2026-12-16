@@ -136,7 +136,7 @@ export default function TodayScreen() {
                 </Card>
               ) : null}
 
-              <Supplements day={day} items={t.supplements} taken={local.taken} onTaken={(id, on) => patch((l) => ({ taken: { ...l.taken, [id]: on } }))} onOpen={() => go('/supplements')} />
+              <Supplements key={day} day={day} items={t.supplements} taken={local.taken} onTaken={(id, on) => patch((l) => ({ taken: { ...l.taken, [id]: on } }))} onOpen={() => go('/supplements')} />
 
               <Card title="Meals">
                 {t.meals.length ? (
@@ -328,6 +328,8 @@ function SleepEditor({ save, onSaved }: { save: (h: number) => Promise<boolean>;
 function Supplements({ day, items, taken, onTaken, onOpen }: {
   day: string; items: StackItem[]; taken: Record<string, boolean>; onTaken: (id: string, on: boolean) => void; onOpen: () => void;
 }) {
+  const done = items.filter((s) => taken[s.supplement_id] ?? s.taken).length;
+  const [open, setOpen] = useState(done < items.length); // nothing left to do: one line
   if (!items.length) {
     return (
       <Card title="Supplements" onPress={onOpen}>
@@ -335,7 +337,13 @@ function Supplements({ day, items, taken, onTaken, onOpen }: {
       </Card>
     );
   }
-  const done = items.filter((s) => taken[s.supplement_id] ?? s.taken).length;
+  if (!open) {
+    return (
+      <Card onPress={() => setOpen(true)}>
+        <Row><Text size="heading" style={{ flex: 1 }}>Supplements</Text><Text tone="dim">{done === items.length ? `All ${done} ✓` : `${done} of ${items.length}`}</Text></Row>
+      </Card>
+    );
+  }
   return (
     <Card title={`Supplements · ${done} of ${items.length}`}>
       <Divided>

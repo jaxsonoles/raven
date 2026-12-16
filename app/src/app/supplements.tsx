@@ -26,6 +26,7 @@ export default function Supplements() {
   const [building, setBuilding] = useState(false);
   const [search, setSearch] = useState('');
   const [goal, setGoal] = useState<string>('');
+  const [planOpen, setPlanOpen] = useState(false);
   const [openId, setOpenId] = useState<string | null>(null);
   // Changes made here, shown until the server's copy catches up.
   const [local, setLocal] = useState<Record<string, StackIn>>({});
@@ -43,7 +44,7 @@ export default function Supplements() {
 
   const build = async () => {
     setBuilding(true);
-    await attempt(() => api.slowPost<SupplementPlan>('/supplements/plan', {}, { date: today() }));
+    if (await attempt(() => api.slowPost<SupplementPlan>('/supplements/plan', {}, { date: today() }))) setPlanOpen(true);
     setBuilding(false);
   };
 
@@ -69,8 +70,9 @@ export default function Supplements() {
           {(p) => (
             <View style={{ gap: space.m }}>
               <Text size="small" tone="dim">Made {niceDay(p.date)}</Text>
-              <Text>{p.summary}</Text>
-              {p.picks.map((pick) => {
+              <Text lines={planOpen ? undefined : 2}>{p.summary}</Text>
+              <Button title={planOpen ? 'Hide plan' : 'Show plan'} kind="secondary" small onPress={() => setPlanOpen(!planOpen)} />
+              {!planOpen ? null : p.picks.map((pick) => {
                 const s = byId.get(pick.supplement_id);
                 const warn = s ? cautions(s).length : 0;
                 return (
@@ -87,13 +89,13 @@ export default function Supplements() {
                   </Card>
                 );
               })}
-              {p.food_first.length ? (
+              {planOpen && p.food_first.length ? (
                 <View style={{ gap: space.xs }}>
                   <Text bold>Food first</Text>
                   {p.food_first.map((f, i) => <Text key={i}>• {f}</Text>)}
                 </View>
               ) : null}
-              {p.skip.length ? (
+              {planOpen && p.skip.length ? (
                 <View style={{ gap: space.xs }}>
                   <Text bold>You can skip</Text>
                   {p.skip.map((x) => <Text key={x.supplement_id}><Text bold>{nameOf(x.supplement_id)}:</Text> {x.why}</Text>)}
@@ -103,7 +105,7 @@ export default function Supplements() {
           )}
         </Loaded>
         {building ? <Notice>Building your plan. Up to a minute.</Notice> : null}
-        <Button title={plan.data ? 'Build a new plan' : 'Build my plan'} onPress={build} busy={building} />
+        <Button title={plan.data ? 'Build a new plan' : 'Build my plan'} kind={plan.data ? 'plain' : 'primary'} onPress={build} busy={building} />
         <Text size="small" tone="dim">Not medical advice. Ask your doctor first if you take medicines or have a condition.</Text>
       </Card>
 

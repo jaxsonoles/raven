@@ -115,7 +115,8 @@ export default function Coach() {
     } else {
       translateY.value = withSpring(0, SHEET_OPEN_SPRING);
     }
-    const delay = reduced || Platform.OS === 'web' ? 80 : SHEET_FOCUS_DELAY_MS;
+    // A browser scrolls a focused field into view, which would shove a sheet that's still moving.
+    const delay = reduced ? 80 : Platform.OS === 'web' ? 750 : SHEET_FOCUS_DELAY_MS;
     focusTimerRef.current = setTimeout(() => {
       focusTimerRef.current = null;
       if (focusedRef.current && !closingRef.current) inputRef.current?.focus();
@@ -595,8 +596,8 @@ const styles = StyleSheet.create({
   backdrop: { backgroundColor: '#000' },
   sheet: {
     flex: 1,
-    marginBottom: -40, // reaches past the screen, so pulling it up never shows a gap below
-    paddingBottom: 40,
+    // Reaches past the screen, so pulling it up never shows a gap below. A browser would scroll to it instead.
+    ...(Platform.OS === 'web' ? null : { marginBottom: -40, paddingBottom: 40 }),
     borderTopLeftRadius: 24,
     borderTopRightRadius: 24,
     borderTopWidth: StyleSheet.hairlineWidth,
