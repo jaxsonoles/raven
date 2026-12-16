@@ -245,8 +245,8 @@ class Metric(BaseModel):
 
 class StackIn(BaseModel):
     """Fields left out keep their current value, so an old queued `{}` changes nothing."""
-    dose: str = Field("", max_length=80)
-    timing: str = Field("", max_length=80)
+    dose: str = Field("", max_length=300)  # catalog doses run long
+    timing: str = Field("", max_length=300)
     name: str = Field("", max_length=60)  # for your own items, ids starting custom-
     auto: bool | None = None  # tick it off every day without asking
     remind_at: str | None = Field(None, pattern=HHMM)
@@ -328,8 +328,8 @@ class ChatMessage(BaseModel):
     citations: list[Citation] = []
     # What the coach saved, as it is now: {"type": "meal", id, date, slot, title, kcal, protein_g, carbs_g, fat_g} or
     # {"type": "meal", id, "removed": true}; {"type": "sent", id} is the `meal_id` it answers; {"type": "weight", date, kg, previous_kg} plus "removed": true once it changed.
-    # {"type": "stack", index, id, op, date, name, dose, auto, remind_at} and {"type": "setting", index, field, label, value, was}: "removed": true
-    # once undone or changed since. `index` is what POST /coach/undo takes.
+    # {"type": "stack", index, id, op, date, name, dose, auto, remind_at} and {"type": "setting", index, field, label, value, was}, plus
+    # "removed": true once undone or changed since, and "undone": true if it's back as it was. `index` is what POST /coach/undo takes.
     actions: list[dict] = []
     created_at: str
 

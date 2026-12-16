@@ -701,3 +701,10 @@ def test_a_retry_does_not_change_things_twice(client, monkeypatch):
 def test_stray_escapes_are_cleaned_out_of_replies(client, monkeypatch):
     fake_brain(monkeypatch, QueryPlan=QueryPlan(queries=[]), CoachReply=said(reply='Just say \\"took my stack.\\"\\nThat\\\'s it.'))
     assert chat_to(client, "how do I log supplements?").json()["content"] == "Just say \"took my stack.\"\nThat's it."
+
+
+def test_mixed_supplement_reminder_reads_as_a_sentence(client):
+    onboard(client)
+    client.put("/api/stack/creatine", json={"remind_at": "08:00", "auto": True}, params={"date": D})
+    client.put("/api/stack/custom-zinc", json={"name": "Zinc", "remind_at": "08:00"}, params={"date": D})
+    assert plan(client)[0]["body"] == "Creatine already ticked for you."

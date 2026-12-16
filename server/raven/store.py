@@ -330,7 +330,7 @@ def _action(conn: sqlite3.Connection, a: dict, index: int) -> dict | None:
     if a.get("type") in ("stack", "setting"):  # shown as stored; "removed" once undone or changed since
         state = stack_state(conn, a) if a["type"] == "stack" else setting_state(conn, a["field"], a["date"])
         shown = {k: v for k, v in a.items() if k not in ("previous", "after", "replaced")} | {"index": index}
-        return shown if same_state(state, a["after"]) else {**shown, "removed": True}
+        return shown if same_state(state, a["after"]) else {**shown, "removed": True, "undone": same_state(state, a["previous"])}
     if a.get("type") == "meal":
         r = conn.execute("SELECT id, date, slot, title, kcal, protein_g, carbs_g, fat_g FROM meals WHERE id = ?", (a["id"],)).fetchone()
         return {"type": "meal", **dict(r)} if r else {"type": "meal", "id": a["id"], "removed": True}

@@ -19,7 +19,7 @@ SUPPLEMENT_DAYS = 7
 def names(items: list[str]) -> str:
     """"creatine", "creatine and zinc", "creatine, zinc and fish oil"."""
     items = [n[:1].lower() + n[1:] if n[1:2].islower() else n for n in items]  # "Creatine" reads as a word mid-sentence; "DHA" stays
-    return items[0] if len(items) == 1 else f"{', '.join(items[:-1])} and {items[-1]}"
+    return ", ".join(items[:-1]) + f" and {items[-1]}" if len(items) > 1 else "".join(items)
 
 
 def plan(conn: sqlite3.Connection, kb: Knowledge, day: str, time: str) -> list[PlannedReminder]:
@@ -43,7 +43,8 @@ def plan(conn: sqlite3.Connection, kb: Knowledge, day: str, time: str) -> list[P
                 groups.setdefault(s["remind_at"], []).append(s)
         for t, group in groups.items():
             auto = [s for s in group if s["auto"]]
-            text = ("Already ticked for you." if len(auto) == len(group) else f"{names([s['name'] for s in auto])} already ticked for you." if auto
+            some = names([s["name"] for s in auto])
+            text = ("Already ticked for you." if len(auto) == len(group) else f"{some[:1].upper()}{some[1:]} already ticked for you." if auto
                     else "Tick them off on Today.")
             add("supplement", d, t, f"Time for {names([s['name'] for s in group])}", text, None, [s["supplement_id"] for s in group])
 

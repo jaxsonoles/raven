@@ -604,7 +604,7 @@ def _stack_changes(conn, kb: Knowledge, changes: list[StackChange], day: str) ->
                 before = store.stack_row(conn, sid)
                 fields: dict = {"name": name} if sid not in kb.supplements else {}
                 if ch.dose.strip():
-                    fields["dose"] = ch.dose.strip()[:80]
+                    fields["dose"] = ch.dose.strip()[:300]
                 if ch.auto is not None:
                     fields["auto"] = ch.auto
                 if ch.remind_at is not None:
