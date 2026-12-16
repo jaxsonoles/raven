@@ -1,26 +1,42 @@
 /** Tell Raven what you ate or ask a question. Meals are saved right away, and the chat deletes itself once you stop using it. */
 import Ionicons from '@expo/vector-icons/Ionicons';
 import * as Crypto from 'expo-crypto';
-import { Stack, useRouter } from 'expo-router';
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type ComponentRef } from 'react';
-import { ActivityIndicator, Alert, AppState, Image, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { useFocusEffect, usePreventRemove, useRouter } from 'expo-router';
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type ComponentRef, type ReactNode } from 'react';
+import {
+  ActivityIndicator, Alert, AppState, BackHandler, Image, Keyboard, Platform, Pressable, ScrollView, StyleSheet, View,
+  useWindowDimensions, type NativeScrollEvent, type NativeSyntheticEvent, type TextInput,
+} from 'react-native';
+import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
+import { KeyboardChatScrollView, KeyboardController, KeyboardGestureArea, KeyboardStickyView } from 'react-native-keyboard-controller';
+import Animated, {
+  Easing, cancelAnimation, interpolate, useAnimatedReaction, useAnimatedStyle, useReducedMotion, useSharedValue,
+  withDelay, withRepeat, withSequence, withSpring, withTiming,
+} from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { scheduleOnRN } from 'react-native-worklets';
 
 import { api, useQuery, type PickedPhoto } from '@/api/client';
 import type { ChatMessage, Citation } from '@/api/types';
 import { CHAT_MINUTES, fresh, messageKey, readActions, wasAnswered, withoutCitations, type CoachAction } from '@/lib/coach-actions';
+import {
+  SHEET_CLOSE_DURATION, SHEET_FOCUS_DELAY_MS, SHEET_OPEN_SPRING, SHEET_REDUCED_DURATION, SHEET_SNAP_SPRING,
+  isNearBottom, sheetDragOffset, sheetProgress, shouldDismissSheet,
+} from '@/lib/coach-sheet';
 import { niceDay, today } from '@/lib/dates';
 import { slotName } from '@/lib/food';
 import { pickPhotos } from '@/lib/photos';
 import { useUnits } from '@/lib/session';
 import { showWeight } from '@/lib/units';
+import { coachSheetProgress } from '@/ui/ask-bar';
 import { CiteSheet } from '@/ui/cite-sheet';
 import { Button, Field, Loaded, Notice, Row, Text, attempt } from '@/ui/kit';
 import { Markdown } from '@/ui/markdown';
 import { radius, space, useColors } from '@/ui/theme';
 
 const MAX_PHOTOS = 4;
-const STARTERS = ['What should I eat next?', 'How is my training going?', 'Is creatine worth it?'];
+const INPUT_ID = 'coach-input';
+const STARTERS = ['What to eat next?', 'How is training going?', 'Is creatine worth it?'];
 
 /**
  * The message on its way, or the one that failed if `error` is set. It lives outside the screen so closing the chat mid-reply doesn't
@@ -49,18 +65,216 @@ export default function Coach() {
   const router = useRouter();
   const c = useColors();
   const inset = useSafeAreaInsets();
+  const { height: winHeight } = useWindowDimensions();
+  const reduced = useReducedMotion();
   const history = useQuery<ChatMessage[]>('/coach/history');
   const [text, setText] = useState('');
   const [photos, setPhotos] = useState<PickedPhoto[]>([]);
   const now = useSyncExternalStore(watch, () => turn, () => turn);
   const sending = now && !now.error ? now : null;
   const [cites, setCites] = useState<Citation[] | null>(null);
+  const [closing, setClosing] = useState(false);
+
+  const topGap = Math.max(inset.top + 8, Platform.OS === 'web' ? 24 : 44);
+  const sheetHeight = Math.max(320, winHeight - topGap);
+  const initialComposer = 68 + inset.bottom;
+  const [composerHeight, setComposerHeight] = useState(initialComposer);
+  const composerHeightSV = useSharedValue(initialComposer);
+
+  const sheetH = useSharedValue(sheetHeight);
+  const translateY = useSharedValue(reduced ? 0 : sheetHeight);
+  const fade = useSharedValue(reduced ? 0 : 1);
+  const closingSV = useSharedValue(false);
+  const dragStartY = useSharedValue(0);
+
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
-  const toEnd = () => scroll.current?.scrollToEnd({ animated: false });
+  const inputRef = useRef<ComponentRef<typeof TextInput>>(null);
+  const disablePreventionRef = useRef<() => void>(() => {});
+  const closingRef = useRef(false);
+  const exitedRef = useRef(false);
+  const focusedRef = useRef(true);
+  const focusTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const exitTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const atBottomRef = useRef(true);
+  const didInitialScroll = useRef(false);
+  const scrollMetrics = useRef({ layoutH: 0, contentH: 0, offsetY: 0 });
+  const initialKeysRef = useRef<Set<string> | null>(null);
+
+  useEffect(() => { sheetH.value = sheetHeight; }, [sheetHeight, sheetH]);
+
+  const cancelFocus = useCallback(() => {
+    if (focusTimerRef.current) {
+      clearTimeout(focusTimerRef.current);
+      focusTimerRef.current = null;
+    }
+  }, []);
+
+  // Rise smoothly from the Ask bar, then focus once nearly settled so the keyboard never races the sheet.
+  useEffect(() => {
+    if (reduced) {
+      translateY.value = 0;
+      fade.value = withTiming(1, { duration: SHEET_REDUCED_DURATION, easing: Easing.out(Easing.quad) });
+    } else {
+      translateY.value = withSpring(0, SHEET_OPEN_SPRING);
+    }
+    const delay = reduced || Platform.OS === 'web' ? 80 : SHEET_FOCUS_DELAY_MS;
+    focusTimerRef.current = setTimeout(() => {
+      focusTimerRef.current = null;
+      if (focusedRef.current && !closingRef.current) inputRef.current?.focus();
+    }, delay);
+    return () => {
+      cancelFocus();
+      if (exitTimerRef.current) clearTimeout(exitTimerRef.current);
+      coachSheetProgress.value = 0;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useAnimatedReaction(
+    () => (reduced ? fade.value : sheetProgress(translateY.value, sheetH.value)),
+    (p) => { coachSheetProgress.value = p; },
+    [reduced],
+  );
+
+  const finishExit = useCallback((action?: () => void) => {
+    if (exitedRef.current) return;
+    exitedRef.current = true;
+    if (exitTimerRef.current) {
+      clearTimeout(exitTimerRef.current);
+      exitTimerRef.current = null;
+    }
+    coachSheetProgress.value = 0;
+    disablePreventionRef.current();
+    if (action) action();
+    else if (router.canGoBack()) router.back();
+    else router.replace('/today');
+  }, [router]);
+
+  const close = useCallback((velocityY = 0, action?: () => void) => {
+    if (closingRef.current) return;
+    closingRef.current = true;
+    closingSV.value = true;
+    setClosing(true);
+    cancelFocus();
+    if (Platform.OS !== 'web') void KeyboardController.dismiss();
+    Keyboard.dismiss();
+    // Safety net: never leave a transparent overlay blocking touches if an animation is interrupted.
+    exitTimerRef.current = setTimeout(() => finishExit(action), 450);
+    const done = () => finishExit(action);
+    if (reduced) {
+      cancelAnimation(fade);
+      fade.value = withTiming(0, { duration: SHEET_REDUCED_DURATION, easing: Easing.in(Easing.quad) }, () => {
+        scheduleOnRN(done);
+      });
+    } else {
+      cancelAnimation(translateY);
+      const target = sheetH.value;
+      if (velocityY > 300) {
+        translateY.value = withSpring(target, { duration: 220, dampingRatio: 1, velocity: velocityY, overshootClamping: true }, () => {
+          scheduleOnRN(done);
+        });
+      } else {
+        translateY.value = withTiming(target, { duration: SHEET_CLOSE_DURATION, easing: Easing.out(Easing.cubic) }, () => {
+          scheduleOnRN(done);
+        });
+      }
+    }
+  }, [cancelFocus, closingSV, fade, finishExit, reduced, sheetH, translateY]);
+
+  // Intercept native back removal so Close and back gestures share the same exit (skip web to avoid browser unload prompts).
+  disablePreventionRef.current = usePreventRemove(!closing && Platform.OS !== 'web', ({ data, repeat }) => {
+    const kind = data.action.type;
+    if (kind !== 'GO_BACK' && kind !== 'POP') {
+      setClosing(true);
+      repeat();
+      return;
+    }
+    close(0, repeat);
+  });
+
+  useFocusEffect(useCallback(() => {
+    focusedRef.current = true;
+    const back = BackHandler.addEventListener('hardwareBackPress', () => { close(); return true; });
+    const onKey = Platform.OS === 'web'
+      ? (e: KeyboardEvent) => { if (e.key === 'Escape' && !cites) close(); }
+      : null;
+    if (onKey) window.addEventListener('keydown', onKey);
+    return () => {
+      focusedRef.current = false;
+      cancelFocus();
+      back.remove();
+      if (onKey) window.removeEventListener('keydown', onKey);
+    };
+  }, [cancelFocus, cites, close]));
+
+  const onHeaderDragStart = useCallback(() => {
+    cancelFocus();
+    if (Platform.OS !== 'web') void KeyboardController.dismiss();
+    Keyboard.dismiss();
+  }, [cancelFocus]);
+
+  const headerPan = usePanGesture({
+    enabled: !closing,
+    activeOffsetY: [-8, 8],
+    failOffsetX: [-24, 24],
+    onActivate: () => {
+      'worklet';
+      cancelAnimation(translateY);
+      dragStartY.value = translateY.value;
+      scheduleOnRN(onHeaderDragStart);
+    },
+    onUpdate: (e) => {
+      'worklet';
+      if (reduced) return;
+      translateY.value = sheetDragOffset(dragStartY.value + e.translationY);
+    },
+    onDeactivate: (e) => {
+      'worklet';
+      if (closingSV.value) return;
+      if (!e.canceled && shouldDismissSheet(dragStartY.value + e.translationY, e.velocityY, sheetH.value)) {
+        scheduleOnRN(close, e.velocityY);
+      } else if (!reduced) {
+        translateY.value = withSpring(0, SHEET_SNAP_SPRING);
+      }
+    },
+  });
 
   const saved = history.data ?? [];
   const known = new Set(saved.map(messageKey));
   const messages = fresh(local.some((m) => known.has(messageKey(m))) ? saved : [...saved, ...local]);
+
+  // Snapshot initial history keys once loaded so only genuinely new bubbles animate in.
+  if (initialKeysRef.current === null && (history.data != null || messages.length > 0)) {
+    initialKeysRef.current = new Set(messages.map(messageKey));
+    if (!messages.length) didInitialScroll.current = true;
+  }
+
+  const lastKey = messages.length ? messageKey(messages[messages.length - 1]!) : '';
+  const prevLastKey = useRef(lastKey);
+  const wasSending = useRef(!!sending);
+
+  const jumpIfInitial = useCallback(() => {
+    if (didInitialScroll.current || !messages.length) return;
+    const { layoutH, contentH } = scrollMetrics.current;
+    if (layoutH <= 0 || contentH <= 0) return;
+    didInitialScroll.current = true;
+    scroll.current?.scrollToEnd({ animated: false });
+  }, [messages.length]);
+
+  useEffect(() => {
+    const newReply = lastKey !== prevLastKey.current;
+    const startedSend = !!sending && !wasSending.current;
+    prevLastKey.current = lastKey;
+    wasSending.current = !!sending;
+    if (startedSend) {
+      atBottomRef.current = true;
+      didInitialScroll.current = true;
+      requestAnimationFrame(() => scroll.current?.scrollToEnd({ animated: !reduced }));
+    } else if (newReply && didInitialScroll.current && atBottomRef.current) {
+      requestAnimationFrame(() => scroll.current?.scrollToEnd({ animated: !reduced }));
+    }
+  }, [lastKey, reduced, sending]);
+
   // Locking the phone drops the connection, but the server still finishes, so look again on return.
   const { reload } = history;
   useEffect(() => {
@@ -93,6 +307,7 @@ export default function Coach() {
   const send = async (body: string, pics: PickedPhoto[]) => {
     const message = body.trim();
     if ((!message && !pics.length) || sending) return;
+    cancelFocus();
     const retry = now?.error && now.message === message && now.photos === pics;
     setText('');
     setPhotos([]);
@@ -120,88 +335,219 @@ export default function Coach() {
     await reload();
   }), [reload]);
 
+  const onScroll = useCallback((e: NativeSyntheticEvent<NativeScrollEvent>) => {
+    const { contentOffset, layoutMeasurement, contentSize, contentInset } = e.nativeEvent;
+    scrollMetrics.current = { layoutH: layoutMeasurement.height, contentH: contentSize.height, offsetY: contentOffset.y };
+    atBottomRef.current = isNearBottom(contentOffset.y, layoutMeasurement.height, contentSize.height, contentInset?.bottom ?? 0);
+  }, []);
+
+  const backdropStyle = useAnimatedStyle(() => {
+    const p = reduced ? fade.value : sheetProgress(translateY.value, sheetH.value);
+    return { opacity: interpolate(p, [0, 1], [0, 0.45]) };
+  }, [reduced]);
+
+  const sheetStyle = useAnimatedStyle(() => (
+    reduced ? { opacity: fade.value } : { transform: [{ translateY: translateY.value }] }
+  ), [reduced]);
+
   const empty = !messages.length && !sending;
   const canSend = !sending && (!!text.trim() || photos.length > 0);
+  const initialKeys = initialKeysRef.current;
+
+  const listContent = (
+    <>
+      {empty ? (
+        <Loaded query={history}>
+          {() => (
+            <View style={{ gap: space.xs, paddingTop: space.xl }}>
+              <Text size="title">Ask Raven</Text>
+              <Text size="small" tone="dim">Log meals or ask anything · clears after {CHAT_MINUTES} min</Text>
+            </View>
+          )}
+        </Loaded>
+      ) : null}
+      {messages.map((m) => {
+        const k = messageKey(m);
+        const animate = initialKeys !== null && !initialKeys.has(k);
+        return (
+          <MessageEnter key={k} animate={animate}>
+            {m.role === 'user'
+              ? <UserBubble text={m.content} />
+              : <Reply m={m} onSources={() => setCites(m.citations)} onUndo={undo} />}
+          </MessageEnter>
+        );
+      })}
+      {sending ? (
+        <>
+          <MessageEnter animate><UserBubble text={sending.message} photos={sending.photos.length} /></MessageEnter>
+          <MessageEnter animate><ThinkingDots /></MessageEnter>
+        </>
+      ) : null}
+    </>
+  );
+
+  const composerInner = (
+    <View
+      onLayout={(e) => {
+        const h = Math.ceil(e.nativeEvent.layout.height);
+        if (h > 0) {
+          composerHeightSV.value = h;
+          setComposerHeight((prev) => (Math.abs(prev - h) > 1 ? h : prev));
+        }
+      }}
+      style={{ padding: space.m, paddingBottom: space.m + inset.bottom, borderTopWidth: empty ? 0 : StyleSheet.hairlineWidth, borderColor: c.line, backgroundColor: c.bg }}>
+      <View style={{ width: '100%', maxWidth: 640, alignSelf: 'center', gap: space.s }}>
+        {now?.error ? <Notice>{`Not sent. ${now.error}`}</Notice> : null}
+        {empty && !text && !photos.length ? (
+          <Row wrap>
+            {STARTERS.map((q) => (
+              <Pressable key={q} accessibilityRole="button" onPress={() => send(q, [])}
+                style={({ pressed }) => ({ borderWidth: 1, borderColor: c.line, borderRadius: 18, paddingHorizontal: space.m, minHeight: 38, justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}>
+                <Text size="small">{q}</Text>
+              </Pressable>
+            ))}
+          </Row>
+        ) : null}
+        {photos.length ? (
+          <Row wrap>
+            {photos.map((p, i) => (
+              <Pressable key={`${p.uri}${i}`} accessibilityRole="button" accessibilityLabel={`Remove photo ${i + 1}`} onPress={() => setPhotos((all) => all.filter((_, k) => k !== i))}
+                style={{ width: 56, height: 56, borderRadius: 8, overflow: 'hidden', backgroundColor: c.field }}>
+                <Image source={{ uri: p.uri }} style={{ width: 56, height: 56 }} accessibilityIgnoresInvertColors />
+                <View style={{ position: 'absolute', top: 2, right: 2, width: 20, height: 20, borderRadius: 10, backgroundColor: '#000a', alignItems: 'center', justifyContent: 'center' }}>
+                  <Text size="small" style={{ color: '#fff', lineHeight: 18 }}>×</Text>
+                </View>
+              </Pressable>
+            ))}
+          </Row>
+        ) : null}
+        <Row style={{ alignItems: 'flex-end' }}>
+          <RoundButton icon="camera-outline" label="Add a photo" onPress={addPhoto} disabled={!!sending || photos.length >= MAX_PHOTOS} />
+          <View style={{ flex: 1 }}>
+            <Field ref={inputRef} nativeID={INPUT_ID} value={text} onChangeText={setText} placeholder="2 eggs and toast" accessibilityLabel="Message to Raven" multiline maxLength={6000}
+              style={{ minHeight: 44, maxHeight: 140, borderRadius: 22, paddingVertical: 11, backgroundColor: c.bg, borderWidth: 1, borderColor: c.line, outlineWidth: 0 }} />
+          </View>
+          <RoundButton icon="arrow-up" label="Send message" onPress={() => send(text, photos)} disabled={!canSend} busy={!!sending} filled />
+        </Row>
+      </View>
+    </View>
+  );
+
+  const scrollCommon = {
+    ref: scroll,
+    keyboardShouldPersistTaps: 'handled' as const,
+    keyboardDismissMode: 'interactive' as const,
+    onScroll,
+    scrollEventThrottle: 16,
+    onScrollBeginDrag: cancelFocus,
+    onLayout: (e: { nativeEvent: { layout: { height: number } } }) => {
+      scrollMetrics.current.layoutH = e.nativeEvent.layout.height;
+      jumpIfInitial();
+    },
+    onContentSizeChange: (_w: number, h: number) => {
+      scrollMetrics.current.contentH = h;
+      jumpIfInitial();
+    },
+    contentContainerStyle: { padding: space.l, gap: space.l, width: '100%' as const, maxWidth: 640, alignSelf: 'center' as const, flexGrow: 1 },
+  };
 
   return (
-    <KeyboardAvoidingView style={{ flex: 1, backgroundColor: c.bg }} behavior={Platform.OS === 'ios' ? 'padding' : undefined} keyboardVerticalOffset={Platform.OS === 'ios' ? 90 : 0}>
-      <Stack.Screen options={{
-        headerLeft: () => <Button title="Close" kind="plain" onPress={() => (router.canGoBack() ? router.back() : router.replace('/today'))} label="Close the coach" />,
-        headerRight: () => (
-          <Pressable accessibilityRole="button" accessibilityLabel="Open the research library" onPress={() => router.push('/library')}
-            style={({ pressed }) => ({ width: 44, height: 44, alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}>
-            <Ionicons name="book-outline" size={20} color={c.text} />
-          </Pressable>
-        ),
-      }} />
-      {/* Chats are short, so a plain ScrollView: every row is measured and the newest message is always in view. */}
-      <ScrollView
-        ref={scroll}
-        keyboardShouldPersistTaps="handled"
-        keyboardDismissMode="interactive"
-        onContentSizeChange={toEnd}
-        onLayout={toEnd}
-        contentContainerStyle={{ padding: space.l, gap: space.l, width: '100%', maxWidth: 640, alignSelf: 'center', flexGrow: 1 }}>
-        {empty ? (
-          <Loaded query={history}>
-            {() => (
-              <View style={{ gap: space.xs, paddingTop: space.xl }}>
-                <Text size="title">What did you eat?</Text>
-                <Text tone="dim">Say it and it's logged. Or ask me anything.</Text>
-                <Text size="small" tone="dim">Chats delete themselves after {CHAT_MINUTES} minutes.</Text>
-              </View>
-            )}
-          </Loaded>
-        ) : null}
-        {messages.map((m) => (m.role === 'user'
-          ? <UserBubble key={messageKey(m)} text={m.content} />
-          : <Reply key={messageKey(m)} m={m} onSources={() => setCites(m.citations)} onUndo={undo} />))}
-        {sending ? (
-          <>
-            <UserBubble text={sending.message} photos={sending.photos.length} />
-            <View style={{ alignItems: 'flex-start' }}><ActivityIndicator color={c.dim} accessibilityLabel="Thinking" /></View>
-          </>
-        ) : null}
-      </ScrollView>
-      <View style={{ padding: space.m, paddingBottom: space.m + inset.bottom, borderTopWidth: empty ? 0 : StyleSheet.hairlineWidth, borderColor: c.line, backgroundColor: c.bg }}>
-        <View style={{ width: '100%', maxWidth: 640, alignSelf: 'center', gap: space.s }}>
-          {now?.error ? <Notice>{`Not sent. ${now.error}`}</Notice> : null}
-          {empty && !text && !photos.length ? (
-            <Row wrap>
-              {STARTERS.map((q) => (
-                <Pressable key={q} accessibilityRole="button" onPress={() => send(q, [])}
-                  style={({ pressed }) => ({ borderWidth: 1, borderColor: c.line, borderRadius: 18, paddingHorizontal: space.m, minHeight: 40, justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}>
-                  <Text size="small">{q}</Text>
-                </Pressable>
-              ))}
-            </Row>
-          ) : null}
-          {photos.length ? (
-            <Row wrap>
-              {photos.map((p, i) => (
-                <Pressable key={`${p.uri}${i}`} accessibilityRole="button" accessibilityLabel={`Remove photo ${i + 1}`} onPress={() => setPhotos((all) => all.filter((_, k) => k !== i))}
-                  style={{ width: 56, height: 56, borderRadius: 8, overflow: 'hidden', backgroundColor: c.field }}>
-                  <Image source={{ uri: p.uri }} style={{ width: 56, height: 56 }} accessibilityIgnoresInvertColors />
-                  <View style={{ position: 'absolute', top: 2, right: 2, width: 20, height: 20, borderRadius: 10, backgroundColor: '#000a', alignItems: 'center', justifyContent: 'center' }}>
-                    <Text size="small" style={{ color: '#fff', lineHeight: 18 }}>×</Text>
-                  </View>
-                </Pressable>
-              ))}
-            </Row>
-          ) : null}
-          <Row style={{ alignItems: 'flex-end' }}>
-            <RoundButton icon="camera-outline" label="Add a photo" onPress={addPhoto} disabled={!!sending || photos.length >= MAX_PHOTOS} />
-            <View style={{ flex: 1 }}>
-              <Field value={text} onChangeText={setText} placeholder="2 eggs and toast" accessibilityLabel="Message to Raven" multiline maxLength={6000} autoFocus
-                style={{ minHeight: 44, maxHeight: 140, borderRadius: 22, paddingVertical: 11, backgroundColor: c.bg, borderWidth: 1, borderColor: c.line, outlineWidth: 0 }} />
+    <View style={styles.root} pointerEvents={closing ? 'none' : 'auto'}>
+      <Animated.View style={[StyleSheet.absoluteFill, styles.backdrop, backdropStyle]}>
+        <Pressable accessibilityRole="button" accessibilityLabel="Close the coach" style={StyleSheet.absoluteFill} onPress={() => close()} />
+      </Animated.View>
+
+      <Animated.View style={[styles.sheet, { marginTop: topGap, backgroundColor: c.bg, borderColor: c.edge }, sheetStyle]}>
+        <GestureDetector gesture={headerPan}>
+          <View style={[styles.header, { borderBottomColor: c.line }]}>
+            <View style={styles.grabberRow}>
+              <View style={[styles.grabber, { backgroundColor: c.line }]} />
             </View>
-            <RoundButton icon="arrow-up" label="Send message" onPress={() => send(text, photos)} disabled={!canSend} busy={!!sending} filled />
-          </Row>
+            <Row style={styles.headerBar}>
+              <View style={styles.headerSide}><Button title="Close" kind="plain" small onPress={() => close()} label="Close the coach" /></View>
+              <Text bold style={styles.headerTitle}>Raven</Text>
+              <View style={[styles.headerSide, styles.headerRight]}>
+                <Pressable accessibilityRole="button" accessibilityLabel="Open the research library"
+                  onPress={() => { cancelFocus(); Keyboard.dismiss(); router.push('/library'); }}
+                  style={({ pressed }) => ({ width: 44, height: 44, alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}>
+                  <Ionicons name="book-outline" size={20} color={c.text} />
+                </Pressable>
+              </View>
+            </Row>
+          </View>
+        </GestureDetector>
+
+        <View style={styles.body}>
+          {Platform.OS === 'web' ? (
+            <>
+              <ScrollView {...scrollCommon}>{listContent}</ScrollView>
+              {composerInner}
+            </>
+          ) : (
+            <>
+              <KeyboardGestureArea style={styles.body} interpolator="ios" offset={Math.max(0, composerHeight - inset.bottom)} textInputNativeID={INPUT_ID}>
+                <KeyboardChatScrollView
+                  {...scrollCommon}
+                  keyboardLiftBehavior="whenAtEnd"
+                  offset={inset.bottom}
+                  extraContentPadding={composerHeightSV}
+                  freeze={closingSV}>
+                  {listContent}
+                </KeyboardChatScrollView>
+              </KeyboardGestureArea>
+              <KeyboardStickyView style={styles.stickyComposer} offset={{ closed: 0, opened: inset.bottom }}>
+                {composerInner}
+              </KeyboardStickyView>
+            </>
+          )}
         </View>
-      </View>
+      </Animated.View>
+
       <CiteSheet citations={cites} onClose={() => setCites(null)} />
-    </KeyboardAvoidingView>
+    </View>
   );
+}
+
+function MessageEnter({ animate, children }: { animate: boolean; children: ReactNode }) {
+  const reduced = useReducedMotion();
+  const progress = useSharedValue(animate ? 0 : 1);
+  useEffect(() => {
+    if (!animate) return;
+    progress.value = withTiming(1, { duration: reduced ? 160 : 240, easing: Easing.out(Easing.cubic) });
+  }, [animate, progress, reduced]);
+  const style = useAnimatedStyle(() => ({
+    opacity: progress.value,
+    transform: reduced ? [] : [{ translateY: interpolate(progress.value, [0, 1], [10, 0]) }],
+  }), [reduced]);
+  return <Animated.View style={style}>{children}</Animated.View>;
+}
+
+function ThinkingDots() {
+  const c = useColors();
+  const reduced = useReducedMotion();
+  return (
+    <View accessible accessibilityLabel="Thinking" style={[styles.dotsBubble, { backgroundColor: c.field }]}>
+      {[0, 1, 2].map((i) => <Dot key={i} index={i} color={c.dim} reduced={reduced} />)}
+    </View>
+  );
+}
+
+function Dot({ index, color, reduced }: { index: number; color: string; reduced: boolean }) {
+  const pulse = useSharedValue(0);
+  useEffect(() => {
+    const step = withSequence(
+      withTiming(1, { duration: 320, easing: Easing.inOut(Easing.quad) }),
+      withTiming(0, { duration: 320, easing: Easing.inOut(Easing.quad) }),
+      withDelay(360, withTiming(0, { duration: 0 })),
+    );
+    pulse.value = withDelay(index * 160, withRepeat(step, -1, false));
+    return () => cancelAnimation(pulse);
+  }, [index, pulse]);
+  const style = useAnimatedStyle(() => ({
+    opacity: interpolate(pulse.value, [0, 1], [0.35, 1]),
+    transform: reduced ? [] : [{ translateY: interpolate(pulse.value, [0, 1], [0, -3]) }],
+  }), [reduced]);
+  return <Animated.View style={[styles.dot, { backgroundColor: color }, style]} />;
 }
 
 function RoundButton({ icon, label, onPress, disabled, busy, filled }: {
@@ -264,3 +610,35 @@ function Saved({ a, onUndo }: { a: CoachAction; onUndo: () => Promise<unknown> }
     </Row>
   );
 }
+
+const styles = StyleSheet.create({
+  root: { flex: 1 },
+  backdrop: { backgroundColor: '#000' },
+  sheet: {
+    flex: 1,
+    borderTopLeftRadius: 24,
+    borderTopRightRadius: 24,
+    borderTopWidth: StyleSheet.hairlineWidth,
+    overflow: 'hidden',
+    boxShadow: '0 -8px 32px rgba(0,0,0,0.22)',
+  },
+  header: { borderBottomWidth: StyleSheet.hairlineWidth },
+  grabberRow: { alignItems: 'center', paddingTop: 10, paddingBottom: 2 },
+  grabber: { width: 38, height: 4, borderRadius: 2 },
+  headerBar: { paddingHorizontal: space.s, minHeight: 46, justifyContent: 'space-between' },
+  headerSide: { width: 64, alignItems: 'flex-start' },
+  headerRight: { alignItems: 'flex-end' },
+  headerTitle: { flex: 1, textAlign: 'center', fontSize: 17 },
+  body: { flex: 1 },
+  stickyComposer: { position: 'absolute', left: 0, right: 0, bottom: 0 },
+  dotsBubble: {
+    alignSelf: 'flex-start',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    borderRadius: 18,
+    paddingHorizontal: 14,
+    paddingVertical: 12,
+  },
+  dot: { width: 6, height: 6, borderRadius: 3 },
+});
