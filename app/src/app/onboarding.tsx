@@ -83,7 +83,7 @@ export default function Onboarding() {
   };
 
   return (
-    <Screen footer={
+    <Screen key={step} footer={
       <Row>
         {step > 0 ? <Button title="Back" kind="secondary" onPress={() => { setProblem(''); setStep(step - 1); }} /> : null}
         <Row style={{ flex: 1, justifyContent: 'flex-end' }}>

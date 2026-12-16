@@ -57,7 +57,9 @@ def recommendations(conn: sqlite3.Connection, kb: Knowledge, day: str, hour: int
 
     if targets:
         left_p, left_k = targets.protein_g - eaten["protein_g"], targets.kcal - eaten["kcal"]
-        if hour >= 11 and left_p > 25:
+        if hour >= 11 and not eaten["kcal"]:
+            add("food", "Nothing logged yet today", "Take a photo or just type what you've had. Rough is fine.")
+        elif hour >= 11 and left_p > 25:
             meals_left = 1 if hour >= 18 else 2 if hour >= 14 else 3
             each = left_p / meals_left
             if each > 60:  # more than most people can comfortably eat at once
