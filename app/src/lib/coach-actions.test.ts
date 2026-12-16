@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import type { ChatMessage } from '../api/types';
-import { fresh, readActions, wasAnswered, withoutCitations } from './coach-actions';
+import { changeLines, fresh, readActions, wasAnswered, withoutCitations } from './coach-actions';
 
 const msg = (id: number, role: ChatMessage['role'], content: string, created_at = '2026-12-16T12:00:00+00:00'): ChatMessage => ({ id, role, content, created_at, citations: [], actions: [] });
 
@@ -40,4 +40,26 @@ it('spots the reply to a message by the id it was sent with', () => {
   const reply = { ...msg(2, 'assistant', 'Done.'), actions: [{ type: 'sent', id: 'a' }] };
   expect(wasAnswered([msg(1, 'user', '2 eggs'), reply], 'a')).toBe(true);
   expect(wasAnswered([msg(1, 'user', '2 eggs'), reply], 'b')).toBe(false);
+});
+
+describe('coach changes', () => {
+  const stack = (index: number, op: string, name: string, extra: Record<string, unknown> = {}) => ({ type: 'stack', index, id: name.toLowerCase(), op, date: '2026-12-16', name, dose: '', auto: false, remind_at: null, ...extra });
+  it('reads supplement and settings changes with what undo needs', () => {
+    const [a, b] = readActions([stack(2, 'add', 'Creatine', { dose: '5 g', auto: true, remind_at: '08:00' }), { type: 'setting', index: 3, field: 'kcal', label: 'Calories', value: '2,000 kcal', was: '2,200 kcal', removed: true, undone: true }], 7);
+    expect(a).toEqual({ type: 'stack', message_id: 7, index: 2, removed: false, undone: false, id: 'creatine', op: 'add', date: '2026-12-16', name: 'Creatine', dose: '5 g', auto: true, remind_at: '08:00' });
+    expect(b).toMatchObject({ type: 'setting', message_id: 7, index: 3, label: 'Calories', removed: true, undone: true });
+    expect(readActions([stack(1, 'explode', 'X'), { ...stack(1, 'add', 'X'), index: undefined }, { type: 'setting', index: 1, field: 'kcal' }])).toEqual([]);
+  });
+  it('makes one short line each, with ticks merged into one', () => {
+    const lines = changeLines(readActions([
+      stack(0, 'add', 'Creatine', { dose: '5 g', auto: true, remind_at: '20:00' }), stack(1, 'taken', 'Creatine'), stack(2, 'taken', 'Zinc'),
+      stack(3, 'taken', 'Fish oil', { removed: true }), stack(4, 'remove', 'Ashwagandha'),
+      { type: 'setting', index: 5, field: 'units', label: 'Units', value: 'Metric', was: 'US' },
+    ], 1));
+    expect(lines.map((l) => [l.title, l.detail, l.actions.map((a) => a.index)])).toEqual([
+      ['Added Creatine', '5 g · every day · 8:00 PM', [0]], ['Took Creatine and Zinc', '', [1, 2]], ['Removed Ashwagandha', '', [4]], ['Units: Metric', 'was US', [5]],
+    ]);
+    expect(changeLines(readActions([stack(1, 'taken', 'Zinc', { removed: true, undone: true })]))).toMatchObject([{ title: 'Took Zinc', removed: true, undone: true, actions: [] }]);
+    expect(changeLines(readActions([{ type: 'meal', id: 'a', kcal: 1, slot: 'lunch' }]))).toEqual([]);
+  });
 });

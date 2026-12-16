@@ -2,17 +2,17 @@
 import type { Supplement } from '@/api/types';
 
 export const TIERS: Record<Supplement['tier'], { name: string; detail: string }> = {
-  1: { name: 'Worth it', detail: 'Useful for most adults who train.' },
-  2: { name: 'Worth it if…', detail: 'Useful when a specific situation applies to you.' },
-  3: { name: 'Optional at best', detail: 'Small, mixed or unproven benefits. Most people can skip it.' },
-  4: { name: 'Skip', detail: 'The evidence says it does little, or the risk outweighs it.' },
+  1: { name: 'Worth it', detail: 'For most adults who train.' },
+  2: { name: 'Worth it if…', detail: 'Only in certain situations.' },
+  3: { name: 'Optional at best', detail: 'Small or unproven benefit.' },
+  4: { name: 'Skip', detail: 'Does little, or the risk outweighs it.' },
 };
 
 export const EVIDENCE: Record<Supplement['evidence'], string> = {
   Strong: 'Strong evidence: many good trials agree.',
-  Moderate: 'Moderate evidence: several trials, mostly consistent.',
-  Limited: 'Limited evidence: few or small studies so far.',
-  Weak: 'Weak evidence: little good research, or results conflict.',
+  Moderate: 'Moderate evidence: several mostly consistent trials.',
+  Limited: 'Limited evidence: few or small studies.',
+  Weak: 'Weak evidence: little research, or it conflicts.',
 };
 
 export const PRIORITY: Record<'start_now' | 'consider' | 'ask_doctor_first', string> = {
@@ -38,6 +38,14 @@ export function filterSupplements<T extends Pick<Supplement, 'name' | 'category'
 
 export function byTier<T extends Pick<Supplement, 'tier'>>(list: readonly T[]): { tier: Supplement['tier']; items: T[] }[] {
   return ([1, 2, 3, 4] as const).map((tier) => ({ tier, items: list.filter((s) => s.tier === tier) })).filter((g) => g.items.length);
+}
+
+/** A catalog dose can be a paragraph. For a one-line row: "3-5 g/day (about 0.1 g/kg); …" → "3-5 g/day". */
+export const shortDose = (dose: string) => dose.split(/[;(]|\.\s/)[0]!.trim().replace(/[.,]$/, '');
+
+/** The id for a supplement of your own. Same rule as custom_id() on the server, so a name always gives the same id. */
+export function customId(name: string): string {
+  return `custom-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40).replace(/-+$/, '') || 'item'}`;
 }
 
 export const monthlyCost = (usd: number | null) => (usd == null ? '' : `about $${Math.round(usd)}/month`);

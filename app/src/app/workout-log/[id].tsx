@@ -59,7 +59,7 @@ export default function WorkoutLog() {
       <Loaded query={list}>
         {(all) => {
           const w = all.find((x) => x.id === id);
-          if (!w) return <Notice>This workout isn't on your server any more. It may have been deleted.</Notice>;
+          if (!w) return <Notice>Workout not found.</Notice>;
           if (draft) return <Editing w={w} draft={draft} setDraft={setDraft} onSave={() => save(w, draft)} />;
           const minutes = w.finished_at ? Math.round((Date.parse(w.finished_at) - Date.parse(w.started_at)) / 60000) : null;
           return (
@@ -90,7 +90,7 @@ export default function WorkoutLog() {
                   </Card>
                 );
               })}
-              <Button title="Do it again" onPress={() => repeat(w)} />
+              <Button title="Do again" label={`Do ${w.name} again`} onPress={() => repeat(w)} />
               <Row>
                 <View style={{ flex: 1 }}>
                   <Button title="Edit" kind="secondary" onPress={() => setDraft({ name: w.name, note: w.note, exercises: fromSets(w.sets, catalog.data, units, true) })} />
@@ -121,7 +121,7 @@ function Editing({ w, draft, setDraft, onSave }: { w: Workout; draft: Draft; set
       <SetsEditor exercises={draft.exercises} units={units} dispatch={edit} />
       <Row gap={space.s}>
         <View style={{ flex: 1 }}><Button title="Cancel" kind="secondary" onPress={() => setDraft(() => null)} /></View>
-        <View style={{ flex: 1 }}><Button title="Save changes" onPress={onSave} /></View>
+        <View style={{ flex: 1 }}><Button title="Save" label="Save workout changes" onPress={onSave} /></View>
       </Row>
     </>
   );

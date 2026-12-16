@@ -7,6 +7,7 @@ import json
 import re
 import sqlite3
 import uuid
+from typing import Literal, get_args, get_origin
 
 from PIL import Image, ImageOps, UnidentifiedImageError
 from pydantic import ValidationError
@@ -14,10 +15,10 @@ from pydantic import ValidationError
 from . import body, store, training
 from .brain import BrainError, ask
 from .config import Config
-from .db import now
+from .db import kv_set, now
 from .knowledge import Chunk, Knowledge
-from .models import (Citation, CoachReply, FoodAction, FoodItem, Meal, MealDraft, MealIn, MenuAdvice, ProgramDraft, QueryPlan, SupplementPlan, Targets,
-                     WeeklyReview, WorkoutDraft)
+from .models import (Citation, CoachReply, FoodAction, FoodItem, Meal, MealDraft, MealIn, MenuAdvice, Profile, ProgramDraft, QueryPlan, Reminders,
+                     SettingChange, StackChange, StackIn, SupplementPlan, Targets, WeeklyReview, WorkoutDraft)
 
 # Condensed from knowledge/docs/safety/red-flags-and-limits.md. Keep the two in step.
 SAFETY = """\
@@ -73,6 +74,20 @@ meal is already there. A plan, a question about food or something not yet eaten 
 whole corrected meal, every item. Otherwise `replaces` is null. To remove a logged meal, tell them to tap Undo on its card.
 - If they report what they weigh today, fill `log_weight_kg` (convert from lb). A goal weight or a past weight is not a log.
 - Put lasting facts (injuries, preferences, schedule, food habits like the milk and oil they use) in `remember`. Skip anything already known or only true today.
+
+Changing things (also saved as soon as you answer; the app shows each change with an Undo):
+- Only when they ask for a change or tell you a fact that is one ("I take creatine every day", "I'm vegetarian now"). A question, or an idea \
+of yours, is never a change: suggest it and wait for a yes. "You pick" or "choose for me" is a yes, so choose a sensible value.
+- `stack` is their supplements, from SUPPLEMENT CATALOG or CURRENT STACK. "I take X" or "add X": add. "Log it every day": update with auto \
+true. "Remind me at 8": remind_at "08:00". "Took my stack": taken with supplement_id "all". "I stopped X": remove. For something not in \
+the catalog leave supplement_id empty and give `name`. Supplements go here and never in `log_food`, unless they have real calories \
+(protein powder, mass gainer). Recording what they already take is always fine and is not a recommendation, but if it could interact \
+with their conditions or medications, say so in the reply.
+- `settings` is one entry per field in SETTINGS. `value` is text: numbers in the unit the field name says (kg, cm, g, kcal), dates \
+YYYY-MM-DD, times HH:MM 24-hour, choices exactly as listed, "" to clear. For allergies, conditions, medications and dislikes send the \
+complete new value, keeping what was there. Targets are worked out again by themselves when the goal, pace, activity, training days or body details change, unless the user set them by \
+hand, so don't quote old targets as staying. Targets you set here stay fixed until they recalculate. `program` is an id from PROGRAMS.
+- Never say you saved, changed, added or set anything unless you filled the matching field.
 
 {EVIDENCE}
 
@@ -248,9 +263,9 @@ def about_user(conn: sqlite3.Connection, kb: Knowledge, day: str, history_days: 
     muscles = training.muscle_sets(conn, kb, body.shift(day, -6), day)
     if muscles:
         lines.append("HARD SETS PER MUSCLE, LAST 7 DAYS: " + ", ".join(f"{m} {n:g}" for m, n in muscles.items()))
-    stack = store.stack(conn, day)
+    stack = store.stack(conn, day, kb.supplements)
     if stack:
-        lines.append("SUPPLEMENTS TAKEN: " + ", ".join(kb.supplements.get(s["supplement_id"], {}).get("name", s["supplement_id"]) for s in stack))
+        lines.append("SUPPLEMENTS TAKEN: " + ", ".join(s["name"] for s in stack))
     metrics = store.metrics(conn, body.shift(day, -6), day)
     if metrics:
         lines.append("OTHER DATA: " + ", ".join(f"{m['date'][5:]} {m['metric']} {m['value']:g}{m['unit']} ({m['source']})" for m in metrics[-60:]))
@@ -350,6 +365,18 @@ def parse_program(conn, cfg: Config, kb: Knowledge, text: str) -> ProgramDraft:
     return d
 
 
+def update_profile(conn, p: Profile, day: str) -> Profile:
+    """Save the profile. If something the targets are built from changed, recompute them, unless they were set by hand."""
+    old = store.profile(conn)
+    store.save_profile(conn, p)
+    shapes = {"sex", "birth_date", "height_cm", "body_fat_pct", "goal", "pace", "activity", "days_per_week", "conditions"}
+    if old.model_dump(include=shapes) != p.model_dump(include=shapes):
+        have = store.targets(conn, day)
+        if not have or have.source != "manual":
+            current_targets(conn, day, recompute=True)
+    return p
+
+
 def log_weight(conn, day: str, kg: float, body_fat: float | None = None) -> tuple[Targets | None, body.Expenditure | None]:
     """Save a weigh-in. The first one ever also sets the first targets."""
     first = not store.weights(conn)
@@ -392,10 +419,11 @@ def chat(conn, cfg: Config, kb: Knowledge, message: str, images: list[bytes], da
         queries = [message]
     chunks = kb.search(queries, k=9) if queries else []
     units = "US (lb, in, oz)" if store.profile(conn).units == "us" else "metric"
-    prompt = (f"{about_user(conn, kb, day)}\n\nEXCERPTS:\n{_excerpts(chunks) or '(none retrieved)'}\n\n"
+    prompt = (f"{about_user(conn, kb, day)}\n\n{_changeable(conn, kb, day)}\n\nEXCERPTS:\n{_excerpts(chunks) or '(none retrieved)'}\n\n"
               f"MEALS ALREADY LOGGED, TODAY AND YESTERDAY (id | date | slot | title: items):\n{meals or '(none)'}\n\n"
               f"CONVERSATION SO FAR:\n{talk or '(new)'}\n\nUSER: {message or '(sent a photo)'}")
-    r = ask(conn, cfg, "chat", CoachReply, f"{COACH.replace('{units}', units)}\n\n{FOOD_TABLE}{_food_table(kb)}", prompt, images)
+    catalog = "\n".join(f"{i}|{x['name']}" for i, x in kb.supplements.items())
+    r = ask(conn, cfg, "chat", CoachReply, f"{COACH.replace('{units}', units)}\n\n{FOOD_TABLE}{_food_table(kb)}\n\nSUPPLEMENT CATALOG (id|name):\n{catalog}", prompt, images)
 
     if meal_id and (sent := store.chat_reply(conn, meal_id)):  # the first try finished while this retry was thinking
         return sent
@@ -413,7 +441,16 @@ def chat(conn, cfg: Config, kb: Knowledge, message: str, images: list[bytes], da
                 actions.append({"type": "weight", "date": day, "kg": kg, "previous_kg": before["kg"] if before else None})
         else:
             missed.append("That weight looks wrong, so it wasn't saved.")
-    reply = r.reply.strip()
+    reply = clean_reply(r.reply)
+    changes, notes = _stack_changes(conn, kb, r.stack, day)
+    for ch in {c.field: c for c in r.settings}.values():  # the last word on each field
+        a, why = _setting_change(conn, kb, ch, day)
+        changes += [a] if a else []
+        notes += [why] if why else []
+    actions += changes
+    missed += notes
+    if (caution := _cautions(conn, kb, changes)) and not re.search(r"doctor|pharmacist", reply, re.I):
+        missed.append(caution)
     if missed:  # a bare "Done." would claim the opposite
         reply = " ".join([*([] if re.fullmatch(r"(?i)done[.!]?", reply) else [reply]), *missed])
     store.remember(conn, r.remember[:5])
@@ -423,6 +460,237 @@ def chat(conn, cfg: Config, kb: Knowledge, message: str, images: list[bytes], da
                        (reply, json.dumps(cites), json.dumps(actions), now()))
     conn.commit()
     return store.chat(conn, "id = ?", (cur.lastrowid,), 1)[0]
+
+
+def clean_reply(text: str) -> str:
+    """Models sometimes write JSON escapes into the text itself: a literal backslash-quote or backslash-n."""
+    return re.sub(r'\\(["\'])', r"\1", text).replace("\\n", "\n").strip()
+
+
+# --- changes the coach makes -------------------------------------------------------------------------
+TARGETS = ("kcal", "protein_g", "carbs_g", "fat_g", "fiber_g")
+LABELS = {"name": "Name", "sex": "Sex", "birth_date": "Birth date", "height_cm": "Height", "body_fat_pct": "Body fat", "goal": "Goal", "pace": "Pace",
+          "target_weight_kg": "Goal weight", "activity": "Daily activity", "experience": "Experience", "days_per_week": "Training days",
+          "session_minutes": "Session length", "equipment": "Equipment", "diet_style": "Diet", "allergies": "Allergies", "dislikes": "Dislikes",
+          "conditions": "Conditions", "medications": "Medications", "units": "Units", "kcal": "Calories", "protein_g": "Protein", "carbs_g": "Carbs",
+          "fat_g": "Fat", "fiber_g": "Fiber", "reminders_enabled": "Reminders", "reminder_log_food": "Log food reminder",
+          "reminder_behind": "Behind reminder", "reminder_weigh_in": "Weigh-in reminder", "reminder_workout": "Workout reminder", "program": "Program"}
+
+
+def _changeable(conn, kb: Knowledge, day: str) -> str:
+    """What `settings` and `stack` can change, with current values."""
+    p, r, t = store.profile(conn), store.reminders(conn), store.targets(conn, day)
+    lines = []
+    for f, info in Profile.model_fields.items():
+        if f != "onboarded":
+            opts = get_args(info.annotation) if get_origin(info.annotation) is Literal else ()
+            lines.append(f"{f} = {json.dumps(getattr(p, f))}" + (f" ({'|'.join(opts)})" if opts else ""))
+    lines += [f"{k} = {getattr(t, k) if t else 'not set until they log a weight'}" for k in TARGETS]
+    lines += [f"reminders_enabled = {json.dumps(r.enabled)}", *(f"reminder_{k} = {json.dumps(v)}" for k, v in r.model_dump().items() if k != "enabled")]
+    active = store.active_program(conn)
+    lines.append(f"program = {json.dumps(active[0] if active else None)}")
+    programs = "\n".join(f"{i}|{x['name']}" for i, x in store.programs(conn, kb.programs).items())
+    stack = "\n".join(f"{s['supplement_id']}|{s['name']}|{s['dose']}|{'yes' if s['auto'] else 'no'}|{s['remind_at'] or 'off'}|{'yes' if s['taken'] else 'no'}"
+                      for s in store.stack(conn, day, kb.supplements))
+    return (f"SETTINGS (field = current value):\n" + "\n".join(lines) + f"\n\nPROGRAMS (id|name):\n{programs or '(none)'}\n\n"
+            f"CURRENT STACK (id|name|dose|ticked every day by itself|reminder|taken today):\n{stack or '(empty)'}")
+
+
+def _show(conn, kb: Knowledge, field: str, v, units: str) -> str:
+    """A setting's value as the app shows it, in the user's units."""
+    if field == "program":
+        pid = json.loads(v)[0] if v else None
+        return store.programs(conn, kb.programs).get(pid, {}).get("name", pid) if pid else "None"
+    if v is None or v == "":
+        return "Off" if field.startswith("reminder") else "None"
+    if isinstance(v, bool):
+        return "On" if v else "Off"
+    if field.startswith("reminder_"):
+        h, m = map(int, v.split(":"))
+        return f"{(h - 1) % 12 + 1}:{m:02d} {'AM' if h < 12 else 'PM'}" if units == "us" else v
+    if field == "height_cm":
+        inches = round(v / 2.54)
+        return f"{inches // 12} ft {inches % 12} in" if units == "us" else f"{v:.0f} cm"
+    if field == "target_weight_kg":
+        return _weight(v, units)
+    if field == "body_fat_pct":
+        return f"{v:g}%"
+    if field == "kcal":
+        return f"{v:,} kcal"
+    if field in TARGETS:
+        return f"{v} g"
+    if field == "days_per_week":
+        return f"{v} a week"
+    if field == "session_minutes":
+        return f"{v} min"
+    if field in ("sex", "goal", "pace", "activity", "experience", "equipment", "units"):
+        return {"us": "US", "lose_fat": "Lose fat", "build_muscle": "Build muscle", "recomp": "Recomp"}.get(v, str(v).replace("_", " ").capitalize())
+    return str(v)
+
+
+def _setting_change(conn, kb: Knowledge, ch: SettingChange, day: str) -> tuple[dict | None, str | None]:
+    """Apply one change through the real model, so a bad value is refused whole. Returns the action to store, or why it wasn't saved."""
+    f, v, label = ch.field, ch.value.strip(), LABELS[ch.field]
+    before, replaced = store.setting_state(conn, f, day), None
+    try:
+        if f in TARGETS:
+            t = store.targets(conn, day)
+            if not t:
+                return None, "Targets aren't set until you log a weight, so they weren't changed."
+            if re.fullmatch(r"\d+(\.\d+)?", v):
+                v = str(round(float(v)))
+            new = Targets.model_validate({**t.model_dump(), f: v, "date": day, "source": "manual", "notes": ["Set by you in the chat."]})
+            if new.kcal < (floor := body.KCAL_FLOOR[store.profile(conn).sex]):
+                return None, f"Calories weren't changed: {floor:,} kcal is the lowest Raven sets without medical supervision."
+            if getattr(new, f) == before:  # already that: saving would quietly stop the targets adapting
+                return None, None
+            store.save_targets(conn, new)
+            replaced = t.model_dump()  # so an undo can bring back the formula or learned targets, not a manual copy of them
+        elif f == "program":
+            if v and v not in store.programs(conn, kb.programs):
+                return None, "That program doesn't exist, so it wasn't changed."
+            kv_set(conn, "program", json.dumps([v, now()]) if v else None)
+        elif f.startswith("reminder"):
+            key = "enabled" if f == "reminders_enabled" else f.removeprefix("reminder_")
+            store.save_reminders(conn, Reminders.model_validate({**store.reminders(conn).model_dump(), key: v or None}))
+        else:
+            empty = None if f in ("body_fat_pct", "target_weight_kg") else v
+            update_profile(conn, Profile.model_validate({**store.profile(conn).model_dump(), f: v or empty}), day)
+    except ValidationError as e:
+        why = e.errors()[0]["msg"].removeprefix("Value error, ")
+        return None, f"{label} wasn't changed: {why[:1].lower()}{why[1:]}."
+    after = store.setting_state(conn, f, day)
+    if after == before:
+        return None, None
+    units = store.profile(conn).units
+    return {"type": "setting", "field": f, "date": day, "label": label, "value": _show(conn, kb, f, after, units),
+            "was": _show(conn, kb, f, before, units), "previous": before, "after": after, **({"replaced": replaced} if replaced else {})}, None
+
+
+def _stack_id(kb: Knowledge, rows: dict[str, dict], ch: StackChange) -> tuple[str, str]:
+    """(id, name). An id the model made up is matched by name, then made into the user's own item."""
+    sid = ch.supplement_id.strip()
+    if sid in kb.supplements or sid in rows:
+        return sid, (kb.supplements.get(sid) or rows[sid])["name"]
+    name = (ch.name.strip() or sid.removeprefix("custom-").replace("-", " ")).strip()[:60]
+    by_name = {x["name"].lower(): i for i, x in kb.supplements.items()} | {x["name"].lower(): i for i, x in rows.items()}
+    if name.lower() in by_name:
+        sid = by_name[name.lower()]
+        return sid, (kb.supplements.get(sid) or rows[sid])["name"]
+    return store.custom_id(name), name
+
+
+def _stack_changes(conn, kb: Knowledge, changes: list[StackChange], day: str) -> tuple[list[dict], list[str]]:
+    actions, notes = [], []
+    rows = {s["supplement_id"]: s for s in store.stack(conn, day, kb.supplements)}
+    for ch in changes[:12]:
+        if ch.op == "taken" and ch.supplement_id.strip().lower() == "all":
+            todo = [(sid, s["name"]) for sid, s in rows.items()]
+            notes += [] if todo else ["Your stack is empty, so nothing was ticked."]
+        else:
+            todo = [_stack_id(kb, rows, ch)]
+        for sid, name in todo:
+            a = {"type": "stack", "id": sid, "op": ch.op, "date": day, "name": name}
+            if ch.op == "taken":
+                if sid not in rows:
+                    notes.append(f"{name} isn't in your stack, so it wasn't ticked.")
+                    continue
+                before = store.stack_state(conn, a)
+                store.tick(conn, day, sid, True)
+            elif ch.op == "remove":
+                before = store.stack_row(conn, sid)
+                if not before:
+                    notes.append(f"{name} isn't in your stack.")
+                    continue
+                conn.execute("DELETE FROM stack WHERE supplement_id = ?", (sid,))
+                conn.commit()
+            else:
+                before = store.stack_row(conn, sid)
+                fields: dict = {"name": name} if sid not in kb.supplements else {}
+                if ch.dose.strip():
+                    fields["dose"] = ch.dose.strip()[:300]
+                if ch.auto is not None:
+                    fields["auto"] = ch.auto
+                if ch.remind_at is not None:
+                    fields["remind_at"] = ch.remind_at.strip() or None
+                try:
+                    store.save_stack(conn, kb.supplements, sid, StackIn(**fields), day)
+                except (ValidationError, LookupError, ValueError):
+                    notes.append(f"{name} wasn't changed: the reminder time wasn't clear." if "remind_at" in fields else f"{name} wasn't changed.")
+                    continue
+                a["op"] = "update" if before else "add"
+            after = store.stack_state(conn, a)
+            if store.same_state(before, after):
+                continue
+            row = store.stack_row(conn, sid) or before or {}
+            actions.append({**a, "dose": row.get("dose", ""), "auto": row.get("auto_from") is not None, "remind_at": row.get("remind_at"),
+                            "previous": before, "after": after})
+            rows = {s["supplement_id"]: s for s in store.stack(conn, day, kb.supplements)}
+    return _one_per_item(actions), notes
+
+
+def _one_per_item(actions: list[dict]) -> list[dict]:
+    """Several edits to one item in a reply become one, from how it was to how it ended up, so there's one Undo and it works."""
+    out: dict[tuple, dict] = {}
+    for a in actions:
+        key = (a["id"], a["op"] == "taken")
+        if key in out:
+            first = out[key]["previous"]
+            a = {**a, "previous": first, "op": a["op"] if a["op"] in ("taken", "remove") else "update" if first else "add"}
+        out[key] = a
+    return [a for a in out.values() if not store.same_state(a["previous"], a["after"])]
+
+
+def _cautions(conn, kb: Knowledge, actions: list[dict]) -> str:
+    """The model may not mention an interaction. Anything newly added that has one, with medicines or conditions on file, gets a line."""
+    p = store.profile(conn)
+    risky = [kb.supplements[a["id"]]["name"] for a in actions if a["type"] == "stack" and a["op"] == "add" and a["id"] in kb.supplements
+             and ((p.medications.strip() and kb.supplements[a["id"]]["interactions"]) or (p.conditions.strip() and kb.supplements[a["id"]]["avoid_if"]))]
+    return f"{' and '.join(risky)} can interact with some medicines or conditions. Check with your pharmacist or doctor." if risky else ""
+
+
+class Conflict(Exception):
+    """The message is safe to show to the user."""
+
+
+def undo(conn, kb: Knowledge, message_id: int, index: int) -> None:
+    """Put back what a coach change replaced. Sending it twice is fine; a change made again since is left alone."""
+    row = conn.execute("SELECT actions FROM chat WHERE id = ? AND role = 'assistant'", (message_id,)).fetchone()
+    actions = json.loads(row["actions"]) if row else []
+    a = actions[index] if 0 <= index < len(actions) else None
+    if not a or a.get("type") not in ("stack", "setting"):
+        raise LookupError("There's nothing to undo there.")
+    state = store.stack_state(conn, a) if a["type"] == "stack" else store.setting_state(conn, a["field"], a["date"])
+    if store.same_state(state, a["previous"]):
+        return
+    if not store.same_state(state, a["after"]):
+        raise Conflict("That has changed since, so it wasn't undone.")
+    if a["type"] == "stack" and a["op"] == "taken":
+        conn.execute("DELETE FROM stack_log WHERE date = ? AND supplement_id = ?", (a["date"], a["id"]))
+        if a["previous"] is not None:
+            conn.execute("INSERT INTO stack_log VALUES (?, ?, ?)", (a["date"], a["id"], a["previous"]))
+        conn.commit()
+    elif a["type"] == "stack":
+        store.restore_stack(conn, a["id"], a["previous"])
+        if a["after"] and a["after"]["auto_from"] and not (a["previous"] and a["previous"]["auto_from"]):  # and the tick that came with it
+            conn.execute("DELETE FROM stack_log WHERE date = ? AND supplement_id = ? AND auto = 1", (a["date"], a["id"]))
+            conn.commit()
+    elif a["field"] in TARGETS:
+        t = store.targets(conn, a["date"]).model_copy(update={a["field"]: a["previous"]})
+        # Once every number is back to targets this message replaced, bring those back as they were, formula or learned.
+        old = next((x["replaced"] for x in actions if x.get("replaced") and all(x["replaced"][k] == getattr(t, k) for k in TARGETS)), None)
+        if old and old["date"] < t.date:
+            conn.execute("DELETE FROM targets WHERE date = ?", (t.date,))
+            conn.commit()
+        else:
+            store.save_targets(conn, Targets(**old) if old else t)
+    elif a["field"] == "program":
+        kv_set(conn, "program", a["previous"])
+    elif a["field"].startswith("reminder"):
+        key = "enabled" if a["field"] == "reminders_enabled" else a["field"].removeprefix("reminder_")
+        store.save_reminders(conn, store.reminders(conn).model_copy(update={key: a["previous"]}))
+    else:
+        update_profile(conn, store.profile(conn).model_copy(update={a["field"]: a["previous"]}), a["date"])
 
 
 def supplement_plan(conn, cfg: Config, kb: Knowledge, day: str) -> SupplementPlan:

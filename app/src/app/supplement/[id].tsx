@@ -25,13 +25,12 @@ export default function SupplementDetail() {
   const stack = useQuery<StackItem[]>('/stack', { date: today() });
   const inStack = (stack.data ?? []).some((s) => s.supplement_id === id);
 
-
   return (
     <Screen query={catalog}>
       <Loaded query={catalog}>
         {(all) => {
           const s = all.find((x) => x.id === id);
-          if (!s) return <Card><Text>This supplement isn't in the catalog any more.</Text><Button title="See all supplements" kind="secondary" onPress={() => goBack('/supplements')} /></Card>;
+          if (!s) return <Card><Text>Not in the catalog any more.</Text><Button title="All supplements" kind="secondary" onPress={() => goBack('/supplements')} /></Card>;
           const warn = s.avoid_if.length > 0 || s.interactions.length > 0;
           return (
             <>
@@ -39,27 +38,20 @@ export default function SupplementDetail() {
               <Card>
                 <Text size="title">{s.name}</Text>
                 <Text tone="accent" bold>{TIERS[s.tier].name}</Text>
-                <Text size="small" tone="dim">{TIERS[s.tier].detail}</Text>
                 <Text>{s.summary}</Text>
                 <Text size="small" tone="dim">{EVIDENCE[s.evidence]}</Text>
+                {inStack ? (
+                  <Row><Text tone="good" style={{ flex: 1 }}>In your stack</Text><Button title="Remove" kind="plain" small onPress={() => removeFromStack(s.id, s.name)} label={`Remove ${s.name} from my stack`} /></Row>
+                ) : <Button title="Add to my stack" onPress={() => addToStack(s)} />}
               </Card>
 
               {warn ? (
                 <Card title="Check before taking">
                   {s.avoid_if.length ? <><Text bold>Avoid if</Text><List items={s.avoid_if} /></> : null}
                   {s.interactions.length ? <><Text bold>Interacts with</Text><List items={s.interactions} /></> : null}
-                  <Notice tone="warn">If any of these apply to you, ask your doctor before taking it.</Notice>
+                  <Notice tone="warn">If any of these apply to you, ask your doctor first.</Notice>
                 </Card>
               ) : null}
-
-              <Card>
-                {inStack ? (
-                  <>
-                    <Text tone="good">In your stack.</Text>
-                    <Button title="Remove from my stack" kind="secondary" onPress={() => removeFromStack(s.id, s.name)} />
-                  </>
-                ) : <Button title="Add to my stack" onPress={() => addToStack(s)} />}
-              </Card>
 
               <Card title="How to take it">
                 <Text><Text bold>Dose: </Text>{s.dose}</Text>
@@ -70,8 +62,7 @@ export default function SupplementDetail() {
 
               <Card title="What it does">
                 <Text>{s.effect}</Text>
-                {s.best_for.length ? <Text size="small" tone="dim">Best for: {s.best_for.map(goalName).join(', ')}</Text> : null}
-                <Text size="small" tone="dim">Category: {humanize(s.category)}</Text>
+                {s.best_for.length ? <Text size="small" tone="dim">Best for {s.best_for.map(goalName).join(', ').toLowerCase()}</Text> : null}
               </Card>
 
               {s.take_if.length ? <Card title="Worth taking if"><List items={s.take_if} /></Card> : null}
@@ -81,8 +72,8 @@ export default function SupplementDetail() {
                   <Row wrap>
                     {s.pmids.map((p) => <Button key={p} title={`PubMed ${p}`} kind="plain" onPress={() => Linking.openURL(pubmedUrl(p))} label={`Open study ${p} on PubMed`} />)}
                   </Row>
-                ) : <Text tone="dim">No studies listed.</Text>}
-                {s.doc ? <Button title="Read the full article" kind="secondary" onPress={() => router.push(articleHref(s.doc) as Href)} /> : null}
+                ) : <Text tone="dim">None listed.</Text>}
+                {s.doc ? <Button title="Read the article" kind="secondary" onPress={() => router.push(articleHref(s.doc) as Href)} /> : null}
               </Card>
             </>
           );

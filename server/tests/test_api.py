@@ -8,10 +8,10 @@ from fastapi.testclient import TestClient
 from PIL import Image
 
 from raven import app as app_module
-from raven import coach, db
+from raven import coach, db, store
 from raven.body import shift
 from raven.brain import BrainError, strict_schema
-from raven.models import (CoachReply, DraftDay, DraftExercise, FoodAction, FoodItem, MealDraft, MenuAdvice, ProgramDraft, QueryPlan, SetIn, SupplementPick,
+from raven.models import (CoachReply, DraftDay, DraftExercise, FoodAction, FoodItem, MealDraft, MenuAdvice, ProgramDraft, QueryPlan, SetIn, SettingChange, StackChange, SupplementPick,
                           SupplementPlan, WorkoutDraft)
 
 D = "2026-06-30"
@@ -398,7 +398,7 @@ def test_supplement_plan_enforces_safety_the_model_missed(client, monkeypatch):
 def test_stack_ticks(client):
     client.put("/api/stack/creatine", json={}, params={"date": D})
     assert client.put("/api/stack/creatine/taken", params={"date": D, "taken": True}).json()[0] | {"added": ""} == {
-        "supplement_id": "creatine", "name": "Creatine", "dose": "5 g", "timing": "any", "added": "", "taken": True}
+        "supplement_id": "creatine", "name": "Creatine", "dose": "5 g", "timing": "any", "added": "", "taken": True, "auto": False, "remind_at": None}
     assert not client.get("/api/stack", params={"date": "2026-07-01"}).json()[0]["taken"]
 
 
@@ -432,3 +432,321 @@ def test_backup_is_a_usable_copy_without_chat(client):
     assert copy.execute("SELECT kg FROM weights").fetchone()[0] == 82 and copy.execute("SELECT COUNT(*) FROM chat").fetchone()[0] == 0
     copy.close()
     assert b"private talk" not in dest.read_bytes() and not list(dest.parent.glob("*.tmp"))
+
+
+# --- daily supplements, reminders, coach changes ---------------------------------------------------------
+def utc_now(monkeypatch, at: str):
+    class Clock(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return datetime.fromisoformat(at)
+    monkeypatch.setattr(store, "datetime", Clock)
+
+
+def ticked(client, day):
+    return {s["supplement_id"]: s["taken"] for s in client.get("/api/stack", params={"date": day}).json()}
+
+
+def log_rows():
+    return {(r["date"], r["supplement_id"]) for r in chat_rows("SELECT * FROM stack_log")}
+
+
+def test_log_every_day_fills_gaps_and_an_untick_sticks(client):
+    client.put("/api/stack/creatine", json={"auto": True}, params={"date": shift(D, -3)})
+    client.put("/api/stack/tribulus", json={}, params={"date": shift(D, -3)})
+    assert ticked(client, D) == {"creatine": True, "tribulus": False}  # the app wasn't opened for three days
+    assert {d for d, s in log_rows() if s == "creatine"} == {shift(D, i) for i in range(-3, 1)}
+    client.put("/api/stack/creatine/taken", params={"date": D, "taken": False})
+    assert ticked(client, D)["creatine"] is False  # reading the day again doesn't tick it back
+    client.put("/api/stack/creatine/taken", params={"date": shift(D, 2), "taken": False})  # un-ticked before that day was ever read
+    assert ticked(client, shift(D, 2))["creatine"] is False and ticked(client, shift(D, 1))["creatine"] is True
+    client.put("/api/stack/creatine", json={"auto": False}, params={"date": shift(D, 3)})
+    assert ticked(client, shift(D, 4))["creatine"] is False and ticked(client, shift(D, -1))["creatine"] is True  # off keeps history
+    client.put("/api/stack/creatine", json={"auto": True}, params={"date": shift(D, 5)})
+    assert ticked(client, shift(D, 4))["creatine"] is False and ticked(client, shift(D, 5))["creatine"] is True
+
+
+def test_the_users_date_is_today_not_the_servers(client, monkeypatch):
+    utc_now(monkeypatch, "2026-07-01T03:00:00+00:00")  # 11 pm the evening before in New York
+    client.put("/api/stack/creatine", json={"auto": True}, params={"date": "2026-06-30"})
+    assert ticked(client, "2026-06-30")["creatine"] and ("2026-07-01", "creatine") not in log_rows()
+    utc_now(monkeypatch, "2026-06-30T20:00:00+00:00")  # already tomorrow in New Zealand
+    assert ticked(client, "2026-07-01")["creatine"]
+    assert not ticked(client, "2026-07-04")["creatine"] and ("2026-07-03", "creatine") not in log_rows()  # a phone date far ahead fills no further than tomorrow UTC
+
+
+def test_stack_writes_change_only_what_is_sent(client):
+    put = lambda sid, body: client.put(f"/api/stack/{sid}", json=body, params={"date": D})  # noqa: E731
+    put("creatine", {"dose": "10 g", "auto": True, "remind_at": "08:00"})
+    put("creatine", {})  # an old queued write from before these fields existed
+    item = put("creatine", {"timing": "with breakfast"}).json()[0]
+    assert (item["dose"], item["auto"], item["remind_at"], item["timing"]) == ("10 g", True, "08:00", "with breakfast")
+    item = put("creatine", {"remind_at": None, "dose": ""}).json()[0]
+    assert (item["dose"], item["auto"], item["remind_at"]) == ("5 g", True, None)  # "" is the catalog dose again
+    for bad in ("8:00", "24:00", "08:60", "08:00\n", "noon"):
+        assert put("creatine", {"remind_at": bad}).status_code == 422
+    assert put("custom-zinc", {"dose": "15 mg"}).status_code == 422  # your own item needs a name
+    assert put("Zinc", {"name": "Zinc"}).status_code == 404 and put("custom-", {"name": "Zinc"}).status_code == 404
+    mine = put("custom-zinc", {"name": " Zinc ", "dose": "15 mg"}).json()[1]
+    assert (mine["name"], mine["dose"], mine["timing"]) == ("Zinc", "15 mg", "")
+    assert put("custom-zinc", {"dose": "30 mg"}).json()[1]["name"] == "Zinc"
+    assert store.custom_id("  Fish oil (EPA/DHA)! ") == "custom-fish-oil-epa-dha"
+
+
+def test_supplements_left_today_leaves_out_ones_logged_every_day(client):
+    client.put(f"/api/weights/{D}", json={"kg": 82})
+    client.put("/api/stack/creatine", json={"auto": True}, params={"date": D})
+    client.put("/api/stack/tribulus", json={}, params={"date": D})
+    recs = {r["title"]: r["detail"] for r in client.get("/api/today", params={"date": D}).json()["recommendations"]}
+    assert recs["Supplements left today"] == "Tribulus"
+
+
+def test_migration_keeps_a_version_2_database(tmp_path):
+    path = tmp_path / "old.db"
+    conn = db.connect(path)
+    for i, sql in enumerate(db.MIGRATIONS[:2], start=1):
+        conn.executescript(f"BEGIN; {sql} PRAGMA user_version = {i}; COMMIT;")
+    conn.execute("INSERT INTO stack VALUES ('creatine', '5 g', 'any', '2026-01-01')")
+    conn.execute("INSERT INTO stack_log VALUES ('2026-01-02', 'creatine')")
+    conn.commit()
+    conn.close()
+    db.migrate(path)
+    conn = db.connect(path)
+    assert conn.execute("PRAGMA user_version").fetchone()[0] == len(db.MIGRATIONS)
+    assert dict(conn.execute("SELECT * FROM stack").fetchone()) == {"supplement_id": "creatine", "dose": "5 g", "timing": "any", "added": "2026-01-01",
+                                                                    "name": "", "remind_at": None, "auto_from": None}
+    assert store.stack(conn, "2026-01-02", {})[0]["taken"] and dict(conn.execute("SELECT * FROM stack_log").fetchone())["auto"] == 0
+    conn.close()
+
+
+def plan(client, time="07:00", day=D):
+    return client.get("/api/reminders/plan", params={"date": day, "time": time}).json()
+
+
+def onboard(client, **kw):
+    client.put("/api/profile", json=client.get("/api/profile").json() | {"onboarded": True, **kw}, params={"date": D})
+
+
+def test_reminder_settings(client):
+    assert client.get("/api/reminders").json() == {"enabled": True, "log_food": "13:00", "behind": "18:30", "weigh_in": "08:00", "workout": "16:30"}
+    assert client.put("/api/reminders", json={"behind": None}).json()["log_food"] == "13:00"  # only what's sent changes
+    assert client.put("/api/reminders", json={"weigh_in": "7:00"}).status_code == 422
+    assert client.get("/api/reminders").json()["behind"] is None
+
+
+def test_reminder_plan_food_and_weigh_in(client):
+    assert plan(client) == []  # not set up yet
+    onboard(client)
+    got = [(r["kind"], r["date"], r["time"], r["title"]) for r in plan(client)]
+    assert got == [("weigh_in", D, "08:00", "Time to weigh in"), ("log_food", D, "13:00", "Nothing logged yet"), ("behind", D, "18:30", "Nothing logged today"),
+                   *((k, shift(D, i), t, x) for i in (1, 2) for k, t, x in (("log_food", "13:00", "Nothing logged yet"), ("behind", "18:30", "Nothing logged today")))]
+    assert all(r["id"] == f"{r['kind']}:{r['date']}:{r['time']}" for r in plan(client))
+    assert [r["date"] for r in plan(client, "13:30") if r["kind"] == "log_food"] == [shift(D, 1), shift(D, 2)]  # only what's still to come
+
+    client.put(f"/api/weights/{D}", json={"kg": 82})
+    assert [r["date"] for r in plan(client) if r["kind"] == "weigh_in"] == [shift(D, 3)]  # not daily
+    client.put(f"/api/meals/{uuid.uuid4()}", json=meal())  # 260 kcal, 5 g protein
+    today_ = [r for r in plan(client) if r["date"] == D]
+    assert [(r["kind"], r["to"]) for r in today_] == [("behind", "log_food")]
+    t = client.get("/api/targets", params={"date": D}).json()["targets"]
+    assert today_[0]["body"] == f"{t['protein_g'] - 5} g protein and {t['kcal'] - 260} kcal to go."
+    client.put(f"/api/meals/{uuid.uuid4()}", json=meal(items=[item(kcal=t["kcal"], protein_g=t["protein_g"])]))
+    assert [r for r in plan(client) if r["date"] == D] == []  # on track: nothing
+    client.put("/api/reminders", json={"enabled": False})
+    assert plan(client) == []
+
+
+def test_reminder_plan_weigh_in_when_overdue_and_workouts(client):
+    onboard(client)
+    client.put("/api/reminders", json={"log_food": None, "behind": None})
+    client.put(f"/api/weights/{shift(D, -9)}", json={"kg": 82})
+    assert [r["date"] for r in plan(client, "07:00")] == [D] and [r["date"] for r in plan(client, "09:00")] == [shift(D, 1)]
+    client.put("/api/reminders", json={"weigh_in": None})
+    client.post("/api/programs/two-day/activate")
+    chat_rows("""UPDATE kv SET value = '["two-day", "2026-01-01T00:00:00+00:00"]' WHERE key = 'program'""")  # started before these workouts
+    assert [(r["date"], r["title"], r["to"]) for r in plan(client)] == [(D, "Next up: A", "train"), (shift(D, 1), "Next up: A", "train")]
+    client.put(f"/api/workouts/{uuid.uuid4()}", json=workout([{"exercise_id": "bench-press", "weight_kg": 60, "reps": 10}], program_id="two-day", day_index=0))
+    assert [(r["date"], r["title"]) for r in plan(client)] == [(shift(D, 1), "Next up: B")]  # trained today; two a week, so one more is due
+    client.put(f"/api/workouts/{uuid.uuid4()}", json=workout([{"exercise_id": "squat", "weight_kg": 60, "reps": 10}], date=shift(D, -1), program_id="two-day", day_index=1))
+    assert plan(client) == []  # the week's sessions are done
+
+
+def test_reminder_plan_supplements(client):
+    onboard(client)
+    client.put("/api/reminders", json={"log_food": None, "behind": None, "weigh_in": None})
+    put = lambda sid, body: client.put(f"/api/stack/{sid}", json=body, params={"date": D})  # noqa: E731
+    put("creatine", {"remind_at": "08:00"})
+    put("custom-zinc", {"name": "Zinc", "remind_at": "08:00"})
+    put("ashwagandha", {"remind_at": "21:00", "auto": True})
+    put("tribulus", {})  # no reminder
+    got = plan(client)
+    assert len(got) == 14 and got[0]["title"] == "Time for creatine and zinc" and got[0]["supplement_ids"] == ["creatine", "custom-zinc"]
+    assert got[1]["title"] == "Time for ashwagandha" and got[1]["body"] == "Already ticked for you."  # an automatic tick is no proof
+    client.put("/api/stack/creatine/taken", params={"date": D, "taken": True})
+    assert [r["supplement_ids"] for r in plan(client) if r["date"] == D] == [["custom-zinc"], ["ashwagandha"]]
+    client.put("/api/stack/ashwagandha/taken", params={"date": D, "taken": True})  # ticked by hand this time
+    assert [r["supplement_ids"] for r in plan(client, "09:00") if r["date"] == D] == []
+    assert len(plan(client, "09:00")) == 12
+
+
+def stack_change(op, sid="", **kw):
+    return StackChange(**{"op": op, "supplement_id": sid, "name": "", "dose": "", "auto": None, "remind_at": None, **kw})
+
+
+def setting(field, value):
+    return SettingChange(field=field, value=value)
+
+
+def changed(stack=(), settings=(), reply="Done."):
+    return CoachReply(reply=reply, log_food=None, log_weight_kg=None, stack=list(stack), settings=list(settings), remember=[])
+
+
+def undo(client, msg, index):
+    return client.post("/api/coach/undo", json={"message_id": msg["id"], "index": index})
+
+
+def test_coach_changes_the_stack_and_undo_puts_it_back(client, monkeypatch):
+    calls = fake_brain(monkeypatch, QueryPlan=QueryPlan(queries=[]), CoachReply=[
+        changed([stack_change("add", "creatine", auto=True, remind_at="08:00"), stack_change("add", name="Magnesium glycinate", dose="200 mg")]),
+        changed([stack_change("taken", "all")]),
+        changed([stack_change("update", "creatine", remind_at=""), stack_change("remove", "custom-magnesium-glycinate"), stack_change("taken", "tribulus"),
+                 stack_change("add", "creatine", remind_at="8 am")], reply="Done.")])
+    r = chat_to(client, "I take creatine every day, remind me at 8, and magnesium glycinate 200 mg").json()
+    assert "creatine|Creatine" in calls[1]["system"] and "CURRENT STACK" in calls[1]["prompt"]
+    assert [(a["op"], a["id"], a["dose"], a["auto"], a["remind_at"], a["index"]) for a in r["actions"]] == [
+        ("add", "creatine", "5 g", True, "08:00", 0), ("add", "custom-magnesium-glycinate", "200 mg", False, None, 1)]
+    assert {s["supplement_id"]: s["name"] for s in client.get("/api/stack", params={"date": D}).json()} == {"creatine": "Creatine", "custom-magnesium-glycinate": "Magnesium glycinate"}
+    took = chat_to(client, "took my stack").json()
+    assert [(a["op"], a["id"]) for a in took["actions"]] == [("taken", "creatine"), ("taken", "custom-magnesium-glycinate")]  # creatine's automatic tick is now a real one
+    assert all(ticked(client, D).values())
+    third = chat_to(client, "no reminder for creatine, I stopped magnesium, took tribulus").json()
+    assert [(a["op"], a["id"]) for a in third["actions"]] == [("update", "creatine"), ("remove", "custom-magnesium-glycinate")]
+    assert "Tribulus isn't in your stack" in third["content"] and "Creatine wasn't changed: the reminder time" in third["content"] and "Done" not in third["content"]
+
+    assert undo(client, third, 1).json()["actions"][1]["removed"] is True
+    assert undo(client, third, 1).status_code == 200  # twice is fine
+    assert "custom-magnesium-glycinate" in ticked(client, D)
+    assert undo(client, took, 1).status_code == 200 and ticked(client, D)["custom-magnesium-glycinate"] is False
+    assert undo(client, took, 0).status_code == 200 and ticked(client, D)["creatine"] is True  # back to its automatic tick
+    client.put("/api/stack/creatine", json={"dose": "3 g"}, params={"date": D})
+    assert undo(client, third, 0).status_code == 409  # changed again since: left alone
+    assert client.get("/api/stack", params={"date": D}).json()[0]["dose"] == "3 g"
+    assert undo(client, r, 5).status_code == 404 and client.post("/api/coach/undo", json={"message_id": 999, "index": 0}).status_code == 404
+    history = client.get("/api/coach/history").json()
+    assert history[1]["actions"] == [] and [a["removed"] for a in history[5]["actions"]] == [True, True]  # a card shows on the newest message about it
+
+
+def test_coach_names_an_interaction_it_left_out(client, monkeypatch):
+    onboard(client, medications="levothyroxine")
+    fake_brain(monkeypatch, QueryPlan=QueryPlan(queries=[]), CoachReply=[changed([stack_change("add", "ashwagandha")]),
+                                                                          changed([stack_change("add", "tribulus")], reply="Added. Ask your doctor about it.")])
+    assert chat_to(client, "I take ashwagandha").json()["content"] == "Ashwagandha can interact with some medicines or conditions. Check with your pharmacist or doctor."
+    assert chat_to(client, "and tribulus").json()["content"] == "Added. Ask your doctor about it."
+
+
+def test_coach_changes_settings_through_the_real_rules(client, monkeypatch):
+    client.put(f"/api/weights/{D}", json={"kg": 82})
+    before = client.get("/api/targets", params={"date": D}).json()["targets"]
+    fake_brain(monkeypatch, QueryPlan=QueryPlan(queries=[]), CoachReply=[
+        changed(settings=[setting("kcal", "2400"), setting("units", "metric"), setting("program", "two-day"), setting("reminder_log_food", "12:30"),
+                          setting("target_weight_kg", "75.5"), setting("allergies", "peanuts, shellfish")]),
+        changed(settings=[setting("kcal", "1000"), setting("height_cm", "tall"), setting("program", "made-up"), setting("reminder_behind", "6pm"),
+                          setting("goal", "lose_fat")]),
+    ])
+    r = chat_to(client, "set calories to 2400, metric units, run the two day program, remind me at 12:30, goal 75.5 kg, allergic to peanuts and shellfish").json()
+    assert [(a["field"], a["label"], a["value"]) for a in r["actions"]] == [
+        ("kcal", "Calories", "2,400 kcal"), ("units", "Units", "Metric"), ("program", "Program", "Two Day"), ("reminder_log_food", "Log food reminder", "12:30"),
+        ("target_weight_kg", "Goal weight", "75.5 kg"), ("allergies", "Allergies", "peanuts, shellfish")]
+    assert r["actions"][0]["was"] == f"{before['kcal']:,} kcal" and "previous" not in r["actions"][0]
+    t = client.get("/api/targets", params={"date": D}).json()["targets"]
+    assert (t["kcal"], t["source"], t["protein_g"]) == (2400, "manual", before["protein_g"])
+    p = client.get("/api/profile").json()
+    assert (p["units"], p["target_weight_kg"], p["allergies"]) == ("metric", 75.5, "peanuts, shellfish")
+    assert client.get("/api/programs").json()["active"] == "two-day" and client.get("/api/reminders").json()["log_food"] == "12:30"
+
+    bad = chat_to(client, "1000 kcal, I'm tall, made-up program, remind me at 6pm, and I want to lose fat").json()
+    assert [a["field"] for a in bad["actions"]] == ["goal"]
+    for why in ("1,500 kcal is the lowest", "Height wasn't changed", "That program doesn't exist", "Behind reminder wasn't changed"):
+        assert why in bad["content"]
+    assert client.get("/api/targets", params={"date": D}).json()["targets"]["kcal"] == 2400  # manual targets survive the goal change
+    assert client.get("/api/profile").json()["height_cm"] == 178
+
+    for i in range(6):
+        assert undo(client, r, i).status_code == 200
+    assert client.get("/api/targets", params={"date": D}).json()["targets"] == before  # the formula targets again, not a manual copy
+    p = client.get("/api/profile").json()
+    assert (p["units"], p["target_weight_kg"], p["allergies"]) == ("us", None, "")
+    assert client.get("/api/programs").json()["active"] is None and client.get("/api/reminders").json()["log_food"] == "13:00"
+    assert all(a["removed"] for a in client.get("/api/coach/history").json()[1]["actions"])
+
+
+def test_coach_setting_changed_since_is_not_undone(client, monkeypatch):
+    client.put(f"/api/weights/{D}", json={"kg": 82})
+    fake_brain(monkeypatch, QueryPlan=QueryPlan(queries=[]), CoachReply=changed(settings=[setting("protein_g", "190")]))
+    r = chat_to(client, "protein 190").json()
+    client.put("/api/targets", json={"kcal": 2222, "protein_g": 200, "carbs_g": 200, "fat_g": 70, "fiber_g": 30}, params={"date": D})
+    assert undo(client, r, 0).status_code == 409 and client.get("/api/targets", params={"date": D}).json()["targets"]["protein_g"] == 200
+
+
+def test_a_retry_does_not_change_things_twice(client, monkeypatch):
+    calls = fake_brain(monkeypatch, QueryPlan=QueryPlan(queries=[]), CoachReply=changed([stack_change("add", "creatine")]))
+    mid = str(uuid.uuid4())
+    chat_to(client, "add creatine", meal_id=mid)
+    client.delete("/api/stack/creatine", params={"date": D})
+    asked = len(calls)
+    assert chat_to(client, "add creatine", meal_id=mid).json()["actions"][1]["removed"] is True
+    assert len(calls) == asked and client.get("/api/stack", params={"date": D}).json() == []
+
+
+def test_stray_escapes_are_cleaned_out_of_replies(client, monkeypatch):
+    fake_brain(monkeypatch, QueryPlan=QueryPlan(queries=[]), CoachReply=said(reply='Just say \\"took my stack.\\"\\nThat\\\'s it.'))
+    assert chat_to(client, "how do I log supplements?").json()["content"] == "Just say \"took my stack.\"\nThat's it."
+
+
+def test_mixed_supplement_reminder_reads_as_a_sentence(client):
+    onboard(client)
+    client.put("/api/stack/creatine", json={"remind_at": "08:00", "auto": True}, params={"date": D})
+    client.put("/api/stack/custom-zinc", json={"name": "Zinc", "remind_at": "08:00"}, params={"date": D})
+    assert plan(client)[0]["body"] == "Creatine already ticked for you."
+
+
+def test_an_impossible_birth_date_is_never_saved(client, monkeypatch):
+    client.put(f"/api/weights/{D}", json={"kg": 82})
+    fake_brain(monkeypatch, QueryPlan=QueryPlan(queries=[]), CoachReply=changed(settings=[setting("birth_date", "1990-02-30")]))
+    r = chat_to(client, "born 30 Feb 1990").json()
+    assert r["actions"] == [] and r["content"] == "Birth date wasn't changed: that isn't a real birth date."
+    assert client.get("/api/today", params={"date": D}).status_code == 200
+    assert client.put("/api/profile", json={"birth_date": "2999-01-01"}, params={"date": D}).status_code == 422
+
+
+def test_two_edits_to_one_supplement_make_one_card_with_a_working_undo(client, monkeypatch):
+    client.put("/api/stack/ashwagandha", json={}, params={"date": D})
+    fake_brain(monkeypatch, QueryPlan=QueryPlan(queries=[]), CoachReply=changed(
+        [stack_change("add", "creatine"), stack_change("update", "creatine", remind_at="08:00"), stack_change("update", "ashwagandha", auto=True)]))
+    r = chat_to(client, "creatine at 8, ashwagandha every day").json()
+    assert [(a["op"], a["id"], a["remind_at"], a.get("removed")) for a in r["actions"]] == [("add", "creatine", "08:00", None), ("update", "ashwagandha", None, None)]
+    assert undo(client, r, 0).status_code == 200 and undo(client, r, 1).status_code == 200
+    assert ticked(client, D) == {"ashwagandha": False}  # the automatic tick goes with it
+
+
+def test_setting_a_target_to_what_it_already_is_keeps_it_adapting(client, monkeypatch):
+    client.put(f"/api/weights/{D}", json={"kg": 82})
+    before = client.get("/api/targets", params={"date": D}).json()["targets"]
+    fake_brain(monkeypatch, QueryPlan=QueryPlan(queries=[]), CoachReply=changed(settings=[setting("kcal", str(before["kcal"]))]))
+    assert chat_to(client, "same calories").json()["actions"] == []
+    assert client.get("/api/targets", params={"date": D}).json()["targets"] == before
+
+
+def test_filling_never_undoes_what_another_request_just_did(client):
+    """Two screens load at once: the slower one must not re-tick a day or turn auto back on."""
+    from concurrent.futures import ThreadPoolExecutor
+    for n in range(15):
+        day = shift(D, n)
+        client.put("/api/stack/creatine", json={"auto": True}, params={"date": day})
+        with ThreadPoolExecutor(6) as pool:
+            reads = [pool.submit(client.get, "/api/stack", params={"date": day}) for _ in range(4)]
+            off = pool.submit(client.put, "/api/stack/creatine/taken", params={"date": day, "taken": False})
+            assert all(r.result().status_code == 200 for r in [*reads, off])
+        assert ticked(client, day) == {"creatine": False}
+        client.put("/api/stack/creatine", json={"auto": False}, params={"date": day})
+        assert client.get("/api/stack", params={"date": day}).json()[0]["auto"] is False

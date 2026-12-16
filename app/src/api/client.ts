@@ -67,6 +67,7 @@ export type Refused = Job & { error: string; at: string };
 const QUEUE = 'raven.queue';
 const REFUSED = 'raven.refused';
 let queue: Job[] | null = null;
+let opening: Promise<Job[]> | null = null;
 /** api.offline calls still waiting on their own job: a refusal goes straight back to the screen that asked. */
 const waiting = new Map<Job, (message: string) => void>();
 let flushing: Promise<void> | null = null;
@@ -74,8 +75,9 @@ const watchers = new Set<() => void>();
 const changed = () => watchers.forEach((w) => w());
 
 async function jobs(): Promise<Job[]> {
-  queue ??= (await load<Job[]>(QUEUE)) ?? [];
-  return queue;
+  // Two calls at launch must share one list, or the second would replace the first's.
+  opening ??= load<Job[]>(QUEUE).then((q) => (queue ??= q ?? []));
+  return queue ?? opening;
 }
 
 export function flushQueue(): Promise<void> {
@@ -171,10 +173,17 @@ export const api = {
 // --- cached reads ---------------------------------------------------------------------------------
 const memory = new Map<string, unknown>();
 const readers = new Set<() => void>();
+const writers = new Set<() => void>();
 /** After any write, visible screens refetch. */
 function bump<T>(value: T): T {
   readers.forEach((r) => r());
+  writers.forEach((w) => w());
   return value;
+}
+/** Called after every write, sent or queued. Reminders are planned again from it. */
+export function onWrite(w: () => void): () => void {
+  writers.add(w);
+  return () => { writers.delete(w); };
 }
 
 export type Query<T> = { data: T | null; error: string | null; loading: boolean; stale: boolean; reload: () => Promise<void> };

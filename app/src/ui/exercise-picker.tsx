@@ -37,7 +37,7 @@ export function ExercisePicker({ onPick, suggested = [], suggestedTitle = 'Alter
 
   return (
     <>
-      <Field placeholder="Search by name" accessibilityLabel="Search exercises" value={query} onChangeText={(t) => { setQuery(t); setMore(false); }}
+      <Field placeholder="Search" accessibilityLabel="Search exercises" value={query} onChangeText={(t) => { setQuery(t); setMore(false); }}
         autoCorrect={false} autoCapitalize="none" returnKeyType="search" clearButtonMode="while-editing" />
       <Row wrap>
         <Button kind="secondary" title={filters ? 'Hide filters' : muscle !== 'any' || equipment !== 'any' ? 'Filters (on)' : 'Filters'} onPress={() => setFilters(!filters)} />
@@ -68,7 +68,7 @@ export function ExercisePicker({ onPick, suggested = [], suggestedTitle = 'Alter
                   {found.length > SHOWN && !more ? <Button kind="plain" title={`Show all ${found.length}`} onPress={() => setMore(true)} /> : null}
                 </Card>
               ) : (
-                <Notice>No exercise matches that. Try another word, clear the filters, or create it with New exercise.</Notice>
+                <Notice>No matches. Clear filters or tap New exercise.</Notice>
               )}
             </>
           );
@@ -95,7 +95,7 @@ function CreateExercise({ initialName, onCreated }: { initialName: string; onCre
       <Choice label="What you log" options={TRACKING} value={tracking} onChange={setTracking} />
       <Choice label="Main muscle" options={options(MUSCLES)} value={muscle} onChange={setMuscle} />
       <Choice label="Equipment" options={options(EQUIPMENT)} value={equipment} onChange={setEquipment} />
-      <Button title="Save exercise" onPress={save} disabled={!name.trim()} />
+      <Button title="Save" label="Save exercise" onPress={save} disabled={!name.trim()} />
     </Card>
   );
 }

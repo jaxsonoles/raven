@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
+from datetime import date as Day
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 Date = Field(pattern=r"^\d{4}-\d{2}-\d{2}$")
+HHMM = r"^([01]\d|2[0-3]):[0-5]\d$"
 Goal = Literal["lose_fat", "build_muscle", "recomp", "strength", "endurance", "health"]
 Slot = Literal["breakfast", "lunch", "dinner", "snack"]
 
@@ -33,6 +35,18 @@ class Profile(BaseModel):
     medications: str = ""
     units: Literal["us", "metric"] = "us"
     onboarded: bool = False
+
+    @field_validator("birth_date")
+    @classmethod
+    def _real_date(cls, v: str) -> str:
+        """Age is worked out from it on every screen, so a 30 February must never be saved."""
+        try:
+            ok = Day(1900, 1, 1) <= Day.fromisoformat(v) <= Day.today()
+        except ValueError:
+            ok = False
+        if not ok:
+            raise ValueError("that isn't a real birth date")
+        return v
 
 
 class Targets(BaseModel):
@@ -243,8 +257,32 @@ class Metric(BaseModel):
 
 
 class StackIn(BaseModel):
-    dose: str = ""
-    timing: str = ""
+    """Fields left out keep their current value, so an old queued `{}` changes nothing."""
+    dose: str = Field("", max_length=300)  # catalog doses run long
+    timing: str = Field("", max_length=300)
+    name: str = Field("", max_length=60)  # for your own items, ids starting custom-
+    auto: bool | None = None  # tick it off every day without asking
+    remind_at: str | None = Field(None, pattern=HHMM)
+
+
+class StackItem(BaseModel):
+    supplement_id: str
+    name: str
+    dose: str
+    timing: str
+    added: str
+    taken: bool
+    auto: bool
+    remind_at: str | None
+
+
+class Reminders(BaseModel):
+    """Phone notifications. Each time is HH:MM on the phone's clock, or null for off."""
+    enabled: bool = True
+    log_food: str | None = Field("13:00", pattern=HHMM)
+    behind: str | None = Field("18:30", pattern=HHMM)
+    weigh_in: str | None = Field("08:00", pattern=HHMM)
+    workout: str | None = Field("16:30", pattern=HHMM)
 
 
 class Citation(BaseModel):
@@ -263,11 +301,32 @@ class FoodAction(BaseModel):
     replaces: str | None = Field(None, description="Id of the meal in MEALS ALREADY LOGGED that this corrects, else null")
 
 
+class StackChange(BaseModel):
+    op: Literal["add", "update", "remove", "taken"]
+    supplement_id: str = Field(description='Catalog or CURRENT STACK id; "all" with taken for the whole stack; empty for their own item not in the catalog')
+    name: str = Field(description="Only for their own item not in the catalog, else empty")
+    dose: str = Field(description="Only if they give one, else empty")
+    auto: bool | None = Field(description="True to tick it off every day by itself, false to stop, null to leave as is")
+    remind_at: str | None = Field(description='Reminder time "HH:MM" 24-hour, "" to turn it off, null to leave as is')
+
+
+# Every profile field but `onboarded`, the targets, the reminders and the active program.
+SETTINGS = (*(f for f in Profile.model_fields if f != "onboarded"), "kcal", "protein_g", "carbs_g", "fat_g", "fiber_g",
+            "reminders_enabled", *(f"reminder_{k}" for k in Reminders.model_fields if k != "enabled"), "program")
+
+
+class SettingChange(BaseModel):
+    field: Literal[SETTINGS]  # type: ignore[valid-type]
+    value: str = Field(description='The new value as text, in the unit the field name says; "" clears it')
+
+
 class CoachReply(BaseModel):
     reply: str = Field(description='Markdown. One to three short sentences, under about 40 words; exactly "Done." if they only logged '
-                                   'food or weight. Cite evidence as [1], [2] using the numbered excerpts only.')
+                                   'food or weight or only changed something. Cite evidence as [1], [2] using the numbered excerpts only.')
     log_food: FoodAction | None = Field(description="Set only when the user says they ate or drank something; else null")
     log_weight_kg: float | None = Field(description="Set only when the user reports what they weigh now, not a goal or past weight; else null")
+    stack: list[StackChange] = Field([], description="Supplement changes the user asked for or reported, usually empty")
+    settings: list[SettingChange] = Field([], description="Profile, target, reminder or program changes the user asked for, usually empty")
     remember: list[str] = Field(description="New durable facts about the user worth keeping, third person, usually empty")
 
 
@@ -282,6 +341,8 @@ class ChatMessage(BaseModel):
     citations: list[Citation] = []
     # What the coach saved, as it is now: {"type": "meal", id, date, slot, title, kcal, protein_g, carbs_g, fat_g} or
     # {"type": "meal", id, "removed": true}; {"type": "sent", id} is the `meal_id` it answers; {"type": "weight", date, kg, previous_kg} plus "removed": true once it changed.
+    # {"type": "stack", index, id, op, date, name, dose, auto, remind_at} and {"type": "setting", index, field, label, value, was}, plus
+    # "removed": true once undone or changed since, and "undone": true if it's back as it was. `index` is what POST /coach/undo takes.
     actions: list[dict] = []
     created_at: str
 
@@ -314,8 +375,23 @@ class WeeklyReview(BaseModel):
     data_gaps: str = Field(description="What is missing that limits this review, or empty string")
 
 
+ScreenTo = Literal["programs", "train", "log_food", "supplements", "coach", "progress"]
+
+
 class Recommendation(BaseModel):
     kind: Literal["setup", "workout", "food", "weight", "supplement", "recovery", "safety"]
     title: str
     detail: str
-    to: Literal["programs", "train", "log_food", "supplements", "coach", "progress"] | None = None  # screen that acts on it
+    to: ScreenTo | None = None  # screen that acts on it
+
+
+class PlannedReminder(BaseModel):
+    """One phone notification. `to` is the screen a tap opens; null is Today."""
+    id: str  # kind:date:time, the same each time it's planned
+    kind: Literal["supplement", "log_food", "behind", "weigh_in", "workout"]
+    date: str
+    time: str
+    title: str
+    body: str
+    to: ScreenTo | None = None
+    supplement_ids: list[str] = []

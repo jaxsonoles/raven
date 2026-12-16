@@ -4,7 +4,8 @@ from __future__ import annotations
 
 import sqlite3
 
-from .body import days_between
+from . import store
+from .body import days_between, shift
 from .knowledge import Knowledge
 from .models import PersonalRecord, PlannedExercise, PlannedWorkout, Profile, SetIn
 
@@ -96,6 +97,18 @@ def next_day_index(conn: sqlite3.Connection, program: dict, since: str) -> int:
     row = conn.execute("""SELECT day_index FROM workouts WHERE program_id = ? AND finished_at IS NOT NULL AND started_at >= ?
                           ORDER BY started_at DESC LIMIT 1""", (program["id"], since)).fetchone()
     return 0 if row is None or row["day_index"] is None else (row["day_index"] + 1) % len(program["days"])
+
+
+def next_session(conn: sqlite3.Connection, kb: Knowledge, day: str) -> tuple[dict, str, int] | None:
+    """(active program, name of its next day, sessions finished in the 7 days to `day`), or None without a program.
+    A session is due when that count is under the program's days_per_week."""
+    active = store.active_program(conn)
+    every = store.programs(conn, kb.programs)
+    if not active or active[0] not in every:
+        return None
+    prog = every[active[0]]
+    done = len(store.workouts(conn, "date > ? AND date <= ? AND finished_at IS NOT NULL", (shift(day, -7), day), 14))
+    return prog, prog["days"][next_day_index(conn, prog, active[1])]["name"], done
 
 
 def records(conn: sqlite3.Connection, workout_id: str) -> list[PersonalRecord]:

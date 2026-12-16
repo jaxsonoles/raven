@@ -16,11 +16,12 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel, TypeAdapter, ValidationError
 
-from . import body, coach, config, db, store, today, training
+from . import body, coach, config, db, reminders, store, today, training
 from .brain import BrainError
 from .knowledge import Knowledge
-from .models import (ChatMessage, Citation, CustomExercise, FoodItem, Meal, MealDraft, MealIn, MenuAdvice, Metric, PlannedWorkout, Profile,
-                     ProgramDraft, ProgramIn, Recommendation, StackIn, SupplementPlan, Targets, WeeklyReview, WeightIn, Workout, WorkoutDraft, WorkoutIn)
+from .models import (HHMM, ChatMessage, Citation, CustomExercise, FoodItem, Meal, MealDraft, MealIn, MenuAdvice, Metric, PlannedReminder, PlannedWorkout,
+                     Profile, ProgramDraft, ProgramIn, Recommendation, Reminders, StackIn, StackItem, SupplementPlan, Targets, WeeklyReview, WeightIn, Workout,
+                     WorkoutDraft, WorkoutIn)
 
 log = logging.getLogger("raven")
 MAX_UPLOAD = 20 * 1024 * 1024
@@ -108,14 +109,26 @@ def get_profile(c: Conn) -> Profile:
 
 @api.put("/profile")
 def put_profile(p: Profile, c: Conn, date: Day) -> Profile:
-    old = store.profile(c)
-    store.save_profile(c, p)
-    shapes = {"sex", "birth_date", "height_cm", "body_fat_pct", "goal", "pace", "activity", "days_per_week", "conditions"}
-    if old.model_dump(include=shapes) != p.model_dump(include=shapes):
-        have = store.targets(c, date)
-        if not have or have.source != "manual":
-            coach.current_targets(c, date, recompute=True)
-    return p
+    return coach.update_profile(c, p, date)
+
+
+@api.get("/reminders")
+def get_reminders(c: Conn) -> Reminders:
+    return store.reminders(c)
+
+
+@api.put("/reminders")
+def put_reminders(r: Reminders, c: Conn) -> Reminders:
+    """Only the fields sent change."""
+    merged = store.reminders(c).model_copy(update=r.model_dump(include=r.model_fields_set))
+    store.save_reminders(c, merged)
+    return merged
+
+
+@api.get("/reminders/plan")
+def reminder_plan(c: Conn, date: Day, time: Annotated[str, Query(pattern=HHMM)]) -> list[PlannedReminder]:
+    """Notifications for the phone to schedule, from its own date and time. Replaces whatever it planned before."""
+    return reminders.plan(c, kb, date, time)
 
 
 class TargetsOut(BaseModel):
@@ -157,7 +170,7 @@ class Today(BaseModel):
     weight_kg: float | None
     trend_kg: float | None
     workouts: list[Workout]
-    supplements: list[dict]
+    supplements: list[StackItem]
     metrics: list[dict]
     recommendations: list[Recommendation]
     complete: bool
@@ -424,8 +437,8 @@ def delete_workout(wid: uuid.UUID, c: Conn):
 
 
 # --- supplements ----------------------------------------------------------------------------------------------
-def _stack(c, date: str) -> list[dict]:
-    return [{**s, "name": kb.supplements.get(s["supplement_id"], {}).get("name", s["supplement_id"])} for s in store.stack(c, date)]
+def _stack(c, date: str) -> list[StackItem]:
+    return [StackItem(**s) for s in store.stack(c, date, kb.supplements)]
 
 
 @api.get("/supplements")
@@ -434,34 +447,33 @@ def supplements() -> list[dict]:
 
 
 @api.get("/stack")
-def get_stack(c: Conn, date: Day) -> list[dict]:
+def get_stack(c: Conn, date: Day) -> list[StackItem]:
+    """Items set to log every day are ticked for each day up to `date`, the phone's own date."""
     return _stack(c, date)
 
 
 @api.put("/stack/{sid}")
-def put_stack(sid: str, s: StackIn, c: Conn, date: Day) -> list[dict]:
-    if not (item := kb.supplements.get(sid)):
-        raise HTTPException(404, "No such supplement.")
-    c.execute("INSERT INTO stack VALUES (?,?,?,?) ON CONFLICT(supplement_id) DO UPDATE SET dose = excluded.dose, timing = excluded.timing",
-              (sid, s.dose or item["dose"], s.timing or item["timing"], date))
-    c.commit()
+def put_stack(sid: str, s: StackIn, c: Conn, date: Day) -> list[StackItem]:
+    """A catalog id, or custom-... with a `name` for one of your own. Fields left out keep their value."""
+    try:
+        store.save_stack(c, kb.supplements, sid, s, date)
+    except LookupError as e:
+        raise HTTPException(404, str(e)) from None
+    except ValueError as e:
+        raise HTTPException(422, str(e)) from None
     return _stack(c, date)
 
 
 @api.delete("/stack/{sid}")
-def delete_stack(sid: str, c: Conn, date: Day) -> list[dict]:
+def delete_stack(sid: str, c: Conn, date: Day) -> list[StackItem]:
     c.execute("DELETE FROM stack WHERE supplement_id = ?", (sid,))
     c.commit()
     return _stack(c, date)
 
 
 @api.put("/stack/{sid}/taken")
-def take(sid: str, c: Conn, date: Day, taken: bool = True) -> list[dict]:
-    if taken:
-        c.execute("INSERT OR IGNORE INTO stack_log VALUES (?, ?)", (date, sid))
-    else:
-        c.execute("DELETE FROM stack_log WHERE date = ? AND supplement_id = ?", (date, sid))
-    c.commit()
+def take(sid: str, c: Conn, date: Day, taken: bool = True) -> list[StackItem]:
+    store.tick(c, date, sid, taken)
     return _stack(c, date)
 
 
@@ -517,6 +529,23 @@ async def ask_coach(c: Conn, date: Annotated[str, Form(pattern=r"^\d{4}-\d{2}-\d
         return ChatMessage(**await asyncio.to_thread(coach.chat, c, cfg, kb, message, images, date, str(meal_id) if meal_id else None))
     finally:
         chatting -= 1
+
+
+class UndoIn(BaseModel):
+    message_id: int
+    index: int
+
+
+@api.post("/coach/undo")
+def undo_coach(b: UndoIn, c: Conn) -> ChatMessage:
+    """Undo a supplement or settings change the coach made. Safe to send twice. Meals and weights are undone through their own routes."""
+    try:
+        coach.undo(c, kb, b.message_id, b.index)
+    except LookupError as e:
+        raise HTTPException(404, str(e)) from None
+    except coach.Conflict as e:
+        raise HTTPException(409, str(e)) from None
+    return ChatMessage(**store.chat(c, "id = ?", (b.message_id,), 1)[0])
 
 
 @api.get("/coach/history")

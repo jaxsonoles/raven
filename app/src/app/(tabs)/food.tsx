@@ -20,14 +20,14 @@ export default function FoodTab() {
 
   const again = (m: Meal) => attempt(async () => {
     const reached = await api.offline('PUT', `/meals/${Crypto.randomUUID()}`, repeatMeal(m, today()));
-    tell(`Logged ${m.title} for today`, reached ? '' : 'Saved on this phone. It will reach your server when you have signal.');
+    tell(`Logged ${m.title}`, reached ? '' : 'Saved offline. Will sync when online.');
   });
 
   const actions = (
-    <View style={{ gap: space.s }}>
-      <Button title="Log food" onPress={() => router.push({ pathname: '/log-food', params: { mode: 'text', date } })} />
-      <Button title="Read a menu" kind="secondary" onPress={() => router.push({ pathname: '/menu', params: { date } })} />
-    </View>
+    <Row gap={space.s}>
+      <View style={{ flex: 1 }}><Button title="Log food" onPress={() => router.push({ pathname: '/log-food', params: { mode: 'text', date } })} /></View>
+      <View style={{ flex: 1 }}><Button title="Scan menu" kind="secondary" onPress={() => router.push({ pathname: '/menu', params: { date } })} /></View>
+    </Row>
   );
 
   return (
@@ -61,7 +61,7 @@ export default function FoodTab() {
                     ))}
                   </Divided>
                 </Card>
-              )) : <Text tone="dim">Nothing logged for this day yet.</Text>}
+              )) : <Text tone="dim">No meals logged.</Text>}
             </>
           );
         }}
@@ -71,11 +71,11 @@ export default function FoodTab() {
 
       <Loaded query={recent}>
         {(list) => list.length ? (
-          <Card title="Recent meals">
+          <Card title="Recent">
             <Divided>
               {list.slice(0, 10).map((m) => (
                 <ListRow key={m.id} title={m.title} detail={`${Math.round(m.kcal)} kcal · ${slotName(m.slot)}`}
-                  right={<Button title="Log again" kind="secondary" small label={`Log ${m.title} again for today`} onPress={() => again(m)} />} />
+                  right={<Button title="Again" kind="secondary" small label={`Log ${m.title} again for today`} onPress={() => again(m)} />} />
               ))}
             </Divided>
           </Card>

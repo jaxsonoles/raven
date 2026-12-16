@@ -12,7 +12,7 @@ import { Button, Card, Choice, Field, Loaded, Screen, Text, attempt, confirm, te
 import { DayStepper, MealEditor } from '@/ui/meal-editor';
 
 const SOURCE: Record<MealIn['source'], string> = {
-  photo: 'From a photo', text: 'From a description', menu: 'From a menu', manual: 'Entered by hand', repeat: 'Logged again', coach: 'Logged by the coach',
+  photo: 'Photo estimate', text: 'Text estimate', menu: 'Menu', manual: 'Manual', repeat: 'Repeat', coach: 'Coach',
 };
 
 /** There is no GET for one meal, so the caller passes its date and the meal is found in that day's list. */
@@ -29,8 +29,8 @@ export default function MealScreen() {
           if (!meal) {
             return (
               <Card>
-                <Text>This meal isn't on {niceDay(date)} anymore. It may have been moved or deleted.</Text>
-                <Button title="Go back" kind="secondary" onPress={() => goBack('/food')} />
+                <Text>Meal not found.</Text>
+                <Button title="Back" kind="secondary" onPress={() => goBack('/food')} />
               </Card>
             );
           }
@@ -77,7 +77,7 @@ function Editor({ meal }: { meal: Meal }) {
       <Card>
         <Text size="title">{Math.round(t.kcal)} kcal</Text>
         <Text tone="dim">{macroLine(t)}</Text>
-        <Text size="small" tone="dim">{SOURCE[meal.source]}{meal.source === 'photo' || meal.source === 'text' ? ', so the numbers are an estimate.' : '.'}</Text>
+        <Text size="small" tone="dim">{SOURCE[meal.source]}</Text>
         {meal.note ? <Text size="small" tone="dim">{meal.note}</Text> : null}
       </Card>
       <Card>
@@ -88,10 +88,10 @@ function Editor({ meal }: { meal: Meal }) {
       <Card title="Foods">
         <MealEditor items={m.items} onChange={(items) => change({ items })} />
       </Card>
-      {edit ? <Button title="Save changes" onPress={save} /> : null}
-      {edit ? <Button title="Undo changes" kind="plain" onPress={() => setEdit(null)} /> : null}
-      <Button title="Log again today" kind="secondary" onPress={again} />
-      <Button title="Delete meal" kind="danger" onPress={remove} />
+      {edit ? <Button title="Save" label="Save meal changes" onPress={save} /> : null}
+      {edit ? <Button title="Discard changes" kind="plain" onPress={() => setEdit(null)} /> : null}
+      <Button title="Log again" label="Log meal again today" kind="secondary" onPress={again} />
+      <Button title="Delete" label="Delete meal" kind="danger" onPress={remove} />
     </>
   );
 }
