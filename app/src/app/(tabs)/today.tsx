@@ -68,14 +68,14 @@ export default function TodayScreen() {
         <Round icon="settings-outline" label="Settings" onPress={() => go('/settings')} />
       </Row>
     )}>
-      {!isToday ? <Button kind="secondary" title="Back to today" onPress={() => setPicked(null)} /> : null}
+      {!isToday ? <Button kind="secondary" title="Today" label="Back to today" onPress={() => setPicked(null)} /> : null}
 
       {pending > 0 ? (
         <Notice>
-          {pending === 1 ? '1 change is' : `${pending} changes are`} waiting to reach your server. They'll send on their own when it's reachable.
+          {pending === 1 ? '1 change queued' : `${pending} changes queued`} — syncs when online.
         </Notice>
       ) : null}
-      {pending > 0 ? <Button kind="secondary" title="Try sending now" onPress={() => flushQueue()} /> : null}
+      {pending > 0 ? <Button kind="secondary" title="Sync now" onPress={() => flushQueue()} /> : null}
 
       <Loaded query={query}>
         {(t) => {
@@ -100,26 +100,26 @@ export default function TodayScreen() {
               {isToday ? <NextWorkout /> : null}
 
               {recs.length ? (
-                <Card title="What to do next">
+                <Card title="Up next">
                   <Divided>
                     {recs.map((r, i) => {
                       const to = recommendationRoute(r);
-                      return <ListRow key={i} title={r.title} detail={r.detail} onPress={to ? () => go(to === '/log-food' ? logFood : to) : undefined} />;
+                      return <ListRow key={i} title={r.title} detail={r.detail} detailLines={1} onPress={to ? () => go(to === '/log-food' ? logFood : to) : undefined} />;
                     })}
                   </Divided>
                 </Card>
               ) : null}
 
               {showReview ? (
-                <Card title="Your weekly review is ready to make" onPress={() => go('/review')}>
-                  <Text tone="dim">A look back at the last 7 days, with a few things to try next week.</Text>
+                <Card onPress={() => go('/review')}>
+                  <ListRow title="Weekly review ready" detail="Last 7 days" right="›" />
                 </Card>
               ) : null}
 
               <Row gap={space.s} style={{ alignItems: 'stretch' }}>
-                <Tile label="Weight" value={weight != null ? showLoad(weight, units) : '–'} detail={t.trend_kg != null ? `trend ${showLoad(t.trend_kg, units)}` : weight != null ? weightUnit(units) : 'Tap to log'}
+                <Tile label="Weight" value={weight != null ? showLoad(weight, units) : '–'} detail={t.trend_kg != null ? `trend ${showLoad(t.trend_kg, units)}` : weight != null ? weightUnit(units) : 'Log'}
                   on={editing === 'weight'} onPress={() => toggle('weight')} />
-                <Tile label="Sleep" value={sleep != null ? `${sleep} h` : '–'} detail={sleep != null ? 'last night' : 'Tap to log'} on={editing === 'sleep'} onPress={() => toggle('sleep')} />
+                <Tile label="Sleep" value={sleep != null ? `${sleep} h` : '–'} detail={sleep != null ? undefined : 'Log'} on={editing === 'sleep'} onPress={() => toggle('sleep')} />
                 <Tile label="Water" value={showWater(water, units)} on={editing === 'water'} onPress={() => toggle('water')}
                   footer={<Text size="small" bold onPress={() => addWater(waterStep(units))}>+ {waterStepLabel(units)}</Text>} />
               </Row>
@@ -145,20 +145,17 @@ export default function TodayScreen() {
                         label={`${m.title}, ${Math.round(m.kcal)} kcal. Open`} onPress={() => go(`/meal/${m.id}?date=${m.date}`)} />
                     ))}
                   </Divided>
-                ) : <Text tone="dim">Nothing logged yet.</Text>}
-                <Button kind="secondary" small title={isToday ? 'Log food' : `Log food for ${niceDay(day)}`} onPress={() => go(logFood)} />
+                ) : <Text tone="dim">No meals yet.</Text>}
+                <Button kind="secondary" small title="Log food" onPress={() => go(logFood)} />
               </Card>
 
               <Row gap={space.m} style={{ paddingHorizontal: space.xs }}>
-                <Check on={!complete} size={28} label="Not everything was logged this day"
+                <Check on={!complete} size={28} label="Incomplete day, skip in calorie burn estimate"
                   onPress={() => {
                     patch(() => ({ complete: !complete }));
                     void attempt(() => api.offline('PUT', `/days/${day}/complete`, undefined, { complete: !complete }));
                   }} />
-                <View style={{ flex: 1 }}>
-                  <Text size="small">Not everything was logged this day</Text>
-                  <Text size="small" tone="dim">Raven then leaves it out when estimating your calorie burn.</Text>
-                </View>
+                <Text size="small" tone="dim" style={{ flex: 1 }}>Incomplete day (skip in burn estimate)</Text>
               </Row>
             </>
           );
@@ -198,8 +195,8 @@ function Intake({ t, onPress }: { t: Today; onPress: () => void }) {
   if (!g) {
     return (
       <Card onPress={onPress}>
-        <Text size="big">{Math.round(eaten('kcal'))} <Text tone="dim">kcal eaten</Text></Text>
-        <Text tone="dim">{Math.round(eaten('protein_g'))} g protein. Log your weight to get calorie and protein targets.</Text>
+        <Text size="big">{Math.round(eaten('kcal'))} <Text tone="dim">kcal</Text></Text>
+        <Text tone="dim">{Math.round(eaten('protein_g'))} g protein · Log weight for targets</Text>
       </Card>
     );
   }
@@ -240,7 +237,7 @@ function NextWorkout() {
           <View style={{ flex: 1 }}>
             <Text size="small" tone="dim">In progress</Text>
             <Text size="heading">{active.name}</Text>
-            <Text size="small" tone="dim">{done} of {total} sets done</Text>
+            <Text size="small" tone="dim">{done}/{total} sets</Text>
           </View>
           <Button title="Resume" onPress={() => router.push('/workout')} />
         </Row>
@@ -249,10 +246,9 @@ function NextWorkout() {
   }
   return (
     <Loaded query={next} empty={(
-      <Card title="No program yet">
-        <Text tone="dim">Add the program you already follow, or pick one of Raven's.</Text>
+      <Card title="No program">
         <Row>
-          <View style={{ flex: 1 }}><Button title="Add my own" onPress={() => router.push('/program-edit')} /></View>
+          <View style={{ flex: 1 }}><Button title="Add mine" onPress={() => router.push('/program-edit')} /></View>
           <View style={{ flex: 1 }}><Button title="Browse" kind="secondary" onPress={() => router.push('/programs')} /></View>
         </Row>
       </Card>
@@ -266,7 +262,7 @@ function NextWorkout() {
           <Card>
             <Row>
               <View style={{ flex: 1 }}>
-                <Text size="small" tone="dim">Next workout · {p.program_name}</Text>
+                <Text size="small" tone="dim">{p.program_name}</Text>
                 <Text size="heading">{p.name}</Text>
                 <Text size="small" tone="dim">{detail}</Text>
               </View>
@@ -301,7 +297,6 @@ function WeightEditor({ day, units, logged, onSaved }: { day: string; units: Uni
         <Button title={logged != null ? 'Update' : 'Save'} onPress={save} disabled={!ok} />
       </Row>
       {text.trim() && !ok ? <Text size="small" tone="dim">Enter a weight in {weightUnit(units)}.</Text> : null}
-      <Text size="small" tone="dim">The trend smooths out daily swings from water and food.</Text>
     </Card>
   );
 }
@@ -320,7 +315,7 @@ function SleepEditor({ save, onSaved }: { save: (h: number) => Promise<boolean>;
     <Card>
       <Row style={{ alignItems: 'flex-end' }}>
         <View style={{ flex: 1 }}>
-          <Field label="Hours slept last night" value={text} onChangeText={setText} keyboardType="decimal-pad" placeholder="e.g. 7.5" autoFocus onSubmitEditing={() => void submit()} />
+          <Field label="Sleep (hours)" value={text} onChangeText={setText} keyboardType="decimal-pad" placeholder="7.5" autoFocus onSubmitEditing={() => void submit()} />
         </View>
         <Button title="Save" label="Save sleep" onPress={submit} disabled={!ok} />
       </Row>

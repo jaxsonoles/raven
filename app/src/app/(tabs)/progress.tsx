@@ -10,7 +10,7 @@ import { fromKg, weightUnit } from '@/lib/units';
 import { BarChart, LineChart } from '@/ui/chart';
 import { Card, Divided, ListRow, Loaded, Screen, Segmented, Text } from '@/ui/kit';
 
-const RANGES = [{ value: 30, label: '30 days' }, { value: 90, label: '90 days' }, { value: 365, label: '1 year' }] as const;
+const RANGES = [{ value: 30, label: '30d' }, { value: 90, label: '90d' }, { value: 365, label: '1y' }] as const;
 const one = (n: number) => String(Number(n.toFixed(1)));
 const whole = (n: number) => Math.round(n).toLocaleString();
 
@@ -40,51 +40,49 @@ export default function Progress() {
                   <LineChart label="Weight trend" format={mass}
                     line={p.weights.map((w) => ({ date: w.date, value: fromKg(w.trend, units) }))}
                     dots={p.weights.map((w) => ({ date: w.date, value: fromKg(w.kg, units) }))} />
-                ) : <Text tone="dim">Log your weight to see a trend here.</Text>}
+                ) : <Text tone="dim">No weigh-ins yet.</Text>}
                 {p.weekly_change_kg != null ? (
-                  <Text>Trend: {signed(fromKg(p.weekly_change_kg, units))} {unit} per week over the last 3 weeks.</Text>
+                  <Text tone="dim">{signed(fromKg(p.weekly_change_kg, units))} {unit}/wk · 3-week trend</Text>
                 ) : null}
-                {p.weights.length ? <Text size="small" tone="dim">Dots are daily weigh-ins. The line is the smoothed trend.</Text> : null}
               </Card>
 
               <Card title="Food">
                 {fullDays.length ? (
                   <>
-                    <Text>Average {kcal != null ? whole(kcal) : '–'} kcal and {protein != null ? whole(protein) : '–'} g protein over {fullDays.length} logged day{fullDays.length === 1 ? '' : 's'}.</Text>
+                    <Text tone="dim">Avg {kcal != null ? whole(kcal) : '–'} kcal · {protein != null ? whole(protein) : '–'} g protein ({fullDays.length}d)</Text>
                     <Text size="small" bold>Calories</Text>
                     <BarChart label="Calories by day" format={(v) => `${whole(v)} kcal`} target={goal?.kcal} bars={fullDays.map((d) => ({ date: d.date, value: d.kcal }))} />
                     <Text size="small" bold>Protein</Text>
                     <BarChart label="Protein by day" format={(v) => `${whole(v)} g`} target={goal?.protein_g} bars={fullDays.map((d) => ({ date: d.date, value: d.protein_g }))} />
                   </>
-                ) : <Text tone="dim">No meals logged in this period.</Text>}
+                ) : <Text tone="dim">No meals in this period.</Text>}
               </Card>
 
               <Card title="Calorie burn">
-                {p.tdee != null ? <Text size="big">{whole(p.tdee)} <Text tone="dim">kcal a day</Text></Text> : null}
-                <Text tone="dim">{p.tdee != null && !p.tdee_ready ? 'Still learning. This estimate settles after 2 to 4 weeks of logging.' : p.tdee != null ? 'Learned from your weight trend and what you log.' : 'Not enough data yet.'}</Text>
-                {p.learning ? <Text size="small" tone="dim">{p.learning}</Text> : null}
+                {p.tdee != null ? <Text size="big">{whole(p.tdee)} <Text tone="dim">kcal/day</Text></Text> : null}
+                {p.tdee == null ? <Text tone="dim">Not enough data yet.</Text>
+                  : p.learning ? <Text size="small" tone="dim">{p.learning}</Text>
+                  : !p.tdee_ready ? <Text size="small" tone="dim">Still learning (2–4 weeks).</Text> : null}
               </Card>
 
-              <Card title="Hard sets, last 7 days">
-                <Text size="small" tone="dim">10 to 20 hard sets per muscle a week is a common guide for growth. It is a guide, not a rule.</Text>
+              <Card title="Sets · 7 days">
                 {muscles.length ? (
                   <Divided>
-                    {muscles.map(([m, n]) => <ListRow key={m} title={humanize(m)} detail={setsGuide(n)} right={`${one(n)} set${n === 1 ? '' : 's'}`} />)}
+                    {muscles.map(([m, n]) => <ListRow key={m} title={humanize(m)} detail={setsGuide(n)} right={`${one(n)}`} />)}
                   </Divided>
-                ) : <Text tone="dim">No hard sets logged in the last 7 days.</Text>}
+                ) : <Text tone="dim">No sets in the last 7 days.</Text>}
               </Card>
 
-              <Card title="Best lifts">
-                <Text size="small" tone="dim">Estimated 1-rep max from your best set each day.</Text>
+              <Card title="Estimated 1RM">
                 {p.lifts.length ? p.lifts.map((l) => (
                   <Card key={l.exercise_id} title={l.name} style={{ padding: 0 }}>
                     <LineChart label={`${l.name}, estimated 1-rep max`} format={mass} line={l.points.map((x) => ({ date: x.date, value: fromKg(x.e1rm_kg, units) }))} />
                   </Card>
-                )) : <Text tone="dim">Log the same lift on two or more days to see it here.</Text>}
+                )) : <Text tone="dim">Log a lift twice to see a trend.</Text>}
               </Card>
 
-              <Card title="Workouts">
-                <Text>{p.workouts} workout{p.workouts === 1 ? '' : 's'} finished in the last {days} days.</Text>
+              <Card>
+                <ListRow title="Workouts" right={`${p.workouts} in ${days}d`} />
               </Card>
 
               {metrics.length ? (
@@ -103,8 +101,8 @@ export default function Progress() {
           );
         }}
       </Loaded>
-      <Card title="Weekly review" onPress={() => router.push('/review')}>
-        <Text tone="dim">What went well, what to work on and a plan for next week.</Text>
+      <Card onPress={() => router.push('/review')}>
+        <ListRow title="Weekly review" right="›" />
       </Card>
     </Screen>
   );

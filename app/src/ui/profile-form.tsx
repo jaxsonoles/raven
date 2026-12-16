@@ -29,7 +29,7 @@ export function ProfileForm({ draft, onChange, sections = ALL_SECTIONS }: { draf
           <Field label="First name" value={draft.name} onChangeText={set('name')} autoComplete="given-name" textContentType="givenName" />
           <Choice label="Units" value={draft.units} onChange={(u) => onChange(switchUnits(draft, u))}
             options={[{ value: 'us', label: 'US (lb, ft, mi)' }, { value: 'metric', label: 'Metric (kg, cm, km)' }]} />
-          <Choice label="Sex (for calorie estimates)" value={draft.sex} onChange={set('sex')} options={[{ value: 'male', label: 'Male' }, { value: 'female', label: 'Female' }]} />
+          <Choice label="Sex" value={draft.sex} onChange={set('sex')} options={[{ value: 'male', label: 'Male' }, { value: 'female', label: 'Female' }]} />
           <Text size="small" tone="dim">Birth date</Text>
           <Row>
             <Small label="Month" placeholder="MM" value={draft.birthMonth} onChangeText={set('birthMonth')} />
@@ -45,42 +45,42 @@ export function ProfileForm({ draft, onChange, sections = ALL_SECTIONS }: { draf
               </Row>
             </>
           ) : <Field label="Height (cm)" value={draft.heightCm} onChangeText={set('heightCm')} keyboardType="decimal-pad" />}
-          <Field label="Body fat % (optional)" value={draft.bodyFat} onChangeText={set('bodyFat')} keyboardType="decimal-pad" hint="Only if you have a decent measurement. A guess is worse than blank." />
+          <Field label="Body fat % (optional)" value={draft.bodyFat} onChangeText={set('bodyFat')} keyboardType="decimal-pad" hint="Skip if unsure." />
         </Card>
       ) : null}
 
       {show('goal') ? (
         <Card title="Goal">
-          <Choice label="Main goal" options={GOALS} value={draft.goal} onChange={set('goal')} />
+          <Choice label="Goal" options={GOALS} value={draft.goal} onChange={set('goal')} />
           <Choice label="Pace" options={PACES} value={draft.pace} onChange={set('pace')} />
-          <Field label={`Target weight in ${weightUnit(draft.units)} (optional)`} value={draft.targetWeight} onChangeText={set('targetWeight')} keyboardType="decimal-pad" />
+          <Field label={`Target weight (${weightUnit(draft.units)})`} value={draft.targetWeight} onChangeText={set('targetWeight')} keyboardType="decimal-pad" />
         </Card>
       ) : null}
 
       {show('training') ? (
         <Card title="Training">
-          <Choice label="Daily activity outside the gym" options={ACTIVITY} value={draft.activity} onChange={set('activity')} />
-          <Choice label="Lifting experience" options={EXPERIENCE} value={draft.experience} onChange={set('experience')} />
-          <Choice label="Training days a week" options={DAYS} value={draft.days_per_week} onChange={set('days_per_week')} />
-          <Choice label="Time per session" options={minutes} value={draft.session_minutes} onChange={set('session_minutes')} />
+          <Choice label="Daily activity" options={ACTIVITY} value={draft.activity} onChange={set('activity')} />
+          <Choice label="Experience" options={EXPERIENCE} value={draft.experience} onChange={set('experience')} />
+          <Choice label="Days / week" options={DAYS} value={draft.days_per_week} onChange={set('days_per_week')} />
+          <Choice label="Session length" options={minutes} value={draft.session_minutes} onChange={set('session_minutes')} />
           <Choice label="Equipment" options={EQUIPMENT} value={draft.equipment} onChange={set('equipment')} />
         </Card>
       ) : null}
 
       {show('food') ? (
         <Card title="Food">
-          <Choice label="Diet style" options={DIETS.map((d) => ({ value: d, label: d }))} value={draft.diet} onChange={set('diet')} />
-          <Field label="Anything else about how you eat (optional)" value={draft.dietNote} onChangeText={set('dietNote')} placeholder="e.g. no pork, eat late" />
-          <Field label="Allergies" value={draft.allergies} onChangeText={set('allergies')} placeholder="e.g. peanuts, shellfish" />
-          <Field label="Foods you dislike" value={draft.dislikes} onChangeText={set('dislikes')} placeholder="e.g. mushrooms" />
+          <Choice label="Diet" options={DIETS.map((d) => ({ value: d, label: d }))} value={draft.diet} onChange={set('diet')} />
+          <Field label="Diet notes" value={draft.dietNote} onChangeText={set('dietNote')} placeholder="no pork, eat late" />
+          <Field label="Allergies" value={draft.allergies} onChangeText={set('allergies')} placeholder="peanuts, shellfish" />
+          <Field label="Dislikes" value={draft.dislikes} onChangeText={set('dislikes')} placeholder="mushrooms" />
         </Card>
       ) : null}
 
       {show('health') ? (
         <Card title="Health notes">
-          <Text size="small" tone="dim">Raven checks these before it suggests any supplement.</Text>
-          <Field label="Health conditions" value={draft.conditions} onChangeText={set('conditions')} placeholder="e.g. high blood pressure, pregnancy" multiline />
-          <Field label="Medications" value={draft.medications} onChangeText={set('medications')} placeholder="e.g. blood thinners, SSRIs" multiline />
+          <Text size="small" tone="dim">Checked before suggesting supplements.</Text>
+          <Field label="Conditions" value={draft.conditions} onChangeText={set('conditions')} placeholder="high blood pressure, pregnancy" multiline />
+          <Field label="Medications" value={draft.medications} onChangeText={set('medications')} placeholder="blood thinners, SSRIs" multiline />
         </Card>
       ) : null}
     </>

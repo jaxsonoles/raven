@@ -16,11 +16,11 @@ const DEFAULTS: Profile = {
   allergies: '', dislikes: '', conditions: '', medications: '', units: 'us', onboarded: false,
 };
 
-const STEPS: { title: string; intro: string; sections: Section[] }[] = [
-  { title: 'The basics', intro: 'Used to estimate how much you burn each day.', sections: ['basics'] },
-  { title: 'Goal and training', intro: 'Sets your calorie target and the kind of plan Raven suggests.', sections: ['goal', 'training'] },
-  { title: 'Food', intro: 'So meal ideas and menu picks fit how you eat.', sections: ['food'] },
-  { title: 'Health notes', intro: 'Optional, and only kept on your own server.', sections: ['health'] },
+const STEPS: { title: string; sections: Section[] }[] = [
+  { title: 'Basics', sections: ['basics'] },
+  { title: 'Goal & training', sections: ['goal', 'training'] },
+  { title: 'Food', sections: ['food'] },
+  { title: 'Health notes', sections: ['health'] },
 ];
 
 function weightProblem(text: string, units: Profile['units']): string | null {
@@ -94,7 +94,6 @@ export default function Onboarding() {
       <Card>
         <Text size="small" tone="dim">Step {step + 1} of {STEPS.length}</Text>
         <Text size="title">{current.title}</Text>
-        <Text tone="dim">{current.intro}</Text>
       </Card>
 
       <ProfileForm draft={draft} onChange={changeDraft} sections={current.sections} />

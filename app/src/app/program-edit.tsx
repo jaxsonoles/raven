@@ -79,7 +79,7 @@ export default function ProgramEdit() {
     if ('problem' in r) return tell('Check your program', r.problem);
     await api.put(`/programs/${pid}`, r.body);
     if (!id) await api.post(`/programs/${pid}/activate`);
-    tell(id ? 'Program saved' : 'Program saved and in use', id ? '' : 'Your next session on the Train tab now comes from it.');
+    tell(id ? 'Saved' : 'Saved and active', '');
     goBack('/programs');
   });
 
@@ -89,27 +89,25 @@ export default function ProgramEdit() {
     goBack('/programs');
   });
 
-  if (!loaded) return <Screen query={list}><Text tone="dim">Opening your program…</Text></Screen>;
+  if (!loaded) return <Screen query={list}><Text tone="dim">Loading…</Text></Screen>;
 
   return (
     <>
-      <Stack.Screen options={{ title: id ? 'Edit program' : 'Your program' }} />
+      <Stack.Screen options={{ title: id ? 'Edit program' : 'New program' }} />
       <Screen footer={(
         <Row>
           {id ? <Button title="Delete" kind="danger" onPress={remove} label="Delete this program" /> : null}
-          <View style={{ flex: 1 }}><Button title={id ? 'Save' : 'Save and use it'} onPress={save} /></View>
+          <View style={{ flex: 1 }}><Button title={id ? 'Save' : 'Save & use'} onPress={save} /></View>
         </Row>
       )}>
-        <Card title="Paste, type or say it">
+        <Card title="Import from text">
           <Field value={text} onChangeText={setText} multiline maxLength={5000} accessibilityLabel="Your program as text"
-            placeholder={'Push A: bench 4x5, incline db 3x8-10, ohp 3x6-8\nPull A: deadlift 3x5, rows 4x8, pulldowns 3x10'}
-            hint="Any format works. Tap the microphone on the keyboard to say it." />
-          <Button title={reading ? 'Reading your program…' : 'Read it'} kind="secondary" onPress={read} busy={reading} disabled={!text.trim()} />
-          {reading ? <Text size="small" tone="dim">This can take up to a minute.</Text> : null}
-          {unmatched.length ? <Notice>Not recognised, so left out: {unmatched.join(', ')}. Add them below, or create them under Exercises first.</Notice> : null}
+            placeholder={'Push: bench 4x5, incline db 3x8-10\nPull: deadlift 3x5, rows 4x8'} />
+          <Button title={reading ? 'Reading…' : 'Import'} kind="secondary" onPress={read} busy={reading} disabled={!text.trim()} />
+          {unmatched.length ? <Notice>Skipped: {unmatched.join(', ')}. Add below or create under Exercises.</Notice> : null}
         </Card>
 
-        <Field label="Program name" value={name} onChangeText={setName} placeholder="My Split" maxLength={80} />
+        <Field label="Name" value={name} onChangeText={setName} placeholder="My Split" maxLength={80} />
 
         {days.map((d, n) => (
           <Card key={d.key}>
@@ -136,8 +134,8 @@ export default function ProgramEdit() {
             {d.exercises.length < MAX_EXERCISES ? <Button title="+ Add exercise" kind="secondary" small onPress={() => setPicking(d.key)} label={`Add an exercise to ${d.name}`} /> : null}
           </Card>
         ))}
-        {days.length < MAX_DAYS ? <Button title={days.length ? '+ Add a day' : '+ Build it day by day'} kind="secondary" onPress={() => setDays((all) => [...all, blankDay(all.length + 1)])} /> : null}
-        <Text size="small" tone="dim">Rest is minutes:seconds. Raven suggests each session's weights from your last workouts: it adds weight once every set reaches the top of the rep range.</Text>
+        {days.length < MAX_DAYS ? <Button title="+ Add day" kind="secondary" onPress={() => setDays((all) => [...all, blankDay(all.length + 1)])} /> : null}
+        <Text size="small" tone="dim">Rest is m:ss.</Text>
       </Screen>
 
       <Modal visible={picking !== null} animationType="slide" presentationStyle="pageSheet" onRequestClose={() => setPicking(null)}>

@@ -64,9 +64,7 @@ export default function LogFood() {
 
   const read = async (picked: PickedPhoto[] = photos, caption: string = text) => {
     if (!picked.length && !caption.trim()) return tell('Nothing to read yet', 'Add a photo or describe what you had.');
-    const d = await parse({ text: caption.trim() }, picked.length
-      ? 'Looking at your photo. This usually takes 10 to 60 seconds.'
-      : 'Working out the numbers. This usually takes 10 to 60 seconds.', picked);
+    const d = await parse({ text: caption.trim() }, picked.length ? 'Reading photo…' : 'Estimating…', picked);
     if (!d) return;
     if (!d.is_food) { setNotFood(true); return; }
     setPlate({ title: d.title, slot: d.slot, items: d.items, source: picked.length ? 'photo' : 'text', photo: d.photo ?? null, note: '' });
@@ -94,8 +92,7 @@ export default function LogFood() {
     const reply = correction.trim();
     if (!plate || !reply) return;
     const message = estimate?.question ? `Question: ${estimate.question}\nAnswer: ${reply}` : reply;
-    const d = await parse({ text: message, draft: JSON.stringify(plate.items), ...(plate.photo ? { photo: plate.photo } : {}) },
-      'Updating the estimate. This usually takes 10 to 60 seconds.');
+    const d = await parse({ text: message, draft: JSON.stringify(plate.items), ...(plate.photo ? { photo: plate.photo } : {}) }, 'Updating…');
     if (!d) return;
     if (!d.is_food || !d.items.length) return tell("That didn't change anything", 'Try saying it another way, or open Edit details.');
     setPlate((p) => (p ? { ...p, title: d.title || p.title, items: d.items, photo: d.photo ?? p.photo } : p));
@@ -124,13 +121,12 @@ export default function LogFood() {
       <Screen footer={<Button title="Next" onPress={() => read()} busy={!!busy} disabled={!photos.length && !text.trim()} />}>
         <Stack.Screen options={{ title: 'Log food' }} />
         {busy ? <Busy wording={busy} /> : null}
-        <Field label={photos.length ? 'What did you have? (optional)' : 'What did you have?'} placeholder="2 eggs, toast with butter, flat white"
-          value={text} onChangeText={(t) => { setText(t); setNotFood(false); }} multiline editable={!busy} autoFocus={mode === 'text' && !photos.length}
-          hint={Platform.OS === 'ios' ? 'Tap the mic on the keyboard to say it instead.' : undefined} />
+        <Field label={photos.length ? 'Note (optional)' : 'Meal'} placeholder="2 eggs, toast, flat white"
+          value={text} onChangeText={(t) => { setText(t); setNotFood(false); }} multiline editable={!busy} autoFocus={mode === 'text' && !photos.length} />
         <Photos photos={photos} max={MAX_PHOTOS} compact disabled={!!busy}
           onRemove={(i) => setPhotos((p) => p.filter((_, n) => n !== i))} onAdd={addPhotos} />
-        {notFood ? <Notice>I couldn't spot any food or drink there. Try another photo, or describe what you had.</Notice> : null}
-        <Button title="Enter it yourself" kind="plain" small disabled={!!busy}
+        {notFood ? <Notice>No food spotted. Try another photo or describe it.</Notice> : null}
+        <Button title="Enter manually" kind="plain" small disabled={!!busy}
           onPress={() => {
             setPlate({ title: text.trim().slice(0, 200), slot: slotForHour(new Date().getHours()), items: [], source: 'manual', photo: null, note: '' });
             setDetailsOpen(true);
@@ -162,7 +158,6 @@ export default function LogFood() {
         <Text size="title">{about}</Text>
         {likely ? <Text tone="dim">{likely} kcal</Text> : null}
         <Text tone="dim">{gramsLine(t)}</Text>
-        {estimate && plate.source === 'photo' ? <Text size="small" tone="dim">Photos often miss oil, butter and sauces.</Text> : null}
         {prefill?.basis ? <Text size="small" tone="dim">{prefill.basis}</Text> : null}
         {plate.note ? <Text size="small" tone="dim">{plate.note}</Text> : null}
       </Card>
@@ -170,8 +165,8 @@ export default function LogFood() {
       {canCorrect ? (
         <View style={{ gap: space.s }}>
           <Field
-            label={estimate?.question || 'Anything off?'}
-            placeholder={estimate?.question ? 'Your answer' : 'It was a large bowl, no cheese'}
+            label={estimate?.question || 'Fix anything?'}
+            placeholder={estimate?.question ? 'Answer' : 'Large bowl, no cheese'}
             value={correction}
             onChangeText={setCorrection}
             multiline
@@ -184,9 +179,9 @@ export default function LogFood() {
 
       <Card>
         <ListRow
-          title="Edit details"
-          detail={plate.items.length ? `${plate.items.length} ${plate.items.length === 1 ? 'food' : 'foods'}` : 'Add foods'}
-          right={<Text tone="accent" size="small" bold>{detailsOpen ? 'Hide' : 'Show'}</Text>}
+          title="Details"
+          detail={plate.items.length ? `${plate.items.length} ${plate.items.length === 1 ? 'item' : 'items'}` : 'Add items'}
+          right={<Text tone="accent" size="small" bold>{detailsOpen ? 'Hide' : 'Edit'}</Text>}
           label={detailsOpen ? 'Hide meal details' : 'Edit meal details'}
           onPress={() => setDetailsOpen((o) => !o)}
         />

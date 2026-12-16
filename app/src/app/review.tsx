@@ -22,7 +22,7 @@ export default function Review() {
 
   return (
     <Screen query={review}>
-      <Loaded query={review} empty={<Card><Text tone="dim">No review yet. Raven looks at your last 7 days of food, weight and training and writes a short plan for next week.</Text></Card>}>
+      <Loaded query={review} empty={<Card><Text tone="dim">No review yet.</Text></Card>}>
         {(r) => {
           const cite = (ns: string[]) => { const hit = pickCitation(r.citations, ns); if (hit.length) setCites(hit); };
           const md = (text: string) => <Markdown text={text} onCite={cite} />;
@@ -46,8 +46,8 @@ export default function Review() {
           );
         }}
       </Loaded>
-      {writing ? <Notice>Writing your review. This can take up to a minute.</Notice> : null}
-      <Button title="Write this week's review" onPress={write} busy={writing} />
+      {writing ? <Notice>Writing review…</Notice> : null}
+      <Button title="Generate review" label="Write this week's review" onPress={write} busy={writing} />
       <CiteSheet citations={cites} onClose={() => setCites(null)} />
     </Screen>
   );

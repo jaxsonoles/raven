@@ -28,8 +28,8 @@ export function CiteSheet({ citations, onClose }: { citations: Citation[] | null
               <Text size="small" tone="dim">[{x.n}]</Text>
               <Text bold>{x.title}</Text>
               {x.section ? <Text size="small" tone="dim">{x.section}</Text> : null}
-              {x.sources.length ? x.sources.map((s, i) => <Markdown key={i} text={`- ${s}`} />) : <Text size="small" tone="dim">No study listed for this section.</Text>}
-              <Button title="Read the article" kind="secondary" onPress={() => open(x.doc)} label={`Read the article: ${x.title}`} />
+              {x.sources.length ? x.sources.map((s, i) => <Markdown key={i} text={`- ${s}`} />) : <Text size="small" tone="dim">No studies listed.</Text>}
+              <Button title="Open article" kind="secondary" onPress={() => open(x.doc)} label={`Read the article: ${x.title}`} />
             </Card>
           ))}
         </ScrollView>
