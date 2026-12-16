@@ -1,0 +1,23 @@
+[project]
+name = "raven"
+version = "0.1.0"
+description = "Raven: personal fitness, nutrition and supplement coach. API server."
+requires-python = ">=3.12"
+dependencies = [
+  "anthropic",
+  "fastapi",
+  "fastembed",
+  "numpy",
+  "pillow",
+  "python-multipart",
+  "pyyaml",
+  "segno",
+  "uvicorn",
+]
+
+[dependency-groups]
+dev = ["httpx", "pytest"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

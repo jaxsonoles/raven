@@ -1,0 +1,3236 @@
+[
+ {
+  "id": "full-body-2-day",
+  "name": "Full body, 2 days",
+  "goals": [
+   "build_muscle",
+   "strength",
+   "recomp",
+   "health"
+  ],
+  "level": "beginner",
+  "days_per_week": 2,
+  "minutes": 60,
+  "equipment": "gym",
+  "schedule": "Mon/Thu",
+  "summary": "Two full-body gym sessions a week, about 6-10 hard sets per major muscle. Split and full-body training give the same results when weekly sets match, so this is a sound plan for anyone who can reliably train only twice a week.",
+  "progression": "Double progression, per exercise. Each session, try to add 1 rep to any set while keeping the listed RIR. When every working set reaches the top of the rep range at the listed RIR, add the smallest available load next session: about 1-2.5 kg (2.5-5 lb) on upper-body and isolation lifts, about 2.5-5 kg (5-10 lb) on lower-body compound lifts, and never more than 10% of the current load. Then build reps back up from the bottom of the range. If the first set at the new load falls 2 or more reps short of the bottom of the range, go back to the previous load. If the next available jump is more than 10%, keep the load and add reps first. Each exercise progresses on its own. For timed holds, add a few seconds per set instead.",
+  "deload": "Beginners need no planned deload. If a lift stalls for 3 sessions in a row and fatigue or joint aches come with it, take 1 easy week: same days and exercises, about half the sets, stop at 3-4 RIR, then resume at the previous loads.",
+  "days": [
+   {
+    "name": "Full body A",
+    "exercises": [
+     {
+      "exercise_id": "leg-press",
+      "sets": 3,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 150,
+      "note": ""
+     },
+     {
+      "exercise_id": "dumbbell-bench-press",
+      "sets": 3,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 120,
+      "note": ""
+     },
+     {
+      "exercise_id": "lat-pulldown",
+      "sets": 3,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 120,
+      "note": ""
+     },
+     {
+      "exercise_id": "dumbbell-romanian-deadlift",
+      "sets": 3,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 120,
+      "note": ""
+     },
+     {
+      "exercise_id": "lateral-raise",
+      "sets": 3,
+      "rep_min": 12,
+      "rep_max": 20,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     },
+     {
+      "exercise_id": "cable-curl",
+      "sets": 3,
+      "rep_min": 10,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     },
+     {
+      "exercise_id": "plank",
+      "sets": 2,
+      "rep_min": 30,
+      "rep_max": 60,
+      "rir": null,
+      "rest_sec": 60,
+      "note": "Seconds per hold."
+     }
+    ]
+   },
+   {
+    "name": "Full body B",
+    "exercises": [
+     {
+      "exercise_id": "goblet-squat",
+      "sets": 3,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 120,
+      "note": ""
+     },
+     {
+      "exercise_id": "machine-chest-press",
+      "sets": 3,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 120,
+      "note": ""
+     },
+     {
+      "exercise_id": "seated-cable-row",
+      "sets": 3,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 120,
+      "note": ""
+     },
+     {
+      "exercise_id": "lying-leg-curl",
+      "sets": 3,
+      "rep_min": 10,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 90,
+      "note": ""
+     },
+     {
+      "exercise_id": "machine-shoulder-press",
+      "sets": 2,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 120,
+      "note": ""
+     },
+     {
+      "exercise_id": "cable-lateral-raise",
+      "sets": 2,
+      "rep_min": 12,
+      "rep_max": 20,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     },
+     {
+      "exercise_id": "rope-pushdown",
+      "sets": 2,
+      "rep_min": 10,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     },
+     {
+      "exercise_id": "standing-calf-raise",
+      "sets": 2,
+      "rep_min": 10,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     }
+    ]
+   }
+  ],
+  "doc": "training/programming-and-progression.md",
+  "pmids": [
+   "38595233",
+   "41343037",
+   "36199287"
+  ]
+ },
+ {
+  "id": "full-body-3-day",
+  "name": "Full body, 3 days",
+  "goals": [
+   "build_muscle",
+   "strength",
+   "recomp"
+  ],
+  "level": "intermediate",
+  "days_per_week": 3,
+  "minutes": 75,
+  "equipment": "gym",
+  "schedule": "Mon/Wed/Fri",
+  "summary": "Three full-body sessions (A/B/C) with about 10-11 hard sets per major muscle a week, each muscle trained 3 times. Missing a day loses no muscle group, which makes it the most forgiving split for busy weeks.",
+  "progression": "Double progression, per exercise. Each session, try to add 1 rep to any set while keeping the listed RIR. When every working set reaches the top of the rep range at the listed RIR, add the smallest available load next session: about 1-2.5 kg (2.5-5 lb) on upper-body and isolation lifts, about 2.5-5 kg (5-10 lb) on lower-body compound lifts, and never more than 10% of the current load. Then build reps back up from the bottom of the range. If the first set at the new load falls 2 or more reps short of the bottom of the range, go back to the previous load. If the next available jump is more than 10%, keep the load and add reps first. Each exercise progresses on its own. For timed holds, add a few seconds per set instead. If a lift stalls for 3 sessions in a row and recovery is good, check sleep, attendance and calorie intake first, then add 1-2 weekly sets for that muscle (staying under about 20).",
+  "deload": "No fixed deload. Call a lift stalled when neither reps nor load has improved for 3 sessions of that lift in a row. Deload for 1 week when a stall comes with fatigue, joint aches or low motivation, or by default after 6-8 weeks without one: same days and exercises, about half the sets, same load or about 10% lighter, stop at 3-4 RIR. Then resume at the pre-deload loads.",
+  "days": [
+   {
+    "name": "Full body A",
+    "exercises": [
+     {
+      "exercise_id": "back-squat",
+      "sets": 3,
+      "rep_min": 6,
+      "rep_max": 10,
+      "rir": 2,
+      "rest_sec": 180,
+      "note": ""
+     },
+     {
+      "exercise_id": "bench-press",
+      "sets": 4,
+      "rep_min": 6,
+      "rep_max": 10,
+      "rir": 2,
+      "rest_sec": 180,
+      "note": ""
+     },
+     {
+      "exercise_id": "lat-pulldown",
+      "sets": 3,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 120,
+      "note": ""
+     },
+     {
+      "exercise_id": "lying-leg-curl",
+      "sets": 2,
+      "rep_min": 10,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 90,
+      "note": ""
+     },
+     {
+      "exercise_id": "lateral-raise",
+      "sets": 3,
+      "rep_min": 12,
+      "rep_max": 20,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     },
+     {
+      "exercise_id": "ez-bar-curl",
+      "sets": 3,
+      "rep_min": 10,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     },
+     {
+      "exercise_id": "rope-pushdown",
+      "sets": 3,
+      "rep_min": 10,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     }
+    ]
+   },
+   {
+    "name": "Full body B",
+    "exercises": [
+     {
+      "exercise_id": "romanian-deadlift",
+      "sets": 3,
+      "rep_min": 6,
+      "rep_max": 10,
+      "rir": 2,
+      "rest_sec": 180,
+      "note": ""
+     },
+     {
+      "exercise_id": "overhead-press",
+      "sets": 3,
+      "rep_min": 6,
+      "rep_max": 10,
+      "rir": 2,
+      "rest_sec": 150,
+      "note": ""
+     },
+     {
+      "exercise_id": "chest-supported-row",
+      "sets": 3,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 120,
+      "note": ""
+     },
+     {
+      "exercise_id": "bulgarian-split-squat",
+      "sets": 2,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 120,
+      "note": "Sets are per leg."
+     },
+     {
+      "exercise_id": "cable-fly",
+      "sets": 3,
+      "rep_min": 12,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     },
+     {
+      "exercise_id": "lateral-raise",
+      "sets": 2,
+      "rep_min": 12,
+      "rep_max": 20,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     },
+     {
+      "exercise_id": "overhead-cable-triceps-extension",
+      "sets": 2,
+      "rep_min": 10,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     },
+     {
+      "exercise_id": "standing-calf-raise",
+      "sets": 3,
+      "rep_min": 10,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     }
+    ]
+   },
+   {
+    "name": "Full body C",
+    "exercises": [
+     {
+      "exercise_id": "leg-press",
+      "sets": 3,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 150,
+      "note": ""
+     },
+     {
+      "exercise_id": "incline-dumbbell-press",
+      "sets": 3,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 120,
+      "note": ""
+     },
+     {
+      "exercise_id": "pull-up",
+      "sets": 3,
+      "rep_min": 6,
+      "rep_max": 10,
+      "rir": 2,
+      "rest_sec": 150,
+      "note": "Use assisted-pull-up or lat-pulldown if you can't do 6."
+     },
+     {
+      "exercise_id": "seated-cable-row",
+      "sets": 2,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 120,
+      "note": ""
+     },
+     {
+      "exercise_id": "leg-extension",
+      "sets": 2,
+      "rep_min": 12,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     },
+     {
+      "exercise_id": "seated-leg-curl",
+      "sets": 2,
+      "rep_min": 10,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 90,
+      "note": ""
+     },
+     {
+      "exercise_id": "cable-lateral-raise",
+      "sets": 4,
+      "rep_min": 12,
+      "rep_max": 20,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     },
+     {
+      "exercise_id": "incline-dumbbell-curl",
+      "sets": 2,
+      "rep_min": 10,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     }
+    ]
+   }
+  ],
+  "doc": "training/programming-and-progression.md",
+  "pmids": [
+   "38595233",
+   "41343037",
+   "30558493"
+  ]
+ },
+ {
+  "id": "upper-lower-4-day",
+  "name": "Upper / lower, 4 days",
+  "goals": [
+   "build_muscle",
+   "strength",
+   "recomp"
+  ],
+  "level": "intermediate",
+  "days_per_week": 4,
+  "minutes": 70,
+  "equipment": "gym",
+  "schedule": "Mon/Tue/Thu/Fri",
+  "summary": "Upper and lower days twice a week each, about 10-15 hard sets per major muscle and each muscle trained twice. The default split for lifters with 6+ months of consistent training who can reliably train 4 days.",
+  "progression": "Double progression, per exercise. Each session, try to add 1 rep to any set while keeping the listed RIR. When every working set reaches the top of the rep range at the listed RIR, add the smallest available load next session: about 1-2.5 kg (2.5-5 lb) on upper-body and isolation lifts, about 2.5-5 kg (5-10 lb) on lower-body compound lifts, and never more than 10% of the current load. Then build reps back up from the bottom of the range. If the first set at the new load falls 2 or more reps short of the bottom of the range, go back to the previous load. If the next available jump is more than 10%, keep the load and add reps first. Each exercise progresses on its own. For timed holds, add a few seconds per set instead. If a lift stalls for 3 sessions in a row and recovery is good, check sleep, attendance and calorie intake first, then add 1-2 weekly sets for that muscle (staying under about 20).",
+  "deload": "No fixed deload. Call a lift stalled when neither reps nor load has improved for 3 sessions of that lift in a row. Deload for 1 week when a stall comes with fatigue, joint aches or low motivation, or by default after 6-8 weeks without one: same days and exercises, about half the sets, same load or about 10% lighter, stop at 3-4 RIR. Then resume at the pre-deload loads.",
+  "days": [
+   {
+    "name": "Upper A",
+    "exercises": [
+     {
+      "exercise_id": "bench-press",
+      "sets": 4,
+      "rep_min": 6,
+      "rep_max": 10,
+      "rir": 2,
+      "rest_sec": 180,
+      "note": ""
+     },
+     {
+      "exercise_id": "barbell-row",
+      "sets": 3,
+      "rep_min": 6,
+      "rep_max": 10,
+      "rir": 2,
+      "rest_sec": 150,
+      "note": ""
+     },
+     {
+      "exercise_id": "dumbbell-shoulder-press",
+      "sets": 3,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 120,
+      "note": ""
+     },
+     {
+      "exercise_id": "lat-pulldown",
+      "sets": 3,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 120,
+      "note": ""
+     },
+     {
+      "exercise_id": "lateral-raise",
+      "sets": 4,
+      "rep_min": 12,
+      "rep_max": 20,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     },
+     {
+      "exercise_id": "ez-bar-curl",
+      "sets": 3,
+      "rep_min": 10,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     },
+     {
+      "exercise_id": "rope-pushdown",
+      "sets": 3,
+      "rep_min": 10,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     }
+    ]
+   },
+   {
+    "name": "Lower A",
+    "exercises": [
+     {
+      "exercise_id": "back-squat",
+      "sets": 3,
+      "rep_min": 6,
+      "rep_max": 10,
+      "rir": 2,
+      "rest_sec": 180,
+      "note": ""
+     },
+     {
+      "exercise_id": "romanian-deadlift",
+      "sets": 3,
+      "rep_min": 6,
+      "rep_max": 10,
+      "rir": 2,
+      "rest_sec": 180,
+      "note": ""
+     },
+     {
+      "exercise_id": "leg-press",
+      "sets": 2,
+      "rep_min": 10,
+      "rep_max": 15,
+      "rir": 2,
+      "rest_sec": 120,
+      "note": ""
+     },
+     {
+      "exercise_id": "seated-leg-curl",
+      "sets": 3,
+      "rep_min": 10,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 90,
+      "note": ""
+     },
+     {
+      "exercise_id": "standing-calf-raise",
+      "sets": 3,
+      "rep_min": 10,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     },
+     {
+      "exercise_id": "hanging-leg-raise",
+      "sets": 2,
+      "rep_min": 8,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     }
+    ]
+   },
+   {
+    "name": "Upper B",
+    "exercises": [
+     {
+      "exercise_id": "incline-dumbbell-press",
+      "sets": 3,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 120,
+      "note": ""
+     },
+     {
+      "exercise_id": "pull-up",
+      "sets": 3,
+      "rep_min": 6,
+      "rep_max": 10,
+      "rir": 2,
+      "rest_sec": 150,
+      "note": "Use assisted-pull-up or lat-pulldown if you can't do 6."
+     },
+     {
+      "exercise_id": "chest-supported-row",
+      "sets": 3,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 120,
+      "note": ""
+     },
+     {
+      "exercise_id": "cable-fly",
+      "sets": 3,
+      "rep_min": 12,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     },
+     {
+      "exercise_id": "cable-lateral-raise",
+      "sets": 5,
+      "rep_min": 12,
+      "rep_max": 20,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     },
+     {
+      "exercise_id": "overhead-cable-triceps-extension",
+      "sets": 3,
+      "rep_min": 10,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     },
+     {
+      "exercise_id": "incline-dumbbell-curl",
+      "sets": 2,
+      "rep_min": 10,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     }
+    ]
+   },
+   {
+    "name": "Lower B",
+    "exercises": [
+     {
+      "exercise_id": "hack-squat",
+      "sets": 3,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 150,
+      "note": ""
+     },
+     {
+      "exercise_id": "hip-thrust",
+      "sets": 3,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 120,
+      "note": ""
+     },
+     {
+      "exercise_id": "lying-leg-curl",
+      "sets": 3,
+      "rep_min": 10,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 90,
+      "note": ""
+     },
+     {
+      "exercise_id": "bulgarian-split-squat",
+      "sets": 2,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 120,
+      "note": "Sets are per leg."
+     },
+     {
+      "exercise_id": "seated-calf-raise",
+      "sets": 3,
+      "rep_min": 12,
+      "rep_max": 20,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     },
+     {
+      "exercise_id": "cable-crunch",
+      "sets": 2,
+      "rep_min": 10,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     }
+    ]
+   }
+  ],
+  "doc": "training/programming-and-progression.md",
+  "pmids": [
+   "38595233",
+   "41343037",
+   "30558493"
+  ]
+ },
+ {
+  "id": "ppl-3-day",
+  "name": "Push / pull / legs, 3 days",
+  "goals": [
+   "build_muscle",
+   "recomp"
+  ],
+  "level": "intermediate",
+  "days_per_week": 3,
+  "minutes": 70,
+  "equipment": "gym",
+  "schedule": "Mon/Wed/Fri",
+  "summary": "Each muscle trained once a week with about 8-10 hard sets, kept at or below about 10 per session. Growth matches higher-frequency splits at equal weekly sets, but a missed day skips a whole muscle group for a week, so full body 3 days is the safer pick if attendance is patchy.",
+  "progression": "Double progression, per exercise. Each session, try to add 1 rep to any set while keeping the listed RIR. When every working set reaches the top of the rep range at the listed RIR, add the smallest available load next session: about 1-2.5 kg (2.5-5 lb) on upper-body and isolation lifts, about 2.5-5 kg (5-10 lb) on lower-body compound lifts, and never more than 10% of the current load. Then build reps back up from the bottom of the range. If the first set at the new load falls 2 or more reps short of the bottom of the range, go back to the previous load. If the next available jump is more than 10%, keep the load and add reps first. Each exercise progresses on its own. For timed holds, add a few seconds per set instead.",
+  "deload": "No fixed deload. Call a lift stalled when neither reps nor load has improved for 3 sessions of that lift in a row. Deload for 1 week when a stall comes with fatigue, joint aches or low motivation, or by default after 6-8 weeks without one: same days and exercises, about half the sets, same load or about 10% lighter, stop at 3-4 RIR. Then resume at the pre-deload loads.",
+  "days": [
+   {
+    "name": "Push",
+    "exercises": [
+     {
+      "exercise_id": "bench-press",
+      "sets": 3,
+      "rep_min": 6,
+      "rep_max": 10,
+      "rir": 2,
+      "rest_sec": 180,
+      "note": ""
+     },
+     {
+      "exercise_id": "incline-dumbbell-press",
+      "sets": 3,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 120,
+      "note": ""
+     },
+     {
+      "exercise_id": "dumbbell-shoulder-press",
+      "sets": 2,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 120,
+      "note": ""
+     },
+     {
+      "exercise_id": "cable-fly",
+      "sets": 2,
+      "rep_min": 12,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     },
+     {
+      "exercise_id": "lateral-raise",
+      "sets": 4,
+      "rep_min": 12,
+      "rep_max": 20,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     },
+     {
+      "exercise_id": "rope-pushdown",
+      "sets": 3,
+      "rep_min": 10,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     },
+     {
+      "exercise_id": "overhead-cable-triceps-extension",
+      "sets": 3,
+      "rep_min": 10,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     }
+    ]
+   },
+   {
+    "name": "Pull",
+    "exercises": [
+     {
+      "exercise_id": "pull-up",
+      "sets": 3,
+      "rep_min": 6,
+      "rep_max": 10,
+      "rir": 2,
+      "rest_sec": 150,
+      "note": "Use assisted-pull-up or lat-pulldown if you can't do 6."
+     },
+     {
+      "exercise_id": "barbell-row",
+      "sets": 3,
+      "rep_min": 6,
+      "rep_max": 10,
+      "rir": 2,
+      "rest_sec": 150,
+      "note": ""
+     },
+     {
+      "exercise_id": "lat-pulldown",
+      "sets": 2,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 120,
+      "note": ""
+     },
+     {
+      "exercise_id": "seated-cable-row",
+      "sets": 2,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 120,
+      "note": ""
+     },
+     {
+      "exercise_id": "face-pull",
+      "sets": 3,
+      "rep_min": 12,
+      "rep_max": 20,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     },
+     {
+      "exercise_id": "cable-lateral-raise",
+      "sets": 3,
+      "rep_min": 12,
+      "rep_max": 20,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     },
+     {
+      "exercise_id": "ez-bar-curl",
+      "sets": 3,
+      "rep_min": 10,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     },
+     {
+      "exercise_id": "hammer-curl",
+      "sets": 2,
+      "rep_min": 10,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     }
+    ]
+   },
+   {
+    "name": "Legs",
+    "exercises": [
+     {
+      "exercise_id": "back-squat",
+      "sets": 3,
+      "rep_min": 6,
+      "rep_max": 10,
+      "rir": 2,
+      "rest_sec": 180,
+      "note": ""
+     },
+     {
+      "exercise_id": "romanian-deadlift",
+      "sets": 3,
+      "rep_min": 6,
+      "rep_max": 10,
+      "rir": 2,
+      "rest_sec": 180,
+      "note": ""
+     },
+     {
+      "exercise_id": "leg-press",
+      "sets": 3,
+      "rep_min": 10,
+      "rep_max": 15,
+      "rir": 2,
+      "rest_sec": 120,
+      "note": ""
+     },
+     {
+      "exercise_id": "lying-leg-curl",
+      "sets": 3,
+      "rep_min": 10,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 90,
+      "note": ""
+     },
+     {
+      "exercise_id": "leg-extension",
+      "sets": 2,
+      "rep_min": 12,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     },
+     {
+      "exercise_id": "standing-calf-raise",
+      "sets": 4,
+      "rep_min": 10,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     },
+     {
+      "exercise_id": "hanging-leg-raise",
+      "sets": 3,
+      "rep_min": 8,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     }
+    ]
+   }
+  ],
+  "doc": "training/programming-and-progression.md",
+  "pmids": [
+   "30558493",
+   "41343037",
+   "38595233"
+  ]
+ },
+ {
+  "id": "ppl-6-day",
+  "name": "Push / pull / legs, 6 days",
+  "goals": [
+   "build_muscle"
+  ],
+  "level": "advanced",
+  "days_per_week": 6,
+  "minutes": 60,
+  "equipment": "gym",
+  "schedule": "Mon/Tue/Wed/Thu/Fri/Sat",
+  "summary": "Push, pull and legs twice a week, about 12-14 hard sets per major muscle. For trained lifters who have stalled on about 10-12 sets and recover well; more days do not build more muscle by themselves, only the extra sets can.",
+  "progression": "Double progression, per exercise. Each session, try to add 1 rep to any set while keeping the listed RIR. When every working set reaches the top of the rep range at the listed RIR, add the smallest available load next session: about 1-2.5 kg (2.5-5 lb) on upper-body and isolation lifts, about 2.5-5 kg (5-10 lb) on lower-body compound lifts, and never more than 10% of the current load. Then build reps back up from the bottom of the range. If the first set at the new load falls 2 or more reps short of the bottom of the range, go back to the previous load. If the next available jump is more than 10%, keep the load and add reps first. Each exercise progresses on its own. For timed holds, add a few seconds per set instead. If a lift stalls for 3 sessions in a row and recovery is good, check sleep, attendance and calorie intake first, then add 1-2 weekly sets for that muscle (staying under about 20).",
+  "deload": "No fixed deload. Call a lift stalled when neither reps nor load has improved for 3 sessions of that lift in a row. Deload for 1 week when a stall comes with fatigue, joint aches or low motivation, or by default after 6-8 weeks without one: same days and exercises, about half the sets, same load or about 10% lighter, stop at 3-4 RIR. Then resume at the pre-deload loads.",
+  "days": [
+   {
+    "name": "Push A",
+    "exercises": [
+     {
+      "exercise_id": "bench-press",
+      "sets": 3,
+      "rep_min": 6,
+      "rep_max": 10,
+      "rir": 2,
+      "rest_sec": 180,
+      "note": ""
+     },
+     {
+      "exercise_id": "dumbbell-shoulder-press",
+      "sets": 3,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 120,
+      "note": ""
+     },
+     {
+      "exercise_id": "cable-fly",
+      "sets": 2,
+      "rep_min": 12,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     },
+     {
+      "exercise_id": "lateral-raise",
+      "sets": 4,
+      "rep_min": 12,
+      "rep_max": 20,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     },
+     {
+      "exercise_id": "overhead-cable-triceps-extension",
+      "sets": 4,
+      "rep_min": 10,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     }
+    ]
+   },
+   {
+    "name": "Pull A",
+    "exercises": [
+     {
+      "exercise_id": "pull-up",
+      "sets": 3,
+      "rep_min": 6,
+      "rep_max": 10,
+      "rir": 2,
+      "rest_sec": 150,
+      "note": "Use assisted-pull-up or lat-pulldown if you can't do 6."
+     },
+     {
+      "exercise_id": "barbell-row",
+      "sets": 3,
+      "rep_min": 6,
+      "rep_max": 10,
+      "rir": 2,
+      "rest_sec": 150,
+      "note": ""
+     },
+     {
+      "exercise_id": "face-pull",
+      "sets": 3,
+      "rep_min": 12,
+      "rep_max": 20,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     },
+     {
+      "exercise_id": "cable-lateral-raise",
+      "sets": 2,
+      "rep_min": 12,
+      "rep_max": 20,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     },
+     {
+      "exercise_id": "ez-bar-curl",
+      "sets": 3,
+      "rep_min": 10,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     },
+     {
+      "exercise_id": "dumbbell-shrug",
+      "sets": 2,
+      "rep_min": 10,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     }
+    ]
+   },
+   {
+    "name": "Legs A",
+    "exercises": [
+     {
+      "exercise_id": "back-squat",
+      "sets": 3,
+      "rep_min": 6,
+      "rep_max": 10,
+      "rir": 2,
+      "rest_sec": 180,
+      "note": ""
+     },
+     {
+      "exercise_id": "romanian-deadlift",
+      "sets": 3,
+      "rep_min": 6,
+      "rep_max": 10,
+      "rir": 2,
+      "rest_sec": 180,
+      "note": ""
+     },
+     {
+      "exercise_id": "leg-extension",
+      "sets": 3,
+      "rep_min": 12,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     },
+     {
+      "exercise_id": "seated-leg-curl",
+      "sets": 3,
+      "rep_min": 10,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 90,
+      "note": ""
+     },
+     {
+      "exercise_id": "standing-calf-raise",
+      "sets": 3,
+      "rep_min": 10,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     },
+     {
+      "exercise_id": "cable-crunch",
+      "sets": 2,
+      "rep_min": 10,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     }
+    ]
+   },
+   {
+    "name": "Push B",
+    "exercises": [
+     {
+      "exercise_id": "incline-dumbbell-press",
+      "sets": 3,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 120,
+      "note": ""
+     },
+     {
+      "exercise_id": "machine-chest-press",
+      "sets": 2,
+      "rep_min": 10,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 120,
+      "note": ""
+     },
+     {
+      "exercise_id": "cable-lateral-raise",
+      "sets": 4,
+      "rep_min": 12,
+      "rep_max": 20,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     },
+     {
+      "exercise_id": "rope-pushdown",
+      "sets": 3,
+      "rep_min": 10,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     },
+     {
+      "exercise_id": "cable-fly",
+      "sets": 2,
+      "rep_min": 12,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     }
+    ]
+   },
+   {
+    "name": "Pull B",
+    "exercises": [
+     {
+      "exercise_id": "lat-pulldown",
+      "sets": 3,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 120,
+      "note": ""
+     },
+     {
+      "exercise_id": "chest-supported-row",
+      "sets": 3,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 120,
+      "note": ""
+     },
+     {
+      "exercise_id": "reverse-pec-deck",
+      "sets": 3,
+      "rep_min": 12,
+      "rep_max": 20,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     },
+     {
+      "exercise_id": "machine-lateral-raise",
+      "sets": 2,
+      "rep_min": 12,
+      "rep_max": 20,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     },
+     {
+      "exercise_id": "incline-dumbbell-curl",
+      "sets": 3,
+      "rep_min": 10,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     },
+     {
+      "exercise_id": "hammer-curl",
+      "sets": 2,
+      "rep_min": 10,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     }
+    ]
+   },
+   {
+    "name": "Legs B",
+    "exercises": [
+     {
+      "exercise_id": "hack-squat",
+      "sets": 3,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 150,
+      "note": ""
+     },
+     {
+      "exercise_id": "hip-thrust",
+      "sets": 3,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 120,
+      "note": ""
+     },
+     {
+      "exercise_id": "lying-leg-curl",
+      "sets": 3,
+      "rep_min": 10,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 90,
+      "note": ""
+     },
+     {
+      "exercise_id": "walking-lunge",
+      "sets": 2,
+      "rep_min": 10,
+      "rep_max": 14,
+      "rir": 2,
+      "rest_sec": 90,
+      "note": "Reps are per leg."
+     },
+     {
+      "exercise_id": "seated-calf-raise",
+      "sets": 3,
+      "rep_min": 12,
+      "rep_max": 20,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     },
+     {
+      "exercise_id": "hanging-leg-raise",
+      "sets": 2,
+      "rep_min": 8,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     }
+    ]
+   }
+  ],
+  "doc": "training/programming-and-progression.md",
+  "pmids": [
+   "41343037",
+   "30558493",
+   "38595233"
+  ]
+ },
+ {
+  "id": "upper-lower-full-5-day",
+  "name": "Upper / lower / full body, 5 days",
+  "goals": [
+   "build_muscle",
+   "strength"
+  ],
+  "level": "intermediate",
+  "days_per_week": 5,
+  "minutes": 60,
+  "equipment": "gym",
+  "schedule": "Mon/Tue/Wed/Fri/Sat",
+  "summary": "Upper, lower, rest, upper, lower, full body: about 10-15 hard sets per major muscle, most muscles trained 2-3 times a week. If the 5th day keeps getting missed, switch to upper / lower 4 days.",
+  "progression": "Double progression, per exercise. Each session, try to add 1 rep to any set while keeping the listed RIR. When every working set reaches the top of the rep range at the listed RIR, add the smallest available load next session: about 1-2.5 kg (2.5-5 lb) on upper-body and isolation lifts, about 2.5-5 kg (5-10 lb) on lower-body compound lifts, and never more than 10% of the current load. Then build reps back up from the bottom of the range. If the first set at the new load falls 2 or more reps short of the bottom of the range, go back to the previous load. If the next available jump is more than 10%, keep the load and add reps first. Each exercise progresses on its own. For timed holds, add a few seconds per set instead. If a lift stalls for 3 sessions in a row and recovery is good, check sleep, attendance and calorie intake first, then add 1-2 weekly sets for that muscle (staying under about 20).",
+  "deload": "No fixed deload. Call a lift stalled when neither reps nor load has improved for 3 sessions of that lift in a row. Deload for 1 week when a stall comes with fatigue, joint aches or low motivation, or by default after 6-8 weeks without one: same days and exercises, about half the sets, same load or about 10% lighter, stop at 3-4 RIR. Then resume at the pre-deload loads.",
+  "days": [
+   {
+    "name": "Upper A",
+    "exercises": [
+     {
+      "exercise_id": "bench-press",
+      "sets": 4,
+      "rep_min": 6,
+      "rep_max": 10,
+      "rir": 2,
+      "rest_sec": 180,
+      "note": ""
+     },
+     {
+      "exercise_id": "barbell-row",
+      "sets": 3,
+      "rep_min": 6,
+      "rep_max": 10,
+      "rir": 2,
+      "rest_sec": 150,
+      "note": ""
+     },
+     {
+      "exercise_id": "overhead-press",
+      "sets": 2,
+      "rep_min": 6,
+      "rep_max": 10,
+      "rir": 2,
+      "rest_sec": 150,
+      "note": ""
+     },
+     {
+      "exercise_id": "lat-pulldown",
+      "sets": 3,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 120,
+      "note": ""
+     },
+     {
+      "exercise_id": "lateral-raise",
+      "sets": 4,
+      "rep_min": 12,
+      "rep_max": 20,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     },
+     {
+      "exercise_id": "ez-bar-curl",
+      "sets": 2,
+      "rep_min": 10,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     }
+    ]
+   },
+   {
+    "name": "Lower A",
+    "exercises": [
+     {
+      "exercise_id": "back-squat",
+      "sets": 3,
+      "rep_min": 6,
+      "rep_max": 10,
+      "rir": 2,
+      "rest_sec": 180,
+      "note": ""
+     },
+     {
+      "exercise_id": "romanian-deadlift",
+      "sets": 3,
+      "rep_min": 6,
+      "rep_max": 10,
+      "rir": 2,
+      "rest_sec": 180,
+      "note": ""
+     },
+     {
+      "exercise_id": "leg-extension",
+      "sets": 2,
+      "rep_min": 12,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     },
+     {
+      "exercise_id": "seated-leg-curl",
+      "sets": 2,
+      "rep_min": 10,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 90,
+      "note": ""
+     },
+     {
+      "exercise_id": "standing-calf-raise",
+      "sets": 3,
+      "rep_min": 10,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     }
+    ]
+   },
+   {
+    "name": "Upper B",
+    "exercises": [
+     {
+      "exercise_id": "incline-dumbbell-press",
+      "sets": 3,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 120,
+      "note": ""
+     },
+     {
+      "exercise_id": "pull-up",
+      "sets": 3,
+      "rep_min": 6,
+      "rep_max": 10,
+      "rir": 2,
+      "rest_sec": 150,
+      "note": "Use assisted-pull-up or lat-pulldown if you can't do 6."
+     },
+     {
+      "exercise_id": "chest-supported-row",
+      "sets": 3,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 120,
+      "note": ""
+     },
+     {
+      "exercise_id": "cable-lateral-raise",
+      "sets": 4,
+      "rep_min": 12,
+      "rep_max": 20,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     },
+     {
+      "exercise_id": "overhead-cable-triceps-extension",
+      "sets": 3,
+      "rep_min": 10,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     },
+     {
+      "exercise_id": "incline-dumbbell-curl",
+      "sets": 2,
+      "rep_min": 10,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     }
+    ]
+   },
+   {
+    "name": "Lower B",
+    "exercises": [
+     {
+      "exercise_id": "leg-press",
+      "sets": 3,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 150,
+      "note": ""
+     },
+     {
+      "exercise_id": "hip-thrust",
+      "sets": 3,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 120,
+      "note": ""
+     },
+     {
+      "exercise_id": "lying-leg-curl",
+      "sets": 3,
+      "rep_min": 10,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 90,
+      "note": ""
+     },
+     {
+      "exercise_id": "seated-calf-raise",
+      "sets": 3,
+      "rep_min": 12,
+      "rep_max": 20,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     },
+     {
+      "exercise_id": "hanging-leg-raise",
+      "sets": 2,
+      "rep_min": 8,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     }
+    ]
+   },
+   {
+    "name": "Full body",
+    "exercises": [
+     {
+      "exercise_id": "hack-squat",
+      "sets": 2,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 150,
+      "note": ""
+     },
+     {
+      "exercise_id": "machine-chest-press",
+      "sets": 3,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 120,
+      "note": ""
+     },
+     {
+      "exercise_id": "seated-cable-row",
+      "sets": 2,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 120,
+      "note": ""
+     },
+     {
+      "exercise_id": "dumbbell-romanian-deadlift",
+      "sets": 2,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 120,
+      "note": ""
+     },
+     {
+      "exercise_id": "lateral-raise",
+      "sets": 2,
+      "rep_min": 12,
+      "rep_max": 20,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     },
+     {
+      "exercise_id": "rope-pushdown",
+      "sets": 2,
+      "rep_min": 10,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     },
+     {
+      "exercise_id": "hammer-curl",
+      "sets": 2,
+      "rep_min": 10,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     }
+    ]
+   }
+  ],
+  "doc": "training/programming-and-progression.md",
+  "pmids": [
+   "38595233",
+   "41343037",
+   "30558493"
+  ]
+ },
+ {
+  "id": "strength-3-day",
+  "name": "Strength, 3 days",
+  "goals": [
+   "strength"
+  ],
+  "level": "beginner",
+  "days_per_week": 3,
+  "minutes": 70,
+  "equipment": "gym",
+  "schedule": "Mon/Wed/Fri",
+  "summary": "Squat and bench press twice a week and deadlift once, heavy sets of 2-6 reps plus lighter volume sets, about 3-8 hard sets per main lift per week. For someone whose main goal is a bigger squat, bench and deadlift.",
+  "progression": "Double progression with two rep ranges. Heavy sets (2-6 reps) and volume sets (6-10 reps) are tracked separately, all at about 2 RIR. When every working set of a lift reaches the top of its range at 2 RIR, add the smallest load next time: about 1-2.5 kg (2.5-5 lb) for bench and overhead press, about 2.5-5 kg (5-10 lb) for squat and deadlift, never more than 10%. If the first set at the new load falls 2 or more reps short of the bottom of the range, go back to the previous load. Use the day's RIR rating to adjust load, and expect to have about 1 more rep in reserve than you think. If session-to-session increases stop working for 2-3 weeks running, progress once a week instead.",
+  "deload": "Deload for 1 week when a main lift has not improved for 3 sessions in a row and fatigue or joint aches come with it, or by default after 6-8 weeks without one: same days and lifts, about half the sets, loads the same or about 10% lighter, 3-4 RIR. Before a 1RM test, cut sets by a third to a half for 1-2 weeks while keeping loads heavy; do the last heavy squat and bench 2-6 days out and the last heavy deadlift about a week out.",
+  "days": [
+   {
+    "name": "Heavy squat and bench",
+    "exercises": [
+     {
+      "exercise_id": "back-squat",
+      "sets": 3,
+      "rep_min": 2,
+      "rep_max": 6,
+      "rir": 2,
+      "rest_sec": 210,
+      "note": ""
+     },
+     {
+      "exercise_id": "bench-press",
+      "sets": 3,
+      "rep_min": 2,
+      "rep_max": 6,
+      "rir": 2,
+      "rest_sec": 210,
+      "note": ""
+     },
+     {
+      "exercise_id": "barbell-row",
+      "sets": 3,
+      "rep_min": 6,
+      "rep_max": 10,
+      "rir": 2,
+      "rest_sec": 150,
+      "note": ""
+     },
+     {
+      "exercise_id": "lying-leg-curl",
+      "sets": 2,
+      "rep_min": 10,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 90,
+      "note": ""
+     },
+     {
+      "exercise_id": "plank",
+      "sets": 2,
+      "rep_min": 30,
+      "rep_max": 60,
+      "rir": null,
+      "rest_sec": 60,
+      "note": "Seconds per hold."
+     }
+    ]
+   },
+   {
+    "name": "Heavy deadlift and press",
+    "exercises": [
+     {
+      "exercise_id": "deadlift",
+      "sets": 3,
+      "rep_min": 2,
+      "rep_max": 6,
+      "rir": 2,
+      "rest_sec": 210,
+      "note": ""
+     },
+     {
+      "exercise_id": "overhead-press",
+      "sets": 3,
+      "rep_min": 4,
+      "rep_max": 8,
+      "rir": 2,
+      "rest_sec": 180,
+      "note": ""
+     },
+     {
+      "exercise_id": "lat-pulldown",
+      "sets": 3,
+      "rep_min": 6,
+      "rep_max": 10,
+      "rir": 2,
+      "rest_sec": 120,
+      "note": ""
+     },
+     {
+      "exercise_id": "close-grip-bench-press",
+      "sets": 2,
+      "rep_min": 6,
+      "rep_max": 10,
+      "rir": 2,
+      "rest_sec": 150,
+      "note": ""
+     },
+     {
+      "exercise_id": "dumbbell-curl",
+      "sets": 2,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     }
+    ]
+   },
+   {
+    "name": "Volume squat and bench",
+    "exercises": [
+     {
+      "exercise_id": "back-squat",
+      "sets": 3,
+      "rep_min": 6,
+      "rep_max": 10,
+      "rir": 2,
+      "rest_sec": 180,
+      "note": ""
+     },
+     {
+      "exercise_id": "bench-press",
+      "sets": 3,
+      "rep_min": 6,
+      "rep_max": 10,
+      "rir": 2,
+      "rest_sec": 180,
+      "note": ""
+     },
+     {
+      "exercise_id": "chest-supported-row",
+      "sets": 3,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 120,
+      "note": ""
+     },
+     {
+      "exercise_id": "romanian-deadlift",
+      "sets": 2,
+      "rep_min": 6,
+      "rep_max": 10,
+      "rir": 2,
+      "rest_sec": 150,
+      "note": ""
+     },
+     {
+      "exercise_id": "lateral-raise",
+      "sets": 3,
+      "rep_min": 12,
+      "rep_max": 20,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     }
+    ]
+   }
+  ],
+  "doc": "training/strength.md",
+  "pmids": [
+   "37414459",
+   "41343037",
+   "31797219"
+  ]
+ },
+ {
+  "id": "strength-4-day",
+  "name": "Strength, 4 days (upper / lower)",
+  "goals": [
+   "strength",
+   "build_muscle"
+  ],
+  "level": "intermediate",
+  "days_per_week": 4,
+  "minutes": 75,
+  "equipment": "gym",
+  "schedule": "Mon/Tue/Thu/Fri",
+  "summary": "Heavy and volume upper and lower days. Squat and bench press twice a week, deadlift and overhead press once heavy with a related lift on another day, about 3-7 hard sets per main lift per week.",
+  "progression": "Double progression with two rep ranges. Heavy sets (2-6 reps) and volume sets (6-10 reps) are tracked separately, all at about 2 RIR. When every working set of a lift reaches the top of its range at 2 RIR, add the smallest load next time: about 1-2.5 kg (2.5-5 lb) for bench and overhead press, about 2.5-5 kg (5-10 lb) for squat and deadlift, never more than 10%. If the first set at the new load falls 2 or more reps short of the bottom of the range, go back to the previous load. Use the day's RIR rating to adjust load, and expect to have about 1 more rep in reserve than you think. If session-to-session increases stop working for 2-3 weeks running, progress once a week instead.",
+  "deload": "Deload for 1 week when a main lift has not improved for 3 sessions in a row and fatigue or joint aches come with it, or by default after 6-8 weeks without one: same days and lifts, about half the sets, loads the same or about 10% lighter, 3-4 RIR. Before a 1RM test, cut sets by a third to a half for 1-2 weeks while keeping loads heavy; do the last heavy squat and bench 2-6 days out and the last heavy deadlift about a week out.",
+  "days": [
+   {
+    "name": "Heavy lower",
+    "exercises": [
+     {
+      "exercise_id": "back-squat",
+      "sets": 4,
+      "rep_min": 2,
+      "rep_max": 6,
+      "rir": 2,
+      "rest_sec": 210,
+      "note": ""
+     },
+     {
+      "exercise_id": "romanian-deadlift",
+      "sets": 3,
+      "rep_min": 6,
+      "rep_max": 10,
+      "rir": 2,
+      "rest_sec": 150,
+      "note": ""
+     },
+     {
+      "exercise_id": "leg-press",
+      "sets": 2,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 120,
+      "note": ""
+     },
+     {
+      "exercise_id": "standing-calf-raise",
+      "sets": 3,
+      "rep_min": 10,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     },
+     {
+      "exercise_id": "hanging-leg-raise",
+      "sets": 2,
+      "rep_min": 8,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     }
+    ]
+   },
+   {
+    "name": "Heavy upper",
+    "exercises": [
+     {
+      "exercise_id": "bench-press",
+      "sets": 4,
+      "rep_min": 2,
+      "rep_max": 6,
+      "rir": 2,
+      "rest_sec": 210,
+      "note": ""
+     },
+     {
+      "exercise_id": "barbell-row",
+      "sets": 4,
+      "rep_min": 6,
+      "rep_max": 10,
+      "rir": 2,
+      "rest_sec": 150,
+      "note": ""
+     },
+     {
+      "exercise_id": "overhead-press",
+      "sets": 3,
+      "rep_min": 4,
+      "rep_max": 8,
+      "rir": 2,
+      "rest_sec": 180,
+      "note": ""
+     },
+     {
+      "exercise_id": "pull-up",
+      "sets": 3,
+      "rep_min": 6,
+      "rep_max": 10,
+      "rir": 2,
+      "rest_sec": 150,
+      "note": "Use assisted-pull-up or lat-pulldown if you can't do 6."
+     },
+     {
+      "exercise_id": "ez-bar-curl",
+      "sets": 2,
+      "rep_min": 10,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     }
+    ]
+   },
+   {
+    "name": "Volume lower",
+    "exercises": [
+     {
+      "exercise_id": "deadlift",
+      "sets": 3,
+      "rep_min": 2,
+      "rep_max": 6,
+      "rir": 2,
+      "rest_sec": 210,
+      "note": ""
+     },
+     {
+      "exercise_id": "back-squat",
+      "sets": 3,
+      "rep_min": 6,
+      "rep_max": 10,
+      "rir": 2,
+      "rest_sec": 180,
+      "note": ""
+     },
+     {
+      "exercise_id": "lying-leg-curl",
+      "sets": 3,
+      "rep_min": 10,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 90,
+      "note": ""
+     },
+     {
+      "exercise_id": "seated-calf-raise",
+      "sets": 3,
+      "rep_min": 12,
+      "rep_max": 20,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     },
+     {
+      "exercise_id": "cable-crunch",
+      "sets": 2,
+      "rep_min": 10,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     }
+    ]
+   },
+   {
+    "name": "Volume upper",
+    "exercises": [
+     {
+      "exercise_id": "bench-press",
+      "sets": 3,
+      "rep_min": 6,
+      "rep_max": 10,
+      "rir": 2,
+      "rest_sec": 180,
+      "note": ""
+     },
+     {
+      "exercise_id": "dumbbell-shoulder-press",
+      "sets": 3,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 120,
+      "note": ""
+     },
+     {
+      "exercise_id": "chest-supported-row",
+      "sets": 3,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 120,
+      "note": ""
+     },
+     {
+      "exercise_id": "lat-pulldown",
+      "sets": 2,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 120,
+      "note": ""
+     },
+     {
+      "exercise_id": "lateral-raise",
+      "sets": 3,
+      "rep_min": 12,
+      "rep_max": 20,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     },
+     {
+      "exercise_id": "rope-pushdown",
+      "sets": 3,
+      "rep_min": 10,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     }
+    ]
+   }
+  ],
+  "doc": "training/strength.md",
+  "pmids": [
+   "37414459",
+   "41343037",
+   "31797219"
+  ]
+ },
+ {
+  "id": "dumbbell-only-4-day",
+  "name": "Dumbbells only, 4 days",
+  "goals": [
+   "build_muscle",
+   "recomp",
+   "health"
+  ],
+  "level": "intermediate",
+  "days_per_week": 4,
+  "minutes": 65,
+  "equipment": "dumbbells",
+  "schedule": "Mon/Tue/Thu/Fri",
+  "summary": "Upper / lower split needing only adjustable dumbbells and a bench, about 10-12 hard sets per major muscle. Load builds muscle across a wide range, so lighter dumbbells still work when sets end 1-3 reps from failure.",
+  "progression": "Double progression, per exercise. Each session, try to add 1 rep to any set while keeping the listed RIR. When every working set reaches the top of the rep range at the listed RIR, add the smallest available load next session: about 1-2.5 kg (2.5-5 lb) on upper-body and isolation lifts, about 2.5-5 kg (5-10 lb) on lower-body compound lifts, and never more than 10% of the current load. Then build reps back up from the bottom of the range. If the first set at the new load falls 2 or more reps short of the bottom of the range, go back to the previous load. If the next available jump is more than 10%, keep the load and add reps first. Each exercise progresses on its own. For timed holds, add a few seconds per set instead. When the heaviest dumbbell becomes too light for the range, use a slower 3-second lowering or move to the single-leg or single-arm version and restart at the bottom of the range.",
+  "deload": "No fixed deload. Call a lift stalled when neither reps nor load has improved for 3 sessions of that lift in a row. Deload for 1 week when a stall comes with fatigue, joint aches or low motivation, or by default after 6-8 weeks without one: same days and exercises, about half the sets, same load or about 10% lighter, stop at 3-4 RIR. Then resume at the pre-deload loads.",
+  "days": [
+   {
+    "name": "Upper A",
+    "exercises": [
+     {
+      "exercise_id": "dumbbell-bench-press",
+      "sets": 3,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 120,
+      "note": ""
+     },
+     {
+      "exercise_id": "dumbbell-row",
+      "sets": 4,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 90,
+      "note": "Sets are per arm."
+     },
+     {
+      "exercise_id": "dumbbell-shoulder-press",
+      "sets": 4,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 120,
+      "note": ""
+     },
+     {
+      "exercise_id": "lateral-raise",
+      "sets": 4,
+      "rep_min": 12,
+      "rep_max": 20,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     },
+     {
+      "exercise_id": "dumbbell-curl",
+      "sets": 4,
+      "rep_min": 10,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     },
+     {
+      "exercise_id": "overhead-dumbbell-triceps-extension",
+      "sets": 3,
+      "rep_min": 10,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     }
+    ]
+   },
+   {
+    "name": "Lower A",
+    "exercises": [
+     {
+      "exercise_id": "goblet-squat",
+      "sets": 4,
+      "rep_min": 8,
+      "rep_max": 15,
+      "rir": 2,
+      "rest_sec": 120,
+      "note": ""
+     },
+     {
+      "exercise_id": "dumbbell-romanian-deadlift",
+      "sets": 3,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 120,
+      "note": ""
+     },
+     {
+      "exercise_id": "bulgarian-split-squat",
+      "sets": 3,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 90,
+      "note": "Sets are per leg."
+     },
+     {
+      "exercise_id": "single-leg-calf-raise",
+      "sets": 3,
+      "rep_min": 10,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": "Hold a dumbbell when bodyweight gets easy."
+     },
+     {
+      "exercise_id": "dead-bug",
+      "sets": 2,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": null,
+      "rest_sec": 60,
+      "note": "Reps per side."
+     }
+    ]
+   },
+   {
+    "name": "Upper B",
+    "exercises": [
+     {
+      "exercise_id": "incline-dumbbell-press",
+      "sets": 3,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 120,
+      "note": ""
+     },
+     {
+      "exercise_id": "chest-supported-row",
+      "sets": 3,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 120,
+      "note": ""
+     },
+     {
+      "exercise_id": "dumbbell-pullover",
+      "sets": 3,
+      "rep_min": 10,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 90,
+      "note": ""
+     },
+     {
+      "exercise_id": "dumbbell-fly",
+      "sets": 2,
+      "rep_min": 10,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     },
+     {
+      "exercise_id": "rear-delt-fly",
+      "sets": 3,
+      "rep_min": 12,
+      "rep_max": 20,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     },
+     {
+      "exercise_id": "lateral-raise",
+      "sets": 4,
+      "rep_min": 12,
+      "rep_max": 20,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     },
+     {
+      "exercise_id": "hammer-curl",
+      "sets": 3,
+      "rep_min": 10,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     },
+     {
+      "exercise_id": "skull-crusher",
+      "sets": 2,
+      "rep_min": 10,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     }
+    ]
+   },
+   {
+    "name": "Lower B",
+    "exercises": [
+     {
+      "exercise_id": "reverse-lunge",
+      "sets": 3,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 90,
+      "note": "Reps are per leg."
+     },
+     {
+      "exercise_id": "single-leg-romanian-deadlift",
+      "sets": 3,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 90,
+      "note": "Sets are per leg."
+     },
+     {
+      "exercise_id": "stiff-leg-deadlift",
+      "sets": 2,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 120,
+      "note": ""
+     },
+     {
+      "exercise_id": "standing-calf-raise",
+      "sets": 3,
+      "rep_min": 10,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     },
+     {
+      "exercise_id": "russian-twist",
+      "sets": 2,
+      "rep_min": 10,
+      "rep_max": 20,
+      "rir": null,
+      "rest_sec": 60,
+      "note": "Reps per side."
+     }
+    ]
+   }
+  ],
+  "doc": "training/programming-and-progression.md",
+  "pmids": [
+   "41343037",
+   "38595233",
+   "36199287"
+  ]
+ },
+ {
+  "id": "bodyweight-home-3-day",
+  "name": "Bodyweight at home, 3 days",
+  "goals": [
+   "build_muscle",
+   "health",
+   "recomp"
+  ],
+  "level": "beginner",
+  "days_per_week": 3,
+  "minutes": 45,
+  "equipment": "bodyweight",
+  "schedule": "Mon/Wed/Fri",
+  "summary": "Full-body home training with a doorway pull-up bar and a sturdy chair, about 6-14 hard sets per major muscle except shoulders, which get only indirect work without weights. Bodyweight builds muscle when sets end 1-3 reps from failure.",
+  "progression": "Reps first, then a harder variation, per exercise. Each session, try to add 1 rep to any set while keeping the listed RIR. When every working set reaches the top of the rep range at the listed RIR, move to the next harder variation (knee push-up, push-up, then decline push-up; negative pull-up, then pull-up; split squat, then Bulgarian split squat) and restart at the bottom of the range. If the harder variation falls 2 or more reps short of the bottom of the range, go back and add reps to the easier one, or hold a loaded backpack. For timed holds, add a few seconds per set.",
+  "deload": "Beginners need no planned deload. If a lift stalls for 3 sessions in a row and fatigue or joint aches come with it, take 1 easy week: same days and exercises, about half the sets, stop at 3-4 RIR, then resume at the previous loads.",
+  "days": [
+   {
+    "name": "Full body A",
+    "exercises": [
+     {
+      "exercise_id": "push-up",
+      "sets": 3,
+      "rep_min": 8,
+      "rep_max": 20,
+      "rir": 2,
+      "rest_sec": 90,
+      "note": "Use knee-push-up or incline-push-up until you can do 8."
+     },
+     {
+      "exercise_id": "inverted-row",
+      "sets": 3,
+      "rep_min": 8,
+      "rep_max": 15,
+      "rir": 2,
+      "rest_sec": 90,
+      "note": "Under a sturdy table or a low bar."
+     },
+     {
+      "exercise_id": "split-squat",
+      "sets": 3,
+      "rep_min": 10,
+      "rep_max": 15,
+      "rir": 2,
+      "rest_sec": 90,
+      "note": "Sets are per leg."
+     },
+     {
+      "exercise_id": "single-leg-hip-thrust",
+      "sets": 2,
+      "rep_min": 10,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 90,
+      "note": "Sets are per leg."
+     },
+     {
+      "exercise_id": "chin-up",
+      "sets": 2,
+      "rep_min": 3,
+      "rep_max": 8,
+      "rir": 2,
+      "rest_sec": 120,
+      "note": "Use negative-pull-up if you can't do 3."
+     },
+     {
+      "exercise_id": "plank",
+      "sets": 2,
+      "rep_min": 30,
+      "rep_max": 60,
+      "rir": null,
+      "rest_sec": 60,
+      "note": "Seconds per hold."
+     }
+    ]
+   },
+   {
+    "name": "Full body B",
+    "exercises": [
+     {
+      "exercise_id": "negative-pull-up",
+      "sets": 3,
+      "rep_min": 3,
+      "rep_max": 6,
+      "rir": 2,
+      "rest_sec": 120,
+      "note": "5-second lowering. Switch to pull-up once you can do 3 clean reps."
+     },
+     {
+      "exercise_id": "decline-push-up",
+      "sets": 3,
+      "rep_min": 8,
+      "rep_max": 15,
+      "rir": 2,
+      "rest_sec": 90,
+      "note": "Use push-up until you can do 8."
+     },
+     {
+      "exercise_id": "bulgarian-split-squat",
+      "sets": 3,
+      "rep_min": 8,
+      "rep_max": 15,
+      "rir": 2,
+      "rest_sec": 90,
+      "note": "Rear foot on a chair. Sets are per leg."
+     },
+     {
+      "exercise_id": "stability-ball-hamstring-curl",
+      "sets": 3,
+      "rep_min": 8,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 90,
+      "note": "Towel under the heels on a smooth floor works too."
+     },
+     {
+      "exercise_id": "single-leg-calf-raise",
+      "sets": 3,
+      "rep_min": 10,
+      "rep_max": 20,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     },
+     {
+      "exercise_id": "hollow-body-hold",
+      "sets": 2,
+      "rep_min": 20,
+      "rep_max": 45,
+      "rir": null,
+      "rest_sec": 60,
+      "note": "Seconds per hold."
+     }
+    ]
+   },
+   {
+    "name": "Full body C",
+    "exercises": [
+     {
+      "exercise_id": "push-up",
+      "sets": 3,
+      "rep_min": 8,
+      "rep_max": 20,
+      "rir": 2,
+      "rest_sec": 90,
+      "note": ""
+     },
+     {
+      "exercise_id": "inverted-row",
+      "sets": 3,
+      "rep_min": 8,
+      "rep_max": 15,
+      "rir": 2,
+      "rest_sec": 90,
+      "note": ""
+     },
+     {
+      "exercise_id": "reverse-lunge",
+      "sets": 2,
+      "rep_min": 10,
+      "rep_max": 15,
+      "rir": 2,
+      "rest_sec": 90,
+      "note": "Reps are per leg."
+     },
+     {
+      "exercise_id": "stability-ball-hamstring-curl",
+      "sets": 3,
+      "rep_min": 8,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 90,
+      "note": "Towel under the heels on a smooth floor works too."
+     },
+     {
+      "exercise_id": "bench-dip",
+      "sets": 2,
+      "rep_min": 8,
+      "rep_max": 15,
+      "rir": 2,
+      "rest_sec": 90,
+      "note": "Hands on a chair."
+     },
+     {
+      "exercise_id": "single-leg-calf-raise",
+      "sets": 2,
+      "rep_min": 10,
+      "rep_max": 20,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     }
+    ]
+   }
+  ],
+  "doc": "training/programming-and-progression.md",
+  "pmids": [
+   "41343037",
+   "36199287",
+   "38595233"
+  ]
+ },
+ {
+  "id": "minimalist-30-min",
+  "name": "30-minute minimalist, 3 days",
+  "goals": [
+   "health",
+   "build_muscle",
+   "strength"
+  ],
+  "level": "beginner",
+  "days_per_week": 3,
+  "minutes": 30,
+  "equipment": "gym",
+  "schedule": "Mon/Wed/Fri",
+  "summary": "Three 30-minute sessions built on a leg press, a push and a pull, done as antagonist supersets on machines. About 4-9 hard sets per major muscle a week: above the roughly 4-set minimum, not the maximum for growth.",
+  "progression": "Double progression, per exercise. Each session, try to add 1 rep to any set while keeping the listed RIR. When every working set reaches the top of the rep range at the listed RIR, add the smallest available load next session: about 1-2.5 kg (2.5-5 lb) on upper-body and isolation lifts, about 2.5-5 kg (5-10 lb) on lower-body compound lifts, and never more than 10% of the current load. Then build reps back up from the bottom of the range. If the first set at the new load falls 2 or more reps short of the bottom of the range, go back to the previous load. If the next available jump is more than 10%, keep the load and add reps first. Each exercise progresses on its own. For timed holds, add a few seconds per set instead.",
+  "deload": "Beginners need no planned deload. If a lift stalls for 3 sessions in a row and fatigue or joint aches come with it, take 1 easy week: same days and exercises, about half the sets, stop at 3-4 RIR, then resume at the previous loads.",
+  "days": [
+   {
+    "name": "Session A",
+    "exercises": [
+     {
+      "exercise_id": "leg-press",
+      "sets": 3,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 120,
+      "note": ""
+     },
+     {
+      "exercise_id": "machine-chest-press",
+      "sets": 2,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 60,
+      "note": "Superset with the row: press, rest 60 s, row, rest 60 s."
+     },
+     {
+      "exercise_id": "seated-cable-row",
+      "sets": 2,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 60,
+      "note": ""
+     },
+     {
+      "exercise_id": "lying-leg-curl",
+      "sets": 2,
+      "rep_min": 10,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     }
+    ]
+   },
+   {
+    "name": "Session B",
+    "exercises": [
+     {
+      "exercise_id": "dumbbell-romanian-deadlift",
+      "sets": 2,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 120,
+      "note": ""
+     },
+     {
+      "exercise_id": "machine-shoulder-press",
+      "sets": 2,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 60,
+      "note": "Superset with the pulldown."
+     },
+     {
+      "exercise_id": "lat-pulldown",
+      "sets": 2,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 60,
+      "note": ""
+     },
+     {
+      "exercise_id": "goblet-squat",
+      "sets": 2,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 90,
+      "note": ""
+     },
+     {
+      "exercise_id": "rope-pushdown",
+      "sets": 2,
+      "rep_min": 10,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 45,
+      "note": ""
+     }
+    ]
+   },
+   {
+    "name": "Session C",
+    "exercises": [
+     {
+      "exercise_id": "leg-press",
+      "sets": 2,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 120,
+      "note": ""
+     },
+     {
+      "exercise_id": "dumbbell-bench-press",
+      "sets": 2,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 60,
+      "note": "Superset with the row."
+     },
+     {
+      "exercise_id": "chest-supported-row",
+      "sets": 2,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 60,
+      "note": ""
+     },
+     {
+      "exercise_id": "lateral-raise",
+      "sets": 3,
+      "rep_min": 12,
+      "rep_max": 20,
+      "rir": 1,
+      "rest_sec": 45,
+      "note": "Superset with the curl."
+     },
+     {
+      "exercise_id": "cable-curl",
+      "sets": 2,
+      "rep_min": 10,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 45,
+      "note": ""
+     }
+    ]
+   }
+  ],
+  "doc": "training/programming-and-progression.md",
+  "pmids": [
+   "34125411",
+   "41343037",
+   "36199287"
+  ]
+ },
+ {
+  "id": "fat-loss-lift-cardio",
+  "name": "Fat loss: lifting plus cardio, 5 days",
+  "goals": [
+   "lose_fat",
+   "recomp",
+   "health"
+  ],
+  "level": "beginner",
+  "days_per_week": 5,
+  "minutes": 70,
+  "equipment": "gym",
+  "schedule": "Mon/Tue/Wed/Fri/Sat",
+  "summary": "Three full-body lifting sessions (about 6-10 hard sets per major muscle, glutes about 14) to keep muscle in a calorie deficit, plus about 150 minutes a week of moderate cardio. The calorie deficit drives most of the fat loss; cardio adds to it.",
+  "progression": "Double progression, per exercise. Each session, try to add 1 rep to any set while keeping the listed RIR. When every working set reaches the top of the rep range at the listed RIR, add the smallest available load next session: about 1-2.5 kg (2.5-5 lb) on upper-body and isolation lifts, about 2.5-5 kg (5-10 lb) on lower-body compound lifts, and never more than 10% of the current load. Then build reps back up from the bottom of the range. If the first set at the new load falls 2 or more reps short of the bottom of the range, go back to the previous load. If the next available jump is more than 10%, keep the load and add reps first. Each exercise progresses on its own. For timed holds, add a few seconds per set instead. In a calorie deficit, holding your loads counts as success: if a lift stalls, keep it there and do not add sets.",
+  "deload": "Beginners need no planned deload. If a lift stalls for 3 sessions in a row and fatigue or joint aches come with it, take 1 easy week: same days and exercises, about half the sets, stop at 3-4 RIR, then resume at the previous loads.",
+  "days": [
+   {
+    "name": "Lift A + walk",
+    "exercises": [
+     {
+      "exercise_id": "goblet-squat",
+      "sets": 3,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 120,
+      "note": ""
+     },
+     {
+      "exercise_id": "dumbbell-bench-press",
+      "sets": 3,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 120,
+      "note": ""
+     },
+     {
+      "exercise_id": "lat-pulldown",
+      "sets": 3,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 120,
+      "note": ""
+     },
+     {
+      "exercise_id": "lying-leg-curl",
+      "sets": 2,
+      "rep_min": 10,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 90,
+      "note": ""
+     },
+     {
+      "exercise_id": "lateral-raise",
+      "sets": 3,
+      "rep_min": 12,
+      "rep_max": 20,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     },
+     {
+      "exercise_id": "incline-treadmill-walk",
+      "sets": 1,
+      "rep_min": 1200,
+      "rep_max": 1200,
+      "rir": null,
+      "rest_sec": 60,
+      "note": "20 minutes, after lifting. Moderate: you can talk but not sing."
+     }
+    ]
+   },
+   {
+    "name": "Cardio",
+    "exercises": [
+     {
+      "exercise_id": "stationary-bike",
+      "sets": 1,
+      "rep_min": 2400,
+      "rep_max": 2700,
+      "rir": null,
+      "rest_sec": 60,
+      "note": "40-45 minutes moderate. Any cardio you enjoy works."
+     }
+    ]
+   },
+   {
+    "name": "Lift B + walk",
+    "exercises": [
+     {
+      "exercise_id": "romanian-deadlift",
+      "sets": 3,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 150,
+      "note": ""
+     },
+     {
+      "exercise_id": "machine-shoulder-press",
+      "sets": 2,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 120,
+      "note": ""
+     },
+     {
+      "exercise_id": "seated-cable-row",
+      "sets": 3,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 120,
+      "note": ""
+     },
+     {
+      "exercise_id": "leg-press",
+      "sets": 2,
+      "rep_min": 10,
+      "rep_max": 15,
+      "rir": 2,
+      "rest_sec": 120,
+      "note": ""
+     },
+     {
+      "exercise_id": "rope-pushdown",
+      "sets": 2,
+      "rep_min": 10,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     },
+     {
+      "exercise_id": "cable-curl",
+      "sets": 2,
+      "rep_min": 10,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     },
+     {
+      "exercise_id": "incline-treadmill-walk",
+      "sets": 1,
+      "rep_min": 1200,
+      "rep_max": 1200,
+      "rir": null,
+      "rest_sec": 60,
+      "note": "20 minutes, after lifting."
+     }
+    ]
+   },
+   {
+    "name": "Lift C + walk",
+    "exercises": [
+     {
+      "exercise_id": "leg-press",
+      "sets": 3,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 150,
+      "note": ""
+     },
+     {
+      "exercise_id": "incline-dumbbell-press",
+      "sets": 3,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 120,
+      "note": ""
+     },
+     {
+      "exercise_id": "chest-supported-row",
+      "sets": 3,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 120,
+      "note": ""
+     },
+     {
+      "exercise_id": "hip-thrust-machine",
+      "sets": 2,
+      "rep_min": 10,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 90,
+      "note": ""
+     },
+     {
+      "exercise_id": "cable-lateral-raise",
+      "sets": 2,
+      "rep_min": 12,
+      "rep_max": 20,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     },
+     {
+      "exercise_id": "plank",
+      "sets": 2,
+      "rep_min": 30,
+      "rep_max": 60,
+      "rir": null,
+      "rest_sec": 60,
+      "note": "Seconds per hold."
+     },
+     {
+      "exercise_id": "incline-treadmill-walk",
+      "sets": 1,
+      "rep_min": 1200,
+      "rep_max": 1200,
+      "rir": null,
+      "rest_sec": 60,
+      "note": "20 minutes, after lifting."
+     }
+    ]
+   },
+   {
+    "name": "Cardio",
+    "exercises": [
+     {
+      "exercise_id": "outdoor-walk",
+      "sets": 1,
+      "rep_min": 2400,
+      "rep_max": 2700,
+      "rir": null,
+      "rest_sec": 60,
+      "note": "40-45 minutes brisk, or any moderate cardio."
+     }
+    ]
+   }
+  ],
+  "doc": "training/cardio-and-vo2max.md",
+  "pmids": [
+   "39724371",
+   "33239350",
+   "34757594"
+  ]
+ },
+ {
+  "id": "endurance-plus-lifting",
+  "name": "Endurance plus lifting, 5 days",
+  "goals": [
+   "endurance",
+   "health",
+   "strength"
+  ],
+  "level": "intermediate",
+  "days_per_week": 5,
+  "minutes": 60,
+  "equipment": "gym",
+  "schedule": "Mon/Tue/Thu/Fri/Sat",
+  "summary": "Two full-body lifting sessions (about 4-8 hard sets per major muscle), one 4x4 interval session and two easy cardio sessions. Hard intervals sit on a different day from heavy leg work, and lifting comes before cardio when both are done together.",
+  "progression": "Double progression, per exercise. Each session, try to add 1 rep to any set while keeping the listed RIR. When every working set reaches the top of the rep range at the listed RIR, add the smallest available load next session: about 1-2.5 kg (2.5-5 lb) on upper-body and isolation lifts, about 2.5-5 kg (5-10 lb) on lower-body compound lifts, and never more than 10% of the current load. Then build reps back up from the bottom of the range. If the first set at the new load falls 2 or more reps short of the bottom of the range, go back to the previous load. If the next available jump is more than 10%, keep the load and add reps first. Each exercise progresses on its own. For timed holds, add a few seconds per set instead. Cardio: add about 5 minutes to one easy session a week, up to 60 minutes. For the 4x4, keep 90-95% of max heart rate and raise pace or resistance when the 4th interval no longer feels hard.",
+  "deload": "No fixed deload. Call a lift stalled when neither reps nor load has improved for 3 sessions of that lift in a row. Deload for 1 week when a stall comes with fatigue, joint aches or low motivation, or by default after 6-8 weeks without one: same days and exercises, about half the sets, same load or about 10% lighter, stop at 3-4 RIR. Then resume at the pre-deload loads. During the deload week, keep cardio easy and drop the interval session.",
+  "days": [
+   {
+    "name": "Lift A",
+    "exercises": [
+     {
+      "exercise_id": "back-squat",
+      "sets": 3,
+      "rep_min": 6,
+      "rep_max": 10,
+      "rir": 2,
+      "rest_sec": 180,
+      "note": ""
+     },
+     {
+      "exercise_id": "bench-press",
+      "sets": 3,
+      "rep_min": 6,
+      "rep_max": 10,
+      "rir": 2,
+      "rest_sec": 180,
+      "note": ""
+     },
+     {
+      "exercise_id": "pull-up",
+      "sets": 3,
+      "rep_min": 6,
+      "rep_max": 10,
+      "rir": 2,
+      "rest_sec": 150,
+      "note": "Use assisted-pull-up or lat-pulldown if you can't do 6."
+     },
+     {
+      "exercise_id": "lying-leg-curl",
+      "sets": 2,
+      "rep_min": 10,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 90,
+      "note": ""
+     },
+     {
+      "exercise_id": "lateral-raise",
+      "sets": 3,
+      "rep_min": 12,
+      "rep_max": 20,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     },
+     {
+      "exercise_id": "hanging-leg-raise",
+      "sets": 2,
+      "rep_min": 8,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     }
+    ]
+   },
+   {
+    "name": "Intervals 4x4",
+    "exercises": [
+     {
+      "exercise_id": "rower",
+      "sets": 4,
+      "rep_min": 240,
+      "rep_max": 240,
+      "rir": null,
+      "rest_sec": 180,
+      "note": "10-minute easy warm-up first. 4 minutes at 90-95% of max heart rate, 3 minutes easy between, then cool down. A bike or uphill run works too."
+     }
+    ]
+   },
+   {
+    "name": "Easy cardio",
+    "exercises": [
+     {
+      "exercise_id": "cycling",
+      "sets": 1,
+      "rep_min": 2700,
+      "rep_max": 3600,
+      "rir": null,
+      "rest_sec": 60,
+      "note": "45-60 minutes easy: you can hold a conversation. Cycling or running."
+     }
+    ]
+   },
+   {
+    "name": "Lift B",
+    "exercises": [
+     {
+      "exercise_id": "romanian-deadlift",
+      "sets": 3,
+      "rep_min": 6,
+      "rep_max": 10,
+      "rir": 2,
+      "rest_sec": 180,
+      "note": ""
+     },
+     {
+      "exercise_id": "dumbbell-shoulder-press",
+      "sets": 3,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 120,
+      "note": ""
+     },
+     {
+      "exercise_id": "chest-supported-row",
+      "sets": 3,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 120,
+      "note": ""
+     },
+     {
+      "exercise_id": "bulgarian-split-squat",
+      "sets": 2,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 120,
+      "note": "Sets are per leg."
+     },
+     {
+      "exercise_id": "incline-dumbbell-press",
+      "sets": 2,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 120,
+      "note": ""
+     },
+     {
+      "exercise_id": "ez-bar-curl",
+      "sets": 2,
+      "rep_min": 10,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     },
+     {
+      "exercise_id": "standing-calf-raise",
+      "sets": 2,
+      "rep_min": 10,
+      "rep_max": 15,
+      "rir": 1,
+      "rest_sec": 60,
+      "note": ""
+     }
+    ]
+   },
+   {
+    "name": "Easy cardio",
+    "exercises": [
+     {
+      "exercise_id": "outdoor-run",
+      "sets": 1,
+      "rep_min": 2700,
+      "rep_max": 3600,
+      "rir": null,
+      "rest_sec": 60,
+      "note": "45-60 minutes easy, conversational pace."
+     }
+    ]
+   }
+  ],
+  "doc": "training/cardio-and-vo2max.md",
+  "pmids": [
+   "34757594",
+   "33751469",
+   "28917030",
+   "17414804"
+  ]
+ },
+ {
+  "id": "beginner-first-8-weeks",
+  "name": "Beginner: first 8 weeks",
+  "goals": [
+   "build_muscle",
+   "strength",
+   "health",
+   "recomp"
+  ],
+  "level": "beginner",
+  "days_per_week": 3,
+  "minutes": 50,
+  "equipment": "gym",
+  "schedule": "Mon/Wed/Fri",
+  "summary": "Two alternating full-body sessions (A/B/A, then B/A/B) on machines and simple free weights, about 6-9 hard sets per major muscle a week. Weeks 1-2: do 1 fewer set of each exercise and stop at about 3 RIR while you learn the movements.",
+  "progression": "Weeks 1-2: 1 fewer set per exercise, about 3 RIR, same load every session while technique settles. From week 3: Double progression, per exercise. Each session, try to add 1 rep to any set while keeping the listed RIR. When every working set reaches the top of the rep range at the listed RIR, add the smallest available load next session: about 1-2.5 kg (2.5-5 lb) on upper-body and isolation lifts, about 2.5-5 kg (5-10 lb) on lower-body compound lifts, and never more than 10% of the current load. Then build reps back up from the bottom of the range. If the first set at the new load falls 2 or more reps short of the bottom of the range, go back to the previous load. If the next available jump is more than 10%, keep the load and add reps first. Each exercise progresses on its own. For timed holds, add a few seconds per set instead. After 8 weeks, move to full body 3 days or upper / lower 4 days.",
+  "deload": "Beginners need no planned deload. If a lift stalls for 3 sessions in a row and fatigue or joint aches come with it, take 1 easy week: same days and exercises, about half the sets, stop at 3-4 RIR, then resume at the previous loads.",
+  "days": [
+   {
+    "name": "Full body A",
+    "exercises": [
+     {
+      "exercise_id": "goblet-squat",
+      "sets": 3,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 120,
+      "note": ""
+     },
+     {
+      "exercise_id": "machine-chest-press",
+      "sets": 3,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 120,
+      "note": ""
+     },
+     {
+      "exercise_id": "lat-pulldown",
+      "sets": 3,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 120,
+      "note": ""
+     },
+     {
+      "exercise_id": "dumbbell-romanian-deadlift",
+      "sets": 2,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 120,
+      "note": ""
+     },
+     {
+      "exercise_id": "lateral-raise",
+      "sets": 3,
+      "rep_min": 12,
+      "rep_max": 15,
+      "rir": 2,
+      "rest_sec": 60,
+      "note": ""
+     },
+     {
+      "exercise_id": "dead-bug",
+      "sets": 2,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": null,
+      "rest_sec": 60,
+      "note": "Reps per side."
+     }
+    ]
+   },
+   {
+    "name": "Full body B",
+    "exercises": [
+     {
+      "exercise_id": "leg-press",
+      "sets": 3,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 120,
+      "note": ""
+     },
+     {
+      "exercise_id": "seated-cable-row",
+      "sets": 3,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 120,
+      "note": ""
+     },
+     {
+      "exercise_id": "dumbbell-shoulder-press",
+      "sets": 2,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 120,
+      "note": ""
+     },
+     {
+      "exercise_id": "lying-leg-curl",
+      "sets": 2,
+      "rep_min": 10,
+      "rep_max": 15,
+      "rir": 2,
+      "rest_sec": 90,
+      "note": ""
+     },
+     {
+      "exercise_id": "incline-dumbbell-press",
+      "sets": 2,
+      "rep_min": 8,
+      "rep_max": 12,
+      "rir": 2,
+      "rest_sec": 120,
+      "note": ""
+     },
+     {
+      "exercise_id": "cable-curl",
+      "sets": 2,
+      "rep_min": 10,
+      "rep_max": 15,
+      "rir": 2,
+      "rest_sec": 60,
+      "note": ""
+     },
+     {
+      "exercise_id": "rope-pushdown",
+      "sets": 2,
+      "rep_min": 10,
+      "rep_max": 15,
+      "rir": 2,
+      "rest_sec": 60,
+      "note": ""
+     }
+    ]
+   }
+  ],
+  "doc": "training/programming-and-progression.md",
+  "pmids": [
+   "19204579",
+   "36199287",
+   "41343037"
+  ]
+ }
+]

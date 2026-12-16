@@ -1,0 +1,239 @@
+/**
+ * Talks to the Raven server.
+ *
+ * Reads are cached on the device, so every screen still opens with no signal.
+ * Writes marked `offline` go through an ordered queue: if the server can't be
+ * reached they wait and are retried. Those endpoints are all PUT or DELETE with
+ * an id made on the phone, so sending one twice is harmless.
+ */
+import { File } from 'expo-file-system';
+import { useFocusEffect } from 'expo-router';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { AppState, Platform } from 'react-native';
+
+import { load, save, type Connection } from '@/lib/storage';
+
+export class ApiError extends Error {
+  constructor(message: string, readonly status: number) { super(message); }
+}
+export class OfflineError extends Error {}
+
+let connection: Connection | null = null;
+export const setConnection = (c: Connection | null) => { connection = c; };
+export const getConnection = () => connection;
+
+export type PickedPhoto = { uri: string; name: string; type: string; file?: Blob };
+type Params = Record<string, string | number | boolean | undefined>;
+
+function url(path: string, params?: Params): string {
+  const q = Object.entries(params ?? {}).filter(([, v]) => v !== undefined).map(([k, v]) => `${k}=${encodeURIComponent(String(v))}`).join('&');
+  return `${connection?.url.replace(/\/+$/, '') ?? ''}/api${path}${q ? `?${q}` : ''}`;
+}
+export const authHeader = () => ({ Authorization: `Bearer ${connection?.token ?? ''}` });
+export const photoSource = (name: string) => ({ uri: url(`/photos/${name}`), headers: authHeader() });
+
+async function request<T>(method: string, path: string, opts: { params?: Params; body?: unknown; form?: FormData; timeoutMs?: number } = {}): Promise<T> {
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), opts.timeoutMs ?? 15000);
+  let res: Response;
+  try {
+    res = await fetch(url(path, opts.params), {
+      method,
+      headers: { ...authHeader(), ...(opts.body !== undefined ? { 'Content-Type': 'application/json' } : {}) },
+      body: opts.form ?? (opts.body !== undefined ? JSON.stringify(opts.body) : undefined),
+      signal: ctl.signal,
+    });
+  } catch {
+    throw new OfflineError(ctl.signal.aborted
+      ? 'The request timed out. Check your connection and try again.'
+      : "Can't reach your Raven server. Check that Tailscale is on.");
+  } finally {
+    clearTimeout(timer);
+  }
+  if (res.ok) return (await res.json()) as T;
+  let detail = `The server returned an error (${res.status}).`;
+  try {
+    const body = (await res.json()) as { detail?: unknown };
+    if (typeof body.detail === 'string') detail = body.detail;
+    else if (Array.isArray(body.detail)) detail = `Check ${(body.detail[0] as { loc?: unknown[] })?.loc?.slice(1).join(' ') || 'what you entered'}.`;
+  } catch { /* not JSON, e.g. a proxy error page */ }
+  throw new ApiError(detail, res.status);
+}
+
+// --- offline write queue -----------------------------------------------------------------
+type Job = { method: 'PUT' | 'DELETE'; path: string; params?: Params; body?: unknown };
+/** A queued change the server turned down. Kept on the phone so it isn't silently gone. */
+export type Refused = Job & { error: string; at: string };
+const QUEUE = 'raven.queue';
+const REFUSED = 'raven.refused';
+let queue: Job[] | null = null;
+/** api.offline calls still waiting on their own job: a refusal goes straight back to the screen that asked. */
+const waiting = new Map<Job, (message: string) => void>();
+let flushing: Promise<void> | null = null;
+const watchers = new Set<() => void>();
+const changed = () => watchers.forEach((w) => w());
+
+async function jobs(): Promise<Job[]> {
+  queue ??= (await load<Job[]>(QUEUE)) ?? [];
+  return queue;
+}
+
+export function flushQueue(): Promise<void> {
+  flushing ??= (async () => {
+    const q = await jobs();
+    let sent = false;
+    while (q.length && connection) {
+      const job = q[0]!;
+      try {
+        await request(job.method, job.path, { params: job.params, body: job.body });
+      } catch (e) {
+        // A wrong token or a server fault can be fixed, so keep waiting. Any other 4xx will never succeed.
+        if (!(e instanceof ApiError) || e.status >= 500 || e.status === 401) break;
+        const answer = waiting.get(job);
+        if (answer) answer(e.message);
+        else await save(REFUSED, [...((await load<Refused[]>(REFUSED)) ?? []), { ...job, error: e.message, at: new Date().toISOString() }].slice(-50));
+      }
+      q.shift();
+      sent = true;
+      await save(QUEUE, q);
+    }
+    if (sent) bump(null);
+  })().finally(() => { flushing = null; changed(); });
+  return flushing;
+}
+
+/** How many changes are still waiting to reach the server. */
+export function usePending(): number {
+  const [n, setN] = useState(0);
+  useEffect(() => {
+    const read = () => void jobs().then((q) => setN(q.length));
+    read();
+    watchers.add(read);
+    const timer = setInterval(() => void flushQueue(), 30000);
+    const sub = AppState.addEventListener('change', (s) => { if (s === 'active') void flushQueue(); });
+    return () => { watchers.delete(read); clearInterval(timer); sub.remove(); };
+  }, []);
+  return n;
+}
+
+async function photoPart(p: PickedPhoto): Promise<Blob> {
+  if (p.file) return p.file;
+  if (Platform.OS === 'web') return (await fetch(p.uri)).blob();
+  // Expo 58's global fetch (`expo/fetch`) rejects React Native's `{ uri, name, type }` FormData parts;
+  // it accepts a Blob or an object with `{ name, type, bytes() }`.
+  let bytes: Uint8Array;
+  try {
+    bytes = await new File(p.uri).bytes();
+  } catch {
+    throw new Error("Couldn't read that photo. Try picking it again.");
+  }
+  return { name: p.name || 'photo.jpg', type: p.type || 'image/jpeg', bytes: () => bytes } as unknown as Blob;
+}
+
+// --- calls ------------------------------------------------------------------------------------
+export const api = {
+  get: <T>(path: string, params?: Params) => request<T>('GET', path, { params }),
+  put: <T>(path: string, body?: unknown, params?: Params) => request<T>('PUT', path, { body: body ?? {}, params }).then(bump),
+  post: <T>(path: string, body?: unknown, params?: Params) => request<T>('POST', path, { body: body ?? {}, params }).then(bump),
+  del: <T>(path: string, params?: Params) => request<T>('DELETE', path, { params }).then(bump),
+  /** AI calls: photos and text in, up to a few minutes. */
+  form: async <T>(path: string, fields: Record<string, string>, photos: PickedPhoto[] = []) => {
+    const form = new FormData();
+    for (const [k, v] of Object.entries(fields)) form.append(k, v);
+    for (const p of photos) form.append('photos', await photoPart(p), p.name);
+    return request<T>('POST', path, { form, timeoutMs: 200000 }).then(bump);
+  },
+  slowPost: <T>(path: string, body?: unknown, params?: Params) => request<T>('POST', path, { body: body ?? {}, params, timeoutMs: 200000 }).then(bump),
+  /**
+   * Saves now if there's signal, later if there isn't. Resolves true if it reached the server.
+   * Throws if the server refused it right away, so the screen can keep what the user entered.
+   */
+  offline: async (method: 'PUT' | 'DELETE', path: string, body?: unknown, params?: Params): Promise<boolean> => {
+    const q = await jobs();
+    const job: Job = { method, path, body, params };
+    const out = { refused: null as string | null };
+    waiting.set(job, (message) => { out.refused = message; });
+    q.push(job);
+    await save(QUEUE, q);
+    changed();
+    try {
+      // With no signal a request takes a while to give up. Don't make the user wait for that mid-workout.
+      await Promise.race([flushQueue(), new Promise((r) => setTimeout(r, 2500))]);
+    } finally {
+      waiting.delete(job);
+    }
+    bump(null);
+    if (out.refused !== null) throw new ApiError(out.refused, 422);
+    return !(queue ?? []).includes(job);
+  },
+};
+
+// --- cached reads ---------------------------------------------------------------------------------
+const memory = new Map<string, unknown>();
+const readers = new Set<() => void>();
+/** After any write, visible screens refetch. */
+function bump<T>(value: T): T {
+  readers.forEach((r) => r());
+  return value;
+}
+
+export type Query<T> = { data: T | null; error: string | null; loading: boolean; stale: boolean; reload: () => Promise<void> };
+
+/**
+ * GET with a device cache. Refetches when the screen gains focus and after any write. Pass null to skip.
+ * `cacheParams` names the params that pick the cached copy (default: all), for params like the hour that
+ * shouldn't make a saved copy unreachable when there's no signal.
+ */
+export function useQuery<T>(path: string | null, params?: Params, cacheParams?: readonly string[]): Query<T> {
+  const keyed = cacheParams && params ? Object.fromEntries(Object.entries(params).filter(([k]) => cacheParams.includes(k))) : params;
+  const key = path === null ? null : `raven.cache:${url(path, keyed).split('/api')[1]}`;
+  const [state, setState] = useState<{ key: string | null; data: T | null; error: string | null; loading: boolean; stale: boolean }>(
+    { key, data: key ? ((memory.get(key) as T) ?? null) : null, error: null, loading: key !== null, stale: false });
+  const full = path === null ? null : url(path, params); // a param left out of the key still refetches when it changes
+  const live = useRef(key);
+  live.current = key;
+  const args = useRef({ path, params });
+  args.current = { path, params };
+
+  const reload = useCallback(async () => {
+    const k = live.current;
+    const { path: p, params: ps } = args.current;
+    if (k === null || p === null) return;
+    const put = (next: Partial<typeof state>) => { if (live.current === k) setState((s) => ({ ...(s.key === k ? s : { data: null, error: null, loading: true, stale: false }), ...next, key: k } as typeof s)); };
+    if (memory.has(k)) put({ data: memory.get(k) as T });
+    else {
+      const disk = await load<T>(k);
+      if (disk !== null && !memory.has(k)) put({ data: disk, stale: true });
+    }
+    try {
+      const data = await request<T>('GET', p, { params: ps });
+      memory.set(k, data);
+      void save(k, data);
+      put({ data, error: null, loading: false, stale: false });
+    } catch (e) {
+      put({ error: e instanceof Error ? e.message : 'Something went wrong.', loading: false, stale: true });
+    }
+  }, []);
+
+  useFocusEffect(useCallback(() => {
+    void reload();
+    const r = () => void reload();
+    readers.add(r);
+    return () => { readers.delete(r); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key, full, reload]));
+
+  const current = state.key === key;
+  return { data: current ? state.data : null, error: current ? state.error : null, loading: current ? state.loading : key !== null, stale: current && state.stale, reload };
+}
+
+/** Queued changes the server refused after the screen that made them had closed. */
+export const loadRefused = async () => (await load<Refused[]>(REFUSED)) ?? [];
+export const clearRefused = () => save(REFUSED, null);
+
+export async function clearCache(): Promise<void> {
+  memory.clear();
+  queue = [];
+  await save(QUEUE, null);
+  await clearRefused();
+}
