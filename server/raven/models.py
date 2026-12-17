@@ -452,7 +452,7 @@ class DraftIngredient(BaseModel):
 
 
 class DraftShoppingMeal(BaseModel):
-    name: str
+    name: str = Field(description="Under 6 words")
     slot: Slot
     times: int = Field(description="How many times this week each person eats it")
     preferred: int | None = Field(description="Number of the PREFERRED MEAL this is, else null")
@@ -464,10 +464,20 @@ class DraftShoppingMeal(BaseModel):
 
 class ShoppingDraft(BaseModel):
     """What the model proposes. It never adds anything up: the server works out amounts, packs and cost, and checks it."""
-    summary: str = Field(description="One short sentence on the week")
+    summary: str = Field(description="One sentence under 15 words on the week, with no numbers")
     products: list[DraftProduct]
     meals: list[DraftShoppingMeal]
-    notes: list[str] = Field(description="Only what the user must know, e.g. why a preferred meal was changed. Usually empty, at most 3")
+    notes: list[str] = Field(description="Only what the user must act on, or a change to something they asked for (e.g. why a preferred meal was "
+                                         "changed), each under 20 words. Never restate the plan. Usually empty, at most 3")
+
+
+class ShoppingRevision(ShoppingDraft):
+    """A changed plan, and what the request changes, so the server frees only that and says what changed."""
+    changed_slots: list[Slot] = Field([], description="Only the slots whose NUMBER of meals the request changes, e.g. 'only 5 dinners' or "
+                                                       "'add lunches back'. Usually empty")
+    dropped_preferred: list[int] = Field([], description="Numbers of the PREFERRED MEALS the request asks to drop. Usually empty")
+    people: int | None = Field(None, description="The new number of people, only if the request changes it, else null")
+    budget_usd: float | None = Field(None, description="The new weekly budget in US dollars, only if the request changes it, else null")
 
 
 class ShoppingMeal(BaseModel):
@@ -479,7 +489,7 @@ class ShoppingMeal(BaseModel):
     how: str
     kcal: float  # per portion, estimated
     protein_g: float
-    ingredients: list[str]  # for one portion, in the user's units: "6 oz Chicken breast"
+    ingredients: list[str]  # for one portion, in the user's units: "Chicken breast: 6 oz", "Yellow onion: 1/3", "Garlic powder: 1.6 g"
 
 
 class ShoppingItem(BaseModel):
@@ -487,12 +497,12 @@ class ShoppingItem(BaseModel):
     name: str
     aisle: Aisle
     pack: str  # "2 lb bag"; empty for the user's own
-    need: str  # "1.4 lb", what the meals use; empty for the user's own
+    need: str  # what the meals use, in the pack's own unit whatever the user's units: "58 fl oz" for a 64 fl oz jug; empty for the user's own
     packs: int  # how many to buy
     suggested_packs: int | None  # what the meals call for; null for the user's own
     price_cents: int | None  # one pack; null only for the user's own with no price yet
     price_is_yours: bool  # the user set it, now or on an earlier list; otherwise it's an estimate
-    checked: bool  # in the cart
+    checked: bool  # in the cart; false again if more packs are needed than when it was ticked, and `note` says so
     at_home: bool  # nothing to buy, and not in the total
     own: bool
     meals: list[str]  # names of the meals that use it

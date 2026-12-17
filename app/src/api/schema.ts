@@ -702,7 +702,11 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        /** Put Shopping Meal */
+        /**
+         * Put Shopping Meal
+         * @description 0 turns a meal off. The slot's count becomes what its meals add up to, so the list asks for what the user chose.
+         *     A revision that started before this ends in a conflict rather than undo it.
+         */
         put: operations["put_shopping_meal_api_shopping__lid__meals__mid__put"];
         post?: never;
         delete?: never;
