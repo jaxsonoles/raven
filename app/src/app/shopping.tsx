@@ -216,7 +216,7 @@ export default function Shopping() {
                               key={meal.id}
                               meal={meal}
                               open={openMealId === meal.id}
-                              busy={Boolean(busyMeals[meal.id])}
+                              busy={revising || Boolean(busyMeals[meal.id])}
                               onToggle={() => setOpenMealId((o) => (o === meal.id ? null : meal.id))}
                               onTimes={(t) => void updateMealTimes(list.id, meal.id, t)}
                             />
@@ -435,13 +435,14 @@ function ItemRow({ item, open, onToggle, onPatch, onDelete }: {
         <Pressable
           accessibilityRole="button"
           accessibilityState={{ expanded: open }}
-          accessibilityLabel={`${item.name}, ${detail}. ${open ? 'Close' : 'Edit'}`}
+          accessibilityLabel={`${item.name}, ${detail}. ${item.note ? `${item.note} ` : ''}${open ? 'Close' : 'Edit'}`}
           onPress={onToggle}
           style={({ pressed }) => [{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: space.s, minHeight: 44 }, pressed && { opacity: 0.7 }]}
         >
           <View style={{ flex: 1 }}>
             <Text style={item.checked ? { opacity: 0.45, textDecorationLine: 'line-through' } : undefined}>{item.name}</Text>
             <Text size="small" tone="dim" style={item.checked ? { opacity: 0.45 } : undefined}>{detail}</Text>
+            {item.note ? <Text size="small" tone="warn">{item.note}</Text> : null}
           </View>
           <Ionicons name={open ? 'chevron-up' : 'chevron-down'} size={18} color={c.dim} />
         </Pressable>
@@ -490,7 +491,6 @@ function ItemRow({ item, open, onToggle, onPatch, onDelete }: {
           </Row>
 
           {item.meals.length ? <Text size="small" tone="dim">Used in: {item.meals.join(', ')}</Text> : null}
-          {item.note ? <Text size="small" tone="dim">{item.note}</Text> : null}
 
           {onDelete ? (
             <Row>
