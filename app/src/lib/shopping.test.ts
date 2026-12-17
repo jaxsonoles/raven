@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import type { ShoppingItem, ShoppingList, ShoppingMeal } from '@/api/types';
+import type { ShoppingItem, ShoppingItemIn, ShoppingList, ShoppingMeal } from '@/api/types';
 import {
   AISLES,
   DEFAULT_PREFS,
@@ -12,6 +12,7 @@ import {
   groupByAisle,
   groupMealsBySlot,
   itemDetailLine,
+  markSent,
   opsFromQueue,
   parseCents,
   reconcileLocalOps,
@@ -179,17 +180,16 @@ describe('applyLocalOps, reconcileLocalOps and summarizeList', () => {
     const list = makeList([a, b, c], { budget_cents: 5000 });
 
     const ops: LocalOp[] = [
-      { opId: 1, listId: 'list-1', itemId: 'chicken', settled: false, kind: 'patch', patch: { packs: 3, checked: true } },
+      { opId: 1, listId: 'list-1', itemId: 'chicken', kind: 'patch', patch: { packs: 3, checked: true } },
       {
         opId: 2,
         listId: 'list-1',
         itemId: 'own-1',
-        settled: false,
         kind: 'add',
         item: makeItem({ id: 'own-1', name: 'Sparkling water', aisle: 'drinks', pack: '', need: '', packs: 1, suggested_packs: null, price_cents: null, price_is_yours: false, own: true, meals: [] }),
       },
-      { opId: 3, listId: 'list-1', itemId: 'own-2', settled: false, kind: 'add', item: makeItem({ id: 'own-2', name: 'Soap', own: true, price_cents: 400, price_is_yours: true, packs: 1 }) },
-      { opId: 4, listId: 'list-1', itemId: 'own-2', settled: false, kind: 'delete' },
+      { opId: 3, listId: 'list-1', itemId: 'own-2', kind: 'add', item: makeItem({ id: 'own-2', name: 'Soap', own: true, price_cents: 400, price_is_yours: true, packs: 1 }) },
+      { opId: 4, listId: 'list-1', itemId: 'own-2', kind: 'delete' },
     ];
 
     const merged = applyLocalOps(list, ops);
@@ -217,7 +217,7 @@ describe('applyLocalOps, reconcileLocalOps and summarizeList', () => {
     const item = makeItem({ id: 'eggs', packs: 3, suggested_packs: 2, price_cents: 550, price_is_yours: true });
     const list = makeList([item], { budget_cents: 2000 });
     const merged = applyLocalOps(list, [
-      { opId: 1, listId: 'list-1', itemId: 'eggs', settled: true, kind: 'patch', patch: { packs: null, price_cents: null } },
+      { opId: 1, listId: 'list-1', itemId: 'eggs', kind: 'patch', patch: { packs: null, price_cents: null } },
     ]);
     expect(merged.items[0]!.packs).toBe(2);
     expect(merged.items[0]!.price_is_yours).toBe(false);
@@ -227,36 +227,29 @@ describe('applyLocalOps, reconcileLocalOps and summarizeList', () => {
     expect(s.left_cents).toBe(900);
   });
 
-  it('keeps local ops until settled AND server matches (no flicker on rapid taps)', () => {
-    const a = makeItem({ id: 'a', checked: false });
-    const b = makeItem({ id: 'b', checked: false });
-    const base = makeList([a, b]);
+  const patch = (opId: number, itemId: string, p: ShoppingItemIn, sentAt?: number): LocalOp => ({ opId, listId: 'list-1', itemId, sentAt, kind: 'patch', patch: p });
+  const ids = (ops: readonly LocalOp[]) => ops.map((o) => o.opId);
 
-    // User taps A then B quickly; A finishes first while B is still in flight.
-    const ops: LocalOp[] = [
-      { opId: 1, listId: 'list-1', itemId: 'a', settled: true, kind: 'patch', patch: { checked: true } },
-      { opId: 2, listId: 'list-1', itemId: 'b', settled: false, kind: 'patch', patch: { checked: true } },
-    ];
-    const afterA = makeList([{ ...a, checked: true }, b]);
-    expect(reconcileLocalOps(afterA, ops).map((o) => o.opId)).toEqual([2]);
-
-    // Rapid double tap on A (true -> false): stale GET returning false must NOT drop ops while op 2 is unsettled.
-    const doubleTap: LocalOp[] = [
-      { opId: 1, listId: 'list-1', itemId: 'a', settled: true, kind: 'patch', patch: { checked: true } },
-      { opId: 2, listId: 'list-1', itemId: 'a', settled: false, kind: 'patch', patch: { checked: false } },
-    ];
-    expect(reconcileLocalOps(base, doubleTap).map((o) => o.opId)).toEqual([1, 2]);
-    // Once op 2 settles and server still shows true (from op 1), keep both until server shows false.
-    const settledDouble = doubleTap.map((o) => ({ ...o, settled: true }));
-    expect(reconcileLocalOps(afterA, settledDouble).map((o) => o.opId)).toEqual([1, 2]);
-    expect(reconcileLocalOps(base, settledDouble)).toEqual([]);
+  it('keeps a change until a read that started after it was sent', () => {
+    const ops = [patch(1, 'a', { checked: true }), patch(2, 'b', { checked: true }), patch(3, 'a', { checked: false })];
+    expect(ids(reconcileLocalOps(ops, 'list-1', 99))).toEqual([1, 2, 3]); // nothing sent yet: no read can include them
+    const sent = markSent(ops, 'list-1', 'a', 10); // the oldest on that item, as they're sent in order
+    expect(sent.map((o) => o.sentAt)).toEqual([10, undefined, undefined]);
+    expect(ids(reconcileLocalOps(sent, 'list-1', 10))).toEqual([1, 2, 3]); // a read already under way may have missed it
+    expect(ids(reconcileLocalOps(sent, 'list-1', 11))).toEqual([2, 3]);
+    expect(markSent(ops, 'list-1', 'zzz', 5)).toEqual(ops);
   });
 
-  it('drops ops for a replaced list id', () => {
-    const ops: LocalOp[] = [
-      { opId: 1, listId: 'old-list', itemId: 'a', settled: false, kind: 'patch', patch: { checked: true } },
-    ];
-    expect(reconcileLocalOps(makeList([makeItem({ id: 'a' })], { id: 'new-list' }), ops)).toEqual([]);
+  it('lets the server take a tick back when more is needed now', () => {
+    // Ticked at 1 pack, then people went to 3: the server shows it unticked. The old tick must not stay on screen.
+    const server = makeList([makeItem({ id: 'a', packs: 3, checked: false, note: 'You ticked 1. Now 3 are needed.' })]);
+    const left = reconcileLocalOps([patch(1, 'a', { checked: true }, 10)], 'list-1', 12);
+    expect(applyLocalOps(server, left).items[0]!.checked).toBe(false);
+  });
+
+  it('drops ops for a different list', () => {
+    expect(reconcileLocalOps([patch(1, 'a', { checked: true })], 'new-list', 1)).toEqual([]);
+    expect(reconcileLocalOps([patch(1, 'a', { checked: true })], undefined, 1)).toEqual([]);
   });
 });
 
@@ -316,16 +309,17 @@ describe('changes still queued from an earlier visit', () => {
     const cached = makeList([makeItem()]);
     const ops = opsFromQueue(jobs, 5);
     expect(ops.map((o) => o.opId)).toEqual([5, 6, 7, 8]);
-    const kept = reconcileLocalOps(cached, ops);
+    const kept = reconcileLocalOps(ops, 'list-1', 0);
     const shown = applyLocalOps(cached, kept);
     expect(shown.items.map((i) => [i.name, i.packs, i.checked])).toEqual([['Chicken breast', 2, true], ['Paper towels', 2, true]]);
     expect(shown.total_cents).toBe(2 * 399 + 2 * 899);
-    expect(reconcileLocalOps(shown, kept)).toEqual([]);
+    const sent = ['chicken-breast', own, own].reduce((o, id) => markSent(o, 'list-1', id, 20), kept);
+    expect(reconcileLocalOps(sent, 'list-1', 21)).toEqual([]);
   });
 
   it('keeps a removed item gone', () => {
     const cached = makeList([makeItem({ id: own, own: true })]);
     const ops = opsFromQueue([{ method: 'DELETE', path: `/shopping/list-1/items/${own}` }], 1);
-    expect(applyLocalOps(cached, reconcileLocalOps(cached, ops)).items).toEqual([]);
+    expect(applyLocalOps(cached, reconcileLocalOps(ops, 'list-1', 0)).items).toEqual([]);
   });
 });

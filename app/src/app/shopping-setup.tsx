@@ -4,12 +4,12 @@ import { useLocalSearchParams, useNavigation, useRouter } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { View } from 'react-native';
 
-import { api, useQuery } from '@/api/client';
+import { api, sendFirst, useQuery } from '@/api/client';
 import type { ShoppingList, ShoppingOut } from '@/api/types';
 import { today } from '@/lib/dates';
 import {
   DEFAULT_PREFS, MAX_HAVE, MAX_MEAL_NAME, MAX_NOTES, MAX_PEOPLE, MAX_PREFERRED, MAX_STORE, MIN_PEOPLE,
-  SHOPPING_TIMEOUT_MS, VARIETY_OPTIONS, draftFromPrefs, prefsKey, tidyPreferred, toShoppingPrefs,
+  VARIETY_OPTIONS, draftFromPrefs, prefsKey, tidyPreferred, toShoppingPrefs,
   type ShoppingPrefsDraft,
 } from '@/lib/shopping';
 import { Button, Card, Choice, Divided, Field, ListRow, Row, Screen, Text, attempt, confirm, tell } from '@/ui/kit';
@@ -90,7 +90,10 @@ export default function ShoppingSetup() {
       attemptRef.current = { key, id };
 
       setBusy(true);
-      const made = await attempt(() => api.slowPost<ShoppingList>('/shopping', { id, prefs: res.prefs }, { date: today() }, SHOPPING_TIMEOUT_MS));
+      const made = await attempt(async () => {
+        await sendFirst('/shopping/'); // a price set with no signal counts for this list too
+        return api.patientPost<ShoppingList>('/shopping', { id, prefs: res.prefs }, { date: today() });
+      });
       if (made) {
         attemptRef.current = null;
         if (!navigation.isFocused()) return; // they closed this while it worked; don't move them off the screen they're on
@@ -158,7 +161,7 @@ export default function ShoppingSetup() {
           onChangeText={(store) => update({ store })} maxLength={MAX_STORE} editable={!busy} />
         <Field label="Already at home (optional)" placeholder="Olive oil, rice, eggs, garlic…" value={draft.have}
           onChangeText={(have) => update({ have })} multiline maxLength={MAX_HAVE} editable={!busy} />
-        <Field label="Notes (optional)" placeholder="No pork, under 30 minutes" value={draft.notes}
+        <Field label="Notes (optional)" hint="Allergies go in your profile, under Settings, so all of Raven knows them." placeholder="No pork, under 30 minutes" value={draft.notes}
           onChangeText={(notes) => update({ notes })} multiline maxLength={MAX_NOTES} editable={!busy} />
       </Card>
     </Screen>

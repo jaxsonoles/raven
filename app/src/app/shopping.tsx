@@ -5,13 +5,13 @@ import { useRouter } from 'expo-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, Switch, View } from 'react-native';
 
-import { api, onRefused, queuedJobs, useQuery } from '@/api/client';
+import { api, onJobDone, queuedJobs, sendFirst, startRead, useQuery } from '@/api/client';
 import type { Aisle, ShoppingItem, ShoppingItemIn, ShoppingList, ShoppingMeal, ShoppingOut } from '@/api/types';
 import {
   AISLES, MAX_BUDGET_CENTS, MAX_ITEM_NAME, MAX_MEAL_TIMES, MAX_PACKS, MAX_PEOPLE, MAX_PRICE_CENTS,
-  MAX_REVISE_TEXT, MIN_BUDGET_CENTS, MIN_PACKS, MIN_PEOPLE, SHOPPING_TIMEOUT_MS,
+  MAX_REVISE_TEXT, MIN_BUDGET_CENTS, MIN_PACKS, MIN_PEOPLE,
   applyLocalOps, centsToInput, formatCents, groupByAisle, groupMealsBySlot, itemDetailLine, parseCents,
-  opsFromQueue, ownItem, reconcileLocalOps, summarizeList, type LocalOp,
+  fullWeek, markSent, opsFromQueue, ownItem, reconcileLocalOps, summarizeList, type LocalOp,
 } from '@/lib/shopping';
 import { Button, Card, Check, Choice, Divided, Field, Loaded, Notice, Row, Screen, Spacer, Text, attempt, confirm, tell } from '@/ui/kit';
 import { Busy } from '@/ui/meal-editor';
@@ -36,8 +36,6 @@ export default function Shopping() {
   const serverList = shop.data?.list ?? null;
   const shopRef = useRef(shop); // the latest, for answers that arrive long after the tap
   shopRef.current = shop;
-  const serverListRef = useRef(serverList);
-  serverListRef.current = serverList;
 
   // Opened again with no signal: show what's still waiting to be sent, not the older cached copy.
   useEffect(() => {
@@ -48,28 +46,37 @@ export default function Shopping() {
     });
   }, []);
 
-  // A change that had waited for signal and was then turned down: take it off the screen and say so.
-  useEffect(() => onRefused((job, message) => {
+  // Every change of ours that reaches the server, or is turned down after waiting for signal.
+  useEffect(() => onJobDone((job, refused) => {
     const [op] = opsFromQueue([job], 0);
-    if (!op || op.listId !== serverListRef.current?.id) return;
-    setOps((prev) => prev.filter((o) => !(o.itemId === op.itemId && o.settled)));
-    tell("That change wasn't saved", message);
+    if (!op) return;
+    const read = startRead();
+    setOps((prev) => {
+      const next = markSent(prev, op.listId, op.itemId, read);
+      return refused === undefined ? next : next.filter((o, i) => o === prev[i]); // turned down: the one just marked goes
+    });
+    if (refused !== undefined) tell("That change wasn't saved", refused);
   }), []);
 
   useEffect(() => {
-    if (shop.data !== null) {
-      setOps((prev) => (prev.length ? reconcileLocalOps(serverList, prev) : prev));
-    }
-  }, [shop.data, serverList]);
+    if (shop.data !== null) setOps((prev) => (prev.length ? reconcileLocalOps(prev, shop.data?.list?.id, shop.read) : prev));
+  }, [shop.data, shop.read]);
 
-  const show = (next: ShoppingList) => { if (shopRef.current.data) shopRef.current.setData({ ...shopRef.current.data, list: next }); };
+  /** A change only the server can work out. What's waiting in the queue goes first, or it would land on a list it wasn't meant for. */
+  const change = async (send: () => Promise<ShoppingList>): Promise<boolean> => {
+    const done = await attempt(async () => {
+      await sendFirst('/shopping/');
+      const read = startRead();
+      const next = await send();
+      const now = shopRef.current;
+      if (now.data?.list?.id === next.id) now.setData({ ...now.data, list: next }, read); // a newer list may have been made meanwhile
+      return true;
+    });
+    return done === true;
+  };
   const list = useMemo(() => (serverList ? applyLocalOps(serverList, ops) : null), [serverList, ops]);
 
   const openSetup = () => router.push({ pathname: '/shopping-setup', params: { from: 'list' } });
-
-  const settleOp = (opId: number) => {
-    setOps((prev) => reconcileLocalOps(serverListRef.current, prev.map((o) => (o.opId === opId ? { ...o, settled: true } : o))));
-  };
 
   const revertOp = (opId: number, e: unknown) => {
     setOps((prev) => prev.filter((o) => o.opId !== opId));
@@ -79,9 +86,9 @@ export default function Shopping() {
   const patchItem = (listId: string, itemId: string, patch: ShoppingItemIn) => {
     if (patch.at_home && openItemId === itemId) setOpenItemId(null);
     const opId = nextOpId.current++;
-    setOps((prev) => [...prev, { opId, listId, itemId, settled: false, kind: 'patch', patch }]);
+    setOps((prev) => [...prev, { opId, listId, itemId, kind: 'patch', patch }]);
     void api.offline('PUT', `/shopping/${listId}/items/${encodeURIComponent(itemId)}`, patch)
-      .then(() => settleOp(opId), (e) => revertOp(opId, e));
+      .catch((e) => revertOp(opId, e));
   };
 
   const addOwnItem = (listId: string, input: { name: string; aisle: Aisle; packs: number; price_cents: number | null }) => {
@@ -93,36 +100,28 @@ export default function Shopping() {
       ...(input.price_cents !== null ? { price_cents: input.price_cents } : {}),
     };
     const opId = nextOpId.current++;
-    setOps((prev) => [...prev, { opId, listId, itemId: id, settled: false, kind: 'add', item: ownItem(id, body) }]);
+    setOps((prev) => [...prev, { opId, listId, itemId: id, kind: 'add', item: ownItem(id, body) }]);
     void api.offline('PUT', `/shopping/${listId}/items/${encodeURIComponent(id)}`, body)
-      .then(() => settleOp(opId), (e) => revertOp(opId, e));
+      .catch((e) => revertOp(opId, e));
   };
 
   const deleteOwnItem = async (listId: string, item: ShoppingItem) => {
     if (!(await confirm(`Remove ${item.name}?`, 'It will be removed from your shopping list.', 'Remove'))) return;
     if (openItemId === item.id) setOpenItemId(null);
     const opId = nextOpId.current++;
-    setOps((prev) => [...prev, { opId, listId, itemId: item.id, settled: false, kind: 'delete' }]);
+    setOps((prev) => [...prev, { opId, listId, itemId: item.id, kind: 'delete' }]);
     void api.offline('DELETE', `/shopping/${listId}/items/${encodeURIComponent(item.id)}`)
-      .then(() => settleOp(opId), (e) => revertOp(opId, e));
+      .catch((e) => revertOp(opId, e));
   };
 
-  const updateBudgetPeople = async (listId: string, patch: { budget_cents?: number; people?: number }): Promise<boolean> => {
-    const next = await attempt(() => api.put<ShoppingList>(`/shopping/${listId}`, patch));
-    if (!next) return false;
-    show(next);
-    return true;
-  };
+  const updateBudgetPeople = (listId: string, patch: { budget_cents?: number; people?: number }) =>
+    change(() => api.put<ShoppingList>(`/shopping/${listId}`, patch));
 
   const updateMealTimes = async (listId: string, mealId: string, times: number) => {
     if (busyMeals[mealId]) return;
     setBusyMeals((m) => ({ ...m, [mealId]: true }));
-    try {
-      const next = await attempt(() => api.put<ShoppingList>(`/shopping/${listId}/meals/${encodeURIComponent(mealId)}`, { times }));
-      if (next) show(next);
-    } finally {
-      setBusyMeals((m) => ({ ...m, [mealId]: false }));
-    }
+    await change(() => api.put<ShoppingList>(`/shopping/${listId}/meals/${encodeURIComponent(mealId)}`, { times }));
+    setBusyMeals((m) => ({ ...m, [mealId]: false }));
   };
 
   const revise = async (listId: string) => {
@@ -140,9 +139,7 @@ export default function Shopping() {
     revisingRef.current = true;
     setRevising(true);
     try {
-      const next = await attempt(() => api.slowPost<ShoppingList>(`/shopping/${listId}/revise`, { edit_id, text }, undefined, SHOPPING_TIMEOUT_MS));
-      if (next) {
-        show(next);
+      if (await change(() => api.patientPost<ShoppingList>(`/shopping/${listId}/revise`, { edit_id, text }))) {
         setReviseText('');
         reviseAttemptRef.current = null;
       }
@@ -153,7 +150,7 @@ export default function Shopping() {
   };
 
   return (
-    <Screen query={shop}>
+    <Screen key={list?.id} query={shop}>{/* a new list starts at the top */}
       <Loaded query={shop}>
         {() => {
           if (!list) {
@@ -204,7 +201,7 @@ export default function Shopping() {
               {mealGroups.length ? (
                 <Card title="Meals">
                   <Text size="small" tone="dim">
-                    Planned meals average {list.kcal_per_day.toLocaleString('en-US')} kcal · {list.protein_per_day} g protein a day
+                    About {list.kcal_per_day.toLocaleString('en-US')} kcal · {list.protein_per_day} g protein a day{fullWeek(list) ? '' : ', counting only the meals here'}
                   </Text>
                   <View style={{ gap: space.m }}>
                     {mealGroups.map((g) => (
@@ -342,7 +339,7 @@ function BudgetCard({ list, stats, onSave }: {
       >
         <Row>
           <Text size="title" style={{ flex: 1, fontVariant: ['tabular-nums'] }}>
-            {formatCents(stats.total_cents)} of {formatCents(list.budget_cents)}
+            {formatCents(stats.total_cents)}<Text tone="dim"> of {formatCents(list.budget_cents)}</Text>
           </Text>
           <Text size="small" tone="dim">{list.people} {list.people === 1 ? 'person' : 'people'}</Text>
         </Row>

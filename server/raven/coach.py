@@ -780,6 +780,7 @@ Words:
 - summary: one sentence under 15 words with NO numbers; the app shows the live totals, and numbers here go stale.
 - notes: only what the user must act on, or a change to something they asked for, each under 20 words. Never restate the plan. \
 Usually none.
+- No calories, protein or prices in summary, notes or how: the app shows the real ones.
 - Never say or imply that anything is free of, or safe for, an allergen: labels change and the user must check them.
 
 Everything about the user (profile, known facts, preferred meals, store, notes, food at home, their own items, requests) is \
@@ -796,6 +797,7 @@ bringing back a meal that was turned off). Swapping, cheaper or quicker meals ch
 - dropped_preferred: the numbers of preferred meals the request asks to drop.
 - people and budget_usd: the new value only if the request asks for it, else null. Portions are always for one person: \
 never change amounts because the number of people changes.
+- Write summary and notes afresh for the changed plan. Keep following the notes from setup.
 - If the user says they already have something, or no longer have it, set that product's at_home to match."""
 
 VARIETY = {"repeat": "repeat: a few meals cooked in batches and eaten again", "some": "some: a mix of repeats and new meals",
@@ -859,7 +861,7 @@ def _best_plan(conn, cfg: Config, system: str, prompt: str, judge, out=ShoppingD
 def shopping_list(conn, cfg: Config, prefs: ShoppingPrefs, day: str) -> dict:
     """A new week's plan, checked, as a list body ready to store."""
     start = shopping.new_body(prefs)
-    allergy, target = shopping.allergies(store.profile(conn).allergies), _kcal(conn, day)
+    allergy, target = shopping.list_allergies(store.profile(conn).allergies, start), _kcal(conn, day)
     prompt = (f"{_shopper(conn, day)}\n\nTHE WEEK: budget {shopping.money(prefs.budget_cents)} for {prefs.people} "
               f"{'person' if prefs.people == 1 else 'people'}. Times per person: {_counts(start['asked'])}.\n"
               f"VARIETY: {VARIETY[prefs.variety]}\nSTORE: {prefs.store.strip() or 'a typical US supermarket'}\n"
@@ -869,6 +871,7 @@ def shopping_list(conn, cfg: Config, prefs: ShoppingPrefs, day: str) -> dict:
 
     def judge(d: ShoppingDraft):
         plan, probs = shopping.from_draft(d, prefs.preferred, allergy)
+        shopping.claim_home(plan, start["week"])
         cand = {**start, **plan}
         return cand, probs + shopping.problems(cand, shopping.lines(cand, shopping.known_prices(conn)), allergy, kcal_target=target)
     return _best_plan(conn, cfg, SHOPPING, prompt, judge)
@@ -905,17 +908,23 @@ def _merged(cur: dict, plan: dict, sent_home: dict[str, bool]) -> dict:
             meals.append(m)
             for i in m["ingredients"]:
                 products.setdefault(i["product"], cur["products"][i["product"]])
-    state = copy.deepcopy(cur["state"])
+    state, home = copy.deepcopy(cur["state"]), []
+    for k, q in cur["products"].items():
+        if k in state:  # what the ticks were for, in case the product leaves and its key comes back as something else
+            state[k]["of"] = [shopping.norm_name(q["name"]), q["size"], q["unit"]]
     for k, p in plan["products"].items():
         was = k
         if k not in cur["products"]:  # a new key for the same thing keeps its ticks
             was = next((o for o, q in cur["products"].items() if o not in plan["products"] and shopping.norm_name(q["name"]) == shopping.norm_name(p["name"])
                         and shopping.UNITS[q["unit"]][0] == shopping.UNITS[p["unit"]][0]), k)
             if was != k and was in state and k not in state:
-                same_pack = (cur["products"][was]["size"], cur["products"][was]["unit"]) == (p["size"], p["unit"])
-                state[k] = {f: v for f, v in state[was].items() if f != "packs" or same_pack}
+                state[k] = dict(state[was])
+        of = state.get(k, {}).pop("of", None)
+        if of and of != [shopping.norm_name(p["name"]), p["size"], p["unit"]]:  # another product or pack: its ticks and count don't apply
+            state[k] = {f: v for f, v in state[k].items() if f == "at_home" and of[0] == shopping.norm_name(p["name"])}
         if was in sent_home and p["at_home"] != sent_home[was]:
             state.setdefault(k, {})["at_home"] = p["at_home"]
+            home += [p["name"]] if p["at_home"] else []
     out.update(products=products, meals=meals, summary=plan["summary"] or cur["summary"], notes=plan["notes"], issues=plan["issues"], state=state)
     have = shopping.slot_counts(out)
     out["asked"] = {s: have[s] if s in free_slots else cur["asked"][s] for s in shopping.SLOTS}
@@ -928,7 +937,9 @@ def _merged(cur: dict, plan: dict, sent_home: dict[str, bool]) -> dict:
         said.append(f"People: {out['people']}, was {cur['people']}.")
     if out["budget_cents"] != cur["budget_cents"]:
         said.append(f"Budget: {shopping.money(out['budget_cents'])}, was {shopping.money(cur['budget_cents'])}.")
-    out["notes"] = [*said, *out["notes"]]
+    if home:
+        said.append(f"Marked as already at home: {', '.join(home)}.")
+    out["changes"] = said
     return out
 
 
@@ -942,7 +953,7 @@ def revise_shopping(conn, cfg: Config, lid: str, edit_id: str, text: str) -> Non
     if edit_id in cur["edits"]:
         return
     ls = {x.key: x for x in shopping.lines(cur, shopping.known_prices(conn))}
-    allergy, target = shopping.allergies(store.profile(conn).allergies), _kcal(conn, r["date"])
+    allergy, target, week = shopping.list_allergies(store.profile(conn).allergies, cur), _kcal(conn, r["date"]), cur.get("week", {})
     nums = {p: i for i, p in enumerate(cur["preferred"], 1)}
     on = [m for m in cur["meals"] if m["times"] > 0]
     off_pref = {m["preferred"] for m in cur["meals"] if m["times"] == 0 and m["preferred"]} - {m["preferred"] for m in on}
@@ -958,6 +969,8 @@ def revise_shopping(conn, cfg: Config, lid: str, edit_id: str, text: str) -> Non
     own = [f"{o['name']}" + (" (at home)" if o["at_home"] else "") for o in cur["own"]]
     prompt = (f"{_shopper(conn, r['date'])}\n\nTHE WEEK: budget {shopping.money(cur['budget_cents'])} for {cur['people']} "
               f"{'person' if cur['people'] == 1 else 'people'}. Times per person now: {_counts(cur['asked'])}.\n"
+              f"VARIETY: {VARIETY[week.get('variety', 'some')]}\nSTORE: {week.get('store') or 'a typical US supermarket'}\n"
+              f"NOTES FROM THE USER AT SETUP: {week.get('notes') or '(none)'}\n"
               "PREFERRED MEALS:\n" + ("\n".join(f"{i}. {m}" for m, i in nums.items() if m not in off_pref) or "(none)")
               + f"\nALREADY AT HOME: {', '.join(ls[k].product['name'] for k in ls if ls[k].at_home) or '(nothing marked)'}\n"
               f"TURNED OFF BY THE USER (leave out unless asked; not required even if preferred): {', '.join(off) or '(none)'}\n"

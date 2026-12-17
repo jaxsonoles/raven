@@ -230,7 +230,8 @@ ALLERGENS = {
                                            "catfish", "haddock", "bass", "snapper", "swordfish", "mahi", "herring", "whitefish", "branzino", "flounder",
                                            "sole", "carp", "perch", "grouper", "eel", "roe", "caviar", "lox", "kipper", "bonito", "katsuobushi",
                                            "dashi", "surimi", "sushi", "furikake", "worcestershire", "caesar"), (), ("fish free",)),
-    "shellfish": Allergen(("shellfish", "crustacean", "crustaceans", "mollusc", "molluscs", "mollusk", "mollusks", "seafood"),
+    "shellfish": Allergen(("shellfish", "crustacean", "crustaceans", "mollusc", "molluscs", "mollusk", "mollusks", "seafood",
+                           "shrimp", "prawn", "scampi", "crab", "lobster", "crayfish", "clam", "mussel", "oyster", "scallop"),  # one often means the rest
                           ("shellfish", "shrimp", "prawn", "crab", "lobster", "langoustine", "crayfish", "crawfish", "scampi", "krill", "scallop",
                            "clam", "mussel", "oyster", "cockle", "whelk", "abalone", "squid", "calamari", "octopus", "escargot", "seafood"),
                           ("oyster mushroom",), ("shellfish free",)),
@@ -240,11 +241,12 @@ ALLERGENS = {
 # Words a user writes around an allergy, not the allergy itself.
 LEAD_INS = re.compile(r"\b(?:i'?m|i am|i have|i've got|i've|i get|i react to|i (?:can'?t|cannot|don'?t|do not) (?:eat|have|tolerate)|"
                       r"can'?t (?:eat|have)|cannot (?:eat|have)|my|allerg(?:y|ic|ies)|sensitiv(?:e|ity|ities)|intoleran(?:t|ce|ces)|"
-                      r"avoid(?:s|ing)?|severe(?:ly)?|mild(?:ly)?|anaphyla(?:xis|ctic)|disease|reactions?|to|also|very|really|extremely|"
+                      r"(?:i )?breaks? out (?:from|in hives from)|avoid(?:s|ing)?|severe(?:ly)?|mild(?:ly)?|anaphyla(?:xis|ctic)|disease|reactions?|to|also|very|really|extremely|"
                       r"highly|all|any|kinds? of|types? of|of|a|an|the|too)\b")
 NONE_WORDS = re.compile(r"(?:no|none|nil|nothing|n/?a|nkda|nka|nkfa|not|known|food|drug|real|other|at all|allerg(?:y|ies)|"
                         r"intoleranc(?:e|es)|whatsoever|anything|that i know of|i'?m|i am|i have|i've|we have|there are|-|[\s.,!;:])*")
 EXCEPT = re.compile(r"\b(?:except(?: for)?|but|apart from|other than|besides|aside from)\b")
+EFFECT = re.compile(r"\b(?:gives?|makes?|causes?|triggers?)\b")
 SEGMENT = re.compile(r"\b(?:with|and|plus|on|topped)\b|[&+;()]")  # parts of a food's name
 
 
@@ -268,15 +270,19 @@ class Allergy:
     free: tuple[str, ...]
 
     def hit(self, name: str) -> bool:
-        text = _plain(name)
+        return bool(self.found(name))
+
+    def found(self, name: str) -> list[str]:
+        """The words in it that may mean this allergen."""
+        text, out = _plain(name), []
         for s in sorted(self.safe, key=len, reverse=True):  # 'buckwheat flour' before 'buckwheat'
             text = re.sub(_word(s), " ", text)
         cuts = [(m.start(), m.end()) for m in SEGMENT.finditer(text)]
         for m in self.pattern.finditer(text):
             part = text[max((e for s, e in cuts if e <= m.start()), default=0):min((s for s, e in cuts if s >= m.end()), default=len(text))]
             if not any(re.search(rf"(?<![a-z']){re.escape(f)}(?![a-z])", part) for f in self.free):
-                return True
-        return False
+                out.append(m.group())
+        return out
 
     def named(self, text: str) -> bool:
         """The text mentions it at all, 'peanut-free' included."""
@@ -304,7 +310,8 @@ def allergies(text: str) -> list[Allergy]:
     elif _none(t):
         return []
     for phrase in re.split(r"[,;/\n.+&()]|\b(?:and|or|plus|with|but)\b", t):
-        phrase = " ".join(LEAD_INS.sub(" ", phrase).split()).strip(" .!?:'\"-*")
+        phrase = EFFECT.split(phrase)[0]  # 'strawberries give me hives'
+        phrase = re.sub(r"^(?:no|not|never)\b(?! known| food| drug)", "", " ".join(LEAD_INS.sub(" ", phrase).split())).strip(" .!?:'\"-*")
         if _none(phrase) or len(phrase) < 3:
             continue
         has = lambda *words: any(re.search(_word(w), phrase) for w in words)  # noqa: E731
@@ -319,6 +326,20 @@ def allergies(text: str) -> list[Allergy]:
     return list(out.values())
 
 
+IN_NOTES = re.compile(r"allerg|intoleran|anaphyla|coeliac|celiac|can'?t (?:eat|have)|cannot (?:eat|have)")
+
+
+def list_allergies(profile_text: str, body: dict) -> list[Allergy]:
+    """The profile's, plus any written in the list's own notes ("my girlfriend is allergic to shellfish")."""
+    out = allergies(profile_text)
+    for s in re.split(r"[.;!\n]", body.get("week", {}).get("notes", "").lower().replace("’", "'")):
+        if IN_NOTES.search(s):
+            about = re.split(r"(?:allergic|allergy|allergies|intolerant|intolerance|reacts?) to|(?:can'?t|cannot) (?:eat|have)", s)[-1]
+            known = {w for g in ALLERGENS.values() for w in g.words}
+            out += [a for a in allergies(about) if len(a.said.split()) <= 2 or any(re.search(_word(w), a.said) for w in known)]
+    return list({(a.said, a.pattern.pattern): a for a in out}.values())
+
+
 SAFE_CLAIM = re.compile(r"\b(?:free|safe|no|none|nothing|without|avoid(?:s|ed|ing)?|exclud(?:e|es|ed|ing)|left out|leaves? out|"
                         r"(?:does|do|did)(?:n'?t| not) (?:contain|include|use|have)|contains? no|not (?:in|used|included))\b")
 
@@ -326,6 +347,10 @@ SAFE_CLAIM = re.compile(r"\b(?:free|safe|no|none|nothing|without|avoid(?:s|ed|in
 def claims_safe(text: str, allergy: list[Allergy]) -> bool:
     """The text says or implies something is free of, or safe for, one of the user's allergens. The server never says that."""
     return bool(SAFE_CLAIM.search(_plain(text))) and any(a.named(text) for a in allergy)
+
+
+# Figures the server works out and the app shows live. The model's own version of one is a guess, and goes stale.
+FIGURE = re.compile(r"\$\s?\d|\d[\d,.]*\s*(?:k?cal\b|calories)|protein[^.]*\d|\d[^.]*protein", re.I)
 
 
 # --- a draft into a plan ----------------------------------------------------------------------------------
@@ -405,11 +430,11 @@ def from_draft(d: ShoppingDraft, preferred: list[str], allergy: list[Allergy] = 
         pref = m.preferred if m.preferred is not None and 1 <= m.preferred <= len(preferred) else None
         safe = lambda x: x if math.isfinite(x) and 0 <= x <= 5000 else 0  # noqa: E731
         meals.append({"id": f"m-{uuid.uuid4().hex[:10]}", "name": name, "slot": m.slot, "times": min(max(m.times, 1), 14),
-                      "preferred": preferred[pref - 1] if pref else None, "how": m.how.strip()[:300], "kcal": safe(m.kcal),
+                      "preferred": preferred[pref - 1] if pref else None, "how": "" if claims_safe(m.how, allergy) else m.how.strip()[:300], "kcal": safe(m.kcal),
                       "protein_g": min(safe(m.protein_g), 500), "ingredients": ingredients})
     used = {i["product"] for m in meals for i in m["ingredients"]}
-    said = [x.strip()[:300] for x in d.notes if x.strip() and not claims_safe(x, allergy)][:3]  # the server never says anything is safe
-    plan = {"summary": "" if claims_safe(d.summary, allergy) else d.summary.strip()[:300], "notes": said,
+    said = [x.strip()[:300] for x in d.notes if x.strip() and not claims_safe(x, allergy) and not FIGURE.search(x)][:3]  # the server never says anything is safe
+    plan = {"summary": "" if claims_safe(d.summary, allergy) or FIGURE.search(d.summary) else d.summary.strip()[:300], "notes": said,
             "products": {k: v for k, v in products.items() if k in used}, "meals": meals,
             "issues": list(dict.fromkeys(p.user for p in probs if p.user))[:5]}
     return plan, probs
@@ -418,7 +443,8 @@ def from_draft(d: ShoppingDraft, preferred: list[str], allergy: list[Allergy] = 
 def new_body(prefs: ShoppingPrefs) -> dict:
     return {"budget_cents": prefs.budget_cents, "people": prefs.people, "asked": {s: getattr(prefs, ASKED[s]) for s in SLOTS},
             "preferred": list(prefs.preferred), "summary": "", "notes": [], "issues": [], "products": {}, "meals": [],
-            "state": {}, "own": [], "edits": [], "rev": 0}
+            "week": {"store": prefs.store.strip(), "have": prefs.have.strip(), "notes": prefs.notes.strip(), "variety": prefs.variety},
+            "state": {}, "own": [], "edits": [], "rev": 0, "changes": []}  # `changes`: what the last revision changed, in the server's words
 
 
 # --- working it out ----------------------------------------------------------------------------------------
@@ -499,8 +525,27 @@ def slot_counts(body: dict) -> dict[str, int]:
     return {s: sum(m["times"] for m in body["meals"] if m["slot"] == s) for s in SLOTS}
 
 
-def kcal_per_day(body: dict) -> float:
-    return sum(m["kcal"] * m["times"] for m in body["meals"] if m["times"] > 0) / 7
+def per_day(body: dict, what: str) -> float:
+    return sum(m[what] * m["times"] for m in body["meals"] if m["times"] > 0) / 7
+
+
+def whole_week(body: dict) -> bool:
+    """Breakfast, lunch and dinner every day, so a day's total can be held against the target."""
+    have = slot_counts(body)
+    return all(have[s] >= 7 for s in ("breakfast", "lunch", "dinner"))
+
+
+def claim_home(plan: dict, week: dict) -> None:
+    """Food the model says is at home isn't bought, so it has to come from something the user wrote."""
+    said = {_singular(w) for w in re.findall(r"[a-z]{3,}", f"{week['have']} {week['notes']}".lower())}
+    unsure = []
+    for p in plan["products"].values():
+        if p["at_home"] and not said:
+            p["at_home"] = False
+        elif p["at_home"] and not said & {_singular(w) for w in norm_name(p["name"]).split()}:
+            unsure.append(p["name"])
+    if unsure:
+        plan["issues"].append(f"Not on the list because it looks like you have it: {', '.join(unsure)}. Check you do.")
 
 
 def problems(body: dict, ls: list[Line], allergy: list[Allergy], free_slots: set[str] = frozenset(), free_preferred: set[str] = frozenset(),
@@ -544,8 +589,12 @@ def problems(body: dict, ls: list[Line], allergy: list[Allergy], free_slots: set
                 shown = f"{num(amount / 1000)} {'kg' if kind == 'g' else 'L'}" if kind != "each" else f"{num(amount)}"
                 out.append(Problem("other", f"Meal {m['name']!r} uses {shown} of {p['name']} in one portion, which is too much. Amounts are for one portion for one person.",
                                    f"Check the amount of {p['name']} in {m['name']}: {shown} a portion looks too much."))
-    if kcal_target and all(have[s] >= 7 for s in ("breakfast", "lunch", "dinner")):
-        day = kcal_per_day(body)
+        weight = [base(i["amount"], i["unit"]) for i in m["ingredients"]]
+        if all(k != "each" for k, _ in weight) and m["kcal"] > 9.1 * sum(x for _, x in weight):  # nothing is denser than pure fat
+            out.append(Problem("other", f"Meal {m['name']!r} says {m['kcal']:.0f} kcal a portion, more than its ingredients can hold. Fix the amounts or the kcal.",
+                               f"The calories for {m['name']} don't fit its ingredients. Check the amounts."))
+    if kcal_target and whole_week(body):
+        day = per_day(body, "kcal")
         if not 0.85 * kcal_target <= day <= 1.15 * kcal_target:
             about = f"{half_up(day / 10) * 10:,}"
             out.append(Problem("other", f"The meals average {about} kcal a day per person, but the user's target is {kcal_target:,}. Change the portions "
@@ -553,7 +602,7 @@ def problems(body: dict, ls: list[Line], allergy: list[Allergy], free_slots: set
                                         f"{half_up(1.1 * kcal_target):,}. Don't fix it by buying pricier food.",
                                f"These meals average about {about} kcal a day. Your target is {kcal_target:,}."))
     if allergy:
-        names = [(x.product["name"], f"{x.product['name']} may contain") for x in ls] + [(m["name"], f"{m['name']} (a meal) may contain") for m in on]
+        names = [(x.product["name"], f"{x.product['name']} may contain") for x in ls]
         if not model:
             names += [(o["name"], f"{o['name']}, your own item, may contain") for o in body["own"]]
         for name, says in names:
@@ -561,6 +610,13 @@ def problems(body: dict, ls: list[Line], allergy: list[Allergy], free_slots: set
             if hit:
                 out.append(Problem("allergy", f"{name!r} may contain {' or '.join(hit)}, which the user is allergic to. Replace it.",
                                    f"{says} {' or '.join(hit)}."))
+        for m in on:
+            names_in = " ".join(_plain(body["products"][i["product"]]["name"]) for i in m["ingredients"])  # checked above: 'milk' may be the oat milk
+            for what, text, says in (("name", m["name"], f"{m['name']} (a meal) may contain"), ("steps", m["how"], f"The steps for {m['name']} may use")):
+                hit = list(dict.fromkeys(a.said for a in allergy if any(_singular(w) not in names_in for w in a.found(text))))
+                if hit:
+                    out.append(Problem("allergy", f"The {what} of meal {m['name']!r} may mean {' or '.join(hit)}, which the user is allergic to. Change it.",
+                                       f"{says} {' or '.join(hit)}."))
     own = own_total(body)
     if model and own < body["budget_cents"] and (t := total(body, ls)) > body["budget_cents"]:
         top = sorted((x for x in ls if x.cost), key=lambda x: -x.cost)[:4]
@@ -582,12 +638,15 @@ def ticked(st: dict, packs: int) -> bool:
     return bool(st.get("checked")) and (st.get("ticked") is None or packs <= st["ticked"])
 
 
-def view(conn: sqlite3.Connection, row: sqlite3.Row, units: str, allergy_text: str, kcal_target: int | None = None) -> ShoppingList:
+def view(conn: sqlite3.Connection, row: sqlite3.Row, units: str, allergy_text: str, kcal_target: int | None = None,
+         protein_target: int | None = None) -> ShoppingList:
     body = json.loads(row["body"])
     ls = lines(body, known_prices(conn))
-    allergy = allergies(allergy_text)
-    on = [m for m in body["meals"] if m["times"] > 0]
+    allergy = list_allergies(allergy_text, body)
     warnings = [p.user for p in problems(body, ls, allergy, model=False, kcal_target=kcal_target)] + body["issues"]
+    protein = per_day(body, "protein_g")
+    if protein_target and whole_week(body) and protein < 0.85 * protein_target:
+        warnings.append(f"These meals average about {half_up(protein)} g protein a day. Your target is {protein_target} g.")
     if allergy:
         warnings.insert(0, f"You listed {', '.join(dict.fromkeys(a.said for a in allergy))}. Check every label: packaged food can contain them.")
     meals = [ShoppingMeal(id=m["id"], name=m["name"], slot=m["slot"], times=m["times"], preferred=bool(m["preferred"]), how=m["how"], kcal=m["kcal"],
@@ -600,7 +659,8 @@ def view(conn: sqlite3.Connection, row: sqlite3.Row, units: str, allergy_text: s
         st = body["state"].get(x.key, {})
         stale = bool(st.get("checked")) and not ticked(st, x.packs)
         note = " ".join(filter(None, ("Some of what the meals use couldn't be worked out in this pack's unit. Check how much you need." if x.mismatch else "",
-                                      f"You ticked {st.get('ticked')}. Now {x.packs} are needed." if stale else "")))
+                                      f"You ticked {st.get('ticked')}. Now {x.packs} are needed." if stale else "",
+                                      f"The meals use {x.suggested}." if x.packs < x.suggested else "")))
         items.append(ShoppingItem(id=x.key, name=x.product["name"], aisle=x.product["aisle"], pack=pack_label(x.product["size"], x.product["unit"], x.product["container"]),
                                   need=need_text(x.need, x.product, x.suggested) if x.need > 0 else "", packs=x.packs, suggested_packs=x.suggested,
                                   price_cents=x.price, price_is_yours=x.yours, checked=ticked(st, x.packs), at_home=x.at_home, own=False, meals=x.meals, note=note))
@@ -610,8 +670,8 @@ def view(conn: sqlite3.Connection, row: sqlite3.Row, units: str, allergy_text: s
     buy = [i for i in items if not i.at_home]
     return ShoppingList(id=row["id"], date=row["date"], created_at=row["created_at"], budget_cents=body["budget_cents"], people=body["people"],
                         total_cents=total(body, ls), unpriced=sum(i.price_cents is None for i in buy), estimated=sum(not i.own and not i.price_is_yours for i in buy),
-                        kcal_per_day=half_up(kcal_per_day(body)), protein_per_day=half_up(sum(m["protein_g"] * m["times"] for m in on) / 7),
-                        summary=body["summary"], notes=body["notes"], warnings=list(dict.fromkeys(warnings)), meals=meals, items=items)
+                        kcal_per_day=half_up(per_day(body, "kcal")), protein_per_day=half_up(protein),
+                        summary=body["summary"], notes=[*body.get("changes", []), *body["notes"]], warnings=list(dict.fromkeys(warnings)), meals=meals, items=items)
 
 
 # --- storage ---------------------------------------------------------------------------------------------------

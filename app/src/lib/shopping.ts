@@ -2,7 +2,6 @@
 import type { Aisle, ShoppingItem, ShoppingItemIn, ShoppingList, ShoppingMeal, ShoppingPrefs, Slot } from '../api/types';
 import { SLOTS } from './food';
 
-export const SHOPPING_TIMEOUT_MS = 320_000;
 export const MIN_BUDGET_CENTS = 500;
 export const MAX_BUDGET_CENTS = 200_000;
 export const MIN_PEOPLE = 1;
@@ -212,7 +211,7 @@ export type LocalOp = {
   opId: number;
   listId: string;
   itemId: string;
-  settled: boolean;
+  sentAt?: number; // the latest read started when it reached the server
 } & (
   | { kind: 'patch'; patch: ShoppingItemIn }
   | { kind: 'add'; item: ShoppingItem }
@@ -227,16 +226,13 @@ export function ownItem(id: string, b: ShoppingItemIn): ShoppingItem {
   }, b);
 }
 
-/**
- * Item changes still in the offline queue, for a screen opened again with no signal: the cached list doesn't have them yet.
- * They count as settled, so each goes as soon as the server's copy includes it.
- */
+/** Item changes still in the offline queue, for a screen opened again with no signal: the cached list doesn't have them yet. */
 export function opsFromQueue(jobs: readonly { method: string; path: string; body?: unknown }[], firstId: number): LocalOp[] {
   const out: LocalOp[] = [];
   for (const j of jobs) {
     const m = /^\/shopping\/([^/]+)\/items\/([^/]+)$/.exec(j.path);
     if (!m) continue;
-    const base = { opId: firstId + out.length, listId: m[1]!, itemId: decodeURIComponent(m[2]!), settled: true };
+    const base = { opId: firstId + out.length, listId: m[1]!, itemId: decodeURIComponent(m[2]!) };
     const body = (j.body ?? {}) as ShoppingItemIn;
     if (j.method === 'DELETE') out.push({ ...base, kind: 'delete' });
     else if (body.name) out.push({ ...base, kind: 'add', item: ownItem(base.itemId, body) });
@@ -286,70 +282,18 @@ export function applyLocalOps(list: ShoppingList, ops: readonly LocalOp[]): Shop
   return { ...list, items, total_cents: stats.total_cents, unpriced: stats.unpriced, estimated: stats.estimated };
 }
 
-function groupMatchesServer(serverList: ShoppingList, itemId: string, group: readonly LocalOp[]): boolean {
-  const last = group[group.length - 1]!;
-  const serverItem = serverList.items.find((x) => x.id === itemId);
-  if (last.kind === 'delete') return !serverItem;
-
-  // Fold the group's expectations from the most recent add (if any) plus all subsequent patches.
-  let mustExist = false;
-  const expected: ShoppingItemIn = {};
-  for (const op of group) {
-    if (op.kind === 'add') {
-      mustExist = true;
-      expected.name = op.item.name;
-      expected.aisle = op.item.aisle;
-      expected.packs = op.item.packs;
-      expected.price_cents = op.item.price_cents;
-      expected.checked = op.item.checked;
-      expected.at_home = op.item.at_home;
-    } else if (op.kind === 'patch') {
-      for (const [k, v] of Object.entries(op.patch)) {
-        if (v !== undefined) (expected as Record<string, unknown>)[k] = v;
-      }
-    }
-  }
-  if (!serverItem) return !mustExist;
-  if (expected.name !== undefined && expected.name !== null && serverItem.name !== expected.name) return false;
-  if (expected.aisle !== undefined && expected.aisle !== null && serverItem.aisle !== expected.aisle) return false;
-  if (expected.checked !== undefined && expected.checked !== null && serverItem.checked !== expected.checked) return false;
-  if (expected.at_home !== undefined && expected.at_home !== null && serverItem.at_home !== expected.at_home) return false;
-  if ('packs' in expected && expected.packs !== undefined) {
-    if (expected.packs === null) {
-      if (serverItem.suggested_packs !== null && serverItem.packs !== serverItem.suggested_packs) return false;
-    } else if (serverItem.packs !== expected.packs) {
-      return false;
-    }
-  }
-  if ('price_cents' in expected && expected.price_cents !== undefined) {
-    if (expected.price_cents === null) {
-      if (serverItem.price_is_yours) return false;
-      if (serverItem.own && serverItem.price_cents !== null) return false;
-    } else if (serverItem.price_cents !== expected.price_cents || !serverItem.price_is_yours) {
-      return false;
-    }
-  }
-  return true;
+/** The first change still waiting on that item has reached the server; `read` is the latest read started by then. */
+export function markSent(ops: readonly LocalOp[], listId: string, itemId: string, read: number): LocalOp[] {
+  const i = ops.findIndex((o) => o.listId === listId && o.itemId === itemId && o.sentAt === undefined);
+  return ops.map((o, n) => (n === i ? { ...o, sentAt: read } : o));
 }
 
-/** Keeps each item's local changes until every op on that item has settled AND the server copy includes them. */
-export function reconcileLocalOps(serverList: ShoppingList | null, ops: readonly LocalOp[]): LocalOp[] {
-  if (!serverList || !ops.length) return [];
-  const forList = ops.filter((o) => o.listId === serverList.id);
-  if (!forList.length) return [];
-  const byItem = new Map<string, LocalOp[]>();
-  for (const op of forList) {
-    const arr = byItem.get(op.itemId);
-    if (arr) arr.push(op);
-    else byItem.set(op.itemId, [op]);
-  }
-  const keepIds = new Set<string>();
-  for (const [itemId, group] of byItem) {
-    if (group.some((o) => !o.settled) || !groupMatchesServer(serverList, itemId, group)) {
-      keepIds.add(itemId);
-    }
-  }
-  return forList.filter((o) => keepIds.has(o.itemId));
+/**
+ * Keeps each change until the list showing comes from a read that started after the change reached the server, so it includes it.
+ * That holds even if the server then shows something else, such as a tick taken back because more is needed now.
+ */
+export function reconcileLocalOps(ops: readonly LocalOp[], listId: string | undefined, read: number): LocalOp[] {
+  return ops.filter((o) => o.listId === listId && (o.sentAt === undefined || read <= o.sentAt));
 }
 
 // --- totals & grouping ---------------------------------------------------------------------------
@@ -428,6 +372,10 @@ export function groupByAisle(items: readonly ShoppingItem[]): { aisles: AisleGro
   atHome.sort((a, b) => (AISLE_ORDER.get(a.aisle) ?? 99) - (AISLE_ORDER.get(b.aisle) ?? 99));
   return { aisles, atHome };
 }
+
+/** Breakfast, lunch and dinner every day, so the daily average is the whole day. */
+export const fullWeek = (list: ShoppingList): boolean =>
+  (['breakfast', 'lunch', 'dinner'] as const).every((slot) => list.meals.reduce((n, m) => n + (m.slot === slot ? m.times : 0), 0) >= 7);
 
 export function groupMealsBySlot(meals: readonly ShoppingMeal[]): { slot: Slot; label: string; meals: ShoppingMeal[] }[] {
   return SLOTS.map(({ value, label }) => ({

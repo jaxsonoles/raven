@@ -513,7 +513,7 @@ def make_plan(c: Conn, date: Day) -> SupplementPlanOut:
 
 # --- weekly shopping list ----------------------------------------------------------------------------------------
 OWN_ITEM = r"^own-[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$"
-_running: dict[str, list] = {}  # id -> [lock, requests holding or waiting for it]
+_running: dict[str, list] = {}  # id -> [lock, requests holding or waiting for it, what went wrong]
 _running_lock = threading.Lock()
 
 
@@ -522,18 +522,25 @@ def _shopping(c, lid: str) -> ShoppingList:
     if not r:
         raise HTTPException(404, "No such shopping list.")
     p, t = store.profile(c), store.targets(c, r["date"])
-    return shopping.view(c, r, p.units, p.allergies, t.kcal if t else None)
+    return shopping.view(c, r, p.units, p.allergies, t.kcal if t else None, t.protein_g if t else None)
 
 
 @contextmanager
 def _once(key: str):
-    """One model run per id in this process: a retry waits for the first and then finds its result. Forgotten when nobody waits."""
+    """One model run per id in this process. Locking the phone or losing signal cuts the request, and the app asks again: that waits
+    for the first run and finds its result, or gets its error, so a failed run isn't paid for once per retry. Forgotten when nobody waits."""
     with _running_lock:
-        entry = _running.setdefault(key, [threading.Lock(), 0])
+        entry = _running.setdefault(key, [threading.Lock(), 0, None])
         entry[1] += 1
     try:
         with entry[0]:
-            yield
+            if entry[2]:
+                raise entry[2]
+            try:
+                yield
+            except Exception as e:
+                entry[2] = e
+                raise
     finally:
         with _running_lock:
             entry[1] -= 1
@@ -574,7 +581,7 @@ def make_shopping(b: ShoppingMake, c: Conn, date: Day) -> ShoppingList:
 def patch_shopping(lid: uuid.UUID, b: ShoppingPatch, c: Conn) -> ShoppingList:
     sent = {k: v for k, v in b.model_dump(include=b.model_fields_set).items() if v is not None}
     with _editing(c, str(lid)) as body:
-        body.update(sent)
+        body.update(sent, changes=[])  # what an earlier revision changed may not hold any more
     return _shopping(c, str(lid))
 
 
@@ -604,6 +611,7 @@ def put_shopping_meal(lid: uuid.UUID, mid: str, b: ShoppingMealIn, c: Conn) -> S
         meal["times"] = b.times
         body["asked"][meal["slot"]] = shopping.slot_counts(body)[meal["slot"]]
         body["rev"] += 1
+        body["changes"] = []
     return _shopping(c, str(lid))
 
 
@@ -637,14 +645,19 @@ def put_shopping_item(lid: uuid.UUID, iid: str, b: ShoppingItemIn, c: Conn) -> S
             if not p:
                 raise HTTPException(404, "No such item on this list.")
             st = body["state"].setdefault(iid, {})
+            line = next((x for x in shopping.lines(body, {}) if x.key == iid), None)
+            held = shopping.ticked(st, line.packs if line else 0)
+            if line and sent.get("packs") == line.suggested:
+                sent["packs"] = None  # the meals' own number: keep following it when people or meals change
             for k in ("packs", "checked", "at_home"):  # a name or aisle sent for a planned item is ignored: those come from the plan
                 if k in sent:
                     st[k] = sent[k]
+            if "packs" in sent and "checked" not in sent and not held:
+                st["checked"] = False  # a tick that had gone stale doesn't come back by itself
             if not st.get("checked"):
                 st.pop("ticked", None)
             elif "checked" in sent or "packs" in sent:  # the user saw this many: more needed later unticks it
-                line = next((x for x in shopping.lines(body, {}) if x.key == iid), None)
-                st["ticked"] = line.packs if line else st.get("packs")
+                st["ticked"] = (st.get("packs") or line.suggested) if line else st.get("packs")
             if "price_cents" in sent:
                 shopping.remember_price(c, p, sent["price_cents"])
     return _shopping(c, str(lid))

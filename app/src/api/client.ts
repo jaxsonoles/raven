@@ -64,6 +64,7 @@ async function request<T>(method: string, path: string, opts: { params?: Params;
 export type Job = { method: 'PUT' | 'DELETE'; path: string; params?: Params; body?: unknown };
 /** A queued change the server turned down. Kept on the phone so it isn't silently gone. */
 export type Refused = Job & { error: string; at: string };
+const PATIENT_MS = 320_000;
 const QUEUE = 'raven.queue';
 const REFUSED = 'raven.refused';
 let queue: Job[] | null = null;
@@ -72,11 +73,11 @@ let opening: Promise<Job[]> | null = null;
 const waiting = new Map<Job, (message: string) => void>();
 let flushing: Promise<void> | null = null;
 const watchers = new Set<() => void>();
-/** Told when a change that had been waiting is turned down, so a screen still showing it can take it back. */
-const refusals = new Set<(job: Job, message: string) => void>();
-export function onRefused(r: (job: Job, message: string) => void): () => void {
-  refusals.add(r);
-  return () => { refusals.delete(r); };
+/** Told when a queued change reached the server (no message), or was turned down after the screen that made it had moved on. */
+const doneWatchers = new Set<(job: Job, refused?: string) => void>();
+export function onJobDone(w: (job: Job, refused?: string) => void): () => void {
+  doneWatchers.add(w);
+  return () => { doneWatchers.delete(w); };
 }
 const changed = () => watchers.forEach((w) => w());
 
@@ -94,6 +95,7 @@ export function flushQueue(): Promise<void> {
       const job = q[0]!;
       try {
         await request(job.method, job.path, { params: job.params, body: job.body });
+        doneWatchers.forEach((w) => w(job));
       } catch (e) {
         // A wrong token or a server fault can be fixed, so keep waiting. Any other 4xx will never succeed.
         if (!(e instanceof ApiError) || e.status >= 500 || e.status === 401) break;
@@ -101,7 +103,7 @@ export function flushQueue(): Promise<void> {
         if (answer) answer(e.message);
         else {
           await save(REFUSED, [...((await load<Refused[]>(REFUSED)) ?? []), { ...job, error: e.message, at: new Date().toISOString() }].slice(-50));
-          refusals.forEach((r) => r(job, e.message));
+          doneWatchers.forEach((w) => w(job, e.message));
         }
       }
       q.shift();
@@ -115,6 +117,12 @@ export function flushQueue(): Promise<void> {
 
 /** Changes still waiting to reach the server, oldest first, so a screen can show them over a cached copy. */
 export const queuedJobs = async (): Promise<readonly Job[]> => [...(await jobs())];
+
+/** Sends what's waiting under a path first, for a request that must not overtake it. Throws if some of it can't be sent yet. */
+export async function sendFirst(prefix: string): Promise<void> {
+  await flushQueue();
+  if ((await jobs()).some((j) => j.path.startsWith(prefix))) throw new OfflineError("Your earlier changes haven't reached the server yet. Try again when you have signal.");
+}
 
 /** How many changes are still waiting to reach the server. */
 export function usePending(): number {
@@ -157,7 +165,23 @@ export const api = {
     for (const p of photos) form.append('photos', await photoPart(p), p.name);
     return request<T>('POST', path, { form, timeoutMs: 200000 }).then(bump);
   },
-  slowPost: <T>(path: string, body?: unknown, params?: Params, timeoutMs = 200000) => request<T>('POST', path, { body: body ?? {}, params, timeoutMs }).then(bump),
+  slowPost: <T>(path: string, body?: unknown, params?: Params) => request<T>('POST', path, { body: body ?? {}, params, timeoutMs: 200000 }).then(bump),
+  /**
+   * For work that takes minutes and that the server does once per id in the body. Locking the phone or losing signal cuts the
+   * request but not the work, so ask again with the same body and get its result.
+   */
+  patientPost: async <T>(path: string, body: unknown, params?: Params): Promise<T> => {
+    for (let tries = 1; ; tries++) {
+      const started = Date.now();
+      try {
+        return await request<T>('POST', path, { body, params, timeoutMs: PATIENT_MS }).then(bump);
+      } catch (e) {
+        const took = Date.now() - started;
+        if (!(e instanceof OfflineError) || tries >= 4 || took < 5000 || took >= PATIENT_MS) throw e; // refused at once: there's no connection
+        await new Promise((r) => setTimeout(r, 2000));
+      }
+    }
+  },
   /**
    * Saves now if there's signal, later if there isn't. Resolves true if it reached the server.
    * Throws if the server refused it right away, so the screen can keep what the user entered.
@@ -186,6 +210,8 @@ export const api = {
 const memory = new Map<string, unknown>();
 /** Reads can finish out of order. The one that started last wins, or an older answer would undo what's on screen. */
 let reads = 0;
+/** A number for a request about to start, later than every one before it. */
+export const startRead = () => ++reads;
 const newest = new Map<string, number>();
 const readers = new Set<() => void>();
 const writers = new Set<() => void>();
@@ -202,8 +228,10 @@ export function onWrite(w: () => void): () => void {
 }
 
 export type Query<T> = { data: T | null; error: string | null; loading: boolean; stale: boolean; reload: () => Promise<void>;
-  /** Show a write's own answer at once, then read again. */
-  setData: (data: T) => void };
+  /** `startRead()` of the request the data came from; 0 for a copy saved on the phone. */
+  read: number;
+  /** Show a write's own answer, with the `startRead()` taken before it was sent. Ignored if something newer is showing. */
+  setData: (data: T, read: number) => void };
 
 /**
  * GET with a device cache. Refetches when the screen gains focus and after any write. Pass null to skip.
@@ -213,8 +241,8 @@ export type Query<T> = { data: T | null; error: string | null; loading: boolean;
 export function useQuery<T>(path: string | null, params?: Params, cacheParams?: readonly string[]): Query<T> {
   const keyed = cacheParams && params ? Object.fromEntries(Object.entries(params).filter(([k]) => cacheParams.includes(k))) : params;
   const key = path === null ? null : `raven.cache:${url(path, keyed).split('/api')[1]}`;
-  const [state, setState] = useState<{ key: string | null; data: T | null; error: string | null; loading: boolean; stale: boolean }>(
-    { key, data: key ? ((memory.get(key) as T) ?? null) : null, error: null, loading: key !== null, stale: false });
+  const [state, setState] = useState<{ key: string | null; data: T | null; read: number; error: string | null; loading: boolean; stale: boolean }>(
+    { key, data: key ? ((memory.get(key) as T) ?? null) : null, read: key ? (newest.get(key) ?? 0) : 0, error: null, loading: key !== null, stale: false });
   const full = path === null ? null : url(path, params); // a param left out of the key still refetches when it changes
   const live = useRef(key);
   live.current = key;
@@ -225,13 +253,13 @@ export function useQuery<T>(path: string | null, params?: Params, cacheParams?: 
     const k = live.current;
     const { path: p, params: ps } = args.current;
     if (k === null || p === null) return;
-    const put = (next: Partial<typeof state>) => { if (live.current === k) setState((s) => ({ ...(s.key === k ? s : { data: null, error: null, loading: true, stale: false }), ...next, key: k } as typeof s)); };
-    if (memory.has(k)) put({ data: memory.get(k) as T });
+    const put = (next: Partial<typeof state>) => { if (live.current === k) setState((s) => ({ ...(s.key === k ? s : { data: null, read: 0, error: null, loading: true, stale: false }), ...next, key: k } as typeof s)); };
+    if (memory.has(k)) put({ data: memory.get(k) as T, read: newest.get(k) ?? 0 });
     else {
       const disk = await load<T>(k);
       if (disk !== null && !memory.has(k)) put({ data: disk, stale: true });
     }
-    const n = ++reads;
+    const n = startRead();
     try {
       const data = await request<T>('GET', p, { params: ps });
       if (n > (newest.get(k) ?? 0)) {
@@ -239,21 +267,20 @@ export function useQuery<T>(path: string | null, params?: Params, cacheParams?: 
         memory.set(k, data);
         void save(k, data);
       }
-      put({ data: memory.get(k) as T, error: null, loading: false, stale: false });
+      put({ data: memory.get(k) as T, read: newest.get(k) ?? 0, error: null, loading: false, stale: false });
     } catch (e) {
       put({ error: e instanceof Error ? e.message : 'Something went wrong.', loading: false, stale: true });
     }
   }, []);
 
-  const setData = useCallback((data: T) => {
+  const setData = useCallback((data: T, read: number) => {
     const k = live.current;
-    if (k === null) return;
-    newest.set(k, ++reads);
+    if (k === null || read <= (newest.get(k) ?? 0)) return;
+    newest.set(k, read);
     memory.set(k, data);
     void save(k, data);
-    setState({ key: k, data, error: null, loading: false, stale: false });
-    void reload();
-  }, [reload]);
+    setState({ key: k, data, read, error: null, loading: false, stale: false });
+  }, []);
 
   useFocusEffect(useCallback(() => {
     void reload();
@@ -264,7 +291,7 @@ export function useQuery<T>(path: string | null, params?: Params, cacheParams?: 
   }, [key, full, reload]));
 
   const current = state.key === key;
-  return { data: current ? state.data : null, error: current ? state.error : null, loading: current ? state.loading : key !== null, stale: current && state.stale, reload, setData };
+  return { data: current ? state.data : null, error: current ? state.error : null, loading: current ? state.loading : key !== null, stale: current && state.stale, read: current ? state.read : 0, reload, setData };
 }
 
 /** Queued changes the server refused after the screen that made them had closed. */

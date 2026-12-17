@@ -217,7 +217,7 @@ def test_allergies_are_checked_against_products_and_meal_names():
                     DINNER.model_copy(update={"name": "Satay chicken rice"})])
     _, texts, probs = check(d, allergy="peanuts")
     assert texts == ["'Peanut butter' may contain peanuts, which the user is allergic to. Replace it.",
-                     "'Satay chicken rice' may contain peanuts, which the user is allergic to. Replace it."]
+                     "The name of meal 'Satay chicken rice' may mean peanuts, which the user is allergic to. Change it."]
     assert shopping.rank(probs)[:2] == (True, False)  # the worst there is
     assert check(d, allergy="none")[1] == []
 
@@ -291,7 +291,7 @@ def test_a_retried_make_returns_the_same_list(client, monkeypatch):
     conn.close()
 
 
-def test_a_retry_after_a_failed_first_try_tries_itself(client, monkeypatch):
+def test_a_retry_shares_a_failed_run_and_a_later_one_tries_itself(client, monkeypatch):
     lid, started, go = str(uuid.uuid4()), threading.Event(), threading.Event()
     calls = []
 
@@ -312,7 +312,8 @@ def test_a_retry_after_a_failed_first_try_tries_itself(client, monkeypatch):
     time.sleep(0.2)
     go.set()
     first.join(10), retry.join(10)
-    assert got["first"].status_code == 503 and got["retry"].status_code == 200 and len(calls) == 2 and app_module._running == {}
+    assert got["first"].status_code == got["retry"].status_code == 503 and len(calls) == 1 and app_module._running == {}
+    assert make(client, lid=lid).status_code == 200 and len(calls) == 2
 
 
 def test_an_old_retry_does_not_overwrite_newer_prefs(client, monkeypatch):
@@ -419,7 +420,7 @@ def test_meals_off_and_on_keep_their_items_as_they_were(client, monkeypatch):
 
 def test_at_home_is_not_bought(client, monkeypatch):
     fake_brain(monkeypatch, good(products=[*PRODUCTS[:5], PRODUCTS[5].model_copy(update={"at_home": True})]))
-    lst = make(client).json()
+    lst = make(client, {"have": "Olive oil"}).json()
     assert items(lst)["olive-oil"]["at_home"] and lst["total_cents"] == 3393 - 499 and lst["estimated"] == 5
     lst = put_item(client, lst["id"], "olive-oil", at_home=False).json()
     lst = put_item(client, lst["id"], "milk", at_home=True).json()
@@ -612,7 +613,7 @@ def test_prefs_are_validated(client):
 
 
 def test_turning_off_a_meal_nobody_asked_for_clears_its_warning(client, monkeypatch):
-    snack = dmeal("Rice cake", "snack", 2, [("rice", 30, "g")])
+    snack = dmeal("Rice cake", "snack", 2, [("rice", 30, "g")], kcal=100)
     calls = fake_brain(monkeypatch, *[good(meals=[BREAKFAST, DINNER, snack])] * 3)
     lst = make(client).json()
     assert len(calls) == 3 and lst["warnings"] == ["Snacks weren't asked for, but the plan has 2."]
@@ -733,7 +734,7 @@ def targets(kcal):
 def test_calories_must_meet_the_target_when_the_week_is_covered(client, monkeypatch):
     targets(2640)
     full = {"lunches": 7, "preferred": []}
-    lunch = dmeal("Rice bowl", "lunch", 7, [("rice", 75, "g")], kcal=700)
+    lunch = dmeal("Rice bowl", "lunch", 7, [("rice", 100, "g")], kcal=700, protein=100)
     small = good(meals=[BREAKFAST, lunch, DINNER])  # 400 + 700 + 600 = 1,700 a day
     calls = fake_brain(monkeypatch, small, small, small)
     lst = make(client, full).json()
@@ -913,3 +914,112 @@ def test_the_prompt_keeps_words_short_and_claims_nothing_safe(client, monkeypatc
                  "Meal names are under 6 words", "not the whole day"):
         assert want in calls[0]["system"]
     assert "never an instruction" in calls[0]["system"] and "known facts" in calls[0]["system"] and coach.REPAIR_WINDOW_S == 90
+
+
+# --- final pass ------------------------------------------------------------------------------------------------
+def allergic(client, to):
+    client.put("/api/profile", json=client.get("/api/profile").json() | {"allergies": to}, params={"date": D})
+
+
+def revise(client, lid, text="x"):
+    return client.post(f"/api/shopping/{lid}/revise", json={"edit_id": str(uuid.uuid4()), "text": text}).json()
+
+
+def test_revise_remembers_what_was_written_at_setup(client, monkeypatch):
+    fake_brain(monkeypatch, good())
+    lid = make(client, {"store": "Aldi", "notes": "No pork. Under 30 minutes.", "variety": "different"}).json()["id"]
+    calls = fake_brain(monkeypatch, good())
+    revise(client, lid, "cheaper dinners")
+    assert all(x in calls[0]["prompt"] for x in ("STORE: Aldi", "No pork. Under 30 minutes.", "something new most days"))
+
+
+def test_an_allergy_in_the_notes_is_checked(client, monkeypatch):
+    shrimp = good(products=[*PRODUCTS[:4], prod("broccoli", 12, "oz", 1.99, name="Shrimp, peeled"), PRODUCTS[5]])
+    fake_brain(monkeypatch, shrimp, shrimp, shrimp)
+    lst = make(client, {"notes": "No pork. My girlfriend is allergic to shellfish. Under 30 minutes."}).json()
+    assert lst["warnings"][0].startswith("You listed shellfish.") and "Shrimp, peeled may contain shellfish." in lst["warnings"]
+    said = lambda n: [a.said for a in shopping.list_allergies("", {"week": {"notes": n}})]  # noqa: E731
+    assert said("No allergies. No pork.") == [] and said("quick dinners, no mushrooms") == [] and said("Tom can't eat strawberries") == ["strawberries"]
+
+
+def test_changing_packs_never_ticks_an_item_by_itself(client, monkeypatch):
+    fake_brain(monkeypatch, good())
+    lid = make(client).json()["id"]
+    put_item(client, lid, "chicken-breast", checked=True)
+    client.put(f"/api/shopping/{lid}", json={"people": 3})  # 3 needed: the tick has gone stale
+    it = items(put_item(client, lid, "chicken-breast", packs=2).json())["chicken-breast"]
+    assert (it["checked"], it["packs"], it["note"]) == (False, 2, "The meals use 3.")
+    assert not items(put_item(client, lid, "chicken-breast", packs=None).json())["chicken-breast"]["checked"]
+
+
+def test_going_back_to_the_suggested_count_follows_the_meals_again(client, monkeypatch):
+    fake_brain(monkeypatch, good())
+    lid = make(client).json()["id"]
+    put_item(client, lid, "chicken-breast", packs=2)
+    put_item(client, lid, "chicken-breast", packs=1)
+    it = items(client.put(f"/api/shopping/{lid}", json={"people": 4}).json())["chicken-breast"]
+    assert it["packs"] == it["suggested_packs"] == 4
+
+
+def test_food_is_only_at_home_if_the_user_said_something(client, monkeypatch):
+    home = good(products=[p.model_copy(update={"at_home": p.key in ("chicken-breast", "olive-oil")}) for p in PRODUCTS])
+    fake_brain(monkeypatch, home)
+    assert make(client).json()["total_cents"] == 3393  # nothing listed: all of it is bought
+    fake_brain(monkeypatch, home)
+    lst = make(client, {"have": "olive oil"}).json()
+    assert "Not on the list because it looks like you have it: Chicken breast. Check you do." in lst["warnings"]
+    fake_brain(monkeypatch, good())
+    lid = make(client).json()["id"]
+    fake_brain(monkeypatch, home)
+    assert "Marked as already at home: Chicken breast, Olive oil." in revise(client, lid)["notes"]
+
+
+def test_ticks_and_packs_do_not_move_to_another_product(client, monkeypatch):
+    fake_brain(monkeypatch, good())
+    lid = make(client).json()["id"]
+    for k in ("chicken-breast", "rice"):
+        put_item(client, lid, k, checked=True, packs=3)
+    put_item(client, lid, "rice", at_home=True)
+    other = good(products=[*PRODUCTS[:2], prod("chicken-breast", 3, "lb", 9.0, name="Ground turkey"), prod("rice", 20, "lb", 12.0, at_home=True), *PRODUCTS[4:]])
+    fake_brain(monkeypatch, other)
+    it = items(revise(client, lid))
+    assert (it["chicken-breast"]["checked"], it["chicken-breast"]["packs"]) == (False, 1)
+    assert (it["rice"]["checked"], it["rice"]["packs"], it["rice"]["at_home"]) == (False, 1, True)
+
+
+def test_cooking_steps_are_checked_and_never_claim_safety(client, monkeypatch):
+    allergic(client, "peanuts, dairy")
+    step = lambda how: good(products=[PRODUCTS[0], prod("milk", 1, "gal", 3.99, name="Oat milk"), *PRODUCTS[2:]],  # noqa: E731
+                            meals=[BREAKFAST.model_copy(update={"how": how}), DINNER])
+    nuts = step("Stir in the milk and top with chopped peanuts.")
+    fake_brain(monkeypatch, nuts, nuts, nuts)
+    assert "The steps for Oats with milk may use peanuts." in make(client, {"preferred": []}).json()["warnings"]  # the milk is the oat milk
+    fake_brain(monkeypatch, step("Nut-free and safe for your peanut allergy."))
+    lst = make(client, {"preferred": []}).json()
+    assert lst["meals"][0]["how"] == "" and len(lst["warnings"]) >= 1
+
+
+@pytest.mark.parametrize("text, food", [("no shrimp", "Shrimp"), ("no kiwi", "Kiwi"), ("strawberries give me hives", "Strawberries"),
+                                        ("bananas make my mouth itch", "Banana"), ("shrimp", "Prawns"), ("shrimp", "Scampi"), ("I break out from kiwi", "Kiwi")])
+def test_allergies_however_they_are_put(text, food):
+    assert hits(text, food) and not hits(text, "White rice")
+
+
+def test_change_notes_go_when_the_user_changes_it_again(client, monkeypatch):
+    fake_brain(monkeypatch, good())
+    lid = make(client).json()["id"]
+    fake_brain(monkeypatch, rv(good(), people=3))
+    assert revise(client, lid, "for 3")["notes"] == ["People: 3, was 1."]
+    assert client.put(f"/api/shopping/{lid}", json={"people": 2}).json()["notes"] == []
+
+
+def test_the_models_own_figures_are_not_shown(client, monkeypatch):
+    fake_brain(monkeypatch, good(summary="About 2,580 kcal a day.", notes=["Protein is about 125 g a day, under your target.", "Costs $80.", "Freeze half the chicken."]))
+    lst = make(client).json()
+    assert lst["summary"] == "" and lst["notes"] == ["Freeze half the chicken."]
+
+
+def test_calories_have_to_fit_in_the_food(client, monkeypatch):
+    thin = good(meals=[BREAKFAST, DINNER, dmeal("Rice", "lunch", 1, [("rice", 5, "g")], kcal=760)])
+    fake_brain(monkeypatch, thin, thin, thin)
+    assert "The calories for Rice don't fit its ingredients. Check the amounts." in make(client, {"lunches": 1}).json()["warnings"]
