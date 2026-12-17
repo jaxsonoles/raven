@@ -1,6 +1,6 @@
 /** Weekly shopping setup: budget, preferred meals, meal counts and preferences. */
 import * as Crypto from 'expo-crypto';
-import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useLocalSearchParams, useNavigation, useRouter } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { View } from 'react-native';
 
@@ -19,6 +19,7 @@ import { space } from '@/ui/theme';
 
 export default function ShoppingSetup() {
   const router = useRouter();
+  const navigation = useNavigation();
   const { from } = useLocalSearchParams<{ from?: string }>();
   const shop = useQuery<ShoppingOut>('/shopping');
 
@@ -92,6 +93,7 @@ export default function ShoppingSetup() {
       const made = await attempt(() => api.slowPost<ShoppingList>('/shopping', { id, prefs: res.prefs }, { date: today() }, SHOPPING_TIMEOUT_MS));
       if (made) {
         attemptRef.current = null;
+        if (!navigation.isFocused()) return; // they closed this while it worked; don't move them off the screen they're on
         if (from === 'list' && router.canGoBack()) router.back();
         else router.replace('/shopping');
       }

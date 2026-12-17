@@ -72,6 +72,12 @@ let opening: Promise<Job[]> | null = null;
 const waiting = new Map<Job, (message: string) => void>();
 let flushing: Promise<void> | null = null;
 const watchers = new Set<() => void>();
+/** Told when a change that had been waiting is turned down, so a screen still showing it can take it back. */
+const refusals = new Set<(job: Job, message: string) => void>();
+export function onRefused(r: (job: Job, message: string) => void): () => void {
+  refusals.add(r);
+  return () => { refusals.delete(r); };
+}
 const changed = () => watchers.forEach((w) => w());
 
 async function jobs(): Promise<Job[]> {
@@ -93,7 +99,10 @@ export function flushQueue(): Promise<void> {
         if (!(e instanceof ApiError) || e.status >= 500 || e.status === 401) break;
         const answer = waiting.get(job);
         if (answer) answer(e.message);
-        else await save(REFUSED, [...((await load<Refused[]>(REFUSED)) ?? []), { ...job, error: e.message, at: new Date().toISOString() }].slice(-50));
+        else {
+          await save(REFUSED, [...((await load<Refused[]>(REFUSED)) ?? []), { ...job, error: e.message, at: new Date().toISOString() }].slice(-50));
+          refusals.forEach((r) => r(job, e.message));
+        }
       }
       q.shift();
       sent = true;
@@ -175,6 +184,9 @@ export const api = {
 
 // --- cached reads ---------------------------------------------------------------------------------
 const memory = new Map<string, unknown>();
+/** Reads can finish out of order. The one that started last wins, or an older answer would undo what's on screen. */
+let reads = 0;
+const newest = new Map<string, number>();
 const readers = new Set<() => void>();
 const writers = new Set<() => void>();
 /** After any write, visible screens refetch. */
@@ -189,7 +201,9 @@ export function onWrite(w: () => void): () => void {
   return () => { writers.delete(w); };
 }
 
-export type Query<T> = { data: T | null; error: string | null; loading: boolean; stale: boolean; reload: () => Promise<void> };
+export type Query<T> = { data: T | null; error: string | null; loading: boolean; stale: boolean; reload: () => Promise<void>;
+  /** Show a write's own answer at once, then read again. */
+  setData: (data: T) => void };
 
 /**
  * GET with a device cache. Refetches when the screen gains focus and after any write. Pass null to skip.
@@ -217,15 +231,29 @@ export function useQuery<T>(path: string | null, params?: Params, cacheParams?: 
       const disk = await load<T>(k);
       if (disk !== null && !memory.has(k)) put({ data: disk, stale: true });
     }
+    const n = ++reads;
     try {
       const data = await request<T>('GET', p, { params: ps });
-      memory.set(k, data);
-      void save(k, data);
-      put({ data, error: null, loading: false, stale: false });
+      if (n > (newest.get(k) ?? 0)) {
+        newest.set(k, n);
+        memory.set(k, data);
+        void save(k, data);
+      }
+      put({ data: memory.get(k) as T, error: null, loading: false, stale: false });
     } catch (e) {
       put({ error: e instanceof Error ? e.message : 'Something went wrong.', loading: false, stale: true });
     }
   }, []);
+
+  const setData = useCallback((data: T) => {
+    const k = live.current;
+    if (k === null) return;
+    newest.set(k, ++reads);
+    memory.set(k, data);
+    void save(k, data);
+    setState({ key: k, data, error: null, loading: false, stale: false });
+    void reload();
+  }, [reload]);
 
   useFocusEffect(useCallback(() => {
     void reload();
@@ -236,7 +264,7 @@ export function useQuery<T>(path: string | null, params?: Params, cacheParams?: 
   }, [key, full, reload]));
 
   const current = state.key === key;
-  return { data: current ? state.data : null, error: current ? state.error : null, loading: current ? state.loading : key !== null, stale: current && state.stale, reload };
+  return { data: current ? state.data : null, error: current ? state.error : null, loading: current ? state.loading : key !== null, stale: current && state.stale, reload, setData };
 }
 
 /** Queued changes the server refused after the screen that made them had closed. */
@@ -245,6 +273,7 @@ export const clearRefused = () => save(REFUSED, null);
 
 export async function clearCache(): Promise<void> {
   memory.clear();
+  newest.clear();
   queue = [];
   await save(QUEUE, null);
   await clearRefused();

@@ -79,7 +79,10 @@ describe('money parsing and formatting', () => {
   });
 
   it('rejects blanks, junk, extra decimals, negatives and bad commas', () => {
-    for (const bad of ['', '   ', '$', '.', 'abc', '1.234', '-5', '-$5', '$-5', '+5', '1,23', '1,,000', '1.2.3', '80.', '1e2']) {
+    expect(parseCents('4,99')).toBe(499); // a comma-decimal number pad
+    expect(parseCents('4,5')).toBe(450);
+    expect(parseCents('1,000')).toBe(100000);
+    for (const bad of ['', '   ', '$', '.', 'abc', '1.234', '-5', '-$5', '$-5', '+5', '1,2345', '1,,000', '1.2.3', '80.', '1e2']) {
       expect(parseCents(bad), bad).toBeNull();
     }
   });
@@ -258,7 +261,7 @@ describe('applyLocalOps, reconcileLocalOps and summarizeList', () => {
 });
 
 describe('grouping and display helpers', () => {
-  it('groups items in shop aisle order, unchecked first, at-home apart', () => {
+  it('groups items in shop aisle order, ticked ones staying put, at-home apart', () => {
     const items = [
       makeItem({ id: '1', name: 'Soda', aisle: 'drinks', checked: false }),
       makeItem({ id: '2', name: 'Apples', aisle: 'produce', checked: true }),
@@ -270,7 +273,7 @@ describe('grouping and display helpers', () => {
     const { aisles, atHome } = groupByAisle(items);
     expect(aisles.map((g) => g.aisle)).toEqual(['produce', 'drinks']);
     expect(aisles[0]!.label).toBe('Produce');
-    expect(aisles[0]!.items.map((x) => x.id)).toEqual(['3', '6', '2']);
+    expect(aisles[0]!.items.map((x) => x.id)).toEqual(['2', '3', '6']);
     expect(atHome.map((x) => x.id)).toEqual(['5', '4']);
     expect(AISLES.map((a) => a.value)).toEqual([
       'produce', 'meat_fish', 'dairy_eggs', 'bakery', 'grains', 'canned', 'frozen', 'condiments', 'snacks', 'drinks', 'other',
@@ -288,6 +291,7 @@ describe('grouping and display helpers', () => {
     expect(itemDetailLine(makeItem())).toBe('2 × 2 lb bag · $7.98 · need 1.4 lb');
     expect(itemDetailLine(makeItem({ pack: '', need: '', packs: 1, price_cents: null, own: true }))).toBe('No price');
     expect(itemDetailLine(makeItem({ pack: '', need: '', packs: 3, price_cents: 250, own: true }))).toBe('Qty 3 · $7.50');
+    expect(itemDetailLine(makeItem({ pack: 'each', need: '11', packs: 11, price_cents: 27 }))).toBe('Qty 11 · $2.97 · need 11');
 
     expect(shoppingCardDetail(null)).toBe('Plan a week from your budget');
     const list = makeList([

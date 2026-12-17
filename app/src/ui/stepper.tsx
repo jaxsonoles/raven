@@ -11,7 +11,7 @@ export function Stepper({ value, min, max, onChange, label, format, disabled }: 
   const canDec = !disabled && value > min;
   const canInc = !disabled && value < max;
   const btn = (delta: -1 | 1, enabled: boolean, action: string) => (
-    <Pressable accessibilityRole="button" accessibilityLabel={`${action} ${label}`} accessibilityState={{ disabled: !enabled }}
+    <Pressable accessibilityRole="button" accessibilityLabel={`${action} ${label}, now ${format ? format(value) : value}`} accessibilityState={{ disabled: !enabled }}
       disabled={!enabled} onPress={() => onChange(value + delta)}
       style={({ pressed }) => ({
         width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center',

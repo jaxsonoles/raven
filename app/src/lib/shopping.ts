@@ -61,7 +61,7 @@ const MONEY_RE = /^(?:(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d{1,2})?|\.\d{1,2})$/;
 
 /** Parses dollars text ("80", "80.5", "$1,200.50") into non-negative whole cents using integer maths. */
 export function parseCents(text: string): number | null {
-  const s = text.trim().replace(/^\$\s*/, '');
+  const s = text.trim().replace(/^\$\s*/, '').replace(/^(\d*),(\d{1,2})$/, '$1.$2'); // "4,99": some phones' number pads only have a comma
   if (!s || !MONEY_RE.test(s)) return null;
   const [whole = '', frac = ''] = s.replace(/,/g, '').split('.');
   const dollars = whole ? Number.parseInt(whole, 10) : 0;
@@ -406,7 +406,7 @@ export function summarizeList(list: ShoppingList): ListSummary {
 
 export type AisleGroup = { aisle: Aisle; label: string; items: ShoppingItem[] };
 
-/** Groups items to buy in shop aisle order (unchecked first within each aisle) and separates at-home items. */
+/** Groups items to buy in shop aisle order and separates at-home items. */
 export function groupByAisle(items: readonly ShoppingItem[]): { aisles: AisleGroup[]; atHome: ShoppingItem[] } {
   const buckets = new Map<Aisle, ShoppingItem[]>();
   const atHome: ShoppingItem[] = [];
@@ -423,7 +423,7 @@ export function groupByAisle(items: readonly ShoppingItem[]): { aisles: AisleGro
   for (const { value, label } of AISLES) {
     const group = buckets.get(value);
     if (!group?.length) continue;
-    aisles.push({ aisle: value, label, items: [...group].sort((a, b) => Number(a.checked) - Number(b.checked)) });
+    aisles.push({ aisle: value, label, items: group });
   }
   atHome.sort((a, b) => (AISLE_ORDER.get(a.aisle) ?? 99) - (AISLE_ORDER.get(b.aisle) ?? 99));
   return { aisles, atHome };
@@ -439,7 +439,7 @@ export function groupMealsBySlot(meals: readonly ShoppingMeal[]): { slot: Slot; 
 
 /** Compact item subtitle: "2 × 2 lb bag · $7.98 · need 1.4 lb". */
 export function itemDetailLine(item: ShoppingItem): string {
-  const qty = item.pack ? `${item.packs} × ${item.pack}` : item.packs > 1 ? `Qty ${item.packs}` : '';
+  const qty = item.pack && item.pack !== 'each' ? `${item.packs} × ${item.pack}` : item.pack || item.packs > 1 ? `Qty ${item.packs}` : '';
   const price = item.price_cents !== null ? formatCents(item.packs * item.price_cents) : 'No price';
   const need = item.need ? `need ${item.need}` : '';
   return [qty, price, need].filter(Boolean).join(' · ');

@@ -5,7 +5,7 @@ import { useRouter } from 'expo-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, Switch, View } from 'react-native';
 
-import { api, queuedJobs, useQuery } from '@/api/client';
+import { api, onRefused, queuedJobs, useQuery } from '@/api/client';
 import type { Aisle, ShoppingItem, ShoppingItemIn, ShoppingList, ShoppingMeal, ShoppingOut } from '@/api/types';
 import {
   AISLES, MAX_BUDGET_CENTS, MAX_ITEM_NAME, MAX_MEAL_TIMES, MAX_PACKS, MAX_PEOPLE, MAX_PRICE_CENTS,
@@ -22,8 +22,6 @@ export default function Shopping() {
   const router = useRouter();
   const shop = useQuery<ShoppingOut>('/shopping');
 
-  // Immediate server result from PUT/revise until the background GET /shopping finishes.
-  const [freshList, setFreshList] = useState<{ data: ShoppingList; at: ShoppingOut | null } | null>(null);
   const [ops, setOps] = useState<LocalOp[]>([]);
   const nextOpId = useRef(1);
 
@@ -35,7 +33,9 @@ export default function Shopping() {
   const revisingRef = useRef(false);
   const reviseAttemptRef = useRef<{ listId: string; text: string; editId: string } | null>(null);
 
-  const serverList = freshList && freshList.at === shop.data ? freshList.data : (shop.data?.list ?? null);
+  const serverList = shop.data?.list ?? null;
+  const shopRef = useRef(shop); // the latest, for answers that arrive long after the tap
+  shopRef.current = shop;
   const serverListRef = useRef(serverList);
   serverListRef.current = serverList;
 
@@ -48,9 +48,13 @@ export default function Shopping() {
     });
   }, []);
 
-  useEffect(() => {
-    if (freshList && freshList.at !== shop.data) setFreshList(null);
-  }, [shop.data, freshList]);
+  // A change that had waited for signal and was then turned down: take it off the screen and say so.
+  useEffect(() => onRefused((job, message) => {
+    const [op] = opsFromQueue([job], 0);
+    if (!op || op.listId !== serverListRef.current?.id) return;
+    setOps((prev) => prev.filter((o) => !(o.itemId === op.itemId && o.settled)));
+    tell("That change wasn't saved", message);
+  }), []);
 
   useEffect(() => {
     if (shop.data !== null) {
@@ -58,6 +62,7 @@ export default function Shopping() {
     }
   }, [shop.data, serverList]);
 
+  const show = (next: ShoppingList) => { if (shopRef.current.data) shopRef.current.setData({ ...shopRef.current.data, list: next }); };
   const list = useMemo(() => (serverList ? applyLocalOps(serverList, ops) : null), [serverList, ops]);
 
   const openSetup = () => router.push({ pathname: '/shopping-setup', params: { from: 'list' } });
@@ -105,7 +110,7 @@ export default function Shopping() {
   const updateBudgetPeople = async (listId: string, patch: { budget_cents?: number; people?: number }): Promise<boolean> => {
     const next = await attempt(() => api.put<ShoppingList>(`/shopping/${listId}`, patch));
     if (!next) return false;
-    setFreshList({ data: next, at: shop.data });
+    show(next);
     return true;
   };
 
@@ -114,7 +119,7 @@ export default function Shopping() {
     setBusyMeals((m) => ({ ...m, [mealId]: true }));
     try {
       const next = await attempt(() => api.put<ShoppingList>(`/shopping/${listId}/meals/${encodeURIComponent(mealId)}`, { times }));
-      if (next) setFreshList({ data: next, at: shop.data });
+      if (next) show(next);
     } finally {
       setBusyMeals((m) => ({ ...m, [mealId]: false }));
     }
@@ -137,7 +142,7 @@ export default function Shopping() {
     try {
       const next = await attempt(() => api.slowPost<ShoppingList>(`/shopping/${listId}/revise`, { edit_id, text }, undefined, SHOPPING_TIMEOUT_MS));
       if (next) {
-        setFreshList({ data: next, at: shop.data });
+        show(next);
         setReviseText('');
         reviseAttemptRef.current = null;
       }
@@ -332,7 +337,7 @@ function BudgetCard({ list, stats, onSave }: {
         accessibilityRole="button"
         accessibilityState={{ expanded: editing }}
         accessibilityLabel={`Budget ${formatCents(stats.total_cents)} of ${formatCents(list.budget_cents)}, ${list.people} ${list.people === 1 ? 'person' : 'people'}. Tap to edit`}
-        onPress={() => (editing ? setEditing(false) : openEdit())}
+        onPress={() => { if (!editing) openEdit(); }}
         style={({ pressed }) => [{ gap: space.s }, pressed && { opacity: 0.7 }]}
       >
         <Row>
@@ -388,10 +393,6 @@ function ItemRow({ item, open, onToggle, onPatch, onDelete }: {
   const c = useColors();
   const [priceText, setPriceText] = useState<string | null>(null);
 
-  useEffect(() => {
-    if (!open) setPriceText(null);
-  }, [open]);
-
   const detail = itemDetailLine(item);
   const priceLabel = item.price_cents === null
     ? 'Price per pack (none)'
@@ -411,7 +412,7 @@ function ItemRow({ item, open, onToggle, onPatch, onDelete }: {
     }
     const cents = parseCents(raw);
     if (cents === null || cents > MAX_PRICE_CENTS) {
-      tell('Check the price', 'Enter a price from $0 to $1,000.');
+      tell('Check the price', 'Enter a price up to $1,000, like 4.99.');
       setPriceText(null);
       return;
     }
@@ -420,6 +421,11 @@ function ItemRow({ item, open, onToggle, onPatch, onDelete }: {
     }
     setPriceText(null);
   };
+  // The number pad has no return key, so a typed price is saved however the row goes away: closed, another one opened, moved to At home.
+  const leave = useRef(savePrice);
+  leave.current = savePrice;
+  useEffect(() => { if (!open) leave.current(); }, [open]);
+  useEffect(() => () => leave.current(), []);
 
   return (
     <View>
@@ -430,7 +436,7 @@ function ItemRow({ item, open, onToggle, onPatch, onDelete }: {
           accessibilityRole="button"
           accessibilityState={{ expanded: open }}
           accessibilityLabel={`${item.name}, ${detail}. ${open ? 'Close' : 'Edit'}`}
-          onPress={() => { if (open) savePrice(); onToggle(); }}
+          onPress={onToggle}
           style={({ pressed }) => [{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: space.s, minHeight: 44 }, pressed && { opacity: 0.7 }]}
         >
           <View style={{ flex: 1 }}>
@@ -489,7 +495,7 @@ function ItemRow({ item, open, onToggle, onPatch, onDelete }: {
           {onDelete ? (
             <Row>
               <Spacer />
-              <Button title="Remove" kind="danger" small onPress={onDelete} label={`Remove ${item.name}`} />
+              <Button title="Remove" kind="danger" small onPress={() => { setPriceText(null); onDelete(); }} label={`Remove ${item.name}`} />
             </Row>
           ) : null}
         </View>
@@ -518,13 +524,13 @@ function AddItemCard({ onAdd }: { onAdd: (input: { name: string; aisle: Aisle; p
   };
 
   const submit = () => {
-    const clean = name.trim();
+    const clean = name.trim().replace(/\s+/g, ' '); // as the server stores it
     if (!clean) return;
     let price_cents: number | null = null;
     if (priceText.trim()) {
       const parsed = parseCents(priceText);
       if (parsed === null || parsed > MAX_PRICE_CENTS) {
-        tell('Check the price', 'Enter a price from $0 to $1,000, or leave it blank.');
+        tell('Check the price', 'Enter a price up to $1,000, like 4.99, or leave it blank.');
         return;
       }
       price_cents = parsed;
