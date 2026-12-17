@@ -12,7 +12,10 @@
   "contains": [
    "dairy",
    "gluten",
-   "tree_nut"
+   "tree_nut",
+   "soy",
+   "peanut",
+   "sesame"
   ],
   "prep": "no_cook",
   "why": "No cooking",
@@ -50,7 +53,8 @@
    "egg",
    "gluten",
    "dairy",
-   "soy"
+   "soy",
+   "sesame"
   ],
   "prep": "cook",
   "why": "10 minutes",
@@ -132,7 +136,8 @@
   ],
   "contains": [
    "soy",
-   "gluten"
+   "gluten",
+   "sesame"
   ],
   "prep": "cook",
   "why": "10 minutes",
@@ -462,7 +467,8 @@
    "egg",
    "dairy",
    "gluten",
-   "soy"
+   "soy",
+   "sesame"
   ],
   "prep": "takeout",
   "why": "Drive-through",
@@ -488,7 +494,9 @@
   ],
   "contains": [
    "peanut",
-   "gluten"
+   "gluten",
+   "soy",
+   "sesame"
   ],
   "prep": "no_cook",
   "why": "Five minutes",
@@ -561,7 +569,8 @@
   "contains": [
    "gluten",
    "dairy",
-   "soy"
+   "soy",
+   "sesame"
   ],
   "prep": "no_cook",
   "why": "No cooking",
@@ -695,7 +704,8 @@
    "gluten",
    "dairy",
    "egg",
-   "soy"
+   "soy",
+   "sesame"
   ],
   "prep": "takeout",
   "why": "Easy takeout",
@@ -970,7 +980,8 @@
    "dairy",
    "egg",
    "fish",
-   "gluten"
+   "gluten",
+   "soy"
   ],
   "prep": "no_cook",
   "why": "Grocery store, no cooking",
@@ -1004,7 +1015,8 @@
   ],
   "diets": [],
   "contains": [
-   "dairy"
+   "dairy",
+   "soy"
   ],
   "prep": "cook",
   "why": "15 minutes",

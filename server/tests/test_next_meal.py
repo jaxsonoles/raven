@@ -90,7 +90,7 @@ def test_drinks_and_supplements_are_not_a_meal(conn):
 def test_nothing_logged_splits_the_whole_day(conn):
     n = plan(conn, REAL, D, 8)
     assert (n.slot, n.kcal, n.protein_g) == ("breakfast", 600, 40)
-    assert n.note.startswith("Nothing logged yet today.") and "breakfast, lunch, a snack and dinner" in n.note
+    assert n.note.startswith("Nothing logged yet today,") and "breakfast, lunch, a snack and dinner" in n.note
     assert plan(conn, REAL, D, 2).slot == "breakfast"  # after midnight the day is only starting
 
 
@@ -225,7 +225,7 @@ def test_curated_tags_cover_what_the_names_say():
     ("Eggs and soy", {"egg", "soy"}, False), ("kiwi", set(), True), ("strawberries give me hives", set(), True), ("red dye 40", set(), True),
 ])
 def test_allergy_wording(said, groups, unknown):
-    r = rules("No specific diet", said, "")
+    r = rules("No specific diet", said, "", REAL.foods)
     assert (r.groups, r.unknown) == (groups, unknown)
 
 
@@ -273,7 +273,7 @@ def test_yours_are_meals_that_fit(conn):
     assert set(yours) == {"Chicken, rice and beans"}  # not drinks, supplements, the 1,700 kcal steak, what's eaten today, or too little protein
     y = yours["Chicken, rice and beans"]
     assert y.why == "55 g protein, you've had it 2 times" and y.items[0].grams == 300 and y.kcal == 720
-    assert y.portions == "10 1/2 oz chicken, rice and beans"
+    assert y.portions == "10 1/2 oz"
     assert len(n.ideas) <= 6 and sum(i.source == "yours" for i in n.ideas) <= 3
 
 
@@ -296,3 +296,91 @@ def test_yours_from_table_foods_pass_an_allergy_they_cannot_hold(conn):
     assert [i.title for i in y] == ["Chicken and rice"] and y[0].portions == "6 oz chicken breast, 2 cups rice"
     profile(conn, allergies="kiwi")  # unclear: still fine, nothing here is a dish
     assert any(i.source == "yours" for i in plan(conn, REAL, D, 19).ideas)
+
+
+# --- allergies fail closed ------------------------------------------------------------------------------------------
+def ideas_all_day(c, **kw):
+    profile(c, **kw)
+    return [i for h in (8, 12, 16, 19, 22) for i in plan(c, REAL, D, h).ideas]
+
+
+def food_words(ideas):
+    return " ".join(" ".join([i.title, i.portions, *(next_meal._food_text(REAL.foods.get(x.food_id)) for x in i.items)]) for i in ideas).lower()
+
+
+@pytest.mark.parametrize("said", ["penuts", "peauts", "diary", "shelfish", "severe allergy", "anaphylactic", "food allergy!!!!x", "eggs shelfish", "everything", "stuff"])
+def test_an_allergy_that_cannot_be_read_gets_no_ideas_and_says_so(conn, said):
+    profile(conn, allergies=said)
+    n = plan(conn, REAL, D, 19)
+    assert n.ideas == [] and n.kcal > 0 and "can't read" in n.note and "Settings" in n.note
+
+
+@pytest.mark.parametrize("said, never", [
+    ("shell fish", "shrimp"), ("sea food", "shrimp|salmon|tuna"), ("finfish", "salmon|tuna"), ("treenuts", "almond|walnut"), ("pb", "peanut"), ("gf", "bread|pasta|oat"),
+    ("soyabean", "edamame|tofu|soy"), ("berries", "berry|berries"), ("yogurt", "yogurt|cheese|whey"), ("calamari", "shrimp"), ("tofu", "edamame|soy"),
+    ("salmon", "salmon|tuna"), ("not allergic to anything except strawberries", "strawberr"), ("I have no allergies except maybe strawberries", "strawberr"),
+    ("no allergies, only strawberries", "strawberr"), ("nightshades", "tomato|pepper|potato(?!es with)|salsa|pico"), ("pork", "mcmuffin|bacon|pork"),
+])
+def test_odd_allergy_wording_still_leaves_the_food_out(conn, said, never):
+    ideas = [i for i in ideas_all_day(conn, allergies=said)]
+    text = re.sub(r"sweet potato(?:es)?", "", food_words(ideas)) if said == "nightshades" else food_words(ideas)
+    assert ideas and not re.search(rf"\b(?:{never})", text)
+
+
+def test_things_that_are_not_food_allergies_change_nothing(conn):
+    assert [i.title for i in ideas_all_day(conn, allergies="penicillin, pollen")] == [i.title for i in ideas_all_day(conn)]
+
+
+def test_avocado_allergy_keeps_bread_and_logged_meals_that_do_not_mention_it(conn):
+    log(conn, "dinner", "Chicken burrito bowl", 800, 60, day="2026-06-25")
+    log(conn, "dinner", "Steak bowl with guac", 800, 60, day="2026-06-26")
+    ideas = ideas_all_day(conn, allergies="Avocado")
+    titles = {i.title for i in ideas}
+    assert "Chicken burrito bowl" in titles and "Steak bowl with guac" not in titles
+    assert not re.search("avocado|guac", food_words(ideas)) and re.search("toast|oats", food_words(ideas))
+    assert not any(REAL.foods[x.food_id]["group"] in ("restaurant", "mixed") for i in ideas if i.source == "idea" for x in i.items)
+
+
+def test_diet_note_wording(conn):
+    for note, never in (("I don't eat pork", "pork|bacon|mcmuffin"), ("I avoid dairy", "yogurt|cheese|whey"), ("soy free", "tofu|edamame|soy"), ("nut-free", "peanut|almond|walnut"),
+                        ("Halal", "bacon|mcmuffin"), ("allergic to shrimp", "shrimp")):
+        ideas = ideas_all_day(conn, diet_style=f"No specific diet. {note}")
+        assert ideas and not re.search(rf"\b(?:{never})", food_words(ideas)), note
+    assert re.search("chicken|turkey", food_words(ideas_all_day(conn, diet_style="High protein. No red meat")))
+    assert not any("cheeseburger" in i.title or "Swiss" in i.title for i in ideas_all_day(conn, diet_style="Kosher"))
+    assert rules("No specific diet", "", "", REAL.foods).disliked == set()
+
+
+def test_a_dislike_is_only_that_food(conn):
+    assert re.search("greek yogurt", food_words(ideas_all_day(conn, dislikes="cottage cheese")))
+    assert "walnut" not in food_words(ideas_all_day(conn, dislikes="walnuts"))
+    r = rules("", "", "walnuts", REAL.foods)
+    assert (r.groups, r.disliked) == (set(), {"walnut"})
+
+
+def test_a_meal_with_a_drink_still_counts_as_the_meal(conn):
+    for title in ("Chicken bowl and seltzer", "Chicken marsala with red wine sauce", "Steak and a glass of wine"):
+        log(conn, "lunch", title, 600, 45, day="2026-06-10")
+        conn.execute("UPDATE meals SET date = ? WHERE title = ?", (D, title))
+        assert plan(conn, REAL, D, 12).title == "Dinner", title
+        conn.execute("DELETE FROM meals")
+    log(conn, "lunch", "3 Miller Lites + Corona", 450, 4)
+    assert plan(conn, REAL, D, 12).title == "Lunch"
+
+
+def test_logged_portions_read_well_and_the_future_stays_out(conn):
+    items = [FoodItem(name="Hard-boiled eggs", food_id="egg-hard-boiled", grams=100, kcal=155, protein_g=12.6, carbs_g=1, fat_g=10),
+             FoodItem(name="Greek yogurt", food_id="yogurt-greek-nonfat", grams=170, kcal=600, protein_g=45, carbs_g=6, fat_g=1),
+             FoodItem(name="Salt", grams=0, kcal=0, protein_g=0, carbs_g=0, fat_g=0)]
+    log(conn, "dinner", "Eggs and yogurt", 0, 0, day="2026-06-20", items=items)
+    log(conn, "dinner", " eggs and yogurt ", 0, 0, day="2026-06-21", items=items)
+    log(conn, "dinner", "Future steak", 800, 60, day="2026-07-05")
+    yours = [i for i in plan(conn, REAL, D, 19).ideas if i.source == "yours"]
+    assert [i.portions for i in yours] == ["2 hard-boiled eggs, 1 container Greek yogurt"]
+
+
+def test_wording_fits_the_hour(conn):
+    for s in ("breakfast", "lunch", "dinner"):
+        log(conn, s, f"{s} plate", 450, 35)
+    early, late = plan(conn, REAL, D, 14), plan(conn, REAL, D, 22)
+    assert early.title == "Snack" and "late" not in early.note and "late" in late.note
