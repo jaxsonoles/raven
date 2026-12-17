@@ -19,7 +19,7 @@ from pydantic import BaseModel, TypeAdapter, ValidationError
 from . import body, coach, config, db, reminders, store, today, training
 from .brain import BrainError
 from .knowledge import Knowledge
-from .models import (HHMM, ChatMessage, Citation, CustomExercise, FoodItem, Meal, MealDraft, MealIn, MenuAdvice, Metric, PlannedReminder, PlannedWorkout,
+from .models import (HHMM, ChatMessage, Citation, CustomExercise, FoodItem, Meal, MealDraft, MealIn, MenuAdvice, Metric, NextMeal, PlannedReminder, PlannedWorkout,
                      Profile, ProgramDraft, ProgramIn, Recommendation, Reminders, StackIn, StackItem, SupplementPlan, Targets, WeeklyReview, WeightIn, Workout,
                      WorkoutDraft, WorkoutIn)
 
@@ -173,6 +173,7 @@ class Today(BaseModel):
     supplements: list[StackItem]
     metrics: list[dict]
     recommendations: list[Recommendation]
+    next_meal: NextMeal | None = None
     complete: bool
 
 
