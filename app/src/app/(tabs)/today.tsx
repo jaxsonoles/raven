@@ -1,13 +1,14 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useFocusEffect, useRouter, type Href } from 'expo-router';
 import { useCallback, useState, type ReactNode } from 'react';
-import { AppState, Pressable, View } from 'react-native';
+import { AppState, Pressable, StyleSheet, View } from 'react-native';
 
 import { api, flushQueue, usePending, useQuery } from '@/api/client';
-import type { Macros, PlannedWorkout, Progress, Review, StackItem, Today } from '@/api/types';
+import type { FoodIdea, Macros, PlannedWorkout, Progress, Recommendation, Review, Slot, StackItem, Today } from '@/api/types';
 import { counts, loadActive, type ActiveWorkout } from '@/lib/active-workout';
 import { daysBetween, leftText, recommendationRoute, reviewDue } from '@/lib/day-summary';
 import { addDays, niceDay, today } from '@/lib/dates';
+import { ideaLabel, ideaPrefill, mealAim, upNextPlan, visibleIdeas } from '@/lib/next-meal';
 import { useUnits } from '@/lib/session';
 import { shortDose } from '@/lib/supplement-info';
 import { parseNumber, showLoad, showWater, showWeight, toKg, waterStep, waterStepLabel, weightUnit, type Units } from '@/lib/units';
@@ -60,6 +61,8 @@ export default function TodayScreen() {
 
   const go = (href: string) => router.push(href as Href);
   const logFood = isToday ? '/log-food' : `/log-food?date=${day}`;
+  const pickIdea = (idea: FoodIdea, slot: Slot) =>
+    router.push({ pathname: '/log-food', params: { date: day, prefill: JSON.stringify(ideaPrefill(idea, slot)) } });
 
   return (
     <Screen query={query} title={isToday ? 'Today' : niceDay(day)} subtitle={longDate(day)} right={(
@@ -92,24 +95,13 @@ export default function TodayScreen() {
             patch(() => ({ water: next }));
             void attempt(() => saveMetric('water_ml', next, 'ml'));
           };
-          // The next-workout card covers these.
-          const recs = t.recommendations.filter((r) => !(isToday && r.kind === 'workout'));
           return (
             <>
               <Intake t={t} onPress={() => go('/food')} />
 
               {isToday ? <NextWorkout /> : null}
 
-              {recs.length ? (
-                <Card title="Up next">
-                  <Divided>
-                    {recs.map((r, i) => {
-                      const to = recommendationRoute(r);
-                      return <ListRow key={i} title={r.title} detail={r.detail} detailLines={r.kind === 'safety' || r.kind === 'recovery' ? undefined : 1} onPress={to ? () => go(to === '/log-food' ? logFood : to) : undefined} />;
-                    })}
-                  </Divided>
-                </Card>
-              ) : null}
+              <UpNext key={`${day}-${t.next_meal?.slot ?? ''}`} t={t} isToday={isToday} logFood={logFood} go={go} onPickIdea={pickIdea} />
 
               {showReview ? (
                 <Card onPress={() => go('/review')}>
@@ -361,5 +353,82 @@ function Supplements({ day, items, taken, onTaken, onOpen }: {
       </Divided>
       <Button kind="plain" small title="Manage" label="Manage supplements" onPress={onOpen} />
     </Card>
+  );
+}
+
+function UpNext({ t, isToday, logFood, go, onPickIdea }: {
+  t: Today; isToday: boolean; logFood: string; go: (href: string) => void; onPickIdea: (idea: FoodIdea, slot: Slot) => void;
+}) {
+  const c = useColors();
+  const [more, setMore] = useState(false);
+  const { safety, meal, other, visible } = upNextPlan(t.recommendations, t.next_meal, isToday);
+  if (!visible) return null;
+
+  const recRow = (r: Recommendation, key: string) => {
+    const to = recommendationRoute(r);
+    return <ListRow key={key} title={r.title} detail={r.detail} onPress={to ? () => go(to === '/log-food' ? logFood : to) : undefined} />;
+  };
+
+  if (!meal) {
+    return (
+      <Card title="Up next">
+        <Divided>{[...safety, ...other].map((r, i) => recRow(r, `${r.kind}-${i}`))}</Divided>
+      </Card>
+    );
+  }
+
+  const aim = mealAim(meal);
+  const ideas = visibleIdeas(meal.ideas, more);
+
+  return (
+    <Card>
+      <Text size="small" tone="dim">Up next</Text>
+      {safety.length ? (
+        <View style={{ borderBottomWidth: StyleSheet.hairlineWidth, borderColor: c.line, paddingBottom: space.xs }}>
+          <Divided>{safety.map((r, i) => recRow(r, `s-${i}`))}</Divided>
+        </View>
+      ) : null}
+      <View style={{ gap: space.xs }}>
+        <Text size="heading">{meal.title}</Text>
+        {aim ? <Text size="small" bold style={{ fontVariant: ['tabular-nums'] }}>{aim}</Text> : null}
+        {meal.note ? <Text size="small" tone="dim">{meal.note}</Text> : null}
+      </View>
+      {ideas.items.length ? (
+        <Divided>
+          {ideas.items.map((idea, i) => (
+            <IdeaRow key={`${idea.title}-${i}`} idea={idea} onPress={() => onPickIdea(idea, meal.slot)} />
+          ))}
+        </Divided>
+      ) : null}
+      {ideas.hasMore ? (
+        <Button kind="secondary" small title={more ? 'Fewer ideas' : 'More ideas'} onPress={() => setMore((v) => !v)} />
+      ) : null}
+      {other.length ? (
+        <View style={{ borderTopWidth: StyleSheet.hairlineWidth, borderColor: c.line, paddingTop: space.xs }}>
+          <Divided>{other.map((r, i) => recRow(r, `o-${i}`))}</Divided>
+        </View>
+      ) : null}
+    </Card>
+  );
+}
+
+function IdeaRow({ idea, onPress }: { idea: FoodIdea; onPress: () => void }) {
+  const c = useColors();
+  const macros = `${Math.round(idea.kcal)} kcal · ${Math.round(idea.protein_g)} g protein`;
+  return (
+    <Pressable accessibilityRole="button" accessibilityLabel={ideaLabel(idea)} onPress={onPress}
+      style={({ pressed }) => [{ paddingVertical: space.s, minHeight: 44 }, pressed && { backgroundColor: c.field }]}>
+      <Row gap={space.s} style={{ alignItems: 'center' }}>
+        <View style={{ flex: 1, gap: 2 }}>
+          <Row wrap gap={space.xs} style={{ justifyContent: 'space-between' }}>
+            <Text bold style={{ flexShrink: 1 }}>{idea.title}</Text>
+            <Text size="small" tone="dim" style={{ fontVariant: ['tabular-nums'], flexShrink: 1 }}>{macros}</Text>
+          </Row>
+          {idea.portions ? <Text size="small">{idea.portions}</Text> : null}
+          {idea.why ? <Text size="small" tone="dim">{idea.why}</Text> : null}
+        </View>
+        <Text tone="dim">›</Text>
+      </Row>
+    </Pressable>
   );
 }

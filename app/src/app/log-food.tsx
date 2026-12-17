@@ -7,7 +7,7 @@ import { Platform, View } from 'react-native';
 import { api, photoSource, type PickedPhoto } from '@/api/client';
 import type { FoodItem, MealIn, ParsedMeal, Slot } from '@/api/types';
 import { niceDay, today } from '@/lib/dates';
-import { SLOTS, checkMeal, type MealPrefill, gramsLine, hhmm, kcalEstimate, slotForHour, slotName, totals } from '@/lib/food';
+import { SLOTS, checkMeal, gramsLine, hhmm, kcalEstimate, readPrefill, slotForHour, slotName, totals } from '@/lib/food';
 import { pickPhotos } from '@/lib/photos';
 import { Button, Card, Choice, Field, ListRow, Notice, Row, Screen, Text, attempt, confirm, tell } from '@/ui/kit';
 import { Busy, DayStepper, MealEditor, Photos } from '@/ui/meal-editor';
@@ -17,17 +17,6 @@ const MAX_PHOTOS = 4;
 
 type Plate = { title: string; slot: Slot; items: FoodItem[]; source: MealIn['source']; photo: string | null; note: string };
 type Estimate = { low: number; high: number; modelKcal: number; assumptions: string[]; question: string | null };
-
-function readPrefill(raw: string | undefined): (Plate & { basis?: string }) | null {
-  if (!raw) return null;
-  try {
-    const p = JSON.parse(raw) as MealPrefill;
-    if (!Array.isArray(p.items)) return null;
-    return { title: p.title ?? '', slot: slotForHour(new Date().getHours()), items: p.items, source: p.source ?? 'manual', photo: null, note: p.note ?? '', basis: p.basis };
-  } catch {
-    return null;
-  }
-}
 
 const estimateOf = (d: ParsedMeal): Estimate =>
   ({ low: d.range_low_kcal, high: d.range_high_kcal, modelKcal: totals(d.items).kcal, assumptions: d.assumptions, question: d.question });
