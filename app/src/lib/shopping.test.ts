@@ -285,6 +285,8 @@ describe('grouping and display helpers', () => {
     expect(itemDetailLine(makeItem({ pack: '', need: '', packs: 1, price_cents: null, own: true }))).toBe('No price');
     expect(itemDetailLine(makeItem({ pack: '', need: '', packs: 3, price_cents: 250, own: true }))).toBe('Qty 3 · $7.50');
     expect(itemDetailLine(makeItem({ pack: 'each', need: '11', packs: 11, price_cents: 27 }))).toBe('Qty 11 · $2.97 · need 11');
+    expect(itemDetailLine(makeItem({ pack: '1 can', need: '2', packs: 2, price_cents: 88 }))).toBe('2 × can · $1.76 · need 2');
+    expect(itemDetailLine(makeItem({ pack: '1 lb bag', packs: 2 }))).toContain('2 × 1 lb bag');
 
     expect(shoppingCardDetail(null)).toBe('Plan a week from your budget');
     const list = makeList([

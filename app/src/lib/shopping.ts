@@ -387,7 +387,7 @@ export function groupMealsBySlot(meals: readonly ShoppingMeal[]): { slot: Slot; 
 
 /** Compact item subtitle: "2 × 2 lb bag · $7.98 · need 1.4 lb". */
 export function itemDetailLine(item: ShoppingItem): string {
-  const qty = item.pack && item.pack !== 'each' ? `${item.packs} × ${item.pack}` : item.pack || item.packs > 1 ? `Qty ${item.packs}` : '';
+  const qty = item.pack && item.pack !== 'each' ? `${item.packs} × ${item.pack.replace(/^1 (?!(?:g|kg|oz|lb|ml|L|tsp|tbsp|cup|fl oz|pt|qt|gal)\b)/, '')}` : item.pack || item.packs > 1 ? `Qty ${item.packs}` : '';
   const price = item.price_cents !== null ? formatCents(item.packs * item.price_cents) : 'No price';
   const need = item.need ? `need ${item.need}` : '';
   return [qty, price, need].filter(Boolean).join(' · ');
