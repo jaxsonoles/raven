@@ -16,7 +16,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel, TypeAdapter, ValidationError
 
-from . import body, coach, config, db, reminders, store, today, training
+from . import body, coach, config, db, next_meal, reminders, store, today, training
 from .brain import BrainError
 from .knowledge import Knowledge
 from .models import (HHMM, ChatMessage, Citation, CustomExercise, FoodItem, Meal, MealDraft, MealIn, MenuAdvice, Metric, NextMeal, PlannedReminder, PlannedWorkout,
@@ -185,7 +185,8 @@ def get_today(c: Conn, date: Day, hour: Annotated[int, Query(ge=0, le=23)] = 12)
     return Today(date=date, targets=store.targets(c, date), eaten=store.intake_by_day(c, date, date).get(date, dict.fromkeys(store.MACROS, 0)),
                  meals=store.meals(c, date, date), weight_kg=ws[-1][1] if ws and ws[-1][0] == date else None,
                  trend_kg=body.weight_trend(ws)[-1][2] if ws else None, workouts=store.workouts(c, "date = ?", (date,), 5),
-                 supplements=_stack(c, date), metrics=store.metrics(c, date, date), recommendations=recs, complete=bool(flag["complete"]) if flag else True)
+                 supplements=_stack(c, date), metrics=store.metrics(c, date, date), recommendations=recs,
+                 next_meal=next_meal.plan(c, kb, date, hour), complete=bool(flag["complete"]) if flag else True)
 
 
 @api.put("/days/{date}/complete")

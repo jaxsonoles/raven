@@ -13,10 +13,11 @@ schema = (S / "SCHEMA.md").read_text()
 
 
 def vocab(name: str) -> set[str]:
-    return set(re.sub(r"\s+", " ", re.search(rf"\*\*{name}:\*\* (.+?)(?=\n\*\*|\n\n)", schema, re.S)[1]).split(", "))
+    return set(re.sub(r"\s+", " ", re.search(rf"\*\*{name}:\*\* (.+?)(?=\n\*\*|\n\n|\n?\Z)", schema, re.S)[1]).split(", "))
 
 
 MUSCLES, EQUIPMENT, GOALS = vocab("Muscles"), vocab("Equipment"), vocab("Goals")
+DIETS, ALLERGENS = vocab("Diets"), vocab("Allergens")
 SUPP_CATS = {"performance", "muscle", "health", "sleep", "stress", "cognition", "gut", "hormone", "recovery", "longevity"}
 PATTERNS = set("squat hinge lunge horizontal_push vertical_push horizontal_pull vertical_pull isolation carry core cardio mobility".split())
 GROUPS = set("protein grain fruit vegetable dairy fat legume nut_seed snack drink restaurant sauce mixed".split())
@@ -63,7 +64,7 @@ def doc_pmids(name: str, r: dict) -> None:
 
 
 num = (int, float)
-supps, exs, progs, foods = (load(f) for f in ("supplements.json", "exercises.json", "programs.json", "foods.json"))
+supps, exs, progs, foods, ideas = (load(f) for f in ("supplements.json", "exercises.json", "programs.json", "foods.json", "meal_ideas.json"))
 for r in supps:
     n = "supplements"
     need(n, r, name=str, summary=str, effect=str, dose=str, timing=str, best_for=list, take_if=list, avoid_if=list,
@@ -100,7 +101,47 @@ for r in foods:
         alcohol = any(w in r["name"].lower() for w in ("beer", "wine", "vodka", "whiskey", "tequila", "margarita", "seltzer", "cocktail", "rum", "gin"))
         if not alcohol and abs(est - r["kcal"]) > max(25, 0.22 * r["kcal"]):
             errs.append(f"{n}/{r['id']}: macros imply {est:.0f} kcal but kcal is {r['kcal']}")
-print(f"supplements {len(supps)}, exercises {len(exs)}, programs {len(progs)}, foods {len(foods)}")
+# Meal ideas: ids real, amounts sane, tags allowed and consistent with the foods in them.
+food_by_id = {r["id"]: r for r in foods}
+ANIMAL = ("chicken", "turkey", "beef", "pork", "lamb", "bison", "hot-dog", "pepperoni", "salami")
+FISH = ("salmon", "tuna", "tilapia", "cod", "trout", "mahi", "catfish", "shrimp", "crab", "lobster", "scallops", "sardines", "fish")
+for r in ideas:
+    n = "meal_ideas"
+    need(n, r, title=str, slots=list, diets=list, contains=list, why=str, items=list)
+    within(n, r, "slots", {"breakfast", "lunch", "dinner", "snack"}); within(n, r, "diets", DIETS)
+    within(n, r, "contains", ALLERGENS); within(n, r, "prep", {"cook", "no_cook", "takeout"})
+    if not r.get("slots") or not r.get("items"):
+        errs.append(f"{n}/{r.get('id')}: needs slots and items")
+    kcal, used = 0.0, []
+    for i in r.get("items", []):
+        f = food_by_id.get(i.get("food"))
+        if not f:
+            errs.append(f"{n}/{r.get('id')}: unknown food {i.get('food')}")
+            continue
+        used.append(f)
+        per = 1 if i.get("unit") == "g" else next((p["grams"] for p in f["portions"] if p["label"] == i.get("unit")), None)
+        if per is None:
+            errs.append(f"{n}/{r['id']}: {i.get('unit')!r} is not a portion of {f['id']}")
+        elif not isinstance(i.get("qty"), num) or not 1 <= i["qty"] * per <= 800 or not isinstance(i.get("say"), str) or not i["say"].strip():
+            errs.append(f"{n}/{r['id']}: bad amount or name for {f['id']}")
+        else:
+            kcal += i["qty"] * per * f["kcal"] / 100
+    top = 500 if r.get("slots") == ["snack"] else 1000
+    if used and not 80 <= kcal <= top:
+        errs.append(f"{n}/{r['id']}: {kcal:.0f} kcal a serving is outside 80-{top}")
+    ids, groups, diets = [f["id"] for f in used], {f["group"] for f in used}, set(r.get("diets", []))
+    meat, fish = any(x.startswith(ANIMAL) for x in ids), any(x.startswith(FISH) for x in ids)
+    if diets & {"vegan", "vegetarian", "pescatarian"} and meat or diets & {"vegan", "vegetarian"} and fish:
+        errs.append(f"{n}/{r['id']}: tagged {sorted(diets)} but has meat or fish")
+    if "vegan" in diets and ("dairy" in groups or any(x.startswith(("egg-", "whey", "honey")) for x in ids) or {"dairy", "egg"} & set(r.get("contains", []))):
+        errs.append(f"{n}/{r['id']}: tagged vegan but has dairy, egg or honey")
+    if "vegan" in diets and "vegetarian" not in diets:
+        errs.append(f"{n}/{r['id']}: vegan ideas are tagged vegetarian too")
+    if "paleo" in diets and groups & {"grain", "legume", "dairy", "restaurant", "mixed"}:
+        errs.append(f"{n}/{r['id']}: tagged paleo but has grains, legumes, dairy or a dish")
+    if fish and not {"fish", "shellfish"} & set(r.get("contains", [])):
+        errs.append(f"{n}/{r['id']}: has fish or shellfish but contains doesn't say so")
+print(f"supplements {len(supps)}, exercises {len(exs)}, programs {len(progs)}, foods {len(foods)}, meal ideas {len(ideas)}")
 for e in errs:
     print(" -", e)
 sys.exit(bool(errs))
