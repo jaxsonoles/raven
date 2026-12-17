@@ -389,7 +389,7 @@ class FoodIdea(BaseModel):
     """Something to eat next. Numbers come from the food table or a meal already logged, never from a model."""
     title: str
     portions: str  # one line, as you'd serve it: "6 oz chicken breast, 1 cup rice"
-    why: str  # short: "40 g protein, quick", "You've had this 3 times"
+    why: str  # short: "No cooking", "You've had this 3 times"
     source: Literal["yours", "idea"]
     items: list[FoodItem]
     kcal: float
