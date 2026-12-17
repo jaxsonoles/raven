@@ -61,7 +61,7 @@ async function request<T>(method: string, path: string, opts: { params?: Params;
 }
 
 // --- offline write queue -----------------------------------------------------------------
-type Job = { method: 'PUT' | 'DELETE'; path: string; params?: Params; body?: unknown };
+export type Job = { method: 'PUT' | 'DELETE'; path: string; params?: Params; body?: unknown };
 /** A queued change the server turned down. Kept on the phone so it isn't silently gone. */
 export type Refused = Job & { error: string; at: string };
 const QUEUE = 'raven.queue';
@@ -104,6 +104,9 @@ export function flushQueue(): Promise<void> {
   return flushing;
 }
 
+/** Changes still waiting to reach the server, oldest first, so a screen can show them over a cached copy. */
+export const queuedJobs = async (): Promise<readonly Job[]> => [...(await jobs())];
+
 /** How many changes are still waiting to reach the server. */
 export function usePending(): number {
   const [n, setN] = useState(0);
@@ -145,7 +148,7 @@ export const api = {
     for (const p of photos) form.append('photos', await photoPart(p), p.name);
     return request<T>('POST', path, { form, timeoutMs: 200000 }).then(bump);
   },
-  slowPost: <T>(path: string, body?: unknown, params?: Params) => request<T>('POST', path, { body: body ?? {}, params, timeoutMs: 200000 }).then(bump),
+  slowPost: <T>(path: string, body?: unknown, params?: Params, timeoutMs = 200000) => request<T>('POST', path, { body: body ?? {}, params, timeoutMs }).then(bump),
   /**
    * Saves now if there's signal, later if there isn't. Resolves true if it reached the server.
    * Throws if the server refused it right away, so the screen can keep what the user entered.
