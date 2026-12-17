@@ -37,14 +37,9 @@ export function mealAim(meal: Pick<NextMeal, 'kcal' | 'protein_g'>): string | nu
 }
 
 /** Shows the first three ideas until expanded. */
-export function visibleIdeas<T>(ideas: readonly T[] | null | undefined, expanded: boolean): { items: readonly T[]; hasMore: boolean; extra: number } {
+export function visibleIdeas<T>(ideas: readonly T[] | null | undefined, expanded: boolean): { items: readonly T[]; hasMore: boolean } {
   const list = ideas ?? [];
-  const extra = Math.max(0, list.length - INITIAL_IDEAS);
-  return {
-    items: expanded || extra === 0 ? list : list.slice(0, INITIAL_IDEAS),
-    hasMore: extra > 0,
-    extra,
-  };
+  return { items: expanded ? list : list.slice(0, INITIAL_IDEAS), hasMore: list.length > INITIAL_IDEAS };
 }
 
 /** Turns a suggested food into a review prefill for /log-food. */
@@ -58,7 +53,7 @@ export function ideaPrefill(idea: FoodIdea, slot: Slot): MealPrefill {
   };
 }
 
-/** Spoken label for an idea row button. */
-export function ideaLabel(idea: Pick<FoodIdea, 'title' | 'kcal' | 'protein_g'>): string {
-  return `${idea.title}, ${Math.round(idea.kcal)} kcal, ${Math.round(idea.protein_g)} g protein. Open to review and log`;
+/** Spoken label for an idea row. It replaces the row's own text, so it says everything the row shows. */
+export function ideaLabel(idea: Pick<FoodIdea, 'title' | 'portions' | 'why' | 'kcal' | 'protein_g'>): string {
+  return [idea.title, idea.portions, `${Math.round(idea.kcal)} kcal, ${Math.round(idea.protein_g)} g protein`, idea.why].filter(Boolean).join('. ');
 }

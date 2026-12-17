@@ -85,10 +85,10 @@ describe('visibleIdeas', () => {
   const six = ['A', 'B', 'C', 'D', 'E', 'F'].map((t) => makeIdea(t));
 
   it('shows up to three ideas by default and all when expanded', () => {
-    expect(visibleIdeas([], false)).toEqual({ items: [], hasMore: false, extra: 0 });
-    expect(visibleIdeas(six.slice(0, 3), false)).toEqual({ items: six.slice(0, 3), hasMore: false, extra: 0 });
-    expect(visibleIdeas(six, false)).toEqual({ items: six.slice(0, 3), hasMore: true, extra: 3 });
-    expect(visibleIdeas(six, true)).toEqual({ items: six, hasMore: true, extra: 3 });
+    expect(visibleIdeas([], false)).toEqual({ items: [], hasMore: false });
+    expect(visibleIdeas(six.slice(0, 3), false)).toEqual({ items: six.slice(0, 3), hasMore: false });
+    expect(visibleIdeas(six, false)).toEqual({ items: six.slice(0, 3), hasMore: true });
+    expect(visibleIdeas(six, true)).toEqual({ items: six, hasMore: true });
   });
 });
 
@@ -117,7 +117,7 @@ describe('ideaPrefill', () => {
 });
 
 describe('ideaLabel', () => {
-  it('announces food, kcal, protein, and that it opens for review', () => {
-    expect(ideaLabel(makeIdea('Chicken and rice'))).toBe('Chicken and rice, 540 kcal, 52 g protein. Open to review and log');
+  it('says everything the row shows', () => {
+    expect(ideaLabel(makeIdea('Chicken and rice'))).toBe('Chicken and rice. 6 oz chicken breast, 1 cup rice. 540 kcal, 52 g protein. 52 g protein, quick');
   });
 });

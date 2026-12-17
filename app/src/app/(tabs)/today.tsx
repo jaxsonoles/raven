@@ -101,7 +101,8 @@ export default function TodayScreen() {
 
               {isToday ? <NextWorkout /> : null}
 
-              <UpNext key={`${day}-${t.next_meal?.slot ?? ''}`} t={t} isToday={isToday} logFood={logFood} go={go} onPickIdea={pickIdea} />
+              {/* With no signal, a saved copy would suggest breakfast at dinner time. */}
+              <UpNext key={`${day}-${t.next_meal?.slot ?? ''}`} t={t} meal={query.error ? null : t.next_meal} isToday={isToday} logFood={logFood} go={go} onPickIdea={pickIdea} />
 
               {showReview ? (
                 <Card onPress={() => go('/review')}>
@@ -356,12 +357,12 @@ function Supplements({ day, items, taken, onTaken, onOpen }: {
   );
 }
 
-function UpNext({ t, isToday, logFood, go, onPickIdea }: {
-  t: Today; isToday: boolean; logFood: string; go: (href: string) => void; onPickIdea: (idea: FoodIdea, slot: Slot) => void;
+function UpNext({ t, meal: suggested, isToday, logFood, go, onPickIdea }: {
+  t: Today; meal: Today['next_meal']; isToday: boolean; logFood: string; go: (href: string) => void; onPickIdea: (idea: FoodIdea, slot: Slot) => void;
 }) {
   const c = useColors();
   const [more, setMore] = useState(false);
-  const { safety, meal, other, visible } = upNextPlan(t.recommendations, t.next_meal, isToday);
+  const { safety, meal, other, visible } = upNextPlan(t.recommendations, suggested, isToday);
   if (!visible) return null;
 
   const recRow = (r: Recommendation, key: string) => {
@@ -416,7 +417,7 @@ function IdeaRow({ idea, onPress }: { idea: FoodIdea; onPress: () => void }) {
   const c = useColors();
   const macros = `${Math.round(idea.kcal)} kcal · ${Math.round(idea.protein_g)} g protein`;
   return (
-    <Pressable accessibilityRole="button" accessibilityLabel={ideaLabel(idea)} onPress={onPress}
+    <Pressable accessibilityRole="button" accessibilityLabel={ideaLabel(idea)} accessibilityHint="Opens for review before saving" onPress={onPress}
       style={({ pressed }) => [{ paddingVertical: space.s, minHeight: 44 }, pressed && { backgroundColor: c.field }]}>
       <Row gap={space.s} style={{ alignItems: 'center' }}>
         <View style={{ flex: 1, gap: 2 }}>
