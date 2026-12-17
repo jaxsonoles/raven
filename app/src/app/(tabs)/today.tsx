@@ -8,7 +8,7 @@ import type { FoodIdea, Macros, PlannedWorkout, Progress, Recommendation, Review
 import { counts, loadActive, type ActiveWorkout } from '@/lib/active-workout';
 import { daysBetween, leftText, recommendationRoute, reviewDue } from '@/lib/day-summary';
 import { addDays, niceDay, today } from '@/lib/dates';
-import { ideaLabel, ideaPrefill, mealAim, upNextPlan, visibleIdeas } from '@/lib/next-meal';
+import { ideaLabel, ideaMacros, ideaPrefill, mealAim, upNextPlan, visibleIdeas } from '@/lib/next-meal';
 import { useUnits } from '@/lib/session';
 import { shortDose } from '@/lib/supplement-info';
 import { parseNumber, showLoad, showWater, showWeight, toKg, waterStep, waterStepLabel, weightUnit, type Units } from '@/lib/units';
@@ -415,7 +415,6 @@ function UpNext({ t, meal: suggested, isToday, logFood, go, onPickIdea }: {
 
 function IdeaRow({ idea, onPress }: { idea: FoodIdea; onPress: () => void }) {
   const c = useColors();
-  const macros = `${Math.round(idea.kcal)} kcal · ${Math.round(idea.protein_g)} g protein`;
   return (
     <Pressable accessibilityRole="button" accessibilityLabel={ideaLabel(idea)} accessibilityHint="Opens for review before saving" onPress={onPress}
       style={({ pressed }) => [{ paddingVertical: space.s, minHeight: 44 }, pressed && { backgroundColor: c.field }]}>
@@ -423,7 +422,7 @@ function IdeaRow({ idea, onPress }: { idea: FoodIdea; onPress: () => void }) {
         <View style={{ flex: 1, gap: 2 }}>
           <Row wrap gap={space.xs} style={{ justifyContent: 'space-between' }}>
             <Text bold style={{ flexShrink: 1 }}>{idea.title}</Text>
-            <Text size="small" tone="dim" style={{ fontVariant: ['tabular-nums'], flexShrink: 1 }}>{macros}</Text>
+            <Text size="small" tone="dim" style={{ fontVariant: ['tabular-nums'], flexShrink: 1 }}>{ideaMacros(idea)}</Text>
           </Row>
           {idea.portions ? <Text size="small">{idea.portions}</Text> : null}
           {idea.why ? <Text size="small" tone="dim">{idea.why}</Text> : null}

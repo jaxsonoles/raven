@@ -31,7 +31,7 @@ export function mealAim(meal: Pick<NextMeal, 'kcal' | 'protein_g'>): string | nu
   const kcal = Math.round(meal.kcal);
   const protein = Math.round(meal.protein_g);
   const parts: string[] = [];
-  if (kcal > 0) parts.push(`${kcal} kcal`);
+  if (kcal > 0) parts.push(`${kcal.toLocaleString('en-US')} kcal`);
   if (protein > 0) parts.push(`${protein} g protein`);
   return parts.length ? `Aim for about ${parts.join(' · ')}` : null;
 }
@@ -53,7 +53,11 @@ export function ideaPrefill(idea: FoodIdea, slot: Slot): MealPrefill {
   };
 }
 
+/** "1,015 kcal · 88 g protein" */
+export const ideaMacros = (idea: Pick<FoodIdea, 'kcal' | 'protein_g'>): string =>
+  `${Math.round(idea.kcal).toLocaleString('en-US')} kcal · ${Math.round(idea.protein_g)} g protein`;
+
 /** Spoken label for an idea row. It replaces the row's own text, so it says everything the row shows. */
 export function ideaLabel(idea: Pick<FoodIdea, 'title' | 'portions' | 'why' | 'kcal' | 'protein_g'>): string {
-  return [idea.title, idea.portions, `${Math.round(idea.kcal)} kcal, ${Math.round(idea.protein_g)} g protein`, idea.why].filter(Boolean).join('. ');
+  return [idea.title, idea.portions, ideaMacros(idea).replace(' ·', ','), idea.why].filter(Boolean).join('. ');
 }

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import type { FoodIdea, FoodItem, NextMeal, Recommendation } from '@/api/types';
 import { readPrefill } from './food';
-import { IDEA_BASIS, ideaLabel, ideaPrefill, mealAim, upNextPlan, visibleIdeas } from './next-meal';
+import { IDEA_BASIS, ideaLabel, ideaMacros, ideaPrefill, mealAim, upNextPlan, visibleIdeas } from './next-meal';
 
 const item: FoodItem = {
   name: 'Chicken breast', food_id: 'chicken_breast', grams: 170, kcal: 280, protein_g: 52, carbs_g: 0, fat_g: 6, fiber_g: 0, confidence: 'high',
@@ -120,4 +120,9 @@ describe('ideaLabel', () => {
   it('says everything the row shows', () => {
     expect(ideaLabel(makeIdea('Chicken and rice'))).toBe('Chicken and rice. 6 oz chicken breast, 1 cup rice. 540 kcal, 52 g protein. 52 g protein, quick');
   });
+});
+
+it('writes thousands with a comma', () => {
+  expect(ideaMacros({ kcal: 1014.6, protein_g: 88 })).toBe('1,015 kcal · 88 g protein');
+  expect(mealAim({ kcal: 1240, protein_g: 60 })).toBe('Aim for about 1,240 kcal · 60 g protein');
 });
