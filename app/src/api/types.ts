@@ -29,6 +29,13 @@ export type StackItem = S['StackItem'];
 export type StackIn = Partial<S['StackIn']>;
 export type Reminders = S['Reminders'];
 export type PlannedReminder = S['PlannedReminder'];
+export type ShoppingPrefs = Required<S['ShoppingPrefs']>;
+export type ShoppingList = S['ShoppingList'];
+export type ShoppingItem = S['ShoppingItem'];
+export type ShoppingItemIn = S['ShoppingItemIn'];
+export type ShoppingMeal = S['ShoppingMeal'];
+export type ShoppingOut = { prefs: ShoppingPrefs; list: ShoppingList | null };
+export type Aisle = ShoppingItem['aisle'];
 
 /** A row of daily_metrics: sleep, water, and later wearables. */
 export type MetricRow = { date: string; source: string; metric: string; value: number; unit: string };

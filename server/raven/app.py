@@ -20,8 +20,8 @@ from . import body, coach, config, db, reminders, store, today, training
 from .brain import BrainError
 from .knowledge import Knowledge
 from .models import (HHMM, ChatMessage, Citation, CustomExercise, FoodItem, Meal, MealDraft, MealIn, MenuAdvice, Metric, PlannedReminder, PlannedWorkout,
-                     Profile, ProgramDraft, ProgramIn, Recommendation, Reminders, StackIn, StackItem, SupplementPlan, Targets, WeeklyReview, WeightIn, Workout,
-                     WorkoutDraft, WorkoutIn)
+                     Profile, ProgramDraft, ProgramIn, Recommendation, Reminders, ShoppingItemIn, ShoppingList, ShoppingMake, ShoppingMealIn,
+                     ShoppingOut, ShoppingPatch, ShoppingRevise, StackIn, StackItem, SupplementPlan, Targets, WeeklyReview, WeightIn, Workout, WorkoutDraft, WorkoutIn)
 
 log = logging.getLogger("raven")
 MAX_UPLOAD = 20 * 1024 * 1024
@@ -507,6 +507,50 @@ def get_plan(c: Conn) -> SupplementPlanOut | None:
 @api.post("/supplements/plan")
 def make_plan(c: Conn, date: Day) -> SupplementPlanOut:
     return _save_report(c, "supplements", date, coach.supplement_plan(c, cfg, kb, date).model_dump())
+
+
+# --- weekly shopping list ----------------------------------------------------------------------------------------
+OWN_ITEM = r"^own-[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$"
+
+
+@api.get("/shopping")
+def get_shopping(c: Conn) -> ShoppingOut:
+    """The latest list, and what it was made from to start the next one."""
+    raise HTTPException(501, "Not built yet.")
+
+
+@api.post("/shopping")
+def make_shopping(b: ShoppingMake, c: Conn, date: Day) -> ShoppingList:
+    """Plan the week and its list. Takes a minute or two. Sending the same id again returns the list already made."""
+    raise HTTPException(501, "Not built yet.")
+
+
+@api.put("/shopping/{lid}")
+def patch_shopping(lid: uuid.UUID, b: ShoppingPatch, c: Conn) -> ShoppingList:
+    raise HTTPException(501, "Not built yet.")
+
+
+@api.post("/shopping/{lid}/revise")
+def revise_shopping(lid: uuid.UUID, b: ShoppingRevise, c: Conn) -> ShoppingList:
+    """Change the plan in the user's own words. Ticks, prices and their own items are kept."""
+    raise HTTPException(501, "Not built yet.")
+
+
+@api.put("/shopping/{lid}/meals/{mid}")
+def put_shopping_meal(lid: uuid.UUID, mid: str, b: ShoppingMealIn, c: Conn) -> ShoppingList:
+    raise HTTPException(501, "Not built yet.")
+
+
+@api.put("/shopping/{lid}/items/{iid}")
+def put_shopping_item(lid: uuid.UUID, iid: str, b: ShoppingItemIn, c: Conn) -> ShoppingList:
+    """An item on the list, or own-<uuid> with a `name` to add one of your own. Safe to send twice."""
+    raise HTTPException(501, "Not built yet.")
+
+
+@api.delete("/shopping/{lid}/items/{iid}")
+def delete_shopping_item(lid: uuid.UUID, iid: str, c: Conn) -> ShoppingList:
+    """Only the user's own. Anything the meals need is marked `at_home` instead."""
+    raise HTTPException(501, "Not built yet.")
 
 
 # --- coach --------------------------------------------------------------------------------------------------------

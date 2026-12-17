@@ -633,6 +633,108 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/shopping": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Shopping
+         * @description The latest list, and what it was made from to start the next one.
+         */
+        get: operations["get_shopping_api_shopping_get"];
+        put?: never;
+        /**
+         * Make Shopping
+         * @description Plan the week and its list. Takes a minute or two. Sending the same id again returns the list already made.
+         */
+        post: operations["make_shopping_api_shopping_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/shopping/{lid}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Patch Shopping */
+        put: operations["patch_shopping_api_shopping__lid__put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/shopping/{lid}/revise": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Revise Shopping
+         * @description Change the plan in the user's own words. Ticks, prices and their own items are kept.
+         */
+        post: operations["revise_shopping_api_shopping__lid__revise_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/shopping/{lid}/meals/{mid}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Put Shopping Meal */
+        put: operations["put_shopping_meal_api_shopping__lid__meals__mid__put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/shopping/{lid}/items/{iid}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Put Shopping Item
+         * @description An item on the list, or own-<uuid> with a `name` to add one of your own. Safe to send twice.
+         */
+        put: operations["put_shopping_item_api_shopping__lid__items__iid__put"];
+        post?: never;
+        /**
+         * Delete Shopping Item
+         * @description Only the user's own. Anything the meals need is marked `at_home` instead.
+         */
+        delete: operations["delete_shopping_item_api_shopping__lid__items__iid__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/coach": {
         parameters: {
             query?: never;
@@ -1556,6 +1658,219 @@ export interface components {
             seconds?: number | null;
             /** Distance M */
             distance_m?: number | null;
+        };
+        /** ShoppingItem */
+        ShoppingItem: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+            /**
+             * Aisle
+             * @enum {string}
+             */
+            aisle: "produce" | "meat_fish" | "dairy_eggs" | "bakery" | "grains" | "canned" | "frozen" | "condiments" | "snacks" | "drinks" | "other";
+            /** Pack */
+            pack: string;
+            /** Need */
+            need: string;
+            /** Packs */
+            packs: number;
+            /** Suggested Packs */
+            suggested_packs: number | null;
+            /** Price Cents */
+            price_cents: number | null;
+            /** Price Is Yours */
+            price_is_yours: boolean;
+            /** Checked */
+            checked: boolean;
+            /** At Home */
+            at_home: boolean;
+            /** Own */
+            own: boolean;
+            /** Meals */
+            meals: string[];
+            /**
+             * Note
+             * @default
+             */
+            note: string;
+        };
+        /**
+         * ShoppingItemIn
+         * @description Fields left out keep their value. Null `packs` goes back to what the meals call for, null `price_cents` to the estimate.
+         */
+        ShoppingItemIn: {
+            /** Name */
+            name?: string | null;
+            /** Aisle */
+            aisle?: ("produce" | "meat_fish" | "dairy_eggs" | "bakery" | "grains" | "canned" | "frozen" | "condiments" | "snacks" | "drinks" | "other") | null;
+            /** Packs */
+            packs?: number | null;
+            /** Price Cents */
+            price_cents?: number | null;
+            /** Checked */
+            checked?: boolean | null;
+            /** At Home */
+            at_home?: boolean | null;
+        };
+        /** ShoppingList */
+        ShoppingList: {
+            /** Id */
+            id: string;
+            /** Date */
+            date: string;
+            /** Created At */
+            created_at: string;
+            /** Budget Cents */
+            budget_cents: number;
+            /** People */
+            people: number;
+            /** Total Cents */
+            total_cents: number;
+            /** Unpriced */
+            unpriced: number;
+            /** Estimated */
+            estimated: number;
+            /** Kcal Per Day */
+            kcal_per_day: number;
+            /** Protein Per Day */
+            protein_per_day: number;
+            /** Summary */
+            summary: string;
+            /** Notes */
+            notes: string[];
+            /** Warnings */
+            warnings: string[];
+            /** Meals */
+            meals: components["schemas"]["ShoppingMeal"][];
+            /** Items */
+            items: components["schemas"]["ShoppingItem"][];
+        };
+        /** ShoppingMake */
+        ShoppingMake: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            prefs: components["schemas"]["ShoppingPrefs"];
+        };
+        /** ShoppingMeal */
+        ShoppingMeal: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+            /**
+             * Slot
+             * @enum {string}
+             */
+            slot: "breakfast" | "lunch" | "dinner" | "snack";
+            /** Times */
+            times: number;
+            /** Preferred */
+            preferred: boolean;
+            /** How */
+            how: string;
+            /** Kcal */
+            kcal: number;
+            /** Protein G */
+            protein_g: number;
+            /** Ingredients */
+            ingredients: string[];
+        };
+        /** ShoppingMealIn */
+        ShoppingMealIn: {
+            /** Times */
+            times: number;
+        };
+        /** ShoppingOut */
+        ShoppingOut: {
+            prefs: components["schemas"]["ShoppingPrefs"];
+            list: components["schemas"]["ShoppingList"] | null;
+        };
+        /**
+         * ShoppingPatch
+         * @description Fields left out keep their value. Amounts are worked out again for a new number of people.
+         */
+        ShoppingPatch: {
+            /** Budget Cents */
+            budget_cents?: number | null;
+            /** People */
+            people?: number | null;
+        };
+        /**
+         * ShoppingPrefs
+         * @description What the week should look like. Kept, so next week starts from it. Money is whole US cents everywhere.
+         */
+        ShoppingPrefs: {
+            /**
+             * Budget Cents
+             * @default 10000
+             */
+            budget_cents: number;
+            /**
+             * People
+             * @default 1
+             */
+            people: number;
+            /**
+             * Breakfasts
+             * @default 7
+             */
+            breakfasts: number;
+            /**
+             * Lunches
+             * @default 7
+             */
+            lunches: number;
+            /**
+             * Dinners
+             * @default 7
+             */
+            dinners: number;
+            /**
+             * Snacks
+             * @default 7
+             */
+            snacks: number;
+            /**
+             * Preferred
+             * @default []
+             */
+            preferred: string[];
+            /**
+             * Variety
+             * @default some
+             * @enum {string}
+             */
+            variety: "repeat" | "some" | "different";
+            /**
+             * Store
+             * @default
+             */
+            store: string;
+            /**
+             * Have
+             * @default
+             */
+            have: string;
+            /**
+             * Notes
+             * @default
+             */
+            notes: string;
+        };
+        /** ShoppingRevise */
+        ShoppingRevise: {
+            /**
+             * Edit Id
+             * Format: uuid
+             */
+            edit_id: string;
+            /** Text */
+            text: string;
         };
         /**
          * StackIn
@@ -3191,6 +3506,235 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["SupplementPlanOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_shopping_api_shopping_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ShoppingOut"];
+                };
+            };
+        };
+    };
+    make_shopping_api_shopping_post: {
+        parameters: {
+            query: {
+                date: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ShoppingMake"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ShoppingList"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    patch_shopping_api_shopping__lid__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                lid: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ShoppingPatch"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ShoppingList"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    revise_shopping_api_shopping__lid__revise_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                lid: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ShoppingRevise"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ShoppingList"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    put_shopping_meal_api_shopping__lid__meals__mid__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                lid: string;
+                mid: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ShoppingMealIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ShoppingList"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    put_shopping_item_api_shopping__lid__items__iid__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                lid: string;
+                iid: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ShoppingItemIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ShoppingList"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_shopping_item_api_shopping__lid__items__iid__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                lid: string;
+                iid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ShoppingList"];
                 };
             };
             /** @description Validation Error */
