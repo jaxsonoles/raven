@@ -6,9 +6,10 @@ import asyncio
 import hmac
 import json
 import logging
+import re
 import sqlite3
 import uuid
-from contextlib import asynccontextmanager
+from contextlib import asynccontextmanager, contextmanager
 from typing import Annotated, Iterator
 
 from fastapi import APIRouter, Depends, FastAPI, File, Form, HTTPException, Path, Query, Request, UploadFile
@@ -16,12 +17,12 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel, TypeAdapter, ValidationError
 
-from . import body, coach, config, db, reminders, store, today, training
+from . import body, coach, config, db, reminders, shopping, store, today, training
 from .brain import BrainError
 from .knowledge import Knowledge
 from .models import (HHMM, ChatMessage, Citation, CustomExercise, FoodItem, Meal, MealDraft, MealIn, MenuAdvice, Metric, PlannedReminder, PlannedWorkout,
                      Profile, ProgramDraft, ProgramIn, Recommendation, Reminders, ShoppingItemIn, ShoppingList, ShoppingMake, ShoppingMealIn,
-                     ShoppingOut, ShoppingPatch, ShoppingRevise, StackIn, StackItem, SupplementPlan, Targets, WeeklyReview, WeightIn, Workout, WorkoutDraft, WorkoutIn)
+                     ShoppingOut, ShoppingPatch, ShoppingPrefs, ShoppingRevise, StackIn, StackItem, SupplementPlan, Targets, WeeklyReview, WeightIn, Workout, WorkoutDraft, WorkoutIn)
 
 log = logging.getLogger("raven")
 MAX_UPLOAD = 20 * 1024 * 1024
@@ -513,44 +514,122 @@ def make_plan(c: Conn, date: Day) -> SupplementPlanOut:
 OWN_ITEM = r"^own-[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$"
 
 
+def _shopping(c, lid: str) -> ShoppingList:
+    r = shopping.row(c, lid)
+    if not r:
+        raise HTTPException(404, "No such shopping list.")
+    p = store.profile(c)
+    return shopping.view(c, r, p.units, p.allergies)
+
+
+@contextmanager
+def _editing(c, lid: str):
+    try:
+        with shopping.editing(c, lid) as body:
+            yield body
+    except LookupError as e:
+        raise HTTPException(404, str(e)) from None
+
+
 @api.get("/shopping")
 def get_shopping(c: Conn) -> ShoppingOut:
     """The latest list, and what it was made from to start the next one."""
-    raise HTTPException(501, "Not built yet.")
+    raw = db.kv_get(c, "shopping_prefs")
+    last = shopping.latest(c)
+    return ShoppingOut(prefs=ShoppingPrefs.model_validate_json(raw) if raw else ShoppingPrefs(), list=_shopping(c, last["id"]) if last else None)
 
 
 @api.post("/shopping")
 def make_shopping(b: ShoppingMake, c: Conn, date: Day) -> ShoppingList:
     """Plan the week and its list. Takes a minute or two. Sending the same id again returns the list already made."""
-    raise HTTPException(501, "Not built yet.")
+    lid = str(b.id)
+    db.kv_set(c, "shopping_prefs", b.prefs.model_dump_json())  # kept even if the plan fails, so a retry starts from them
+    if not shopping.row(c, lid):
+        body = coach.shopping_list(c, cfg, b.prefs, date)
+        shopping.insert(c, lid, date, body)  # a retry that finished first wins; this one returns its list
+    return _shopping(c, lid)
 
 
 @api.put("/shopping/{lid}")
 def patch_shopping(lid: uuid.UUID, b: ShoppingPatch, c: Conn) -> ShoppingList:
-    raise HTTPException(501, "Not built yet.")
+    sent = {k: v for k, v in b.model_dump(include=b.model_fields_set).items() if v is not None}
+    with _editing(c, str(lid)) as body:
+        body.update(sent)
+    return _shopping(c, str(lid))
 
 
 @api.post("/shopping/{lid}/revise")
 def revise_shopping(lid: uuid.UUID, b: ShoppingRevise, c: Conn) -> ShoppingList:
     """Change the plan in the user's own words. Ticks, prices and their own items are kept."""
-    raise HTTPException(501, "Not built yet.")
+    if not b.text.strip():
+        raise HTTPException(422, "Say what to change.")
+    try:
+        coach.revise_shopping(c, cfg, str(lid), str(b.edit_id), b.text)
+    except LookupError as e:
+        raise HTTPException(404, str(e)) from None
+    except coach.Conflict as e:
+        raise HTTPException(409, str(e)) from None
+    return _shopping(c, str(lid))
 
 
 @api.put("/shopping/{lid}/meals/{mid}")
 def put_shopping_meal(lid: uuid.UUID, mid: str, b: ShoppingMealIn, c: Conn) -> ShoppingList:
-    raise HTTPException(501, "Not built yet.")
+    """0 turns a meal off. The slot's count follows, so the list stops asking for what the user chose not to have."""
+    with _editing(c, str(lid)) as body:
+        meal = next((m for m in body["meals"] if m["id"] == mid), None)
+        if not meal:
+            raise HTTPException(404, "No such meal on this list.")
+        body["asked"][meal["slot"]] = max(0, body["asked"][meal["slot"]] + b.times - meal["times"])
+        meal["times"] = b.times
+    return _shopping(c, str(lid))
 
 
 @api.put("/shopping/{lid}/items/{iid}")
 def put_shopping_item(lid: uuid.UUID, iid: str, b: ShoppingItemIn, c: Conn) -> ShoppingList:
     """An item on the list, or own-<uuid> with a `name` to add one of your own. Safe to send twice."""
-    raise HTTPException(501, "Not built yet.")
+    sent = b.model_dump(include=b.model_fields_set)
+    if sent.get("name") is not None:
+        sent["name"] = " ".join(sent["name"].split())
+        if not sent["name"]:
+            raise HTTPException(422, "Give it a name.")
+    own = re.fullmatch(OWN_ITEM, iid)
+    if iid.startswith("own-") and not own:
+        raise HTTPException(422, "Your own items have ids like own-<uuid>.")
+    with _editing(c, str(lid)) as body:
+        if own:
+            item = next((o for o in body["own"] if o["id"] == iid), None)
+            if not item:
+                if not sent.get("name"):
+                    raise HTTPException(422, "Give it a name.")
+                item = {"id": iid, "name": "", "aisle": "other", "packs": 1, "price_cents": None, "checked": False, "at_home": False}
+                body["own"].append(item)
+            for k, v in sent.items():
+                if k in ("name", "aisle") and v is None:
+                    continue  # can't be cleared
+                item[k] = (v or 1) if k == "packs" else (bool(v) if k in ("checked", "at_home") else v)
+        else:
+            p = body["products"].get(iid)
+            if not p:
+                raise HTTPException(404, "No such item on this list.")
+            st = body["state"].setdefault(iid, {})
+            for k in ("packs", "checked", "at_home"):  # a name or aisle sent for a planned item is ignored: those come from the plan
+                if k in sent:
+                    st[k] = sent[k]
+            if "price_cents" in sent:
+                shopping.remember_price(c, p, sent["price_cents"])
+    return _shopping(c, str(lid))
 
 
 @api.delete("/shopping/{lid}/items/{iid}")
 def delete_shopping_item(lid: uuid.UUID, iid: str, c: Conn) -> ShoppingList:
     """Only the user's own. Anything the meals need is marked `at_home` instead."""
-    raise HTTPException(501, "Not built yet.")
+    with _editing(c, str(lid)) as body:
+        if body["products"].get(iid):
+            raise HTTPException(422, "The meals need this. Mark it as at home instead.")
+        if not re.fullmatch(OWN_ITEM, iid):
+            raise HTTPException(404, "No such item on this list.")
+        body["own"] = [o for o in body["own"] if o["id"] != iid]
+    return _shopping(c, str(lid))
 
 
 # --- coach --------------------------------------------------------------------------------------------------------
