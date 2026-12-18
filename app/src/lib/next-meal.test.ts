@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import type { FoodIdea, FoodItem, NextMeal, Recommendation } from '@/api/types';
 import { readPrefill } from './food';
-import { IDEA_BASIS, ideaLabel, ideaMacros, ideaPrefill, mealAim, upNextPlan, visibleIdeas } from './next-meal';
+import { currentMeal, IDEA_BASIS, ideaLabel, ideaMacros, ideaPrefill, mealAim, upNextPlan, visibleIdeas } from './next-meal';
 
 const item: FoodItem = {
   name: 'Chicken breast', food_id: 'chicken_breast', grams: 170, kcal: 280, protein_g: 52, carbs_g: 0, fat_g: 6, fiber_g: 0, confidence: 'high',
@@ -23,6 +23,7 @@ const makeIdea = (title: string, source: FoodIdea['source'] = 'idea'): FoodIdea 
 
 const meal: NextMeal = {
   slot: 'dinner',
+  hour: 19,
   title: 'Dinner',
   note: 'You have 650 kcal and 45 g protein left for today.',
   kcal: 650,
@@ -69,6 +70,27 @@ describe('upNextPlan', () => {
   it('hides the card when nothing would appear in it', () => {
     expect(upNextPlan([], null, true).visible).toBe(false);
     expect(upNextPlan([rec('workout')], null, true).visible).toBe(false);
+  });
+});
+
+describe('currentMeal', () => {
+  it('shows a meal worked out for this hour', () => {
+    expect(currentMeal(meal, 19, false)).toBe(meal);
+  });
+
+  it('hides a copy from another hour, so breakfast is not suggested at dinner', () => {
+    expect(currentMeal({ ...meal, slot: 'breakfast', hour: 8 }, 19, false)).toBeNull();
+  });
+
+  it('hides a copy saved before the hour was sent', () => {
+    const { hour: _hour, ...old } = meal;
+    expect(currentMeal(old as NextMeal, 19, false)).toBeNull();
+  });
+
+  it('hides the meal when the refresh failed, and when there is none', () => {
+    expect(currentMeal(meal, 19, true)).toBeNull();
+    expect(currentMeal(null, 19, false)).toBeNull();
+    expect(currentMeal(undefined, 19, false)).toBeNull();
   });
 });
 

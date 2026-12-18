@@ -8,7 +8,7 @@ import type { FoodIdea, Macros, PlannedWorkout, Progress, Recommendation, Review
 import { counts, loadActive, type ActiveWorkout } from '@/lib/active-workout';
 import { daysBetween, leftText, recommendationRoute, reviewDue } from '@/lib/day-summary';
 import { addDays, niceDay, today } from '@/lib/dates';
-import { ideaLabel, ideaMacros, ideaPrefill, mealAim, upNextPlan, visibleIdeas } from '@/lib/next-meal';
+import { currentMeal, ideaLabel, ideaMacros, ideaPrefill, mealAim, upNextPlan, visibleIdeas } from '@/lib/next-meal';
 import { useUnits } from '@/lib/session';
 import { shortDose } from '@/lib/supplement-info';
 import { parseNumber, showLoad, showWater, showWeight, toKg, waterStep, waterStepLabel, weightUnit, type Units } from '@/lib/units';
@@ -101,8 +101,7 @@ export default function TodayScreen() {
 
               {isToday ? <NextWorkout /> : null}
 
-              {/* With no signal, a saved copy would suggest breakfast at dinner time. */}
-              <UpNext key={`${day}-${t.next_meal?.slot ?? ''}`} t={t} meal={query.error ? null : t.next_meal} isToday={isToday} logFood={logFood} go={go} onPickIdea={pickIdea} />
+              <UpNext key={`${day}-${t.next_meal?.slot ?? ''}`} t={t} meal={currentMeal(t.next_meal, isToday ? hour : 23, query.error !== null)} isToday={isToday} logFood={logFood} go={go} onPickIdea={pickIdea} />
 
               {showReview ? (
                 <Card onPress={() => go('/review')}>

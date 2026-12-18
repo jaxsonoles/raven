@@ -70,7 +70,8 @@ ALLERGENS = {
     "dairy": Allergen(_split("dairy, milk, lactose, cheese, casein, whey, butter, cream, yogurt, yoghurt, ghee, kefir"),
                       _split("milk, cheese, butter, cream, creamer, yogurt, yoghurt, whey, casein, ghee, kefir, latte, cappuccino, mocha, queso, mozzarella,"
                              "cheddar, parmesan, feta, ricotta, brie, swiss, provolone, alfredo, ranch, tzatziki, pizza, lasagna, quesadilla, custard, pesto,"
-                             "caesar, mcmuffin, gelato, frozen yogurt, mac and cheese, cheeseburger, nachos"),
+                             "caesar, mcmuffin, gelato, frozen yogurt, mac and cheese, cheeseburger, nachos, half and half, cheesecake, whipped topping,"
+                             "chowder, hot chocolate, milkshake, big mac"),
                       _split("peanut butter, almond butter, nut butter, cashew butter, cocoa butter, butternut, butter bean, coconut milk, almond milk,"
                              "oat milk, soy milk, rice milk, coconut cream, cream of tartar")),
     "egg": Allergen(_split("egg, mayo, mayonnaise"), _split("egg, mayo, mayonnaise, omelet, omelette, frittata, quiche, aioli, custard, mcmuffin, pancake, waffle,"
@@ -79,8 +80,11 @@ ALLERGENS = {
                        _split("wheat, bread, toast, bagel, pasta, spaghetti, noodle, ramen, udon, flour, wrap, pita, bun, sandwich, sub, burger, pizza,"
                               "cracker, pretzel, cereal, granola, oat, oats, oatmeal, barley, rye, couscous, croissant, muffin, biscuit, pancake, waffle,"
                               "cookie, cake, brownie, doughnut, pastry, pie, breaded, tempura, soy sauce, teriyaki, beer, seitan, crouton, lo mein,"
-                              "mcmuffin, nugget, tender, cheerios, corn flakes, graham, goldfish, sushi, gyro, burrito, quesadilla, pho, malt"),
-                       _split("corn tortilla, rice noodle, gluten free, rice cake")),
+                              "mcmuffin, nugget, tender, cheerios, corn flakes, graham, goldfish, sushi, gyro, burrito, quesadilla, pho, malt, lasagna,"
+                              "macaroni, mac and cheese, cornbread, roll, cheesecake, cheeseburger, big mac, quarter pounder, mcchicken, corn dog,"
+                              "onion ring, mozzarella stick, fajita, fried chicken, general tso, orange chicken, sesame chicken, gravy, chowder,"
+                              "dumpling, gnocchi, ravioli, tortellini, stuffing, crepe, calzone, wonton, potsticker, panko, breadcrumb"),
+                       _split("corn tortilla, rice noodle, gluten free, rice cake, bunless cheeseburger, bunless burger")),
     "soy": Allergen(_split("soy, soya, soybean, tofu, edamame, tempeh, miso"), _split("soy, soya, tofu, edamame, tempeh, miso, tamari, teriyaki, veggie burger, meatless")),
     "peanut": Allergen(_split("peanut, groundnut"), _split("peanut, groundnut, satay, pad thai, trail mix, mixed nut, kung pao, snickers")),
     "tree_nut": Allergen(_split("tree nut, almond, walnut, cashew, pecan, pistachio, hazelnut, macadamia, brazil nut, pine nut"),
@@ -184,6 +188,7 @@ class Rules:
     unknown: bool = False  # allergic to a food outside the groups: leave out anything whose ingredients aren't listed
     plain: bool = False  # allergic to something in PLAIN
     unread: str = ""  # an allergy we can't read, as written: no ideas at all
+    unread_in: str = ""  # the profile field it's in, as Settings names it
     kosher: bool = False
 
     def avoid(self, text: str) -> None:
@@ -197,10 +202,11 @@ class Rules:
                 *head, last = p.split()
                 self.disliked.add(" ".join([*head, _singular(last)]))
 
-    def allergy(self, text: str) -> None:
-        """Accounts for every word: an allergen, a food, or filler. Anything left over is `unread`, and then there are no ideas."""
+    def allergy(self, text: str, where: str = "allergies", lenient: bool = False) -> None:
+        """Accounts for every word: an allergen, a food, or filler. Anything left over is `unread`, and then there are no ideas.
+        Lenient is for Conditions, which holds much that isn't food: there only what can be read counts."""
         t = _plain(re.sub(r"[^a-z' ]", " ", _spelled(text)))
-        groups = {g for g, a in ALLERGENS.items() if _terms(a.said).search(_without(t, a.safe))}
+        groups = set().union(*(_said(part) for part in re.split(r"[,;:/|\n.+&()!?]", _spelled(text))))
         if re.search(_word("nut"), _without(t, ("tree nut",))):
             groups |= {"peanut", "tree_nut"}  # "nuts" means both to most people
         if re.search(_word("seafood"), t):
@@ -231,14 +237,18 @@ class Rules:
                     left.append(words[i])
                     i += 1
             words = left
+        if lenient and not ALLERGY.search(text.lower()):
+            fam = other = table = set()  # "celiac, fatty liver": the liver is no allergy
         self.words |= fam | other | table
         self.unknown |= bool(fam or other or table)
         strange = [w for w in left if w not in FILLER]
-        only_filler = not (found or self.unknown) and _without(t, NOT_FOOD).split() == _plain(t).split()
+        only_filler = not (found or fam or other or table) and _without(t, NOT_FOOD).split() == _plain(t).split()
+        if lenient or self.unread:
+            return
         if strange:
-            self.unread = " ".join(strange)[:40]
+            self.unread, self.unread_in = " ".join(strange)[:40], where
         elif only_filler and not NEGATED.search(t):
-            self.unread = " ".join(text.split())[:40]  # "severe allergy", but to what?
+            self.unread, self.unread_in = " ".join(text.replace(",", " ").split())[:40], where  # "severe allergy", but to what?
 
     @staticmethod
     def _families(text: str) -> tuple[set[str], str]:
@@ -257,7 +267,17 @@ def _without(text: str, words: tuple[str, ...]) -> str:
     return t
 
 
+def _said(part: str) -> set[str]:
+    """The allergen groups one item of a list names. "Soy milk" is soy, but only as the whole item: "soy, milk" and "soy milk eggs" are each thing
+    they say. And "gluten free" written by the person is about gluten, though on a label it clears the food."""
+    t = _plain(re.sub(r"[^a-z' ]", " ", part))
+    alone = all(w in FILLER for w in _without(t, SAID_SAFE).split())
+    return {g for g, a in ALLERGENS.items() if _terms(a.said).search(_without(t, a.safe) if alone else t)}
+
+
+SAID_SAFE = tuple(s for a in ALLERGENS.values() for s in a.safe if not s.endswith(" free"))
 ALLERGY = re.compile(r"allerg|intoleran|anaphyla|\bco?eliac\b")
+PREFER = re.compile(r"\s*(?:and\s+|but\s+)?(?:i\s+)?(?:just\s+|really\s+|also\s+)?(?:hate|dislike|(?:don'?t|do not) like|not a fan of)\b")
 AVOID = re.compile(r"\s*(?:and\s+|but\s+)?(?:i\s+)?(?:no|avoid|without|(?:don'?t|do not) (?:eat|like)|can'?t (?:eat|have)|cannot (?:eat|have)|never|not|hate|dislike)\b")
 
 
@@ -267,18 +287,23 @@ def _clauses(text: str, default: str) -> dict[str, list[str]]:
     for sentence in re.split(r"[.;\n]", text.lower().replace("’", "'")):
         mode = default
         for c in sentence.split(","):
-            mode = "allergy" if ALLERGY.search(c) else "avoid" if AVOID.match(c) and mode != "allergy" else mode
+            # a taste ends a list of allergies: "not allergic to anything, just hate olives"
+            mode = "allergy" if ALLERGY.search(c) else "avoid" if PREFER.match(c) or (AVOID.match(c) and mode != "allergy") else mode
             out[mode].append(c)
     return out
 
 
-def rules(diet_style: str, allergies: str, dislikes: str, foods: dict[str, dict]) -> Rules:
+def rules(diet_style: str, allergies: str, dislikes: str, foods: dict[str, dict], conditions: str = "") -> Rules:
     r = Rules()
     note, rest = _clauses(re.sub(r"(?i)^\s*no specific diet\b", "", diet_style), ""), _clauses(dislikes, "avoid")
-    said = [allergies, *note["allergy"], *rest["allergy"]]  # an allergy is one wherever it's written
-    if any(re.search(r"\w", x) for x in said):
+    # an allergy is one wherever it's written
+    said = [("allergies", allergies, False), ("diet", " , ".join(note["allergy"]), False), ("dislikes", " , ".join(rest["allergy"]), False),
+            *(("conditions", c, True) for c in _clauses(conditions, "")["allergy"])]
+    if any(re.search(r"\w", x) for _, x, _ in said):
         r.known = _known(tuple(_food_text(f) for f in foods.values()))
-        r.allergy(" , ".join(said))
+        for where, x, lenient in said:
+            if re.search(r"\w", x):
+                r.allergy(x, where, lenient)
     for c in note["avoid"] + rest["avoid"]:
         r.avoid(c)
     d = _plain(diet_style)
@@ -287,9 +312,11 @@ def rules(diet_style: str, allergies: str, dislikes: str, foods: dict[str, dict]
                      (r"\bhigh protein\b", "high_protein"), (r"\bmediterranean\b", "mediterranean")):
         if re.search(pat, d):
             r.diet.add(tag)
-    r.groups |= {g for g, ws in BROAD.items() if any(re.search(_word(w) + " free", d) for w in ws)}  # "dairy free", "soy-free"
+    free = {g for g, ws in BROAD.items() if any(re.search(_word(w) + " free", d) for w in ws)}  # "dairy free", "soy-free"
     if re.search(r"\bnuts? free\b", _without(d, ("tree nut free",))):
-        r.groups.add("peanut")
+        free.add("peanut")
+    r.groups |= free
+    r.allergic |= free  # as strict as an allergy: names alone miss the flour in a lasagna
     if re.search(r"\bhalal\b", d):
         r.words |= set(PORK + ALCOHOL) - {"old fashioned", "cocktail"}  # oats and fruit
     if re.search(r"\bkosher\b", d):
@@ -339,7 +366,9 @@ def _blocked(text: str, groups: set[str], r: Rules) -> bool:
     t = _plain(text)
     if r.words and _terms(tuple(sorted(r.words))).search(t):
         return True
-    return bool(r.disliked) and bool(_terms(tuple(sorted(r.disliked))).search(re.sub(r"\b[a-z]+ oils?\b", " ", t)))
+    oils = tuple(sorted(d for d in r.disliked if d.split()[-1] == "oil"))  # an olive hater keeps olive oil, unless it's the oil they named
+    rest = tuple(sorted(r.disliked - set(oils)))
+    return bool(oils and _terms(oils).search(t)) or bool(rest and _terms(rest).search(re.sub(r"\b[a-z]+ oils?\b", " ", t)))
 
 
 def _meaty(text: str) -> bool:
@@ -374,6 +403,7 @@ def _num(x: float) -> str:
 def _plural(word: str, n: float) -> str:
     if n <= 1 or word in ("tbsp", "tsp", "oz") or re.search(r"[^s]s$", word):  # "black olives" already is
         return word
+    word, sep, tail = word.partition(" with ")  # "2 burgers with cheese"
     head, _, last = word.rpartition(" ")
     if last.endswith("y") and last[-2:-1] not in "aeiou":
         last = last[:-1] + "ies"
@@ -381,7 +411,7 @@ def _plural(word: str, n: float) -> str:
         last += "es"
     elif last and last[-1].isalpha():
         last += "s"
-    return f"{head} {last}".strip()
+    return f"{head} {last}".strip() + sep + tail
 
 
 def _frac(s: str) -> float:
@@ -440,10 +470,18 @@ def _scaled(item: dict, food: dict, f: float, units: str) -> tuple[float, str]:
     return amount * grams_each, _say(amount, measure, tail, item["say"], amount * grams_each, units)
 
 
-def _logged_say(i: FoodItem, food: dict | None, units: str) -> str:
+def _short(name: str) -> str:
+    """A table name as it's said: "Salmon, Atlantic farmed, cooked" is salmon."""
+    return re.sub(r"\s*\(.*?\)", "", name).split(",")[0].strip() or name
+
+
+def _logged_say(i: FoodItem, food: dict | None, units: str, says: dict[str, str] | None = None) -> str:
     """A logged item as a person says it: a table portion when one fits, otherwise its weight."""
-    first = i.name.split(" ")[0]
-    name = i.name if first.lower() in PROPER or i.name[1:] != i.name[1:].lower() else i.name[:1].lower() + i.name[1:]
+    said = i.name
+    if food and i.name == food["name"]:  # straight from the table, as a tapped idea is saved
+        said = (says or {}).get(food["id"]) or _short(i.name)
+    first = said.split(" ")[0]
+    name = said if first.lower() in PROPER or said[1:] != said[1:].lower() else said[:1].lower() + said[1:]
     labels = [(p, *_label(p["label"])) for p in (food or {}).get("portions", [])]
     if any(m == "oz" for _, _, m, _ in labels):
         labels = []  # meat and fish read best by weight
@@ -460,10 +498,10 @@ def _logged_say(i: FoodItem, food: dict | None, units: str) -> str:
     return _weight(i.grams, name, units)
 
 
-def _logged_portions(m: Meal, foods: list[dict | None], units: str) -> str:
+def _logged_portions(m: Meal, foods: list[dict | None], units: str, says: dict[str, str] | None = None) -> str:
     if len(m.items) == 1 and not foods[0] and _plain(m.items[0].name) == _plain(m.title):
         return _weight(m.items[0].grams, "", units).strip() if m.items[0].grams > 0 else ""  # the title already names it
-    said = [_logged_say(i, f, units) for i, f in zip(m.items, foods) if i.grams > 0]
+    said = [_logged_say(i, f, units, says) for i, f in zip(m.items, foods) if i.grams > 0]
     return ", ".join(said) if len(said) <= 4 else ", ".join(said[:3]) + f" and {len(said) - 3} more"  # they know the meal
 
 
@@ -591,11 +629,12 @@ def _sum(items: list[FoodItem]) -> dict:
     return {k: round(sum(getattr(i, k) for i in items), 1) for k in store.MACROS}
 
 
-def _curated(kb: Knowledge, slot: str, aim: Aim, r: Rules, units: str) -> list[tuple[float, str, FoodIdea]]:
+def _curated(kb: Knowledge, today: list[Meal], slot: str, aim: Aim, r: Rules, units: str) -> list[tuple[float, str, FoodIdea]]:
+    eaten = {m.title.strip().lower() for m in today}
     out = []
     for idea in kb.meal_ideas:
         foods = [kb.foods.get(i["food"]) for i in idea["items"]]
-        if not {"snack" if slot == "late" else slot, "snack" if aim.lean else ""} & set(idea["slots"]) or None in foods:
+        if not {"snack" if slot == "late" else slot, "snack" if aim.lean else ""} & set(idea["slots"]) or None in foods or idea["title"].lower() in eaten:
             continue
         text = " ".join([idea["title"], *(i["say"] for i in idea["items"]), *map(_food_text, foods)])
         if _blocked(text, set(idea["contains"]), r) or any(_risky(f, r) for f in foods):
@@ -631,9 +670,11 @@ def _yours(conn: sqlite3.Connection, kb: Knowledge, day: str, today: list[Meal],
     eaten = {m.title.strip().lower() for m in today}
     counts = dict(conn.execute("SELECT lower(trim(title)), COUNT(*) FROM meals WHERE date <= ? GROUP BY 1", (day,)).fetchall())
     fits_slot = {"breakfast": {"breakfast"}, "lunch": {"lunch", "dinner"}, "dinner": {"lunch", "dinner"}, "snack": {"snack"}, "late": {"snack"}}[slot]
+    says = {i["food"]: i["say"] for idea in reversed(kb.meal_ideas) for i in idea["items"]}
     out = []
     for m in store.recent_meals(conn, 60):
-        if m.title.strip().lower() in eaten or m.date > day or m.slot not in fits_slot or not _real(m, kb) or _drink_or_pill(m, kb):
+        # a drink or a pill is no meal to repeat, but penne alla vodka with chicken is
+        if m.title.strip().lower() in eaten or m.date > day or m.slot not in fits_slot or not _real(m, kb) or (_drink_or_pill(m, kb) and m.protein_g < 25):
             continue
         eaten.add(m.title.strip().lower())  # the same title with a stray space is the same meal
         foods = [kb.foods.get(i.food_id or "") for i in m.items]
@@ -652,7 +693,7 @@ def _yours(conn: sqlite3.Connection, kb: Knowledge, day: str, today: list[Meal],
         main = max(m.items, key=lambda i: i.protein_g)
         why = f"You've had this {n} times" if n > 1 else "You've logged this before"
         out.append((_score(mac, aim, 0.5 + min(n, 4) * 0.05), _family(main.food_id, main.name),
-                    FoodIdea(title=m.title, portions=_logged_portions(m, foods, units), why=why, source="yours",
+                    FoodIdea(title=m.title, portions=_logged_portions(m, foods, units, says), why=why, source="yours",
                              items=m.items, kcal=m.kcal, protein_g=m.protein_g, carbs_g=m.carbs_g, fat_g=m.fat_g, fiber_g=m.fiber_g)))
     return out
 
@@ -666,6 +707,7 @@ def _pick(scored: list[tuple[float, str, FoodIdea]]) -> list[FoodIdea]:
         for n in order:
             _, fam, idea = ranked[n]
             if len(chosen) < MAX_IDEAS and n not in chosen and [ranked[c][1] for c in chosen].count(fam) < limit \
+                    and idea.title.strip().lower() not in {ranked[c][2].title.strip().lower() for c in chosen} \
                     and (idea.source != "yours" or sum(ranked[c][2].source == "yours" for c in chosen) < MAX_YOURS):
                 chosen.append(n)
     return [ranked[c][2] for c in sorted(chosen)]
@@ -676,7 +718,7 @@ def plan(conn: sqlite3.Connection, kb: Knowledge, day: str, hour: int) -> NextMe
     if not t:
         return None
     p = store.profile(conn)
-    r = rules(p.diet_style, p.allergies, p.dislikes, kb.foods)
+    r = rules(p.diet_style, p.allergies, p.dislikes, kb.foods, p.conditions)
     today = store.meals(conn, day, day)
     eaten = store.intake_by_day(conn, day, day).get(day, dict.fromkeys(store.MACROS, 0))
     had = {m.slot for m in today if _real(m, kb)}
@@ -687,9 +729,9 @@ def plan(conn: sqlite3.Connection, kb: Knowledge, day: str, hour: int) -> NextMe
     if aim is None:
         note = "You're past today's calories, and protein is covered. Nothing more is needed today." if eaten["kcal"] > t.kcal + 100 \
             else "Calories and protein are covered for today."
-        return NextMeal(slot=sent, title="You're set for today", note=note, kcal=0, protein_g=0, ideas=[])
+        return NextMeal(slot=sent, hour=hour, title="You're set for today", note=note, kcal=0, protein_g=0, ideas=[])
     if r.unread:
-        ideas, note = [], aim.note + f' No food ideas, because Raven can\'t read "{r.unread}" in your allergies. Check it in Settings.'
+        ideas, note = [], aim.note + f' No food ideas, because Raven can\'t read "{r.unread}" in your {r.unread_in}. Check it in Settings.'
     else:
-        ideas, note = _pick(_curated(kb, slot, aim, r, p.units) + _yours(conn, kb, day, today, slot, aim, r, p.units)), aim.note
-    return NextMeal(slot=sent, title="Snack" if slot == "late" and hour < 17 else TITLE[slot], note=note, kcal=int(round(aim.kcal, -1)), protein_g=int(5 * round(aim.protein / 5)), ideas=ideas)
+        ideas, note = _pick(_curated(kb, today, slot, aim, r, p.units) + _yours(conn, kb, day, today, slot, aim, r, p.units)), aim.note
+    return NextMeal(slot=sent, hour=hour, title="Snack" if slot == "late" and hour < 17 else TITLE[slot], note=note, kcal=int(round(aim.kcal, -1)), protein_g=int(5 * round(aim.protein / 5)), ideas=ideas)

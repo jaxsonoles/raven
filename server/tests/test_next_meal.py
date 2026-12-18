@@ -413,3 +413,95 @@ def test_a_long_logged_meal_is_shortened(conn):
     log(conn, "dinner", "Bowl", 0, 0, day="2026-06-20", items=items)
     y = next(i for i in plan(conn, REAL, D, 19).ideas if i.source == "yours")
     assert y.portions == "3 1/2 oz chicken, 3 1/2 oz rice, 3 1/2 oz beans and 3 more" and len(y.items) == 6
+
+
+# --- from the review before merging -------------------------------------------------------------------------------
+@pytest.mark.parametrize("said, groups", [
+    ("soy, milk", {"soy", "dairy"}), ("Soy/milk", {"soy", "dairy"}), ("wheat, soy, milk", {"gluten", "soy", "dairy"}), ("Shellfish; soy; milk", {"shellfish", "soy", "dairy"}),
+    ("almond, milk", {"tree_nut", "dairy"}), ("soy\nmilk", {"soy", "dairy"}), ("soy milk eggs", {"soy", "dairy", "egg"}), ("peanut, butter", {"peanut", "dairy"}),
+    ("oyster, mushroom", {"shellfish"}), ("gluten free, shellfish", {"gluten", "shellfish"}), ("dairy free, gluten free", {"dairy", "gluten"}), ("gluten free", {"gluten"}),
+    ("soy milk", {"soy"}), ("allergic to almond milk", {"tree_nut"}), ("peanut butter", {"peanut"}), ("oyster mushrooms", set()), ("peanut butter and almond milk", {"peanut", "tree_nut"}),
+])
+def test_each_item_of_an_allergy_list_counts(said, groups):
+    r = rules("No specific diet", said, "", REAL.foods)
+    assert (r.groups, r.allergic, r.unread) == (groups, groups, "")
+
+
+def test_a_list_of_allergies_leaves_all_of_them_out(conn):
+    for said, never in (("soy, milk", "yogurt|cheese|feta|milk|tofu|edamame"), ("gluten free, shellfish", "toast|bread|oat|pita|sandwich|shrimp"), ("oyster, mushroom", "shrimp|mushroom")):
+        ideas = ideas_all_day(conn, allergies=said)
+        assert ideas and not re.search(rf"\b(?:{never})", food_words(ideas)), said
+
+
+def test_conditions_are_read_for_allergies_but_never_stop_the_ideas(conn):
+    for said, never in (("celiac disease", "toast|bread|oat|mcmuffin|pasta|granola"), ("Type 2 diabetes, lactose intolerance", "yogurt|cheese|milk"),
+                        ("Asthma. Allergies: peanuts, shellfish", "peanut|shrimp")):
+        ideas = ideas_all_day(conn, conditions=said)
+        assert ideas and not re.search(rf"\b(?:{never})", food_words(ideas)), said
+    everything = [i.title for i in ideas_all_day(conn)]
+    for said in ("allergic rhinitis", "asthma, seasonal allergies", "high blood pressure", "IBS", "celiac ruled out? no: fatty liver", "no known allergies"):
+        r = rules("", "", "", REAL.foods, said)
+        assert r.unread == "", said
+    for said in ("allergic rhinitis", "asthma, seasonal allergies", "high blood pressure", "no known allergies", "hypothyroid, fatty liver"):
+        assert [i.title for i in ideas_all_day(conn, conditions=said)] == everything, said
+    assert rules("", "", "", REAL.foods, "celiac, fatty liver").unknown is False
+
+
+def test_gluten_free_as_a_diet_is_as_strict_as_an_allergy(conn):
+    items = lambda fid: [FoodItem(name=REAL.foods[fid]["name"], food_id=fid, grams=400, kcal=720, protein_g=55, carbs_g=60, fat_g=25)]  # noqa: E731
+    for n, fid in enumerate(("lasagna-meat", "mac-and-cheese", "cornbread", "cheesecake", "half-and-half", "chicken-breast-roasted")):
+        log(conn, "dinner", f"Dinner {fid}", 0, 0, day="2026-06-2%d" % n, items=items(fid))
+    for note, ok in (("Gluten free", {"half-and-half", "chicken-breast-roasted"}), ("dairy free", {"chicken-breast-roasted"}), ("No specific diet. Gluten-free", {"half-and-half", "chicken-breast-roasted"})):
+        profile(conn, diet_style=note)
+        assert {i.title for i in plan(conn, REAL, D, 19).ideas if i.source == "yours"} == {f"Dinner {x}" for x in ok}, note
+    assert ALLERGENS["gluten"].hit("Lasagna with meat") and ALLERGENS["gluten"].hit("Cinnamon roll") and ALLERGENS["dairy"].hit("Half and half")
+    assert not ALLERGENS["gluten"].hit("Bunless cheeseburger with salad")
+
+
+def test_the_note_names_the_field_it_could_not_read(conn):
+    for kw, where, word in ((dict(allergies="penuts"), "allergies", "penuts"), (dict(diet_style="I'm celiac so no bread"), "diet", "so"),
+                            (dict(dislikes="olives, allergic to penuts"), "dislikes", "penuts")):
+        profile(conn, **kw)
+        n = plan(conn, REAL, D, 19)
+        assert n.ideas == [] and f'can\'t read "{word}" in your {where}.' in n.note, kw
+    ideas = ideas_all_day(conn, dislikes="not allergic to anything, just hate olives")
+    assert ideas and not re.search(r"\bolives?\b(?! oil)", food_words(ideas))
+
+
+def test_disliking_an_oil_leaves_out_that_oil(conn):
+    assert "olive oil" in " ".join(i.portions for i in ideas_all_day(conn, dislikes="olives"))
+    for said in ("olive oil", "oil"):
+        ideas = ideas_all_day(conn, dislikes=said)
+        assert ideas and "olive oil" not in " ".join(i.portions for i in ideas), said
+
+
+def test_an_idea_once_logged_is_not_listed_twice_or_again_the_same_day(conn):
+    first = next(i for i in plan(conn, REAL, D, 19).ideas if i.source == "idea")
+    store.save_meal(conn, str(uuid.uuid4()), MealIn(date="2026-06-29", slot="dinner", title=first.title, source="manual", items=first.items))
+    titles = [i.title for i in plan(conn, REAL, D, 19).ideas]
+    assert titles.count(first.title) == 1 and len(titles) == len(set(titles))
+    yours = next(i for i in plan(conn, REAL, D, 19).ideas if i.title == first.title)
+    assert yours.source == "yours" and "," not in re.sub(r", (?=\d)", "; ", yours.portions) and "(" not in yours.portions  # "salmon", not the table's full name
+    store.save_meal(conn, str(uuid.uuid4()), MealIn(date=D, slot="lunch", title=first.title, source="manual", items=first.items))
+    assert first.title not in [i.title for i in plan(conn, REAL, D, 19).ideas]
+
+
+def test_table_names_are_said_short_and_plural_on_the_noun():
+    say = lambda fid, g: next_meal._logged_say(FoodItem(name=REAL.foods[fid]["name"], food_id=fid, grams=g, kcal=1, protein_g=0, carbs_g=0, fat_g=0), REAL.foods[fid], "us")  # noqa: E731
+    assert say("salmon-farmed-cooked", 213).endswith("oz salmon") or "," not in say("salmon-farmed-cooked", 213)
+    assert "(" not in say("pasta-whole-grain-cooked", 310) and next_meal._plural("lasagna with meat", 2) == "lasagnas with meat"
+
+
+def test_a_real_meal_named_after_a_drink_can_come_back(conn):
+    for n, title in enumerate(("Penne alla vodka with chicken", "Rum-glazed pork", "Turkey chili")):
+        log(conn, "dinner", title, 720, 55, day="2026-06-2%d" % n)
+    log(conn, "dinner", "3 Miller Lites + Corona", 720, 8, day="2026-06-24")
+    log(conn, "dinner", "Daily supplement stack", 720, 20, day="2026-06-24")
+    titles = {i.title for i in plan(conn, REAL, D, 19).ideas if i.source == "yours"}
+    assert titles == {"Penne alla vodka with chicken", "Rum-glazed pork", "Turkey chili"}
+
+
+def test_the_plan_says_which_hour_it_is_for(conn):
+    assert plan(conn, REAL, D, 8).hour == 8 and plan(conn, REAL, D, 19).hour == 19
+    log(conn, "breakfast", "Everything", 2400, 170)
+    assert plan(conn, REAL, D, 13).hour == 13

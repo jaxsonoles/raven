@@ -26,6 +26,14 @@ export function upNextPlan(
   return { safety, meal, other, visible: safety.length > 0 || meal !== null || other.length > 0 };
 }
 
+/**
+ * The meal to show, or null when it was worked out for another hour or the refresh failed. A saved copy shows first while
+ * the day reloads, and one from this morning would suggest breakfast at dinner time and log dinner as breakfast.
+ */
+export function currentMeal(nextMeal: NextMeal | null | undefined, hour: number, failed: boolean): NextMeal | null {
+  return nextMeal && !failed && nextMeal.hour === hour ? nextMeal : null;
+}
+
 /** "Aim for about 650 kcal · 45 g protein", or null when both targets are 0. */
 export function mealAim(meal: Pick<NextMeal, 'kcal' | 'protein_g'>): string | null {
   const kcal = Math.round(meal.kcal);

@@ -1208,6 +1208,11 @@ export interface components {
              * @enum {string}
              */
             slot: "breakfast" | "lunch" | "dinner" | "snack";
+            /**
+             * Hour
+             * @default 0
+             */
+            hour: number;
             /** Title */
             title: string;
             /** Note */

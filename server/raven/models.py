@@ -401,6 +401,7 @@ class FoodIdea(BaseModel):
 
 class NextMeal(BaseModel):
     slot: Slot
+    hour: int = 0  # the hour this was worked out for; a copy from another hour is out of date
     title: str  # "Dinner", or "You're set for today"
     note: str  # one or two sentences on why this amount
     kcal: int  # what to aim for in this meal, not the whole day; 0 when nothing more is needed
