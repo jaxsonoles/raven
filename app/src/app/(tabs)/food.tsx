@@ -4,9 +4,10 @@ import { useState } from 'react';
 import { View } from 'react-native';
 
 import { api, useQuery } from '@/api/client';
-import type { Meal, TargetsOut } from '@/api/types';
+import type { Meal, ShoppingOut, TargetsOut } from '@/api/types';
 import { today } from '@/lib/dates';
 import { bySlot, macroLine, repeatMeal, slotName, totals } from '@/lib/food';
+import { shoppingCardDetail } from '@/lib/shopping';
 import { Button, Card, Divided, ListRow, Loaded, Meter, Row, Screen, Text, attempt, tell } from '@/ui/kit';
 import { DayStepper } from '@/ui/meal-editor';
 import { space } from '@/ui/theme';
@@ -17,6 +18,7 @@ export default function FoodTab() {
   const meals = useQuery<Meal[]>('/meals', { start: date, end: date });
   const targets = useQuery<TargetsOut>('/targets', { date });
   const recent = useQuery<Meal[]>('/meals/recent');
+  const shopping = useQuery<ShoppingOut>('/shopping');
 
   const again = (m: Meal) => attempt(async () => {
     const reached = await api.offline('PUT', `/meals/${Crypto.randomUUID()}`, repeatMeal(m, today()));
@@ -31,7 +33,7 @@ export default function FoodTab() {
   );
 
   return (
-    <Screen title="Food" onRefresh={() => Promise.all([meals.reload(), targets.reload(), recent.reload()])}>
+    <Screen title="Food" onRefresh={() => Promise.all([meals.reload(), targets.reload(), recent.reload(), shopping.reload()])}>
       <DayStepper date={date} onChange={setDate} />
 
       <Loaded query={meals}>
@@ -68,6 +70,12 @@ export default function FoodTab() {
       </Loaded>
 
       {meals.data == null ? actions : null}
+
+      <Card>
+        <ListRow title="Shopping list" detail={shopping.data ? shoppingCardDetail(shopping.data.list) : undefined}
+          label={`Shopping list. ${shopping.data ? shoppingCardDetail(shopping.data.list) : 'Open'}`}
+          onPress={() => router.push('/shopping')} />
+      </Card>
 
       <Loaded query={recent}>
         {(list) => list.length ? (

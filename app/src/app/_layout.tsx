@@ -37,6 +37,8 @@ function Routes() {
           <Stack.Screen name="log-food" options={{ title: 'Log food', ...modal }} />
           <Stack.Screen name="menu" options={{ title: 'Menu', ...modal }} />
           <Stack.Screen name="meal/[id]" options={{ title: 'Meal' }} />
+          <Stack.Screen name="shopping" options={{ title: 'Shopping list' }} />
+          <Stack.Screen name="shopping-setup" options={{ title: 'Plan my week', ...modal }} />
           {/* One instance only: two copies (a double tap on Resume) would each save their own state over the other's. */}
           <Stack.Screen name="workout" options={{ title: 'Workout', gestureEnabled: false }} dangerouslySingular={() => 'active-workout'} />
           <Stack.Screen name="workout-log/[id]" options={{ title: 'Workout' }} />

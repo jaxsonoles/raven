@@ -4,7 +4,8 @@
 
 A personal fitness, nutrition and supplement coach. Log food by photo or by
 saying what you ate, photograph a menu and get told what to order, log workouts
-in one tap a set, and ask a coach that answers from a library of fact-checked
+in one tap a set, turn a weekly budget and the meals you like into a shopping
+list, and ask a coach that answers from a library of fact-checked
 research with citations.
 
 Built for one person. Your data stays in a SQLite file on your own server.
@@ -21,7 +22,7 @@ iPhone app (app/, Expo)  ──HTTPS over Tailscale──▶  server/ (FastAPI +
 |---|---|
 | `knowledge/docs/` | Research library. Every claim is graded and cited; `AUTHORING.md` has the rules |
 | `knowledge/structured/` | Supplements, exercises, programs, foods and meal ideas as JSON; `SCHEMA.md` describes them |
-| `server/raven/` | API. `body.py` calorie maths, `training.py` progression, `knowledge.py` search, `coach.py` everything that asks Claude, `reminders.py` the phone's reminder plan |
+| `server/raven/` | API. `body.py` calorie maths, `training.py` progression, `knowledge.py` search, `coach.py` everything that asks Claude, `shopping.py` the shopping list's amounts, packs, cost and checks, `reminders.py` the phone's reminder plan |
 | `app/src/` | The app. `app/` screens, `ui/` building blocks, `api/client.ts` offline cache and write queue |
 | `tools/` | Paper lookup and the checkers for citations and JSON |
 | `docs/` | TestFlight steps, WHOOP integration notes, product research |

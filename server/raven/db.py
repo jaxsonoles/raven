@@ -61,6 +61,15 @@ MIGRATIONS = [
     ALTER TABLE stack ADD COLUMN auto_from TEXT;
     ALTER TABLE stack_log ADD COLUMN auto INTEGER NOT NULL DEFAULT 0;
     """,
+    # A list's plan, ticks and the user's own items live in `body`; amounts and cost are worked out from it on every read.
+    # `shopping_prices` is a price the user corrected, for that product name and pack (size in g, ml or each), used by every later list.
+    """
+    CREATE TABLE shopping_lists (id TEXT PRIMARY KEY, date TEXT NOT NULL, created_at TEXT NOT NULL, body TEXT NOT NULL);
+    CREATE INDEX shopping_lists_created ON shopping_lists(created_at);
+    CREATE TABLE shopping_prices (
+      name TEXT NOT NULL, unit TEXT NOT NULL, size REAL NOT NULL, price_cents INTEGER NOT NULL, label TEXT NOT NULL, updated_at TEXT NOT NULL,
+      PRIMARY KEY (name, unit, size));
+    """,
 ]
 
 
