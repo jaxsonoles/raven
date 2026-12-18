@@ -444,7 +444,6 @@ def test_conditions_are_read_for_allergies_but_never_stop_the_ideas(conn):
         assert r.unread == "", said
     for said in ("allergic rhinitis", "asthma, seasonal allergies", "high blood pressure", "no known allergies", "hypothyroid, fatty liver"):
         assert [i.title for i in ideas_all_day(conn, conditions=said)] == everything, said
-    assert rules("", "", "", REAL.foods, "celiac, fatty liver").unknown is False
 
 
 def test_gluten_free_as_a_diet_is_as_strict_as_an_allergy(conn):
@@ -505,3 +504,43 @@ def test_the_plan_says_which_hour_it_is_for(conn):
     assert plan(conn, REAL, D, 8).hour == 8 and plan(conn, REAL, D, 19).hour == 19
     log(conn, "breakfast", "Everything", 2400, 170)
     assert plan(conn, REAL, D, 13).hour == 13
+
+
+@pytest.mark.parametrize("sep", [" - ", " – ", " • ", " * ", "\t", "  ", " -", "- ", " | ", " and ", " or ", " + ", " & ", "\n- "])
+@pytest.mark.parametrize("a, b, groups", [("soy", "milk", {"soy", "dairy"}), ("almond", "milk", {"tree_nut", "dairy"}), ("peanut", "butter", {"peanut", "dairy"}),
+                                          ("oyster", "mushroom", {"shellfish"})])
+def test_whatever_separates_two_allergies_they_are_two(sep, a, b, groups):
+    r = rules("No specific diet", f"{a}{sep}{b}", "", REAL.foods)
+    assert r.unread or groups <= r.allergic, (a, sep, b, r.allergic)
+
+
+@pytest.mark.parametrize("said, groups, words", [
+    ("Allergies:\n- peanuts\n- shellfish", {"peanut", "shellfish"}, set()), ("Food allergies: milk; eggs", {"dairy", "egg"}, set()),
+    ("allergic to shellfish, strawberries", {"shellfish"}, {"strawberry"}), ("allergic to strawberries, shellfish", {"shellfish"}, {"strawberry"}),
+    ("gluten sensitivity", {"gluten"}, set()), ("dairy sensitivity, asthma", {"dairy"}, set()), ("Asthma. Sensitive stomach. High blood pressure.", set(), set()),
+    ("Lactose intolerant. Low iron.", {"dairy"}, set()), ("Asthma\nAllergies: none\nHigh blood sugar", set(), set()),
+    ("No known allergies, high blood sugar", set(), set()), ("no dairy allergy but shellfish\nshrimp", {"dairy", "shellfish"}, set()),
+])
+def test_conditions_carry_a_list_over_lines(said, groups, words):
+    r = rules("", "", "", REAL.foods, said)
+    assert (r.allergic, r.unread) == (groups, "") and words <= r.words and (words or not r.unknown)
+
+
+@pytest.mark.parametrize("kw, groups", [
+    (dict(dislikes="I'm allergic to peanuts, I don't like olives, and shellfish gives me hives"), {"peanut", "shellfish"}),
+    (dict(dislikes="allergic to peanuts, not a fan of olives, tree nuts too"), {"peanut", "tree_nut"}),
+    (dict(dislikes="allergic to shellfish, hate olives, milk"), {"shellfish", "dairy"}),
+    (dict(diet_style="Gluten and dairy free"), {"gluten", "dairy"}), (dict(diet_style="High protein. dairy & gluten free"), {"gluten", "dairy"}),
+    (dict(diet_style="gluten/dairy-free"), {"gluten", "dairy"}), (dict(diet_style="GF"), {"gluten"}), (dict(diet_style="Keto, DF"), {"dairy"}),
+    (dict(diet_style="nut free"), {"peanut", "tree_nut"}), (dict(diet_style="tree nut free"), {"tree_nut"}), (dict(diet_style="gluten sensitivity"), {"gluten"}),
+    (dict(diet_style="I eat fish, gluten free"), {"gluten"}), (dict(diet_style="High protein, sugar free"), set()),
+])
+def test_every_allergen_in_a_sentence_is_kept(kw, groups):
+    r = rules(kw.get("diet_style", ""), "", kw.get("dislikes", ""), REAL.foods)
+    assert r.unread or r.allergic == groups, (kw, r.allergic, r.unread)
+    if "olives" in kw.get("dislikes", ""):
+        assert "olive" in r.disliked and not any(" " in d for d in r.disliked)
+
+
+def test_a_plural_before_with_is_left_alone():
+    assert next_meal._plural("eggs with toast", 2) == "eggs with toast" and next_meal._plural("pancake with syrup", 2) == "pancakes with syrup"

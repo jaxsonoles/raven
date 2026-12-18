@@ -203,11 +203,13 @@ export function useQuery<T>(path: string | null, params?: Params, cacheParams?: 
   live.current = key;
   const args = useRef({ path, params });
   args.current = { path, params };
+  const order = useRef({ asked: 0, shown: 0 });
 
   const reload = useCallback(async () => {
     const k = live.current;
     const { path: p, params: ps } = args.current;
     if (k === null || p === null) return;
+    const mine = ++order.current.asked;
     const put = (next: Partial<typeof state>) => { if (live.current === k) setState((s) => ({ ...(s.key === k ? s : { data: null, error: null, loading: true, stale: false }), ...next, key: k } as typeof s)); };
     if (memory.has(k)) put({ data: memory.get(k) as T });
     else {
@@ -216,6 +218,8 @@ export function useQuery<T>(path: string | null, params?: Params, cacheParams?: 
     }
     try {
       const data = await request<T>('GET', p, { params: ps });
+      if (mine < order.current.shown) return; // an older question answered late mustn't replace a newer answer
+      order.current.shown = mine;
       memory.set(k, data);
       void save(k, data);
       put({ data, error: null, loading: false, stale: false });

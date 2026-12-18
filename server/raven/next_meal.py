@@ -146,11 +146,11 @@ FILLER = set("""n i im i'm i've am have had has get got do don't dont did not no
 NEGATED = re.compile(r"\b(?:no|none|nope|nil|nothing|never|not|don'?t|n a|na|nka|nkda)\b")
 SPELLING = ((r"\bshell[ -]fish", "shellfish"), (r"\bsea[ -]food", "seafood"), (r"\bfin ?fish\b", "fish"), (r"\btree-?nut", "tree nut"),
             (r"\bsoya?[ -]?bean", "soybean"), (r"\bpb\b", "peanut"), (r"\bgf\b", "gluten"), (r"\blow[ -]carb\b", "keto"))
-LEAD = re.compile(r"\b(?:i'?m|i am|i have|i get|i react to|i think|i|my|allergic|allerg(?:y|ies)|intoleran(?:t|ce)|sensitiv(?:e|ity)|severe(?:ly)?|"
+LEAD = re.compile(r"\b(?:not a fan of|i'?m|i am|i have|i get|i react to|i think|i|my|allergic|allerg(?:y|ies)|intoleran(?:t|ce)|sensitiv(?:e|ity)|severe(?:ly)?|"
                   r"mild(?:ly)?|maybe|possibly|only|just|raw|fresh|"
                   r"very|really|deathly|extremely|anaphyla(?:xis|ctic)|disease|reactions?|to|also|an?|the|all|any|kinds? of|types? of|of|"
                   r"(?:can'?t|cannot|don'?t|do not|won'?t|never) (?:eat|have|like|stand|tolerate)|eat|no|not|avoid(?:ing)?|hate|dislike|"
-                  r"not a fan of|please|without|free|stuff|foods?|things?)\b")
+                  r"please|without|free|stuff|foods?|things?)\b")
 
 
 def _spelled(text: str) -> str:
@@ -204,9 +204,9 @@ class Rules:
 
     def allergy(self, text: str, where: str = "allergies", lenient: bool = False) -> None:
         """Accounts for every word: an allergen, a food, or filler. Anything left over is `unread`, and then there are no ideas.
-        Lenient is for Conditions, which holds much that isn't food: there only what can be read counts."""
+        Lenient is for Conditions, which holds much that isn't food: there what can be read counts, and the rest is let go."""
         t = _plain(re.sub(r"[^a-z' ]", " ", _spelled(text)))
-        groups = set().union(*(_said(part) for part in re.split(r"[,;:/|\n.+&()!?]", _spelled(text))))
+        groups = set().union(*(_said(part) for part in ITEM.split(_spelled(text))))
         if re.search(_word("nut"), _without(t, ("tree nut",))):
             groups |= {"peanut", "tree_nut"}  # "nuts" means both to most people
         if re.search(_word("seafood"), t):
@@ -237,8 +237,6 @@ class Rules:
                     left.append(words[i])
                     i += 1
             words = left
-        if lenient and not ALLERGY.search(text.lower()):
-            fam = other = table = set()  # "celiac, fatty liver": the liver is no allergy
         self.words |= fam | other | table
         self.unknown |= bool(fam or other or table)
         strange = [w for w in left if w not in FILLER]
@@ -276,21 +274,36 @@ def _said(part: str) -> set[str]:
 
 
 SAID_SAFE = tuple(s for a in ALLERGENS.values() for s in a.safe if not s.endswith(" free"))
+ITEM = re.compile(r"[^a-z0-9' \-]|\s-+|-+\s|\s{2,}|\b(?:and|or|plus)\b")  # whatever a person puts between two things; "gluten-free" stays whole
 ALLERGY = re.compile(r"allerg|intoleran|anaphyla|\bco?eliac\b")
 PREFER = re.compile(r"\s*(?:and\s+|but\s+)?(?:i\s+)?(?:just\s+|really\s+|also\s+)?(?:hate|dislike|(?:don'?t|do not) like|not a fan of)\b")
 AVOID = re.compile(r"\s*(?:and\s+|but\s+)?(?:i\s+)?(?:no|avoid|without|(?:don'?t|do not) (?:eat|like)|can'?t (?:eat|have)|cannot (?:eat|have)|never|not|hate|dislike)\b")
 
 
-def _clauses(text: str, default: str) -> dict[str, list[str]]:
-    """Free text sorted into allergies and things to avoid. A list carries on over its commas: "allergic to eggs, soy"."""
+def _clauses(text: str, default: str, lines: bool = False) -> dict[str, list[str]]:
+    """Free text sorted into allergies and things to avoid. A list carries on over its commas: "allergic to eggs, soy".
+    With `lines` it carries on over line breaks and semicolons too, as far as the next full stop: "Allergies:\n- peanuts\n- shellfish"."""
     out: dict[str, list[str]] = {"allergy": [], "avoid": [], "": []}
-    for sentence in re.split(r"[.;\n]", text.lower().replace("’", "'")):
+    for sentence in re.split(r"\.(?:\s|$)" if lines else r"[.;\n]", text.lower().replace("’", "'")):
         mode = default
-        for c in sentence.split(","):
-            # a taste ends a list of allergies: "not allergic to anything, just hate olives"
-            mode = "allergy" if ALLERGY.search(c) else "avoid" if PREFER.match(c) or (AVOID.match(c) and mode != "allergy") else mode
+        for c in re.split(r"[,;\n]", sentence):
+            if ALLERGY.search(c) or ("sensitiv" in c and _said(_spelled(c))):  # "gluten sensitivity", not a sensitive stomach
+                mode = "allergy"
+                if lines and NEGATED.search(_plain(c)) and not _said(_spelled(c)):
+                    out[mode].append(c)
+                    mode = default  # "Allergies: none" ends there; the next line is another condition
+                    continue
+            elif PREFER.match(c):
+                out["avoid"].append(c)  # a taste among allergies is only itself: "allergic to peanuts, hate olives, shellfish"
+                continue
+            elif AVOID.match(c) and mode != "allergy":
+                mode = "avoid"
             out[mode].append(c)
     return out
+
+
+_GROUP_WORD = "(?:" + "|".join(sorted({re.escape(w) for ws in BROAD.values() for w in ws}, key=len, reverse=True)) + ")(?:s|es)?"
+FREE = re.compile(rf"\b({_GROUP_WORD}(?:\s*(?:and|or|&|/|\+)\s*{_GROUP_WORD})*)\s+free\b")
 
 
 def rules(diet_style: str, allergies: str, dislikes: str, foods: dict[str, dict], conditions: str = "") -> Rules:
@@ -298,7 +311,7 @@ def rules(diet_style: str, allergies: str, dislikes: str, foods: dict[str, dict]
     note, rest = _clauses(re.sub(r"(?i)^\s*no specific diet\b", "", diet_style), ""), _clauses(dislikes, "avoid")
     # an allergy is one wherever it's written
     said = [("allergies", allergies, False), ("diet", " , ".join(note["allergy"]), False), ("dislikes", " , ".join(rest["allergy"]), False),
-            *(("conditions", c, True) for c in _clauses(conditions, "")["allergy"])]
+            ("conditions", " , ".join(_clauses(conditions, "", lines=True)["allergy"]), True)]
     if any(re.search(r"\w", x) for _, x, _ in said):
         r.known = _known(tuple(_food_text(f) for f in foods.values()))
         for where, x, lenient in said:
@@ -312,9 +325,12 @@ def rules(diet_style: str, allergies: str, dislikes: str, foods: dict[str, dict]
                      (r"\bhigh protein\b", "high_protein"), (r"\bmediterranean\b", "mediterranean")):
         if re.search(pat, d):
             r.diet.add(tag)
-    free = {g for g, ws in BROAD.items() if any(re.search(_word(w) + " free", d) for w in ws)}  # "dairy free", "soy-free"
-    if re.search(r"\bnuts? free\b", _without(d, ("tree nut free",))):
-        free.add("peanut")
+    free: set[str] = set()
+    for m in FREE.finditer(diet_style.lower().replace("-", " ")):  # "dairy free", "soy-free", "gluten and dairy free"
+        free |= {g for g, ws in BROAD.items() if any(re.search(_word(w), m[1]) for w in ws)}
+        if re.search(_word("nut"), _without(m[1], ("tree nut",))):
+            free.add("peanut")
+    free |= {g for short, g in (("gf", "gluten"), ("df", "dairy")) if re.search(rf"\b{short}\b", d)}
     r.groups |= free
     r.allergic |= free  # as strict as an allergy: names alone miss the flour in a lasagna
     if re.search(r"\bhalal\b", d):
@@ -401,9 +417,9 @@ def _num(x: float) -> str:
 
 
 def _plural(word: str, n: float) -> str:
-    if n <= 1 or word in ("tbsp", "tsp", "oz") or re.search(r"[^s]s$", word):  # "black olives" already is
-        return word
     word, sep, tail = word.partition(" with ")  # "2 burgers with cheese"
+    if n <= 1 or word in ("tbsp", "tsp", "oz") or re.search(r"[^s]s$", word):  # "black olives" already is
+        return word + sep + tail
     head, _, last = word.rpartition(" ")
     if last.endswith("y") and last[-2:-1] not in "aeiou":
         last = last[:-1] + "ies"
