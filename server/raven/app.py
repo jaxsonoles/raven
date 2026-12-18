@@ -553,7 +553,7 @@ def _editing(c, lid: str):
     try:
         with shopping.editing(c, lid) as body:
             yield body
-    except LookupError as e:
+    except shopping.NoList as e:
         raise HTTPException(404, str(e)) from None
 
 
@@ -593,7 +593,7 @@ def revise_shopping(lid: uuid.UUID, b: ShoppingRevise, c: Conn) -> ShoppingList:
     try:
         with _once(f"revise:{b.edit_id}"):
             coach.revise_shopping(c, cfg, str(lid), str(b.edit_id), b.text)
-    except LookupError as e:
+    except shopping.NoList as e:
         raise HTTPException(404, str(e)) from None
     except coach.Conflict as e:
         raise HTTPException(409, str(e)) from None

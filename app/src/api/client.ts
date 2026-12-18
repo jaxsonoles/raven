@@ -80,6 +80,8 @@ export function onJobDone(w: (job: Job, refused?: string) => void): () => void {
   return () => { doneWatchers.delete(w); };
 }
 const changed = () => watchers.forEach((w) => w());
+/** A screen's own fault must not look like a failed request: the change reached the server and mustn't be sent again. */
+const told = (job: Job, refused?: string) => doneWatchers.forEach((w) => { try { w(job, refused); } catch { /* the screen's to fix */ } });
 
 async function jobs(): Promise<Job[]> {
   // Two calls at launch must share one list, or the second would replace the first's.
@@ -95,7 +97,7 @@ export function flushQueue(): Promise<void> {
       const job = q[0]!;
       try {
         await request(job.method, job.path, { params: job.params, body: job.body });
-        doneWatchers.forEach((w) => w(job));
+        told(job);
       } catch (e) {
         // A wrong token or a server fault can be fixed, so keep waiting. Any other 4xx will never succeed.
         if (!(e instanceof ApiError) || e.status >= 500 || e.status === 401) break;
@@ -103,7 +105,7 @@ export function flushQueue(): Promise<void> {
         if (answer) answer(e.message);
         else {
           await save(REFUSED, [...((await load<Refused[]>(REFUSED)) ?? []), { ...job, error: e.message, at: new Date().toISOString() }].slice(-50));
-          doneWatchers.forEach((w) => w(job, e.message));
+          told(job, e.message);
         }
       }
       q.shift();
@@ -176,8 +178,10 @@ export const api = {
       try {
         return await request<T>('POST', path, { body, params, timeoutMs: PATIENT_MS }).then(bump);
       } catch (e) {
+        // Refused at once: there's no connection. A long wait is a timeout or a phone that slept through the answer; the clock
+        // can't tell which, and the server has the result of the second, so that gets one more try.
         const took = Date.now() - started;
-        if (!(e instanceof OfflineError) || tries >= 4 || took < 5000 || took >= PATIENT_MS) throw e; // refused at once: there's no connection
+        if (!(e instanceof OfflineError) || took < 5000 || tries >= (took >= PATIENT_MS ? 2 : 4)) throw e;
         await new Promise((r) => setTimeout(r, 2000));
       }
     }

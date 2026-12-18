@@ -258,7 +258,7 @@ def _word(term: str) -> str:
     """A whole word or phrase, singular or plural: berry and berries, anchovy and anchovies, tomato and tomatoes."""
     t = re.escape(term)
     if term.endswith("y"):
-        t = re.escape(term[:-1]) + "(?:y|ies)"
+        t = re.escape(term[:-1]) + "(?:y|ie|i)"  # "chilies" comes here as chily, and has to find chili; "cookies" cookie
     return rf"\b{t}(?:s|es)?\b"
 
 
@@ -535,17 +535,29 @@ def whole_week(body: dict) -> bool:
     return all(have[s] >= 7 for s in ("breakfast", "lunch", "dinner"))
 
 
+def said_words(*texts: str) -> set[str]:
+    return {_singular(w) for w in re.findall(r"[a-z]{3,}", " ".join(texts).lower())}
+
+
+def backed(name: str, said: set[str]) -> bool:
+    """Something the user wrote names this product."""
+    return bool(said & {_singular(w) for w in norm_name(name).split()})
+
+
+def check_home(names: list[str]) -> list[str]:
+    return [f"Not on the list because it looks like you have it: {', '.join(names)}. Check you do."] if names else []
+
+
 def claim_home(plan: dict, week: dict) -> None:
     """Food the model says is at home isn't bought, so it has to come from something the user wrote."""
-    said = {_singular(w) for w in re.findall(r"[a-z]{3,}", f"{week['have']} {week['notes']}".lower())}
+    said = said_words(week["have"], week["notes"])
     unsure = []
     for p in plan["products"].values():
         if p["at_home"] and not said:
             p["at_home"] = False
-        elif p["at_home"] and not said & {_singular(w) for w in norm_name(p["name"]).split()}:
+        elif p["at_home"] and not backed(p["name"], said):
             unsure.append(p["name"])
-    if unsure:
-        plan["issues"].append(f"Not on the list because it looks like you have it: {', '.join(unsure)}. Check you do.")
+    plan["issues"] += check_home(unsure)
 
 
 def problems(body: dict, ls: list[Line], allergy: list[Allergy], free_slots: set[str] = frozenset(), free_preferred: set[str] = frozenset(),
@@ -689,6 +701,10 @@ def insert(conn: sqlite3.Connection, lid: str, day: str, body: dict) -> None:
     conn.commit()
 
 
+class NoList(Exception):
+    """No list with that id. Its own error, so a fault inside an edit isn't answered as "not found"."""
+
+
 @contextmanager
 def editing(conn: sqlite3.Connection, lid: str) -> Iterator[dict]:
     """Read, change and write one list under the write lock, so two requests can't lose each other's change."""
@@ -696,7 +712,7 @@ def editing(conn: sqlite3.Connection, lid: str) -> Iterator[dict]:
     try:
         r = row(conn, lid)
         if not r:
-            raise LookupError("No such shopping list.")
+            raise NoList("No such shopping list.")
         body = json.loads(r["body"])
         yield body
         conn.execute("UPDATE shopping_lists SET body = ? WHERE id = ?", (json.dumps(body), lid))

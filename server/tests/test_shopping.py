@@ -10,7 +10,7 @@ from fastapi.testclient import TestClient
 from raven import app as app_module
 from raven import coach, db, shopping
 from raven.brain import BrainError
-from raven.models import DraftIngredient, DraftProduct, DraftShoppingMeal, ShoppingDraft, ShoppingRevision
+from raven.models import DraftIngredient, DraftProduct, DraftShoppingMeal, ShoppingDraft, ShoppingPrefs, ShoppingRevision
 
 D = "2026-06-30"
 AUTH = {"Authorization": "Bearer test-token"}
@@ -1023,3 +1023,71 @@ def test_calories_have_to_fit_in_the_food(client, monkeypatch):
     thin = good(meals=[BREAKFAST, DINNER, dmeal("Rice", "lunch", 1, [("rice", 5, "g")], kcal=760)])
     fake_brain(monkeypatch, thin, thin, thin)
     assert "The calories for Rice don't fit its ingredients. Check the amounts." in make(client, {"lunches": 1}).json()["warnings"]
+
+
+# --- from the review before merging -------------------------------------------------------------------------------
+def with_soy_sauce(at_home=True):
+    dinner = DINNER.model_copy(update={"ingredients": [*DINNER.ingredients, DraftIngredient(product="soy-sauce", amount=1, unit="tbsp")]})
+    return good(products=[*PRODUCTS, prod("soy-sauce", 10, "fl_oz", 2.99, aisle="condiments", container="bottle", at_home=at_home)], meals=[BREAKFAST, dinner])
+
+
+def test_a_revision_cannot_put_a_new_product_at_home_unless_the_user_said_so(client, monkeypatch):
+    fake_brain(monkeypatch, good())
+    lid = make(client).json()["id"]
+    fake_brain(monkeypatch, with_soy_sauce())
+    lst = revise(client, lid, "add some flavor to the chicken")
+    assert not items(lst)["soy-sauce"]["at_home"] and lst["total_cents"] == 3393 + 299
+    fake_brain(monkeypatch, good())
+    lid = make(client).json()["id"]
+    fake_brain(monkeypatch, with_soy_sauce())
+    lst = revise(client, lid, "I have soy sauce, use it on the chicken")
+    assert items(lst)["soy-sauce"]["at_home"] and lst["total_cents"] == 3393 and "Marked as already at home: Soy sauce." in lst["notes"]
+    fake_brain(monkeypatch, with_soy_sauce())
+    lst = revise(client, lid, "same again")  # said once is enough: no warning the next time
+    assert items(lst)["soy-sauce"]["at_home"] and not any("Check you do" in w for w in lst["warnings"])
+
+
+def test_the_check_you_have_it_notice_stays_after_a_revision(client, monkeypatch):
+    home = good(products=[p.model_copy(update={"at_home": p.key in ("chicken-breast", "olive-oil")}) for p in PRODUCTS])
+    fake_brain(monkeypatch, home)
+    lid = make(client, {"have": "olive oil"}).json()["id"]
+    check = "Not on the list because it looks like you have it: Chicken breast. Check you do."
+    fake_brain(monkeypatch, home)
+    assert check in revise(client, lid, "same again")["warnings"]
+    put_item(client, lid, "chicken-breast", at_home=True)  # they checked: it's theirs now
+    fake_brain(monkeypatch, home)
+    assert check not in revise(client, lid, "same again")["warnings"]
+
+
+def test_a_revision_keeps_the_estimate_under_the_users_price(client, monkeypatch):
+    fake_brain(monkeypatch, good())
+    lid = make(client).json()["id"]
+    put_item(client, lid, "chicken-breast", price_cents=899)
+    echoed = good(products=[p.model_copy(update={"price_usd": 8.99}) if p.key == "chicken-breast" else p for p in PRODUCTS])
+    fake_brain(monkeypatch, echoed)
+    assert items(revise(client, lid, "same again"))["chicken-breast"]["price_cents"] == 899
+    lst = put_item(client, lid, "chicken-breast", price_cents=None).json()
+    assert items(lst)["chicken-breast"]["price_cents"] == 1199 and not items(lst)["chicken-breast"]["price_is_yours"]
+    fake_brain(monkeypatch, echoed)  # with no price of their own, a new figure from the model is a new estimate
+    assert items(revise(client, lid, "chicken is cheaper now"))["chicken-breast"]["price_cents"] == 899
+
+
+@pytest.mark.parametrize("said, food", [("chilies", "Chili powder"), ("chilies", "Turkey chili"), ("cookies", "Cookie dough"), ("smoothies", "Berry smoothie"),
+                                        ("berries", "Mixed berry jam"), ("anchovies", "Anchovy paste")])
+def test_an_allergy_written_in_the_plural_finds_the_food(said, food):
+    assert all(a.hit(food) for a in shopping.allergies(said)), (said, food)
+
+
+def test_repeated_preferred_meals_keep_their_first_place():
+    assert ShoppingPrefs(**{**PREFS, "preferred": ["A", "B", " a "]}).preferred == ["A", "B"]
+
+
+def test_a_fault_inside_an_edit_is_not_answered_as_not_found(client, monkeypatch):
+    fake_brain(monkeypatch, good())
+    lid = make(client).json()["id"]
+    conn = db.connect(app_module.cfg.db_path)
+    with pytest.raises(KeyError):
+        with app_module._editing(conn, lid) as body:
+            body["nope"]
+    conn.close()
+    assert put_item(client, str(uuid.uuid4()), "rice", checked=True).status_code == 404

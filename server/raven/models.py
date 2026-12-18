@@ -422,7 +422,11 @@ class ShoppingPrefs(BaseModel):
     @classmethod
     def _tidy(cls, v: list[str]) -> list[str]:
         """Blank lines and repeats dropped, order kept."""
-        out = list({" ".join(x.split()).lower(): " ".join(x.split()) for x in reversed(v) if x.strip()}.values())[::-1]
+        seen: dict[str, str] = {}
+        for x in v:
+            if x.strip():
+                seen.setdefault(" ".join(x.split()).lower(), " ".join(x.split()))
+        out = list(seen.values())
         if any(len(x) > 120 for x in out):
             raise ValueError("keep each meal under 120 characters")
         return out

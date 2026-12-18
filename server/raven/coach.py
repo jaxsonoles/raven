@@ -886,11 +886,16 @@ def _asks(d: ShoppingRevision, cur: dict) -> dict:
             "budget_cents": budget if budget is not None and 500 <= budget <= 200_000 else None}
 
 
-def _merged(cur: dict, plan: dict, sent_home: dict[str, bool]) -> dict:
+def _merged(cur: dict, plan: dict, sent_home: dict[str, bool], sent_price: dict[str, int] | None = None, text: str = "") -> dict:
     """A new plan on top of the stored list: the user's own items, and ticks, at home and packs by product key, are kept, also for
     products that leave the plan, so they come back as they were. Meals they turned off come back off, with their products.
-    An at_home the model flipped (the user said they have it, or don't) wins over the stored one. Counts, people and budget
+    An at_home the model flipped (the user said they have it, or don't) wins over the stored one. A product new to the plan is
+    at home only if the user wrote that they have it, at setup or in this request (`text`); otherwise it goes on the list.
+    The user's own price, sent to the model and sent back, doesn't replace the stored estimate. Counts, people and budget
     the request changed are set, and a note says so."""
+    week = cur.get("week", {})
+    had = shopping.said_words(week.get("have", ""), week.get("notes", ""))
+    said = had | shopping.said_words(text)
     ask = plan.get("ask") or {}
     free_slots, free_pref = set(ask.get("slots", ())), set(ask.get("preferred", ()))
     out = copy.deepcopy(cur)
@@ -925,7 +930,19 @@ def _merged(cur: dict, plan: dict, sent_home: dict[str, bool]) -> dict:
         if was in sent_home and p["at_home"] != sent_home[was]:
             state.setdefault(k, {})["at_home"] = p["at_home"]
             home += [p["name"]] if p["at_home"] else []
-    out.update(products=products, meals=meals, summary=plan["summary"] or cur["summary"], notes=plan["notes"], issues=plan["issues"], state=state)
+        elif was == k and k not in cur["products"] and p["at_home"]:
+            if shopping.backed(p["name"], said):
+                state.setdefault(k, {})["at_home"] = True
+                home.append(p["name"])
+            else:
+                products[k] = {**p, "at_home": False}
+        old = cur["products"].get(k)
+        if old and (sent_price or {}).get(k) not in (None, old["price_cents"]) and p["price_cents"] == sent_price[k] \
+                and [shopping.norm_name(old["name"]), old["size"], old["unit"]] == [shopping.norm_name(p["name"]), p["size"], p["unit"]]:
+            products[k] = {**products[k], "price_cents": old["price_cents"]}  # their price for it is kept apart; this is the estimate under it
+    unsure = [p["name"] for k, p in products.items() if p["at_home"] and state.get(k, {}).get("at_home") is None and not shopping.backed(p["name"], had)]
+    out.update(products=products, meals=meals, summary=plan["summary"] or cur["summary"], notes=plan["notes"],
+               issues=plan["issues"] + shopping.check_home(unsure), state=state)
     have = shopping.slot_counts(out)
     out["asked"] = {s: have[s] if s in free_slots else cur["asked"][s] for s in shopping.SLOTS}
     used = {m["preferred"] for m in meals if m["preferred"]}
@@ -948,7 +965,7 @@ def revise_shopping(conn, cfg: Config, lid: str, edit_id: str, text: str) -> Non
     another revision, or a meal turned on or off, that finished meanwhile is not overwritten: that is a Conflict."""
     r = shopping.row(conn, lid)
     if not r:
-        raise LookupError("No such shopping list.")
+        raise shopping.NoList("No such shopping list.")
     cur = json.loads(r["body"])
     if edit_id in cur["edits"]:
         return
@@ -959,9 +976,10 @@ def revise_shopping(conn, cfg: Config, lid: str, edit_id: str, text: str) -> Non
     off_pref = {m["preferred"] for m in cur["meals"] if m["times"] == 0 and m["preferred"]} - {m["preferred"] for m in on}
     used = {i["product"] for m in on for i in m["ingredients"]}
     sent_home = {k: ls[k].at_home if k in ls else p["at_home"] for k, p in cur["products"].items() if k in used}
+    sent_price = {k: (ls[k].price if k in ls else 0) or p["price_cents"] for k, p in cur["products"].items() if k in used}  # $0 is no price: the estimate
     plan = {"summary": cur["summary"],
             "products": [{"key": k, **{f: p[f] for f in ("name", "aisle", "container", "size", "unit")},
-                          "price_usd": ((ls[k].price if k in ls else 0) or p["price_cents"]) / 100, "at_home": sent_home[k]}  # $0 is no price: the estimate
+                          "price_usd": sent_price[k] / 100, "at_home": sent_home[k]}
                          for k, p in cur["products"].items() if k in used],
             "meals": [{**{f: m[f] for f in ("name", "slot", "times", "how", "kcal", "protein_g", "ingredients")}, "preferred": nums.get(m["preferred"])} for m in on],
             "notes": cur["notes"]}
@@ -981,7 +999,7 @@ def revise_shopping(conn, cfg: Config, lid: str, edit_id: str, text: str) -> Non
     def judge(d: ShoppingRevision):
         new, probs = shopping.from_draft(d, cur["preferred"], allergy)
         new["ask"] = _asks(d, cur)
-        cand = _merged(cur, new, sent_home)
+        cand = _merged(cur, new, sent_home, sent_price, text)
         return new, probs + shopping.problems(cand, shopping.lines(cand, shopping.known_prices(conn)), allergy, set(new["ask"]["slots"]),
                                               set(new["ask"]["preferred"]), kcal_target=target)
     new = _best_plan(conn, cfg, REVISE, prompt, judge, ShoppingRevision)
@@ -990,7 +1008,7 @@ def revise_shopping(conn, cfg: Config, lid: str, edit_id: str, text: str) -> Non
             return
         if now_body["rev"] != cur["rev"]:
             raise Conflict("The plan was changed by another request while this one was being worked out. Look at it and ask again.")
-        merged = _merged(now_body, new, sent_home)
+        merged = _merged(now_body, new, sent_home, sent_price, text)
         merged["edits"] = [*now_body["edits"], edit_id][-50:]
         merged["rev"] = now_body["rev"] + 1
         now_body.clear()
