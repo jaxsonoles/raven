@@ -895,7 +895,7 @@ def _merged(cur: dict, plan: dict, sent_home: dict[str, bool], sent_price: dict[
     the request changed are set, and a note says so."""
     week = cur.get("week", {})
     had = shopping.said_words(week.get("have", ""), week.get("notes", ""))
-    said = had | shopping.said_words(text)
+    said = had | shopping.have_words(text)
     ask = plan.get("ask") or {}
     free_slots, free_pref = set(ask.get("slots", ())), set(ask.get("preferred", ()))
     out = copy.deepcopy(cur)
@@ -930,17 +930,19 @@ def _merged(cur: dict, plan: dict, sent_home: dict[str, bool], sent_price: dict[
         if was in sent_home and p["at_home"] != sent_home[was]:
             state.setdefault(k, {})["at_home"] = p["at_home"]
             home += [p["name"]] if p["at_home"] else []
-        elif was == k and k not in cur["products"] and p["at_home"]:
+        elif was not in sent_home and p["at_home"] and state.get(k, {}).get("at_home") is None:  # not in the plan as sent, and not theirs to say yet
             if shopping.backed(p["name"], said):
                 state.setdefault(k, {})["at_home"] = True
                 home.append(p["name"])
             else:
                 products[k] = {**p, "at_home": False}
-        old = cur["products"].get(k)
-        if old and (sent_price or {}).get(k) not in (None, old["price_cents"]) and p["price_cents"] == sent_price[k] \
+        old = cur["products"].get(was)
+        if old and (sent_price or {}).get(was) not in (None, old["price_cents"]) and p["price_cents"] == sent_price[was] \
                 and [shopping.norm_name(old["name"]), old["size"], old["unit"]] == [shopping.norm_name(p["name"]), p["size"], p["unit"]]:
             products[k] = {**products[k], "price_cents": old["price_cents"]}  # their price for it is kept apart; this is the estimate under it
-    unsure = [p["name"] for k, p in products.items() if p["at_home"] and state.get(k, {}).get("at_home") is None and not shopping.backed(p["name"], had)]
+    on = {i["product"] for m in meals if m["times"] > 0 for i in m["ingredients"]}
+    unsure = [p["name"] for k, p in products.items()
+              if k in on and p["at_home"] and state.get(k, {}).get("at_home") is None and not shopping.backed(p["name"], had)]
     out.update(products=products, meals=meals, summary=plan["summary"] or cur["summary"], notes=plan["notes"],
                issues=plan["issues"] + shopping.check_home(unsure), state=state)
     have = shopping.slot_counts(out)

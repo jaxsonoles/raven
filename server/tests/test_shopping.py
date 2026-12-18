@@ -1091,3 +1091,59 @@ def test_a_fault_inside_an_edit_is_not_answered_as_not_found(client, monkeypatch
             body["nope"]
     conn.close()
     assert put_item(client, str(uuid.uuid4()), "rice", checked=True).status_code == 404
+
+
+@pytest.mark.parametrize("text", ["add soy sauce to the chicken", "I'm out of soy sauce, but add a splash to the chicken", "I have no soy sauce, add some",
+                                  "do I have to buy soy sauce? use it anyway", "make dinner tastier and cheaper"])
+def test_naming_a_food_is_not_saying_you_have_it(client, monkeypatch, text):
+    fake_brain(monkeypatch, good())
+    lid = make(client).json()["id"]
+    fake_brain(monkeypatch, with_soy_sauce())
+    lst = revise(client, lid, text)
+    assert not items(lst)["soy-sauce"]["at_home"] and lst["total_cents"] == 3393 + 299 and not any("at home" in n for n in lst["notes"])
+
+
+@pytest.mark.parametrize("text", ["I have soy sauce, use it on the chicken", "we already have rice and soy sauce so use those", "there's soy sauce in the pantry",
+                                  "got soy sauce at home"])
+def test_saying_you_have_it_many_ways(client, monkeypatch, text):
+    fake_brain(monkeypatch, good())
+    lid = make(client).json()["id"]
+    fake_brain(monkeypatch, with_soy_sauce())
+    assert items(revise(client, lid, text))["soy-sauce"]["at_home"]
+
+
+def test_a_joining_word_backs_nothing():
+    assert not shopping.backed("Salt and pepper", shopping.said_words("rice and beans")) and shopping.backed("Black beans", shopping.said_words("rice and beans"))
+
+
+def test_a_product_of_a_meal_turned_off_is_not_at_home_on_the_models_word(client, monkeypatch):
+    fake_brain(monkeypatch, good())
+    lst = make(client).json()
+    lid, dinner = lst["id"], lst["meals"][1]["id"]
+    client.put(f"/api/shopping/{lid}/meals/{dinner}", json={"times": 0})
+    stir_fry = dmeal("Rice stir fry", "dinner", 7, [("rice", 75, "g"), ("broccoli", 100, "g")], kcal=600, protein=50)
+    fake_brain(monkeypatch, rv(good(products=[p.model_copy(update={"at_home": p.key == "rice"}) for p in PRODUCTS], meals=[BREAKFAST, stir_fry]), changed_slots=["dinner"]))
+    lst = revise(client, lid, "a stir fry for dinner instead")
+    assert not items(lst)["rice"]["at_home"]
+
+
+def test_the_check_notice_leaves_out_what_is_not_on_the_list(client, monkeypatch):
+    home = good(products=[p.model_copy(update={"at_home": p.key in ("chicken-breast", "olive-oil")}) for p in PRODUCTS])
+    fake_brain(monkeypatch, home)
+    lst = make(client, {"have": "olive oil"}).json()
+    lid, dinner = lst["id"], lst["meals"][1]["id"]
+    client.put(f"/api/shopping/{lid}/meals/{dinner}", json={"times": 0})
+    fake_brain(monkeypatch, good(meals=[BREAKFAST]))
+    assert not any("Check you do" in w for w in revise(client, lid, "add cinnamon to the oats")["warnings"])
+
+
+def test_a_new_key_for_the_same_product_keeps_the_estimate(client, monkeypatch):
+    fake_brain(monkeypatch, good())
+    lid = make(client).json()["id"]
+    put_item(client, lid, "chicken-breast", price_cents=899)
+    dinner = DINNER.model_copy(update={"ingredients": [DraftIngredient(product="chicken", amount=6, unit="oz"), *DINNER.ingredients[1:]]})
+    fake_brain(monkeypatch, good(products=[*PRODUCTS[:2], prod("chicken", 3, "lb", 8.99, name="Chicken breast", aisle="meat_fish", container="pack"), *PRODUCTS[3:]],
+                                 meals=[BREAKFAST, dinner]))
+    assert items(revise(client, lid, "same again"))["chicken"]["price_cents"] == 899
+    lst = put_item(client, lid, "chicken", price_cents=None).json()
+    assert items(lst)["chicken"]["price_cents"] == 1199

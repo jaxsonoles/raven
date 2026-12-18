@@ -173,6 +173,7 @@ export const api = {
    * request but not the work, so ask again with the same body and get its result.
    */
   patientPost: async <T>(path: string, body: unknown, params?: Params): Promise<T> => {
+    let slept = 0;
     for (let tries = 1; ; tries++) {
       const started = Date.now();
       try {
@@ -181,7 +182,7 @@ export const api = {
         // Refused at once: there's no connection. A long wait is a timeout or a phone that slept through the answer; the clock
         // can't tell which, and the server has the result of the second, so that gets one more try.
         const took = Date.now() - started;
-        if (!(e instanceof OfflineError) || took < 5000 || tries >= (took >= PATIENT_MS ? 2 : 4)) throw e;
+        if (!(e instanceof OfflineError) || took < 5000 || tries >= 4 || (took >= PATIENT_MS && ++slept > 1)) throw e;
         await new Promise((r) => setTimeout(r, 2000));
       }
     }

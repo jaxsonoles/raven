@@ -535,13 +535,24 @@ def whole_week(body: dict) -> bool:
     return all(have[s] >= 7 for s in ("breakfast", "lunch", "dinner"))
 
 
+GLUE = {"and", "with", "the", "for", "from", "plus", "free", "low", "fat", "fresh", "frozen", "canned", "dried", "whole", "large", "small", "organic", "plain"}
+HAVE = re.compile(r"\b(?:have|has|got|already|at home|on hand|left ?overs?|in (?:the|my|our) (?:pantry|fridge|freezer|cupboard|kitchen|house))\b")
+NOT_HAVE = re.compile(r"\b(?:out of|ran out|run out|no more|no|don'?t have|do not have|haven'?t|need|needs|buy|without)\b")
+
+
 def said_words(*texts: str) -> set[str]:
     return {_singular(w) for w in re.findall(r"[a-z]{3,}", " ".join(texts).lower())}
 
 
+def have_words(text: str) -> set[str]:
+    """The words of the parts of a request that say something is at home: "I have soy sauce", not "add soy sauce" or "I'm out of it"."""
+    parts = re.split(r"[,.;!?\n]|\b(?:but|so|then)\b", text.lower().replace("’", "'"))
+    return said_words(*(p for p in parts if HAVE.search(p) and not NOT_HAVE.search(p)))
+
+
 def backed(name: str, said: set[str]) -> bool:
     """Something the user wrote names this product."""
-    return bool(said & {_singular(w) for w in norm_name(name).split()})
+    return bool(said & ({_singular(w) for w in norm_name(name).split()} - GLUE))
 
 
 def check_home(names: list[str]) -> list[str]:
