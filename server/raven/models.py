@@ -386,6 +386,30 @@ class Recommendation(BaseModel):
     to: ScreenTo | None = None  # screen that acts on it
 
 
+class FoodIdea(BaseModel):
+    """Something to eat next. Numbers come from the food table or a meal already logged, never from a model."""
+    title: str
+    portions: str  # one line, as you'd serve it: "6 oz chicken breast, 1 cup rice"
+    why: str  # short: "No cooking", "You've had this 3 times"
+    source: Literal["yours", "idea"]
+    items: list[FoodItem]
+    kcal: float
+    protein_g: float
+    carbs_g: float
+    fat_g: float
+    fiber_g: float
+
+
+class NextMeal(BaseModel):
+    slot: Slot
+    hour: int = 0  # the hour this was worked out for; a copy from another hour is out of date
+    title: str  # "Dinner", or "You're set for today"
+    note: str  # one or two sentences on why this amount
+    kcal: int  # what to aim for in this meal, not the whole day; 0 when nothing more is needed
+    protein_g: int
+    ideas: list[FoodIdea] = []  # best first, at most 6; empty when nothing more is needed
+
+
 class PlannedReminder(BaseModel):
     """One phone notification. `to` is the screen a tap opens; null is Today."""
     id: str  # kind:date:time, the same each time it's planned

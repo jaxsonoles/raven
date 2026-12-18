@@ -21,7 +21,7 @@ iPhone app (app/, Expo)  ──HTTPS over Tailscale──▶  server/ (FastAPI +
 | Path | What it is |
 |---|---|
 | `knowledge/docs/` | Research library. Every claim is graded and cited; `AUTHORING.md` has the rules |
-| `knowledge/structured/` | Supplements, exercises, programs and foods as JSON; `SCHEMA.md` describes them |
+| `knowledge/structured/` | Supplements, exercises, programs, foods and meal ideas as JSON; `SCHEMA.md` describes them |
 | `server/raven/` | API. `body.py` calorie maths, `training.py` progression, `knowledge.py` search, `coach.py` everything that asks Claude, `shopping.py` the shopping list's amounts, packs, cost and checks, `reminders.py` the phone's reminder plan |
 | `app/src/` | The app. `app/` screens, `ui/` building blocks, `api/client.ts` offline cache and write queue |
 | `tools/` | Paper lookup and the checkers for citations and JSON |

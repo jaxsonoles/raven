@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import type { Food, FoodItem, Meal } from '../api/types';
-import { bySlot, checkMeal, itemFromFood, kcalEstimate, numText, repeatMeal, scaleItem, slotForHour, totals } from './food';
+import { bySlot, checkMeal, isSlot, itemFromFood, kcalEstimate, numText, readPrefill, repeatMeal, scaleItem, slotForHour, totals, validSlot } from './food';
 
 const egg: FoodItem = { name: 'Egg', grams: 50, kcal: 72, protein_g: 6.3, carbs_g: 0.4, fat_g: 4.8, fiber_g: 0, confidence: 'high' };
 
@@ -63,4 +63,33 @@ describe('checkMeal', () => {
 it('formats numbers for inputs', () => {
   expect(numText(152.40000001)).toBe('152.4');
   expect(numText(150)).toBe('150');
+});
+
+describe('slot validation and readPrefill', () => {
+  it('accepts only the four meal slots and falls back to the hour', () => {
+    expect(isSlot('dinner')).toBe(true);
+    expect(isSlot('brunch')).toBe(false);
+    expect(isSlot(null)).toBe(false);
+    expect(validSlot('breakfast', 20)).toBe('breakfast');
+    expect(validSlot('brunch', 19)).toBe('dinner');
+    expect(validSlot(undefined, 8)).toBe('breakfast');
+    expect(validSlot(123, 12)).toBe('lunch');
+  });
+
+  it('reads a prefill with or without a valid slot', () => {
+    const withSlot = readPrefill(JSON.stringify({ title: 'Oats', slot: 'breakfast', items: [egg], source: 'repeat', basis: 'Suggested.' }), 19);
+    expect(withSlot).toEqual({ title: 'Oats', slot: 'breakfast', items: [egg], source: 'repeat', photo: null, note: '', basis: 'Suggested.' });
+
+    // Menu prefill omits slot and falls back to the current hour.
+    const menuPrefill = readPrefill(JSON.stringify({ title: 'Grilled salmon', items: [egg], source: 'menu', note: 'Sauce on side', basis: 'Menu calories.' }), 19);
+    expect(menuPrefill).toEqual({ title: 'Grilled salmon', slot: 'dinner', items: [egg], source: 'menu', photo: null, note: 'Sauce on side', basis: 'Menu calories.' });
+
+    // Unknown slot falls back to the current hour.
+    const badSlot = readPrefill(JSON.stringify({ title: 'Bowl', slot: 'midnight', items: [egg], source: 'manual' }), 13);
+    expect(badSlot?.slot).toBe('lunch');
+
+    expect(readPrefill(undefined, 12)).toBeNull();
+    expect(readPrefill('not json', 12)).toBeNull();
+    expect(readPrefill(JSON.stringify({ title: 'No items' }), 12)).toBeNull();
+  });
 });

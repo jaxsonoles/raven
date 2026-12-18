@@ -1088,6 +1088,35 @@ export interface components {
              */
             rest_sec?: number | null;
         };
+        /**
+         * FoodIdea
+         * @description Something to eat next. Numbers come from the food table or a meal already logged, never from a model.
+         */
+        FoodIdea: {
+            /** Title */
+            title: string;
+            /** Portions */
+            portions: string;
+            /** Why */
+            why: string;
+            /**
+             * Source
+             * @enum {string}
+             */
+            source: "yours" | "idea";
+            /** Items */
+            items: components["schemas"]["FoodItem"][];
+            /** Kcal */
+            kcal: number;
+            /** Protein G */
+            protein_g: number;
+            /** Carbs G */
+            carbs_g: number;
+            /** Fat G */
+            fat_g: number;
+            /** Fiber G */
+            fiber_g: number;
+        };
         /** FoodItem */
         FoodItem: {
             /** Name */
@@ -1277,6 +1306,32 @@ export interface components {
              * @default
              */
             unit: string;
+        };
+        /** NextMeal */
+        NextMeal: {
+            /**
+             * Slot
+             * @enum {string}
+             */
+            slot: "breakfast" | "lunch" | "dinner" | "snack";
+            /**
+             * Hour
+             * @default 0
+             */
+            hour: number;
+            /** Title */
+            title: string;
+            /** Note */
+            note: string;
+            /** Kcal */
+            kcal: number;
+            /** Protein G */
+            protein_g: number;
+            /**
+             * Ideas
+             * @default []
+             */
+            ideas: components["schemas"]["FoodIdea"][];
         };
         /** ParsedMeal */
         ParsedMeal: {
@@ -2034,6 +2089,7 @@ export interface components {
             }[];
             /** Recommendations */
             recommendations: components["schemas"]["Recommendation"][];
+            next_meal?: components["schemas"]["NextMeal"] | null;
             /** Complete */
             complete: boolean;
         };

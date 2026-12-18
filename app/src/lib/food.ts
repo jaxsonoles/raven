@@ -48,8 +48,35 @@ export function itemFromPick(pick: MenuPick): FoodItem {
   };
 }
 
-/** What another screen (the menu) hands the review plate as route params, as JSON. */
-export type MealPrefill = { title: string; items: FoodItem[]; source: MealIn['source']; note?: string; basis?: string };
+/** What another screen (the menu or Up next) hands the review plate as route params, as JSON. */
+export type MealPrefill = { title: string; items: FoodItem[]; source: MealIn['source']; slot?: Slot; note?: string; basis?: string };
+export type ResolvedPrefill = { title: string; slot: Slot; items: FoodItem[]; source: MealIn['source']; photo: null; note: string; basis?: string };
+
+export const isSlot = (v: unknown): v is Slot => typeof v === 'string' && SLOTS.some((s) => s.value === v);
+
+/** Uses a valid suggested slot, otherwise guesses from the current hour. */
+export function validSlot(slot: unknown, hour: number): Slot {
+  return isSlot(slot) ? slot : slotForHour(hour);
+}
+
+export function readPrefill(raw: string | undefined, hour = new Date().getHours()): ResolvedPrefill | null {
+  if (!raw) return null;
+  try {
+    const p = JSON.parse(raw) as Partial<MealPrefill> | null;
+    if (!p || typeof p !== 'object' || !Array.isArray(p.items)) return null;
+    return {
+      title: typeof p.title === 'string' ? p.title : '',
+      slot: validSlot(p.slot, hour),
+      items: p.items,
+      source: p.source ?? 'manual',
+      photo: null,
+      note: typeof p.note === 'string' ? p.note : '',
+      basis: typeof p.basis === 'string' ? p.basis : undefined,
+    };
+  } catch {
+    return null;
+  }
+}
 
 export const hhmm = (d: Date) => `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
 

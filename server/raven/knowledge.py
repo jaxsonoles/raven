@@ -85,6 +85,10 @@ class Knowledge:
     def foods(self) -> dict[str, dict]:
         return {r["id"]: r for r in self._table("foods.json")}
 
+    @cached_property
+    def meal_ideas(self) -> list[dict]:
+        return self._table("meal_ideas.json")
+
     def library(self) -> list[dict]:
         return [parse_doc(p, self.docs_dir)[0] for p in sorted(self.docs_dir.rglob("*.md"))]
 

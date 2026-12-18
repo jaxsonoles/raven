@@ -1,0 +1,1899 @@
+[
+ {
+  "id": "greek-yogurt-bowl",
+  "title": "Greek yogurt, berries and granola",
+  "slots": [
+   "breakfast"
+  ],
+  "diets": [
+   "vegetarian",
+   "mediterranean"
+  ],
+  "contains": [
+   "dairy",
+   "gluten",
+   "tree_nut",
+   "soy",
+   "peanut",
+   "sesame"
+  ],
+  "prep": "no_cook",
+  "why": "No cooking",
+  "items": [
+   {
+    "food": "yogurt-greek-nonfat",
+    "qty": 2,
+    "unit": "1 container (6 oz)",
+    "say": "Greek yogurt"
+   },
+   {
+    "food": "blueberries",
+    "qty": 1,
+    "unit": "1 cup",
+    "say": "blueberries"
+   },
+   {
+    "food": "granola",
+    "qty": 28,
+    "unit": "g",
+    "say": "granola"
+   }
+  ]
+ },
+ {
+  "id": "eggs-toast-orange",
+  "title": "Scrambled eggs on toast",
+  "slots": [
+   "breakfast"
+  ],
+  "diets": [
+   "vegetarian"
+  ],
+  "contains": [
+   "egg",
+   "gluten",
+   "dairy",
+   "soy",
+   "sesame"
+  ],
+  "prep": "cook",
+  "why": "10 minutes",
+  "items": [
+   {
+    "food": "egg-scrambled",
+    "qty": 3,
+    "unit": "1 large egg",
+    "say": "egg"
+   },
+   {
+    "food": "bread-whole-wheat",
+    "qty": 2,
+    "unit": "1 slice",
+    "say": "whole wheat toast"
+   },
+   {
+    "food": "orange",
+    "qty": 1,
+    "unit": "1 medium",
+    "say": "orange"
+   }
+  ]
+ },
+ {
+  "id": "oats-whey-banana",
+  "title": "Protein oatmeal with banana",
+  "slots": [
+   "breakfast"
+  ],
+  "diets": [
+   "vegetarian"
+  ],
+  "contains": [
+   "dairy",
+   "soy",
+   "peanut",
+   "gluten"
+  ],
+  "prep": "cook",
+  "why": "5 minutes in the microwave",
+  "items": [
+   {
+    "food": "oats-dry",
+    "qty": 1,
+    "unit": "1/2 cup dry",
+    "say": "oats"
+   },
+   {
+    "food": "whey-protein-powder",
+    "qty": 1,
+    "unit": "1 scoop (about 1/3 cup)",
+    "say": "whey"
+   },
+   {
+    "food": "banana",
+    "qty": 1,
+    "unit": "1 medium (about 7 in)",
+    "say": "banana"
+   },
+   {
+    "food": "peanut-butter",
+    "qty": 1,
+    "unit": "1 tbsp",
+    "say": "peanut butter"
+   }
+  ]
+ },
+ {
+  "id": "tofu-scramble",
+  "title": "Tofu scramble with spinach and toast",
+  "slots": [
+   "breakfast"
+  ],
+  "diets": [
+   "vegan",
+   "vegetarian",
+   "mediterranean"
+  ],
+  "contains": [
+   "soy",
+   "gluten",
+   "sesame"
+  ],
+  "prep": "cook",
+  "why": "10 minutes",
+  "items": [
+   {
+    "food": "tofu-extra-firm",
+    "qty": 200,
+    "unit": "g",
+    "say": "extra-firm tofu"
+   },
+   {
+    "food": "spinach-raw",
+    "qty": 2,
+    "unit": "1 cup",
+    "say": "spinach"
+   },
+   {
+    "food": "olive-oil",
+    "qty": 0.5,
+    "unit": "1 tbsp",
+    "say": "olive oil"
+   },
+   {
+    "food": "bread-whole-wheat",
+    "qty": 2,
+    "unit": "1 slice",
+    "say": "whole wheat toast"
+   }
+  ]
+ },
+ {
+  "id": "overnight-oats-soy",
+  "title": "Overnight oats with soy protein and berries",
+  "slots": [
+   "breakfast"
+  ],
+  "diets": [
+   "vegan",
+   "vegetarian"
+  ],
+  "contains": [
+   "soy",
+   "gluten"
+  ],
+  "prep": "no_cook",
+  "why": "Make it the night before",
+  "items": [
+   {
+    "food": "oats-dry",
+    "qty": 1,
+    "unit": "1/2 cup dry",
+    "say": "oats"
+   },
+   {
+    "food": "soy-milk-unsweetened",
+    "qty": 1,
+    "unit": "1 cup",
+    "say": "soy milk"
+   },
+   {
+    "food": "soy-protein-powder",
+    "qty": 1,
+    "unit": "1 scoop",
+    "say": "soy protein"
+   },
+   {
+    "food": "chia-seeds",
+    "qty": 14,
+    "unit": "g",
+    "say": "chia seeds"
+   },
+   {
+    "food": "raspberries",
+    "qty": 0.5,
+    "unit": "1 cup",
+    "say": "raspberries"
+   }
+  ]
+ },
+ {
+  "id": "eggs-bacon-avocado",
+  "title": "Fried eggs, bacon and avocado",
+  "slots": [
+   "breakfast"
+  ],
+  "diets": [
+   "paleo"
+  ],
+  "contains": [
+   "egg"
+  ],
+  "prep": "cook",
+  "why": "10 minutes",
+  "items": [
+   {
+    "food": "egg-fried",
+    "qty": 3,
+    "unit": "1 large egg",
+    "say": "egg"
+   },
+   {
+    "food": "pork-bacon-cooked",
+    "qty": 3,
+    "unit": "1 slice (about 8 g cooked)",
+    "say": "bacon"
+   },
+   {
+    "food": "avocado",
+    "qty": 0.5,
+    "unit": "1 whole (flesh)",
+    "say": "avocado"
+   }
+  ]
+ },
+ {
+  "id": "eggs-sweet-potato-hash",
+  "title": "Eggs with sweet potato and spinach",
+  "slots": [
+   "breakfast"
+  ],
+  "diets": [
+   "paleo",
+   "vegetarian"
+  ],
+  "contains": [
+   "egg"
+  ],
+  "prep": "cook",
+  "why": "15 minutes",
+  "items": [
+   {
+    "food": "egg-fried",
+    "qty": 3,
+    "unit": "1 large egg",
+    "say": "egg"
+   },
+   {
+    "food": "sweet-potato-baked",
+    "qty": 1,
+    "unit": "1 medium",
+    "say": "sweet potato"
+   },
+   {
+    "food": "spinach-cooked",
+    "qty": 0.5,
+    "unit": "1 cup",
+    "say": "cooked spinach"
+   },
+   {
+    "food": "olive-oil",
+    "qty": 0.5,
+    "unit": "1 tbsp",
+    "say": "olive oil"
+   }
+  ]
+ },
+ {
+  "id": "egg-white-omelet",
+  "title": "Egg white omelet with feta and peppers",
+  "slots": [
+   "breakfast",
+   "lunch"
+  ],
+  "diets": [
+   "vegetarian",
+   "mediterranean"
+  ],
+  "contains": [
+   "egg",
+   "dairy"
+  ],
+  "prep": "cook",
+  "why": "10 minutes",
+  "items": [
+   {
+    "food": "egg-white-raw",
+    "qty": 1,
+    "unit": "1 cup liquid whites",
+    "say": "egg whites"
+   },
+   {
+    "food": "egg-whole-raw",
+    "qty": 1,
+    "unit": "1 large egg",
+    "say": "egg"
+   },
+   {
+    "food": "pepper-red",
+    "qty": 0.5,
+    "unit": "1 cup chopped",
+    "say": "red pepper"
+   },
+   {
+    "food": "spinach-raw",
+    "qty": 1,
+    "unit": "1 cup",
+    "say": "spinach"
+   },
+   {
+    "food": "cheese-feta",
+    "qty": 28,
+    "unit": "g",
+    "say": "feta"
+   }
+  ]
+ },
+ {
+  "id": "yogurt-walnuts",
+  "title": "Full-fat Greek yogurt with walnuts",
+  "slots": [
+   "breakfast",
+   "snack"
+  ],
+  "diets": [
+   "vegetarian",
+   "mediterranean"
+  ],
+  "contains": [
+   "dairy",
+   "tree_nut"
+  ],
+  "prep": "no_cook",
+  "why": "No cooking",
+  "items": [
+   {
+    "food": "yogurt-greek-whole",
+    "qty": 1,
+    "unit": "1 container (6 oz)",
+    "say": "Greek yogurt"
+   },
+   {
+    "food": "walnuts",
+    "qty": 14,
+    "unit": "g",
+    "say": "walnuts"
+   }
+  ]
+ },
+ {
+  "id": "cottage-cheese-pineapple",
+  "title": "Cottage cheese with pineapple",
+  "slots": [
+   "breakfast",
+   "snack"
+  ],
+  "diets": [
+   "vegetarian"
+  ],
+  "contains": [
+   "dairy"
+  ],
+  "prep": "no_cook",
+  "why": "No cooking",
+  "items": [
+   {
+    "food": "cottage-cheese-2",
+    "qty": 1,
+    "unit": "1 cup",
+    "say": "cottage cheese"
+   },
+   {
+    "food": "pineapple",
+    "qty": 0.5,
+    "unit": "1 cup chunks",
+    "say": "pineapple"
+   }
+  ]
+ },
+ {
+  "id": "breakfast-burrito-home",
+  "title": "Egg and bean breakfast burrito",
+  "slots": [
+   "breakfast"
+  ],
+  "diets": [
+   "vegetarian"
+  ],
+  "contains": [
+   "egg",
+   "dairy",
+   "gluten",
+   "soy"
+  ],
+  "prep": "cook",
+  "why": "10 minutes",
+  "items": [
+   {
+    "food": "tortilla-flour",
+    "qty": 1,
+    "unit": "1 large (10-12 in)",
+    "say": "large flour tortilla"
+   },
+   {
+    "food": "egg-scrambled",
+    "qty": 2,
+    "unit": "1 large egg",
+    "say": "egg"
+   },
+   {
+    "food": "black-beans",
+    "qty": 1,
+    "unit": "1/2 cup",
+    "say": "black beans"
+   },
+   {
+    "food": "cheese-cheddar",
+    "qty": 21,
+    "unit": "g",
+    "say": "cheddar"
+   },
+   {
+    "food": "salsa",
+    "qty": 2,
+    "unit": "1 tbsp",
+    "say": "salsa"
+   }
+  ]
+ },
+ {
+  "id": "egg-mcmuffin",
+  "title": "Two Egg McMuffins",
+  "slots": [
+   "breakfast"
+  ],
+  "diets": [],
+  "contains": [
+   "egg",
+   "dairy",
+   "gluten",
+   "soy",
+   "sesame"
+  ],
+  "prep": "takeout",
+  "why": "Drive-through",
+  "items": [
+   {
+    "food": "mcd-egg-mcmuffin",
+    "qty": 2,
+    "unit": "1 sandwich",
+    "say": "Egg McMuffin"
+   }
+  ]
+ },
+ {
+  "id": "pb-banana-toast",
+  "title": "Peanut butter banana toast",
+  "slots": [
+   "breakfast",
+   "snack"
+  ],
+  "diets": [
+   "vegan",
+   "vegetarian"
+  ],
+  "contains": [
+   "peanut",
+   "gluten",
+   "soy",
+   "sesame"
+  ],
+  "prep": "no_cook",
+  "why": "Five minutes",
+  "items": [
+   {
+    "food": "bread-whole-wheat",
+    "qty": 2,
+    "unit": "1 slice",
+    "say": "whole wheat toast"
+   },
+   {
+    "food": "peanut-butter",
+    "qty": 2,
+    "unit": "1 tbsp",
+    "say": "peanut butter"
+   },
+   {
+    "food": "banana",
+    "qty": 1,
+    "unit": "1 medium (about 7 in)",
+    "say": "banana"
+   }
+  ]
+ },
+ {
+  "id": "chicken-rice-broccoli",
+  "title": "Chicken, rice and broccoli",
+  "slots": [
+   "lunch",
+   "dinner"
+  ],
+  "diets": [],
+  "contains": [],
+  "prep": "cook",
+  "why": "Easy to batch cook",
+  "items": [
+   {
+    "food": "chicken-breast-roasted",
+    "qty": 142,
+    "unit": "g",
+    "say": "chicken breast"
+   },
+   {
+    "food": "rice-white-cooked",
+    "qty": 1,
+    "unit": "1 cup",
+    "say": "rice"
+   },
+   {
+    "food": "broccoli-cooked",
+    "qty": 2,
+    "unit": "1/2 cup chopped",
+    "say": "broccoli"
+   },
+   {
+    "food": "olive-oil",
+    "qty": 0.5,
+    "unit": "1 tbsp",
+    "say": "olive oil"
+   }
+  ]
+ },
+ {
+  "id": "turkey-swiss-sandwich",
+  "title": "Turkey and Swiss sandwich with an apple",
+  "slots": [
+   "lunch"
+  ],
+  "diets": [],
+  "contains": [
+   "gluten",
+   "dairy",
+   "soy",
+   "sesame"
+  ],
+  "prep": "no_cook",
+  "why": "No cooking",
+  "items": [
+   {
+    "food": "bread-whole-wheat",
+    "qty": 2,
+    "unit": "1 slice",
+    "say": "whole wheat bread"
+   },
+   {
+    "food": "turkey-deli",
+    "qty": 112,
+    "unit": "g",
+    "say": "deli turkey"
+   },
+   {
+    "food": "cheese-swiss",
+    "qty": 1,
+    "unit": "1 slice",
+    "say": "Swiss cheese"
+   },
+   {
+    "food": "lettuce-romaine",
+    "qty": 0.5,
+    "unit": "1 cup shredded",
+    "say": "lettuce"
+   },
+   {
+    "food": "mustard",
+    "qty": 1,
+    "unit": "1 tbsp",
+    "say": "mustard"
+   },
+   {
+    "food": "apple",
+    "qty": 1,
+    "unit": "1 medium",
+    "say": "apple"
+   }
+  ]
+ },
+ {
+  "id": "tuna-wrap",
+  "title": "Tuna wrap with carrots",
+  "slots": [
+   "lunch"
+  ],
+  "diets": [
+   "pescatarian"
+  ],
+  "contains": [
+   "fish",
+   "egg",
+   "gluten",
+   "soy"
+  ],
+  "prep": "no_cook",
+  "why": "No cooking",
+  "items": [
+   {
+    "food": "tuna-canned-light",
+    "qty": 1,
+    "unit": "1 can drained",
+    "say": "tuna"
+   },
+   {
+    "food": "mayonnaise-light",
+    "qty": 1,
+    "unit": "1 tbsp",
+    "say": "light mayo"
+   },
+   {
+    "food": "tortilla-flour",
+    "qty": 1,
+    "unit": "1 large (10-12 in)",
+    "say": "large flour tortilla"
+   },
+   {
+    "food": "lettuce-romaine",
+    "qty": 0.5,
+    "unit": "1 cup shredded",
+    "say": "lettuce"
+   },
+   {
+    "food": "carrots-baby",
+    "qty": 8,
+    "unit": "1 baby carrot",
+    "say": "baby carrot"
+   }
+  ]
+ },
+ {
+  "id": "chicken-burrito-bowl",
+  "title": "Chicken burrito bowl with extra beans",
+  "slots": [
+   "lunch",
+   "dinner"
+  ],
+  "diets": [],
+  "contains": [
+   "dairy",
+   "soy",
+   "gluten"
+  ],
+  "prep": "takeout",
+  "why": "Easy takeout",
+  "items": [
+   {
+    "food": "burrito-bowl-chicken-rice",
+    "qty": 1,
+    "unit": "1 bowl (USDA typical)",
+    "say": "chicken burrito bowl"
+   },
+   {
+    "food": "black-beans",
+    "qty": 1,
+    "unit": "1/2 cup",
+    "say": "extra black beans"
+   }
+  ]
+ },
+ {
+  "id": "subway-turkey",
+  "title": "Turkey sub",
+  "slots": [
+   "lunch"
+  ],
+  "diets": [],
+  "contains": [
+   "gluten",
+   "dairy",
+   "egg",
+   "soy",
+   "sesame"
+  ],
+  "prep": "takeout",
+  "why": "Easy takeout",
+  "items": [
+   {
+    "food": "subway-turkey-6",
+    "qty": 1,
+    "unit": "footlong",
+    "say": "turkey sub"
+   }
+  ]
+ },
+ {
+  "id": "lentil-quinoa-bowl",
+  "title": "Lentil and quinoa bowl",
+  "slots": [
+   "lunch",
+   "dinner"
+  ],
+  "diets": [
+   "vegan",
+   "vegetarian",
+   "mediterranean"
+  ],
+  "contains": [],
+  "prep": "cook",
+  "why": "Easy to batch cook",
+  "items": [
+   {
+    "food": "lentils",
+    "qty": 1,
+    "unit": "1 cup",
+    "say": "cooked lentils"
+   },
+   {
+    "food": "quinoa-cooked",
+    "qty": 0.5,
+    "unit": "1 cup",
+    "say": "quinoa"
+   },
+   {
+    "food": "chickpeas",
+    "qty": 0.5,
+    "unit": "1 cup",
+    "say": "chickpeas"
+   },
+   {
+    "food": "zucchini-cooked",
+    "qty": 1,
+    "unit": "1 cup sliced",
+    "say": "zucchini"
+   },
+   {
+    "food": "olive-oil",
+    "qty": 0.5,
+    "unit": "1 tbsp",
+    "say": "olive oil"
+   }
+  ]
+ },
+ {
+  "id": "hummus-pita-edamame",
+  "title": "Hummus veggie pita with edamame",
+  "slots": [
+   "lunch"
+  ],
+  "diets": [
+   "vegan",
+   "vegetarian",
+   "mediterranean"
+  ],
+  "contains": [
+   "sesame",
+   "gluten",
+   "soy"
+  ],
+  "prep": "no_cook",
+  "why": "No cooking",
+  "items": [
+   {
+    "food": "pita",
+    "qty": 1,
+    "unit": "1 large pita",
+    "say": "large pita"
+   },
+   {
+    "food": "hummus",
+    "qty": 3,
+    "unit": "1 tbsp",
+    "say": "hummus"
+   },
+   {
+    "food": "cucumber",
+    "qty": 0.5,
+    "unit": "1 cup sliced",
+    "say": "cucumber"
+   },
+   {
+    "food": "tomato-raw",
+    "qty": 1,
+    "unit": "1 medium",
+    "say": "tomato"
+   },
+   {
+    "food": "edamame",
+    "qty": 0.5,
+    "unit": "1 cup shelled",
+    "say": "edamame"
+   }
+  ]
+ },
+ {
+  "id": "bean-rice-bowl",
+  "title": "Black bean and rice bowl",
+  "slots": [
+   "lunch",
+   "dinner"
+  ],
+  "diets": [
+   "vegan",
+   "vegetarian"
+  ],
+  "contains": [],
+  "prep": "cook",
+  "why": "15 minutes",
+  "items": [
+   {
+    "food": "black-beans",
+    "qty": 1,
+    "unit": "1 cup",
+    "say": "black beans"
+   },
+   {
+    "food": "rice-brown-cooked",
+    "qty": 1,
+    "unit": "1 cup",
+    "say": "brown rice"
+   },
+   {
+    "food": "corn-cooked",
+    "qty": 0.5,
+    "unit": "1 cup kernels",
+    "say": "corn"
+   },
+   {
+    "food": "salsa",
+    "qty": 2,
+    "unit": "1 tbsp",
+    "say": "salsa"
+   },
+   {
+    "food": "avocado",
+    "qty": 0.25,
+    "unit": "1 whole (flesh)",
+    "say": "avocado"
+   }
+  ]
+ },
+ {
+  "id": "greek-chicken-salad",
+  "title": "Greek salad with chicken",
+  "slots": [
+   "lunch",
+   "dinner"
+  ],
+  "diets": [
+   "mediterranean"
+  ],
+  "contains": [
+   "dairy"
+  ],
+  "prep": "no_cook",
+  "why": "No cooking with leftover chicken",
+  "items": [
+   {
+    "food": "chicken-breast-roasted",
+    "qty": 142,
+    "unit": "g",
+    "say": "chicken breast"
+   },
+   {
+    "food": "lettuce-romaine",
+    "qty": 2,
+    "unit": "1 cup shredded",
+    "say": "romaine"
+   },
+   {
+    "food": "cucumber",
+    "qty": 0.5,
+    "unit": "1 cup sliced",
+    "say": "cucumber"
+   },
+   {
+    "food": "tomato-raw",
+    "qty": 1,
+    "unit": "1 medium",
+    "say": "tomato"
+   },
+   {
+    "food": "cheese-feta",
+    "qty": 28,
+    "unit": "g",
+    "say": "feta"
+   },
+   {
+    "food": "olives",
+    "qty": 5,
+    "unit": "1 olive",
+    "say": "olive"
+   },
+   {
+    "food": "olive-oil",
+    "qty": 1,
+    "unit": "1 tbsp",
+    "say": "olive oil"
+   }
+  ]
+ },
+ {
+  "id": "tuna-avocado-bowl",
+  "title": "Tuna and avocado lettuce bowl",
+  "slots": [
+   "lunch"
+  ],
+  "diets": [
+   "pescatarian",
+   "paleo",
+   "mediterranean"
+  ],
+  "contains": [
+   "fish",
+   "soy"
+  ],
+  "prep": "no_cook",
+  "why": "No cooking",
+  "items": [
+   {
+    "food": "tuna-canned-white",
+    "qty": 1,
+    "unit": "1 can drained",
+    "say": "tuna"
+   },
+   {
+    "food": "avocado",
+    "qty": 0.5,
+    "unit": "1 whole (flesh)",
+    "say": "avocado"
+   },
+   {
+    "food": "lettuce-romaine",
+    "qty": 2,
+    "unit": "1 cup shredded",
+    "say": "romaine"
+   },
+   {
+    "food": "celery-raw",
+    "qty": 1,
+    "unit": "1 medium stalk",
+    "say": "celery stalk"
+   }
+  ]
+ },
+ {
+  "id": "rotisserie-caesar",
+  "title": "Rotisserie chicken Caesar salad",
+  "slots": [
+   "lunch",
+   "dinner"
+  ],
+  "diets": [],
+  "contains": [
+   "dairy",
+   "egg",
+   "fish",
+   "gluten",
+   "soy"
+  ],
+  "prep": "no_cook",
+  "why": "Grocery store, no cooking",
+  "items": [
+   {
+    "food": "chicken-rotisserie-breast",
+    "qty": 1,
+    "unit": "1 cup diced",
+    "say": "rotisserie chicken"
+   },
+   {
+    "food": "caesar-salad-no-dressing",
+    "qty": 2,
+    "unit": "1 cup",
+    "say": "Caesar salad"
+   },
+   {
+    "food": "caesar-dressing",
+    "qty": 1,
+    "unit": "1 tbsp",
+    "say": "Caesar dressing"
+   }
+  ]
+ },
+ {
+  "id": "bunless-burger",
+  "title": "Bunless cheeseburger with salad",
+  "slots": [
+   "lunch",
+   "dinner"
+  ],
+  "diets": [],
+  "contains": [
+   "dairy",
+   "soy"
+  ],
+  "prep": "cook",
+  "why": "15 minutes",
+  "items": [
+   {
+    "food": "beef-ground-90-cooked",
+    "qty": 142,
+    "unit": "g",
+    "say": "lean beef patty"
+   },
+   {
+    "food": "cheese-cheddar",
+    "qty": 1,
+    "unit": "1 slice",
+    "say": "cheddar"
+   },
+   {
+    "food": "lettuce-romaine",
+    "qty": 2,
+    "unit": "1 cup shredded",
+    "say": "romaine"
+   },
+   {
+    "food": "tomato-raw",
+    "qty": 1,
+    "unit": "1 medium",
+    "say": "tomato"
+   },
+   {
+    "food": "italian-dressing",
+    "qty": 1,
+    "unit": "1 tbsp",
+    "say": "Italian dressing"
+   }
+  ]
+ },
+ {
+  "id": "chicken-thigh-potatoes",
+  "title": "Chicken thighs with potatoes and sprouts",
+  "slots": [
+   "lunch",
+   "dinner"
+  ],
+  "diets": [
+   "paleo"
+  ],
+  "contains": [],
+  "prep": "cook",
+  "why": "One pan",
+  "items": [
+   {
+    "food": "chicken-thigh-roasted",
+    "qty": 142,
+    "unit": "g",
+    "say": "chicken thigh"
+   },
+   {
+    "food": "potato-roasted",
+    "qty": 1,
+    "unit": "1 cup",
+    "say": "roasted potatoes"
+   },
+   {
+    "food": "brussels-sprouts-cooked",
+    "qty": 2,
+    "unit": "1/2 cup",
+    "say": "Brussels sprouts"
+   }
+  ]
+ },
+ {
+  "id": "salmon-potato-asparagus",
+  "title": "Salmon, potato and asparagus",
+  "slots": [
+   "lunch",
+   "dinner"
+  ],
+  "diets": [
+   "pescatarian",
+   "paleo",
+   "mediterranean"
+  ],
+  "contains": [
+   "fish"
+  ],
+  "prep": "cook",
+  "why": "20 minutes",
+  "items": [
+   {
+    "food": "salmon-farmed-cooked",
+    "qty": 142,
+    "unit": "g",
+    "say": "salmon"
+   },
+   {
+    "food": "potato-baked",
+    "qty": 1,
+    "unit": "1 medium",
+    "say": "baked potato"
+   },
+   {
+    "food": "asparagus-cooked",
+    "qty": 1,
+    "unit": "1/2 cup",
+    "say": "asparagus"
+   },
+   {
+    "food": "olive-oil",
+    "qty": 0.5,
+    "unit": "1 tbsp",
+    "say": "olive oil"
+   }
+  ]
+ },
+ {
+  "id": "salmon-broccoli",
+  "title": "Salmon with roasted broccoli",
+  "slots": [
+   "lunch",
+   "dinner"
+  ],
+  "diets": [
+   "pescatarian",
+   "paleo",
+   "mediterranean"
+  ],
+  "contains": [
+   "fish"
+  ],
+  "prep": "cook",
+  "why": "20 minutes, one pan",
+  "items": [
+   {
+    "food": "salmon-farmed-cooked",
+    "qty": 142,
+    "unit": "g",
+    "say": "salmon"
+   },
+   {
+    "food": "broccoli-cooked",
+    "qty": 3,
+    "unit": "1/2 cup chopped",
+    "say": "broccoli"
+   },
+   {
+    "food": "olive-oil",
+    "qty": 0.5,
+    "unit": "1 tbsp",
+    "say": "olive oil"
+   }
+  ]
+ },
+ {
+  "id": "steak-salad",
+  "title": "Steak salad",
+  "slots": [
+   "lunch",
+   "dinner"
+  ],
+  "diets": [
+   "paleo"
+  ],
+  "contains": [],
+  "prep": "cook",
+  "why": "15 minutes",
+  "items": [
+   {
+    "food": "beef-sirloin-cooked",
+    "qty": 142,
+    "unit": "g",
+    "say": "sirloin steak"
+   },
+   {
+    "food": "lettuce-romaine",
+    "qty": 2,
+    "unit": "1 cup shredded",
+    "say": "romaine"
+   },
+   {
+    "food": "tomato-raw",
+    "qty": 1,
+    "unit": "1 medium",
+    "say": "tomato"
+   },
+   {
+    "food": "cucumber",
+    "qty": 0.5,
+    "unit": "1 cup sliced",
+    "say": "cucumber"
+   },
+   {
+    "food": "olive-oil",
+    "qty": 1,
+    "unit": "1 tbsp",
+    "say": "olive oil"
+   },
+   {
+    "food": "balsamic-vinegar",
+    "qty": 1,
+    "unit": "1 tbsp",
+    "say": "balsamic vinegar"
+   }
+  ]
+ },
+ {
+  "id": "steak-sweet-potato",
+  "title": "Steak with sweet potato and green beans",
+  "slots": [
+   "dinner"
+  ],
+  "diets": [
+   "paleo"
+  ],
+  "contains": [],
+  "prep": "cook",
+  "why": "20 minutes",
+  "items": [
+   {
+    "food": "beef-sirloin-cooked",
+    "qty": 170,
+    "unit": "g",
+    "say": "sirloin steak"
+   },
+   {
+    "food": "sweet-potato-baked",
+    "qty": 1,
+    "unit": "1 medium",
+    "say": "sweet potato"
+   },
+   {
+    "food": "green-beans-cooked",
+    "qty": 1,
+    "unit": "1 cup",
+    "say": "green beans"
+   }
+  ]
+ },
+ {
+  "id": "pork-chop-green-beans",
+  "title": "Pork chop with green beans",
+  "slots": [
+   "dinner"
+  ],
+  "diets": [
+   "paleo"
+  ],
+  "contains": [],
+  "prep": "cook",
+  "why": "15 minutes",
+  "items": [
+   {
+    "food": "pork-chop",
+    "qty": 1,
+    "unit": "1 thick chop",
+    "say": "thick pork chop"
+   },
+   {
+    "food": "green-beans-cooked",
+    "qty": 1,
+    "unit": "1 cup",
+    "say": "green beans"
+   },
+   {
+    "food": "olive-oil",
+    "qty": 0.5,
+    "unit": "1 tbsp",
+    "say": "olive oil"
+   }
+  ]
+ },
+ {
+  "id": "turkey-tacos",
+  "title": "Ground turkey tacos",
+  "slots": [
+   "lunch",
+   "dinner"
+  ],
+  "diets": [],
+  "contains": [],
+  "prep": "cook",
+  "why": "15 minutes",
+  "items": [
+   {
+    "food": "turkey-ground-93-cooked",
+    "qty": 113,
+    "unit": "g",
+    "say": "ground turkey"
+   },
+   {
+    "food": "tortilla-corn",
+    "qty": 3,
+    "unit": "1 tortilla (6 in)",
+    "say": "corn tortilla"
+   },
+   {
+    "food": "pico-de-gallo",
+    "qty": 4,
+    "unit": "1 tbsp",
+    "say": "pico de gallo"
+   },
+   {
+    "food": "lettuce-iceberg",
+    "qty": 0.5,
+    "unit": "1 cup shredded",
+    "say": "lettuce"
+   },
+   {
+    "food": "avocado",
+    "qty": 3,
+    "unit": "1 slice",
+    "say": "avocado"
+   }
+  ]
+ },
+ {
+  "id": "pasta-meat-sauce",
+  "title": "Whole wheat pasta with meat sauce",
+  "slots": [
+   "dinner"
+  ],
+  "diets": [],
+  "contains": [
+   "gluten",
+   "dairy"
+  ],
+  "prep": "cook",
+  "why": "20 minutes",
+  "items": [
+   {
+    "food": "pasta-whole-grain-cooked",
+    "qty": 1.5,
+    "unit": "1 cup cooked",
+    "say": "whole wheat pasta"
+   },
+   {
+    "food": "beef-ground-90-cooked",
+    "qty": 113,
+    "unit": "g",
+    "say": "lean ground beef"
+   },
+   {
+    "food": "marinara",
+    "qty": 1,
+    "unit": "1/2 cup",
+    "say": "marinara"
+   },
+   {
+    "food": "cheese-parmesan-grated",
+    "qty": 1,
+    "unit": "1 tbsp",
+    "say": "parmesan"
+   }
+  ]
+ },
+ {
+  "id": "tofu-stir-fry",
+  "title": "Tofu stir-fry with brown rice and edamame",
+  "slots": [
+   "dinner"
+  ],
+  "diets": [
+   "vegan",
+   "vegetarian"
+  ],
+  "contains": [
+   "soy",
+   "gluten"
+  ],
+  "prep": "cook",
+  "why": "20 minutes",
+  "items": [
+   {
+    "food": "tofu-extra-firm",
+    "qty": 200,
+    "unit": "g",
+    "say": "extra-firm tofu"
+   },
+   {
+    "food": "stir-fry-veg",
+    "qty": 1.5,
+    "unit": "1 cup",
+    "say": "stir-fry vegetables"
+   },
+   {
+    "food": "rice-brown-cooked",
+    "qty": 1,
+    "unit": "1 cup",
+    "say": "brown rice"
+   },
+   {
+    "food": "edamame",
+    "qty": 0.5,
+    "unit": "1 cup shelled",
+    "say": "edamame"
+   },
+   {
+    "food": "soy-sauce",
+    "qty": 1,
+    "unit": "1 tbsp",
+    "say": "soy sauce"
+   },
+   {
+    "food": "canola-oil",
+    "qty": 0.5,
+    "unit": "1 tbsp",
+    "say": "oil"
+   }
+  ]
+ },
+ {
+  "id": "lentil-sweet-potato",
+  "title": "Lentils with sweet potato and spinach",
+  "slots": [
+   "dinner"
+  ],
+  "diets": [
+   "vegan",
+   "vegetarian",
+   "mediterranean"
+  ],
+  "contains": [],
+  "prep": "cook",
+  "why": "20 minutes",
+  "items": [
+   {
+    "food": "lentils",
+    "qty": 1,
+    "unit": "1 cup",
+    "say": "cooked lentils"
+   },
+   {
+    "food": "sweet-potato-baked",
+    "qty": 1,
+    "unit": "1 medium",
+    "say": "sweet potato"
+   },
+   {
+    "food": "spinach-cooked",
+    "qty": 1,
+    "unit": "1 cup",
+    "say": "cooked spinach"
+   },
+   {
+    "food": "rice-brown-cooked",
+    "qty": 0.5,
+    "unit": "1 cup",
+    "say": "brown rice"
+   },
+   {
+    "food": "olive-oil",
+    "qty": 0.5,
+    "unit": "1 tbsp",
+    "say": "olive oil"
+   }
+  ]
+ },
+ {
+  "id": "black-bean-tacos",
+  "title": "Black bean tacos",
+  "slots": [
+   "lunch",
+   "dinner"
+  ],
+  "diets": [
+   "vegan",
+   "vegetarian"
+  ],
+  "contains": [],
+  "prep": "cook",
+  "why": "10 minutes",
+  "items": [
+   {
+    "food": "tortilla-corn",
+    "qty": 3,
+    "unit": "1 tortilla (6 in)",
+    "say": "corn tortilla"
+   },
+   {
+    "food": "black-beans",
+    "qty": 1,
+    "unit": "1 cup",
+    "say": "black beans"
+   },
+   {
+    "food": "pico-de-gallo",
+    "qty": 4,
+    "unit": "1 tbsp",
+    "say": "pico de gallo"
+   },
+   {
+    "food": "cabbage-raw",
+    "qty": 0.5,
+    "unit": "1 cup chopped",
+    "say": "cabbage"
+   },
+   {
+    "food": "avocado",
+    "qty": 3,
+    "unit": "1 slice",
+    "say": "avocado"
+   }
+  ]
+ },
+ {
+  "id": "shrimp-quinoa-bowl",
+  "title": "Shrimp and quinoa bowl",
+  "slots": [
+   "lunch",
+   "dinner"
+  ],
+  "diets": [
+   "pescatarian",
+   "mediterranean"
+  ],
+  "contains": [
+   "shellfish"
+  ],
+  "prep": "cook",
+  "why": "15 minutes",
+  "items": [
+   {
+    "food": "shrimp-cooked",
+    "qty": 142,
+    "unit": "g",
+    "say": "shrimp"
+   },
+   {
+    "food": "quinoa-cooked",
+    "qty": 1,
+    "unit": "1 cup",
+    "say": "quinoa"
+   },
+   {
+    "food": "zucchini-cooked",
+    "qty": 1,
+    "unit": "1 cup sliced",
+    "say": "zucchini"
+   },
+   {
+    "food": "pepper-red",
+    "qty": 0.5,
+    "unit": "1 cup chopped",
+    "say": "red pepper"
+   },
+   {
+    "food": "olive-oil",
+    "qty": 0.5,
+    "unit": "1 tbsp",
+    "say": "olive oil"
+   }
+  ]
+ },
+ {
+  "id": "sushi-edamame",
+  "title": "Tuna rolls with edamame",
+  "slots": [
+   "lunch",
+   "dinner"
+  ],
+  "diets": [
+   "pescatarian"
+  ],
+  "contains": [
+   "fish",
+   "soy",
+   "gluten",
+   "sesame",
+   "egg",
+   "shellfish"
+  ],
+  "prep": "takeout",
+  "why": "Easy takeout",
+  "items": [
+   {
+    "food": "sushi-tuna-roll",
+    "qty": 2,
+    "unit": "1 roll (6 pieces)",
+    "say": "tuna roll"
+   },
+   {
+    "food": "edamame",
+    "qty": 0.5,
+    "unit": "1 cup shelled",
+    "say": "edamame"
+   }
+  ]
+ },
+ {
+  "id": "greek-yogurt-berries",
+  "title": "Greek yogurt with strawberries",
+  "slots": [
+   "snack"
+  ],
+  "diets": [
+   "vegetarian"
+  ],
+  "contains": [
+   "dairy"
+  ],
+  "prep": "no_cook",
+  "why": "No cooking",
+  "items": [
+   {
+    "food": "yogurt-greek-nonfat",
+    "qty": 1,
+    "unit": "1 container (6 oz)",
+    "say": "Greek yogurt"
+   },
+   {
+    "food": "strawberries",
+    "qty": 0.5,
+    "unit": "1 cup whole",
+    "say": "strawberries"
+   }
+  ]
+ },
+ {
+  "id": "apple-peanut-butter",
+  "title": "Apple with peanut butter",
+  "slots": [
+   "snack"
+  ],
+  "diets": [
+   "vegan",
+   "vegetarian"
+  ],
+  "contains": [
+   "peanut"
+  ],
+  "prep": "no_cook",
+  "why": "No cooking",
+  "items": [
+   {
+    "food": "apple",
+    "qty": 1,
+    "unit": "1 medium",
+    "say": "apple"
+   },
+   {
+    "food": "peanut-butter",
+    "qty": 2,
+    "unit": "1 tbsp",
+    "say": "peanut butter"
+   }
+  ]
+ },
+ {
+  "id": "apple-almond-butter",
+  "title": "Apple with almond butter",
+  "slots": [
+   "snack"
+  ],
+  "diets": [
+   "vegan",
+   "vegetarian",
+   "paleo"
+  ],
+  "contains": [
+   "tree_nut"
+  ],
+  "prep": "no_cook",
+  "why": "No cooking",
+  "items": [
+   {
+    "food": "apple",
+    "qty": 1,
+    "unit": "1 medium",
+    "say": "apple"
+   },
+   {
+    "food": "almond-butter",
+    "qty": 1,
+    "unit": "1 tbsp",
+    "say": "almond butter"
+   }
+  ]
+ },
+ {
+  "id": "string-cheese-almonds",
+  "title": "String cheese and almonds",
+  "slots": [
+   "snack"
+  ],
+  "diets": [
+   "vegetarian"
+  ],
+  "contains": [
+   "dairy",
+   "tree_nut"
+  ],
+  "prep": "no_cook",
+  "why": "Grab and go",
+  "items": [
+   {
+    "food": "cheese-mozzarella-part-skim",
+    "qty": 2,
+    "unit": "1 oz (1 string cheese)",
+    "say": "string cheese"
+   },
+   {
+    "food": "almonds",
+    "qty": 1,
+    "unit": "1 oz (22 almonds)",
+    "say": "almonds"
+   }
+  ]
+ },
+ {
+  "id": "eggs-carrots",
+  "title": "Hard-boiled eggs and baby carrots",
+  "slots": [
+   "snack"
+  ],
+  "diets": [
+   "vegetarian",
+   "paleo"
+  ],
+  "contains": [
+   "egg"
+  ],
+  "prep": "no_cook",
+  "why": "Make a batch ahead",
+  "items": [
+   {
+    "food": "egg-hard-boiled",
+    "qty": 2,
+    "unit": "1 large egg",
+    "say": "hard-boiled egg"
+   },
+   {
+    "food": "carrots-baby",
+    "qty": 10,
+    "unit": "1 baby carrot",
+    "say": "baby carrot"
+   }
+  ]
+ },
+ {
+  "id": "edamame-snack",
+  "title": "Salted edamame",
+  "slots": [
+   "snack"
+  ],
+  "diets": [
+   "vegan",
+   "vegetarian"
+  ],
+  "contains": [
+   "soy"
+  ],
+  "prep": "cook",
+  "why": "Microwave from frozen",
+  "items": [
+   {
+    "food": "edamame",
+    "qty": 1,
+    "unit": "1 cup shelled",
+    "say": "edamame"
+   }
+  ]
+ },
+ {
+  "id": "soy-shake",
+  "title": "Soy protein shake",
+  "slots": [
+   "snack"
+  ],
+  "diets": [
+   "vegan",
+   "vegetarian"
+  ],
+  "contains": [
+   "soy"
+  ],
+  "prep": "no_cook",
+  "why": "Shake and go",
+  "items": [
+   {
+    "food": "soy-protein-powder",
+    "qty": 1,
+    "unit": "1 scoop",
+    "say": "soy protein"
+   },
+   {
+    "food": "soy-milk-unsweetened",
+    "qty": 1,
+    "unit": "1 cup",
+    "say": "soy milk"
+   }
+  ]
+ },
+ {
+  "id": "whey-shake",
+  "title": "Whey shake with milk",
+  "slots": [
+   "snack"
+  ],
+  "diets": [
+   "vegetarian"
+  ],
+  "contains": [
+   "dairy",
+   "soy"
+  ],
+  "prep": "no_cook",
+  "why": "Shake and go",
+  "items": [
+   {
+    "food": "whey-protein-powder",
+    "qty": 1,
+    "unit": "1 scoop (about 1/3 cup)",
+    "say": "whey"
+   },
+   {
+    "food": "milk-skim",
+    "qty": 1,
+    "unit": "1 cup (8 fl oz)",
+    "say": "skim milk"
+   }
+  ]
+ },
+ {
+  "id": "turkey-apple",
+  "title": "Sliced turkey breast and an apple",
+  "slots": [
+   "snack"
+  ],
+  "diets": [
+   "paleo"
+  ],
+  "contains": [],
+  "prep": "no_cook",
+  "why": "Leftover roast turkey",
+  "items": [
+   {
+    "food": "turkey-breast-roasted",
+    "qty": 85,
+    "unit": "g",
+    "say": "roast turkey breast"
+   },
+   {
+    "food": "apple",
+    "qty": 1,
+    "unit": "1 medium",
+    "say": "apple"
+   }
+  ]
+ },
+ {
+  "id": "almonds-berries",
+  "title": "Almonds and blueberries",
+  "slots": [
+   "snack"
+  ],
+  "diets": [
+   "vegan",
+   "vegetarian",
+   "paleo"
+  ],
+  "contains": [
+   "tree_nut"
+  ],
+  "prep": "no_cook",
+  "why": "Grab and go",
+  "items": [
+   {
+    "food": "almonds",
+    "qty": 1,
+    "unit": "1 oz (22 almonds)",
+    "say": "almonds"
+   },
+   {
+    "food": "blueberries",
+    "qty": 1,
+    "unit": "1 cup",
+    "say": "blueberries"
+   }
+  ]
+ }
+]
