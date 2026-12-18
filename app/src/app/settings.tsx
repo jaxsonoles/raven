@@ -26,7 +26,7 @@ function whatChanged(r: Refused): string {
   const verb = r.method === 'DELETE' ? 'Deleting' : 'Saving';
   const body = (r.body ?? {}) as { title?: string; name?: string; date?: string };
   const named = body.title ?? body.name;
-  const things: Record<string, string> = { meals: 'a meal', workouts: 'a workout', weights: `the weight for ${id}`, metrics: 'sleep or water', stack: 'a supplement', exercises: 'a custom exercise', days: `the day ${id}` };
+  const things: Record<string, string> = { meals: 'a meal', workouts: 'a workout', weights: `the weight for ${id}`, metrics: 'sleep or water', stack: 'a supplement', exercises: 'a custom exercise', shopping: 'a shopping list item', days: `the day ${id}` };
   return `${verb} ${things[kind] ?? kind}${named ? `: ${named}` : ''}${body.date && kind !== 'weights' ? ` (${body.date})` : ''}`;
 }
 

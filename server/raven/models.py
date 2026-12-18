@@ -2,10 +2,11 @@
 
 from __future__ import annotations
 
+import uuid
 from datetime import date as Day
 from typing import Literal
 
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field, field_validator, model_validator
 
 Date = Field(pattern=r"^\d{4}-\d{2}-\d{2}$")
 HHMM = r"^([01]\d|2[0-3]):[0-5]\d$"
@@ -395,3 +396,171 @@ class PlannedReminder(BaseModel):
     body: str
     to: ScreenTo | None = None
     supplement_ids: list[str] = []
+
+
+# --- weekly shopping list ------------------------------------------------------------------
+Aisle = Literal["produce", "meat_fish", "dairy_eggs", "bakery", "grains", "canned", "frozen", "condiments", "snacks", "drinks", "other"]
+ShopUnit = Literal["g", "kg", "oz", "lb", "ml", "l", "tsp", "tbsp", "cup", "fl_oz", "pt", "qt", "gal", "each"]
+
+
+class ShoppingPrefs(BaseModel):
+    """What the week should look like. Kept, so next week starts from it. Money is whole US cents everywhere."""
+    budget_cents: int = Field(10000, ge=500, le=200_000)
+    people: int = Field(1, ge=1, le=10)
+    # How many times the week's plan covers each meal.
+    breakfasts: int = Field(7, ge=0, le=7)
+    lunches: int = Field(7, ge=0, le=7)
+    dinners: int = Field(7, ge=0, le=7)
+    snacks: int = Field(7, ge=0, le=14)
+    preferred: list[str] = Field([], max_length=20)  # meals they want in the week
+    variety: Literal["repeat", "some", "different"] = "some"  # cook once and repeat, a mix, or something new each day
+    store: str = Field("", max_length=60)
+    have: str = Field("", max_length=500)  # food already at home
+    notes: str = Field("", max_length=500)
+
+    @field_validator("preferred")
+    @classmethod
+    def _tidy(cls, v: list[str]) -> list[str]:
+        """Blank lines and repeats dropped, order kept."""
+        seen: dict[str, str] = {}
+        for x in v:
+            if x.strip():
+                seen.setdefault(" ".join(x.split()).lower(), " ".join(x.split()))
+        out = list(seen.values())
+        if any(len(x) > 120 for x in out):
+            raise ValueError("keep each meal under 120 characters")
+        return out
+
+    @model_validator(mode="after")
+    def _some_meal(self):
+        if not self.breakfasts + self.lunches + self.dinners + self.snacks:
+            raise ValueError("pick at least one meal to shop for")
+        return self
+
+
+class DraftProduct(BaseModel):
+    key: str = Field(description="Short lowercase id with dashes, e.g. 'chicken-breast'. Unique")
+    name: str = Field(description="Generic product name without size or brand, e.g. 'Chicken breast, boneless'")
+    aisle: Aisle
+    container: str = Field(description="'bag', 'can', 'carton', 'jar'..., or empty for loose items")
+    size: float = Field(description="How much one pack holds, in `unit`")
+    unit: ShopUnit
+    price_usd: float = Field(description="Typical shelf price of ONE pack in US dollars, before tax")
+    at_home: bool = Field(description="True only if it is listed under ALREADY AT HOME")
+
+
+class DraftIngredient(BaseModel):
+    product: str = Field(description="A product key")
+    amount: float = Field(description="For ONE portion for ONE person, as bought (raw, dry), in `unit`")
+    unit: ShopUnit = Field(description="Same kind as the product's unit: weight with weight, volume with volume, each with each")
+
+
+class DraftShoppingMeal(BaseModel):
+    name: str = Field(description="Under 6 words")
+    slot: Slot
+    times: int = Field(description="How many times this week each person eats it")
+    preferred: int | None = Field(description="Number of the PREFERRED MEAL this is, else null")
+    how: str = Field(description="How to make it, one short sentence")
+    kcal: float = Field(description="Per portion")
+    protein_g: float = Field(description="Per portion")
+    ingredients: list[DraftIngredient]
+
+
+class ShoppingDraft(BaseModel):
+    """What the model proposes. It never adds anything up: the server works out amounts, packs and cost, and checks it."""
+    summary: str = Field(description="One sentence under 15 words on the week, with no numbers")
+    products: list[DraftProduct]
+    meals: list[DraftShoppingMeal]
+    notes: list[str] = Field(description="Only what the user must act on, or a change to something they asked for (e.g. why a preferred meal was "
+                                         "changed), each under 20 words. Never restate the plan. Usually empty, at most 3")
+
+
+class ShoppingRevision(ShoppingDraft):
+    """A changed plan, and what the request changes, so the server frees only that and says what changed."""
+    changed_slots: list[Slot] = Field([], description="Only the slots whose NUMBER of meals the request changes, e.g. 'only 5 dinners' or "
+                                                       "'add lunches back'. Usually empty")
+    dropped_preferred: list[int] = Field([], description="Numbers of the PREFERRED MEALS the request asks to drop. Usually empty")
+    people: int | None = Field(None, description="The new number of people, only if the request changes it, else null")
+    budget_usd: float | None = Field(None, description="The new weekly budget in US dollars, only if the request changes it, else null")
+
+
+class ShoppingMeal(BaseModel):
+    id: str
+    name: str
+    slot: Slot
+    times: int  # 0 is off: kept so it can be turned back on, and nothing is bought for it
+    preferred: bool
+    how: str
+    kcal: float  # per portion, estimated
+    protein_g: float
+    ingredients: list[str]  # for one portion, in the user's units: "Chicken breast: 6 oz", "Yellow onion: 1/3", "Garlic powder: 1.6 g"
+
+
+class ShoppingItem(BaseModel):
+    id: str  # product key, or own-<uuid> for one the user added
+    name: str
+    aisle: Aisle
+    pack: str  # "2 lb bag"; empty for the user's own
+    need: str  # what the meals use, in the pack's own unit whatever the user's units: "58 fl oz" for a 64 fl oz jug; empty for the user's own
+    packs: int  # how many to buy
+    suggested_packs: int | None  # what the meals call for; null for the user's own
+    price_cents: int | None  # one pack; null only for the user's own with no price yet
+    price_is_yours: bool  # the user set it, now or on an earlier list; otherwise it's an estimate
+    checked: bool  # in the cart; false again if more packs are needed than when it was ticked, and `note` says so
+    at_home: bool  # nothing to buy, and not in the total
+    own: bool
+    meals: list[str]  # names of the meals that use it
+    note: str = ""
+
+
+class ShoppingList(BaseModel):
+    id: str
+    date: str
+    created_at: str
+    budget_cents: int
+    people: int
+    total_cents: int  # packs x price of everything not at home, before tax
+    unpriced: int  # things to buy that have no price, so aren't in the total
+    estimated: int  # things to buy whose price is a guess
+    kcal_per_day: int  # per person, from the planned meals only
+    protein_per_day: int
+    summary: str
+    notes: list[str]  # from the plan
+    warnings: list[str]  # worked out fresh each time: allergies, uncovered meals, amounts to check
+    meals: list[ShoppingMeal]
+    items: list[ShoppingItem]
+
+
+class ShoppingOut(BaseModel):
+    prefs: ShoppingPrefs
+    list: ShoppingList | None
+
+
+class ShoppingMake(BaseModel):
+    id: uuid.UUID  # made on the phone: a retry with the same one gets the same list back
+    prefs: ShoppingPrefs
+
+
+class ShoppingRevise(BaseModel):
+    edit_id: uuid.UUID  # the same one on a retry, so a change is never made twice
+    text: str = Field(min_length=1, max_length=1000)
+
+
+class ShoppingPatch(BaseModel):
+    """Fields left out keep their value. Amounts are worked out again for a new number of people."""
+    budget_cents: int | None = Field(None, ge=500, le=200_000)
+    people: int | None = Field(None, ge=1, le=10)
+
+
+class ShoppingMealIn(BaseModel):
+    times: int = Field(ge=0, le=14)
+
+
+class ShoppingItemIn(BaseModel):
+    """Fields left out keep their value. Null `packs` goes back to what the meals call for, null `price_cents` to the estimate."""
+    name: str | None = Field(None, min_length=1, max_length=80)  # the user's own items only
+    aisle: Aisle | None = None  # the user's own items only
+    packs: int | None = Field(None, ge=1, le=99)
+    price_cents: int | None = Field(None, ge=0, le=100_000)
+    checked: bool | None = None
+    at_home: bool | None = None

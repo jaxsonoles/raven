@@ -6,9 +6,11 @@ import asyncio
 import hmac
 import json
 import logging
+import re
 import sqlite3
+import threading
 import uuid
-from contextlib import asynccontextmanager
+from contextlib import asynccontextmanager, contextmanager
 from typing import Annotated, Iterator
 
 from fastapi import APIRouter, Depends, FastAPI, File, Form, HTTPException, Path, Query, Request, UploadFile
@@ -16,12 +18,12 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel, TypeAdapter, ValidationError
 
-from . import body, coach, config, db, reminders, store, today, training
+from . import body, coach, config, db, reminders, shopping, store, today, training
 from .brain import BrainError
 from .knowledge import Knowledge
 from .models import (HHMM, ChatMessage, Citation, CustomExercise, FoodItem, Meal, MealDraft, MealIn, MenuAdvice, Metric, PlannedReminder, PlannedWorkout,
-                     Profile, ProgramDraft, ProgramIn, Recommendation, Reminders, StackIn, StackItem, SupplementPlan, Targets, WeeklyReview, WeightIn, Workout,
-                     WorkoutDraft, WorkoutIn)
+                     Profile, ProgramDraft, ProgramIn, Recommendation, Reminders, ShoppingItemIn, ShoppingList, ShoppingMake, ShoppingMealIn,
+                     ShoppingOut, ShoppingPatch, ShoppingPrefs, ShoppingRevise, StackIn, StackItem, SupplementPlan, Targets, WeeklyReview, WeightIn, Workout, WorkoutDraft, WorkoutIn)
 
 log = logging.getLogger("raven")
 MAX_UPLOAD = 20 * 1024 * 1024
@@ -507,6 +509,172 @@ def get_plan(c: Conn) -> SupplementPlanOut | None:
 @api.post("/supplements/plan")
 def make_plan(c: Conn, date: Day) -> SupplementPlanOut:
     return _save_report(c, "supplements", date, coach.supplement_plan(c, cfg, kb, date).model_dump())
+
+
+# --- weekly shopping list ----------------------------------------------------------------------------------------
+OWN_ITEM = r"^own-[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$"
+_running: dict[str, list] = {}  # id -> [lock, requests holding or waiting for it, what went wrong]
+_running_lock = threading.Lock()
+
+
+def _shopping(c, lid: str) -> ShoppingList:
+    r = shopping.row(c, lid)
+    if not r:
+        raise HTTPException(404, "No such shopping list.")
+    p, t = store.profile(c), store.targets(c, r["date"])
+    return shopping.view(c, r, p.units, p.allergies, t.kcal if t else None, t.protein_g if t else None)
+
+
+@contextmanager
+def _once(key: str):
+    """One model run per id in this process. Locking the phone or losing signal cuts the request, and the app asks again: that waits
+    for the first run and finds its result, or gets its error, so a failed run isn't paid for once per retry. Forgotten when nobody waits."""
+    with _running_lock:
+        entry = _running.setdefault(key, [threading.Lock(), 0, None])
+        entry[1] += 1
+    try:
+        with entry[0]:
+            if entry[2]:
+                raise entry[2]
+            try:
+                yield
+            except Exception as e:
+                entry[2] = e
+                raise
+    finally:
+        with _running_lock:
+            entry[1] -= 1
+            if not entry[1]:
+                del _running[key]
+
+
+@contextmanager
+def _editing(c, lid: str):
+    try:
+        with shopping.editing(c, lid) as body:
+            yield body
+    except shopping.NoList as e:
+        raise HTTPException(404, str(e)) from None
+
+
+@api.get("/shopping")
+def get_shopping(c: Conn) -> ShoppingOut:
+    """The latest list, and what it was made from to start the next one."""
+    raw = db.kv_get(c, "shopping_prefs")
+    last = shopping.latest(c)
+    return ShoppingOut(prefs=ShoppingPrefs.model_validate_json(raw) if raw else ShoppingPrefs(), list=_shopping(c, last["id"]) if last else None)
+
+
+@api.post("/shopping")
+def make_shopping(b: ShoppingMake, c: Conn, date: Day) -> ShoppingList:
+    """Plan the week and its list. Takes a minute or two. Sending the same id again returns the list already made."""
+    lid = str(b.id)
+    with _once(f"make:{lid}"):
+        if not shopping.row(c, lid):
+            db.kv_set(c, "shopping_prefs", b.prefs.model_dump_json())  # kept even if the plan fails, so a retry starts from them
+            body = coach.shopping_list(c, cfg, b.prefs, date)
+            shopping.insert(c, lid, date, body)  # a retry in another process that finished first wins; this one returns its list
+    return _shopping(c, lid)
+
+
+@api.put("/shopping/{lid}")
+def patch_shopping(lid: uuid.UUID, b: ShoppingPatch, c: Conn) -> ShoppingList:
+    sent = {k: v for k, v in b.model_dump(include=b.model_fields_set).items() if v is not None}
+    with _editing(c, str(lid)) as body:
+        body.update(sent, changes=[])  # what an earlier revision changed may not hold any more
+    return _shopping(c, str(lid))
+
+
+@api.post("/shopping/{lid}/revise")
+def revise_shopping(lid: uuid.UUID, b: ShoppingRevise, c: Conn) -> ShoppingList:
+    """Change the plan in the user's own words. Ticks, prices and their own items are kept."""
+    if not b.text.strip():
+        raise HTTPException(422, "Say what to change.")
+    try:
+        with _once(f"revise:{b.edit_id}"):
+            coach.revise_shopping(c, cfg, str(lid), str(b.edit_id), b.text)
+    except shopping.NoList as e:
+        raise HTTPException(404, str(e)) from None
+    except coach.Conflict as e:
+        raise HTTPException(409, str(e)) from None
+    return _shopping(c, str(lid))
+
+
+@api.put("/shopping/{lid}/meals/{mid}")
+def put_shopping_meal(lid: uuid.UUID, mid: str, b: ShoppingMealIn, c: Conn) -> ShoppingList:
+    """0 turns a meal off. The slot's count becomes what its meals add up to, so the list asks for what the user chose.
+    A revision that started before this ends in a conflict rather than undo it."""
+    with _editing(c, str(lid)) as body:
+        meal = next((m for m in body["meals"] if m["id"] == mid), None)
+        if not meal:
+            raise HTTPException(404, "No such meal on this list.")
+        meal["times"] = b.times
+        body["asked"][meal["slot"]] = shopping.slot_counts(body)[meal["slot"]]
+        body["rev"] += 1
+        body["changes"] = []
+    return _shopping(c, str(lid))
+
+
+@api.put("/shopping/{lid}/items/{iid}")
+def put_shopping_item(lid: uuid.UUID, iid: str, b: ShoppingItemIn, c: Conn) -> ShoppingList:
+    """An item on the list, or own-<uuid> with a `name` to add one of your own. Safe to send twice."""
+    sent = b.model_dump(include=b.model_fields_set)
+    if sent.get("name") is not None:
+        sent["name"] = " ".join(sent["name"].split())
+        if not sent["name"]:
+            raise HTTPException(422, "Give it a name.")
+    own = re.fullmatch(OWN_ITEM, iid, re.I)
+    if iid.lower().startswith("own-"):
+        if not own:
+            raise HTTPException(422, "Your own items have ids like own-<uuid>.")
+        iid = iid.lower()
+    with _editing(c, str(lid)) as body:
+        if own:
+            item = next((o for o in body["own"] if o["id"] == iid), None)
+            if not item:
+                if not sent.get("name"):
+                    raise HTTPException(422, "Give it a name.")
+                item = {"id": iid, "name": "", "aisle": "other", "packs": 1, "price_cents": None, "checked": False, "at_home": False}
+                body["own"].append(item)
+            for k, v in sent.items():
+                if k in ("name", "aisle") and v is None:
+                    continue  # can't be cleared
+                item[k] = (v or 1) if k == "packs" else (bool(v) if k in ("checked", "at_home") else v)
+        else:
+            p = body["products"].get(iid)
+            if not p:
+                raise HTTPException(404, "No such item on this list.")
+            st = body["state"].setdefault(iid, {})
+            line = next((x for x in shopping.lines(body, {}) if x.key == iid), None)
+            held = shopping.ticked(st, line.packs if line else 0)
+            if line and sent.get("packs") == line.suggested:
+                sent["packs"] = None  # the meals' own number: keep following it when people or meals change
+            for k in ("packs", "checked", "at_home"):  # a name or aisle sent for a planned item is ignored: those come from the plan
+                if k in sent:
+                    st[k] = sent[k]
+            if "packs" in sent and "checked" not in sent and not held:
+                st["checked"] = False  # a tick that had gone stale doesn't come back by itself
+            if not st.get("checked"):
+                st.pop("ticked", None)
+            elif "checked" in sent or "packs" in sent:  # the user saw this many: more needed later unticks it
+                st["ticked"] = (st.get("packs") or line.suggested) if line else st.get("packs")
+            if "price_cents" in sent:
+                shopping.remember_price(c, p, sent["price_cents"])
+    return _shopping(c, str(lid))
+
+
+@api.delete("/shopping/{lid}/items/{iid}")
+def delete_shopping_item(lid: uuid.UUID, iid: str, c: Conn) -> ShoppingList:
+    """Only the user's own. Anything the meals need is marked `at_home` instead."""
+    if re.fullmatch(OWN_ITEM, iid, re.I):
+        iid = iid.lower()
+    with _editing(c, str(lid)) as body:
+        if body["products"].get(iid):
+            raise HTTPException(422, "The meals need this. Mark it as at home instead.")
+        if not re.fullmatch(OWN_ITEM, iid):
+            raise HTTPException(404, "No such item on this list.")
+        body["own"] = [o for o in body["own"] if o["id"] != iid]
+    return _shopping(c, str(lid))
 
 
 # --- coach --------------------------------------------------------------------------------------------------------
