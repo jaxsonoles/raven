@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { debounce, fireDate, isOurs, notificationId, nowTime, oneAtATime, onResponse, parseTime, showTime, TOOK_ACTION } from './reminders';
+import { debounce, fireDate, isOurs, notificationId, nowTime, oneAtATime, onResponse, parseTime, planChanges, showTime, TOOK_ACTION } from './reminders';
 
 describe('times', () => {
   it('reads what people type', () => {
@@ -33,6 +33,21 @@ describe('taps', () => {
   it('leaves the rest timer alone', () => {
     expect(isOurs('raven-rest')).toBe(false);
     expect(onResponse({ id: 'raven-rest', action: TOOK_ACTION, data: {} })).toBeNull();
+  });
+});
+
+describe('syncing the plan', () => {
+  it('touches only what changed', () => {
+    const scheduled = [{ id: 'same', key: 'a' }, { id: 'moved', key: 'b' }, { id: 'gone', key: 'c' }, { id: 'old', key: undefined }];
+    const wanted = [{ id: 'same', key: 'a' }, { id: 'moved', key: 'b2' }, { id: 'new', key: 'd' }, { id: 'old', key: 'e' }];
+    const { cancel, schedule } = planChanges(scheduled, wanted);
+    expect(cancel).toEqual(['moved', 'gone', 'old']);
+    expect(schedule.map((s) => s.id)).toEqual(['moved', 'new', 'old']);
+  });
+  it('leaves a settled plan alone', () => {
+    const plan = [{ id: 'x', key: '1' }, { id: 'y', key: '2' }];
+    expect(planChanges(plan, plan)).toEqual({ cancel: [], schedule: [] });
+    expect(planChanges(plan, [])).toEqual({ cancel: ['x', 'y'], schedule: [] });
   });
 });
 
