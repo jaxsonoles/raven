@@ -11,7 +11,8 @@ import { useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState, Platform } from 'react-native';
 
-import { load, save, type Connection } from '@/lib/storage';
+import { addDays, today } from '@/lib/dates';
+import { keys, load, remove, save, type Connection } from '@/lib/storage';
 
 export class ApiError extends Error {
   constructor(message: string, readonly status: number) { super(message); }
@@ -236,6 +237,8 @@ export const api = {
 
 // --- cached reads ---------------------------------------------------------------------------------
 const CACHE = 'raven.cache:';
+/** Searches stay in memory: a saved copy per thing typed would pile up on the phone. */
+const kept = (params?: Params) => params?.q === undefined;
 const memory = new Map<string, unknown>();
 /** Reads can finish out of order. The one that started last wins, or an older answer would undo what's on screen. */
 let reads = 0;
@@ -284,17 +287,19 @@ export function useQuery<T>(path: string | null, params?: Params, cacheParams?: 
     if (k === null || p === null) return;
     const put = (next: Partial<typeof state>) => { if (live.current === k) setState((s) => ({ ...(s.key === k ? s : { data: null, read: 0, error: null, loading: true, stale: false }), ...next, key: k } as typeof s)); };
     if (memory.has(k)) put({ data: memory.get(k) as T, read: newest.get(k) ?? 0 });
-    else {
+    else if (kept(ps)) {
       const disk = await load<T>(k);
       if (disk !== null && !memory.has(k)) put({ data: disk, stale: true });
     }
     const n = startRead();
+    const gen = generation;
     try {
       const data = await request<T>('GET', p, { params: ps });
+      if (gen !== generation) return; // disconnected meanwhile
       if (n > (newest.get(k) ?? 0)) {
         newest.set(k, n);
         memory.set(k, data);
-        void save(k, data);
+        if (kept(ps)) void save(k, data);
       }
       put({ data: memory.get(k) as T, read: newest.get(k) ?? 0, error: null, loading: false, stale: false });
     } catch (e) {
@@ -307,7 +312,7 @@ export function useQuery<T>(path: string | null, params?: Params, cacheParams?: 
     if (k === null || read <= (newest.get(k) ?? 0)) return;
     newest.set(k, read);
     memory.set(k, data);
-    void save(k, data);
+    if (kept(args.current.params)) void save(k, data);
     setState({ key: k, data, read, error: null, loading: false, stale: false });
   }, []);
 
@@ -334,4 +339,15 @@ export async function clearCache(): Promise<void> {
   queue = [];
   await save(QUEUE, null);
   await clearRefused();
+  await remove(await keys(CACHE));
+}
+
+/** Copies of days more than a month back, which nothing opens any more. One is saved per day, so they'd pile up. */
+export async function pruneCache(): Promise<void> {
+  const cutoff = addDays(today(), -31);
+  const old = (await keys(CACHE)).filter((k) => {
+    const days = k.split('?')[1]?.match(/\d{4}-\d{2}-\d{2}/g);
+    return !!days && days.every((d) => d < cutoff);
+  });
+  if (old.length) await remove(old);
 }

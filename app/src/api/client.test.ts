@@ -116,3 +116,38 @@ describe('cached reads', () => {
     expect(seen).toContain('GET /today?date=2026-12-22&hour=9');
   });
 });
+
+describe('what stays on the phone', () => {
+  it("doesn't save searches", async () => {
+    serve(() => json([{ id: 'x' }]));
+    for (const q of ['ch', 'chi', 'chicken']) c.useQuery('/foods', { q, limit: 12 });
+    c.useQuery('/library', { q: 'sleep' });
+    c.useQuery('/library');
+    await tick();
+    expect([...phone.store.keys()]).toEqual(['raven.cache:/library']);
+  });
+
+  it('forgets every saved copy on disconnect', async () => {
+    serve(() => json([]));
+    c.useQuery('/exercises');
+    c.useQuery('/meals', { start: '2026-12-22', end: '2026-12-22' });
+    phone.store.set('raven.profile', '{}');
+    await tick();
+    await c.clearCache();
+    expect([...phone.store.keys()]).toEqual(['raven.profile']);
+  });
+
+  it('drops days more than a month old', async () => {
+    vi.useFakeTimers({ now: new Date(2026, 11, 22, 9), toFake: ['Date'] });
+    try {
+      for (const k of ['/today?date=2026-11-20', '/meals?start=2026-11-14&end=2026-11-20', '/meals?start=2026-11-15&end=2026-11-21',
+        '/targets?date=2026-12-21', '/exercises', '/library/2020-01-01-notes']) phone.store.set(`raven.cache:${k}`, '[]');
+      phone.store.set('raven.queue', '[]');
+      await c.pruneCache();
+      expect([...phone.store.keys()].sort()).toEqual(['raven.cache:/exercises', 'raven.cache:/library/2020-01-01-notes',
+        'raven.cache:/meals?start=2026-11-15&end=2026-11-21', 'raven.cache:/targets?date=2026-12-21', 'raven.queue']);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+});

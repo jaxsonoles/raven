@@ -2,7 +2,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { AppState } from 'react-native';
 
-import { api, clearCache, flushQueue, setConnection } from '@/api/client';
+import { api, clearCache, flushQueue, pruneCache, setConnection } from '@/api/client';
 import type { Profile } from '@/api/types';
 import { today } from './dates';
 import { forgetGym } from './gym-arrival';
@@ -61,6 +61,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         void flushQueue();
       }
       setReady(true);
+      void pruneCache();
     })();
   }, [refresh]);
 
