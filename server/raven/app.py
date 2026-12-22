@@ -223,8 +223,7 @@ async def parse_food(c: Conn, text: Annotated[str, Form(max_length=4000)] = "", 
     images = await _read_images(photos)
     name = None
     if images:
-        name = f"{uuid.uuid4().hex}.jpg"
-        (cfg.photo_dir / name).write_bytes(images[0])
+        name = f"{uuid.uuid4().hex}.jpg"  # written once there is a draft to save it with
     elif photo and (path := _photo_path(photo)):
         name, images = photo, [path.read_bytes()]
     if not images and not text.strip():
@@ -234,6 +233,8 @@ async def parse_food(c: Conn, text: Annotated[str, Form(max_length=4000)] = "", 
     except ValidationError:
         raise HTTPException(422, "The draft to correct wasn't valid.") from None
     d = await asyncio.to_thread(coach.parse_food, c, cfg, kb, text, images, items, local_time)
+    if photos:
+        (cfg.photo_dir / name).write_bytes(images[0])
     return ParsedMeal(**d.model_dump(), photo=name)
 
 
@@ -282,8 +283,12 @@ def put_meal(meal_id: uuid.UUID, m: MealIn, c: Conn) -> Meal:
 
 @api.delete("/meals/{meal_id}")
 def delete_meal(meal_id: uuid.UUID, c: Conn):
+    """Its photo goes too, unless a repeat of the meal still shows it."""
+    r = c.execute("SELECT photo FROM meals WHERE id = ?", (str(meal_id),)).fetchone()
     c.execute("DELETE FROM meals WHERE id = ?", (str(meal_id),))
     c.commit()
+    if r and r["photo"] and not c.execute("SELECT 1 FROM meals WHERE photo = ?", (r["photo"],)).fetchone() and (path := _photo_path(r["photo"])):
+        path.unlink(missing_ok=True)
     return {"ok": True}
 
 

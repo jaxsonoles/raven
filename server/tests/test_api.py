@@ -136,6 +136,24 @@ def test_photo_is_shrunk_and_table_values_replace_model_arithmetic(client, monke
     assert calls[1]["images"] and "it was 300 g" in calls[1]["prompt"] and "previous estimate" in calls[1]["prompt"]
 
 
+def test_a_photo_is_kept_only_while_a_meal_shows_it(client, monkeypatch):
+    draft = MealDraft(is_food=True, title="Rice", slot="lunch", assumptions=[], question=None, range_low_kcal=200, range_high_kcal=300, items=[FoodItem(**item())])
+    fake_brain(monkeypatch, MealDraft=[BrainError("down"), draft])
+    stored = lambda: set(app_module.cfg.photo_dir.iterdir())  # noqa: E731
+    before, upload = stored(), [("photos", ("a.png", photo(), "image/png"))]
+    assert client.post("/api/food/parse", data={"draft": "not json"}, files=upload).status_code == 422
+    assert client.post("/api/food/parse", files=upload).status_code == 503
+    assert stored() == before
+    name = client.post("/api/food/parse", files=upload).json()["photo"]
+    first, again = str(uuid.uuid4()), str(uuid.uuid4())
+    client.put(f"/api/meals/{first}", json=meal(source="photo", photo=name))
+    client.put(f"/api/meals/{again}", json=meal(source="repeat", photo=name))
+    client.delete(f"/api/meals/{first}")
+    assert client.get(f"/api/photos/{name}").status_code == 200  # the repeat still shows it
+    client.delete(f"/api/meals/{again}")
+    assert client.get(f"/api/photos/{name}").status_code == 404 and stored() == before
+
+
 def test_bad_uploads_fail_cleanly(client):
     r = client.post("/api/food/parse", files=[("photos", ("a.jpg", b"not an image", "image/jpeg"))])
     assert r.status_code == 503 and "couldn't be read" in r.json()["detail"]
