@@ -1,3 +1,4 @@
+from raven import knowledge
 from raven.app import cfg, kb
 from raven.coach import _citations, _excerpts
 from raven.knowledge import parse_doc
@@ -26,3 +27,12 @@ def test_citations_map_to_excerpts_and_drop_invented_ones():
 def test_doc_lookup_cannot_escape_the_folder():
     assert kb.doc("supplements/creatine")["title"] == "Creatine"
     assert kb.doc("../../../etc/passwd") is None and kb.doc("../structured/SCHEMA") is None
+
+
+def test_docs_are_read_once(monkeypatch):
+    fresh, reads = knowledge.Knowledge(cfg.knowledge_dir, cfg.data_dir / "unused.db"), []
+    monkeypatch.setattr(knowledge, "parse_doc", lambda *a: reads.append(a) or parse_doc(*a))
+    for _ in range(3):
+        assert [d["slug"] for d in fresh.library()] == ["supplements/creatine"]
+        assert fresh.doc("supplements/creatine")["body"].startswith("# Creatine") and fresh.doc("supplements/../supplements/creatine") is None
+    assert len(reads) == 1

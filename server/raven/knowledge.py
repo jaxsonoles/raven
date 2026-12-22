@@ -89,15 +89,22 @@ class Knowledge:
     def meal_ideas(self) -> list[dict]:
         return self._table("meal_ideas.json")
 
+    @cached_property
+    def _docs(self) -> dict[str, tuple[dict, str]]:
+        """slug → (frontmatter, markdown). Read once, like the tables: docs only change with a restart.
+        Only these slugs can be looked up, so a path can never reach outside the folder."""
+        docs = {}
+        for p in sorted(self.docs_dir.rglob("*.md")):
+            meta, _, body = parse_doc(p, self.docs_dir)
+            docs[str(p.relative_to(self.docs_dir).with_suffix(""))] = (meta, body)
+        return docs
+
     def library(self) -> list[dict]:
-        return [parse_doc(p, self.docs_dir)[0] for p in sorted(self.docs_dir.rglob("*.md"))]
+        return [dict(meta) for meta, _ in self._docs.values()]
 
     def doc(self, slug: str) -> dict | None:
-        path = (self.docs_dir / f"{slug}.md").resolve()
-        if not path.is_relative_to(self.docs_dir.resolve()) or not path.is_file():
-            return None
-        meta, _, body = parse_doc(path, self.docs_dir.resolve())
-        return {**meta, "body": body}
+        meta, body = self._docs.get(slug, (None, ""))
+        return {**meta, "body": body} if meta else None
 
     # --- index -----------------------------------------------------------------
     @cached_property
