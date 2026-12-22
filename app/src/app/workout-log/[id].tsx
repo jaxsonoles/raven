@@ -23,7 +23,13 @@ export default function WorkoutLog() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
   const units = useUnits();
-  const list = useQuery<Workout[]>('/workouts', { limit: 200 });
+  // There's no GET for one workout. Train lists the last 30, so the one tapped is in that same, usually cached, list; the
+  // longer one is only asked for if more were logged since and pushed it out.
+  const recent = useQuery<Workout[]>('/workouts', { limit: 30 });
+  const [older, setOlder] = useState(false); // stays, so a refetch of the 30 doesn't flash "not found"
+  if (!older && recent.data !== null && !recent.loading && !recent.data.some((x) => x.id === id)) setOlder(true);
+  const long = useQuery<Workout[]>(older ? '/workouts' : null, { limit: 200 });
+  const list = older ? long : recent;
   const catalog = useQuery<Exercise[]>('/exercises');
   const [draft, setDraft] = useState<Draft | null>(null);
 
