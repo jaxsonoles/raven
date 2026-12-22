@@ -1,10 +1,10 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 // The client runs against a fake phone: storage in a Map, React hooks that run once, and a fetch each test sets.
-const phone = vi.hoisted(() => ({ store: new Map<string, string>(), states: [] as { v: unknown }[] }));
+const phone = vi.hoisted(() => ({ store: new Map<string, string>(), writes: [] as string[], states: [] as { v: unknown }[] }));
 vi.mock('@react-native-async-storage/async-storage', () => ({ default: {
   getItem: async (k: string) => phone.store.get(k) ?? null,
-  setItem: async (k: string, v: string) => { phone.store.set(k, v); },
+  setItem: async (k: string, v: string) => { phone.store.set(k, v); phone.writes.push(k); },
   removeItem: async (k: string) => { phone.store.delete(k); },
   getAllKeys: async () => [...phone.store.keys()],
   multiRemove: async (ks: string[]) => { for (const k of ks) phone.store.delete(k); },
@@ -44,6 +44,7 @@ function serve(answer: (method: string, path: string, body: unknown) => Response
 beforeEach(async () => {
   vi.resetModules();
   phone.store.clear();
+  phone.writes.length = 0;
   phone.states.length = 0;
   c = await import('./client');
   c.setConnection({ url: 'https://homeserver.tail.ts.net', token: 't' });
@@ -114,6 +115,71 @@ describe('cached reads', () => {
     await tick();
     expect([...phone.store.keys()].sort()).toEqual(['raven.cache:/exercises', 'raven.cache:/stack?date=2026-12-22', 'raven.cache:/today?date=2026-12-22']);
     expect(seen).toContain('GET /today?date=2026-12-22&hour=9');
+  });
+});
+
+describe('refetching', () => {
+  const gets = () => seen.filter((s) => s.startsWith('GET'));
+
+  it('reads each visible screen once after a write', async () => {
+    serve((m) => json(m === 'GET' ? [] : { saved: 1 }));
+    c.useQuery('/today', { date: '2026-12-22', hour: 9 }, ['date']);
+    c.useQuery('/exercises');
+    await tick();
+    seen.length = 0;
+    expect(await c.api.offline('PUT', '/metrics', [{ metric: 'water_ml', value: 250 }])).toBe(true);
+    await tick();
+    expect(gets().sort()).toEqual(['GET /exercises', 'GET /today?date=2026-12-22&hour=9']);
+  });
+
+  it('still reads again after a write that has to wait', async () => {
+    let online = false;
+    serve((m) => { if (!online) throw new TypeError('Network request failed'); return json(m === 'GET' ? [] : { ok: true }); });
+    const planned: number[] = [];
+    c.onWrite(() => { planned.push(1); });
+    c.useQuery('/exercises');
+    await tick();
+    expect(await c.api.offline('PUT', '/meals/m1', {})).toBe(false);
+    expect(planned).toHaveLength(1);
+    await tick();
+    online = true;
+    seen.length = 0;
+    await c.flushQueue();
+    await tick();
+    expect(planned).toHaveLength(2);
+    expect(gets()).toEqual(['GET /exercises']);
+  });
+
+  it('shares one request between identical reads', async () => {
+    serve(() => json([]));
+    c.useQuery('/targets', { date: '2026-12-22' });
+    c.useQuery('/targets', { date: '2026-12-22' });
+    c.useQuery('/targets', { date: '2026-12-21' });
+    await tick();
+    expect(gets()).toEqual(['GET /targets?date=2026-12-22', 'GET /targets?date=2026-12-21']);
+  });
+
+  it("doesn't save an answer that hasn't changed", async () => {
+    let body: unknown = [{ id: 'a' }];
+    serve(() => json(body));
+    const q = c.useQuery('/exercises');
+    await tick();
+    await q.reload();
+    await q.reload();
+    expect(phone.writes).toEqual(['raven.cache:/exercises']);
+    body = [{ id: 'b' }];
+    await q.reload();
+    expect(phone.writes).toEqual(['raven.cache:/exercises', 'raven.cache:/exercises']);
+    expect(JSON.parse(phone.store.get('raven.cache:/exercises')!)).toEqual([{ id: 'b' }]);
+  });
+
+  it("doesn't save again what was already on the phone", async () => {
+    phone.store.set('raven.cache:/exercises', JSON.stringify([{ id: 'a' }]));
+    serve(() => json([{ id: 'a' }]));
+    c.useQuery('/exercises');
+    await tick();
+    expect(seen).toEqual(['GET /exercises']);
+    expect(phone.writes).toEqual([]);
   });
 });
 

@@ -223,13 +223,14 @@ export const api = {
     q.push(job);
     await save(QUEUE, q);
     changed();
+    const before = bumps;
     try {
       // With no signal a request takes a while to give up. Don't make the user wait for that mid-workout.
       await Promise.race([flushQueue(), new Promise((r) => setTimeout(r, 2500))]);
     } finally {
       waiting.delete(job);
     }
-    bump(null);
+    if (bumps === before) bump(null); // the flush already did, if it sent anything
     if (out.refused !== null) throw new ApiError(out.refused, 422);
     return !(queue ?? []).includes(job);
   },
@@ -240,6 +241,8 @@ const CACHE = 'raven.cache:';
 /** Searches stay in memory: a saved copy per thing typed would pile up on the phone. */
 const kept = (params?: Params) => params?.q === undefined;
 const memory = new Map<string, unknown>();
+/** What's saved under each key, as JSON, so an answer that hasn't changed isn't written again. */
+const stored = new Map<string, string>();
 /** Reads can finish out of order. The one that started last wins, or an older answer would undo what's on screen. */
 let reads = 0;
 /** A number for a request about to start, later than every one before it. */
@@ -247,8 +250,24 @@ export const startRead = () => ++reads;
 const newest = new Map<string, number>();
 const readers = new Set<() => void>();
 const writers = new Set<() => void>();
-/** After any write, visible screens refetch. */
+/** Identical reads under way share one request. */
+const inflight = new Map<string, { n: number; answer: Promise<unknown> }>();
+let bumps = 0;
+function shared<T>(path: string, params?: Params): { n: number; answer: Promise<T> } {
+  const at = url(path, params);
+  let r = inflight.get(at);
+  if (!r) {
+    const mine = { n: startRead(), answer: request<unknown>('GET', path, { params }) };
+    inflight.set(at, mine);
+    void mine.answer.catch(() => {}).finally(() => { if (inflight.get(at) === mine) inflight.delete(at); });
+    r = mine;
+  }
+  return r as { n: number; answer: Promise<T> };
+}
+/** After any write, visible screens refetch. Reads already under way may not include it, so they aren't shared any more. */
 function bump<T>(value: T): T {
+  bumps++;
+  inflight.clear();
   readers.forEach((r) => r());
   writers.forEach((w) => w());
   return value;
@@ -289,17 +308,22 @@ export function useQuery<T>(path: string | null, params?: Params, cacheParams?: 
     if (memory.has(k)) put({ data: memory.get(k) as T, read: newest.get(k) ?? 0 });
     else if (kept(ps)) {
       const disk = await load<T>(k);
+      if (disk !== null && !stored.has(k)) stored.set(k, JSON.stringify(disk));
       if (disk !== null && !memory.has(k)) put({ data: disk, stale: true });
     }
-    const n = startRead();
     const gen = generation;
     try {
-      const data = await request<T>('GET', p, { params: ps });
+      const { n, answer } = shared<T>(p, ps);
+      const data = await answer;
       if (gen !== generation) return; // disconnected meanwhile
       if (n > (newest.get(k) ?? 0)) {
         newest.set(k, n);
-        memory.set(k, data);
-        if (kept(ps)) void save(k, data);
+        const text = JSON.stringify(data);
+        if (!memory.has(k) || stored.get(k) !== text) memory.set(k, data); // the same answer keeps the same object
+        if (stored.get(k) !== text) {
+          stored.set(k, text);
+          if (kept(ps)) void save(k, data);
+        }
       }
       put({ data: memory.get(k) as T, read: newest.get(k) ?? 0, error: null, loading: false, stale: false });
     } catch (e) {
@@ -312,7 +336,11 @@ export function useQuery<T>(path: string | null, params?: Params, cacheParams?: 
     if (k === null || read <= (newest.get(k) ?? 0)) return;
     newest.set(k, read);
     memory.set(k, data);
-    if (kept(args.current.params)) void save(k, data);
+    const text = JSON.stringify(data);
+    if (stored.get(k) !== text) {
+      stored.set(k, text);
+      if (kept(args.current.params)) void save(k, data);
+    }
     setState({ key: k, data, read, error: null, loading: false, stale: false });
   }, []);
 
@@ -335,6 +363,8 @@ export const clearRefused = () => save(REFUSED, null);
 export async function clearCache(): Promise<void> {
   generation++;
   memory.clear();
+  stored.clear();
+  inflight.clear();
   newest.clear();
   queue = [];
   await save(QUEUE, null);
@@ -349,5 +379,6 @@ export async function pruneCache(): Promise<void> {
     const days = k.split('?')[1]?.match(/\d{4}-\d{2}-\d{2}/g);
     return !!days && days.every((d) => d < cutoff);
   });
+  old.forEach((k) => stored.delete(k));
   if (old.length) await remove(old);
 }
