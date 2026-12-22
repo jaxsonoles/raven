@@ -40,17 +40,19 @@ export function cancelRestAlert() {
   return inOrder(() => Notifications.cancelScheduledNotificationAsync(ID));
 }
 
-/** Seconds left, updated a few times a second. Buzzes once when it reaches zero while on screen. */
+/** Seconds left, checked a few times a second but changed only when the second does. Buzzes once when it reaches zero while on screen. */
 export function useRestLeft(endsAt: number | null): number | null {
-  const [now, setNow] = useState(Date.now());
+  const secondsLeft = () => (endsAt === null ? null : Math.ceil((endsAt - Date.now()) / 1000));
+  const [shown, setShown] = useState<{ endsAt: number | null; left: number | null }>(() => ({ endsAt, left: secondsLeft() }));
   const buzzed = useRef<number | null>(null);
   useEffect(() => {
     if (endsAt === null) return;
-    setNow(Date.now());
-    const t = setInterval(() => setNow(Date.now()), 250);
+    const read = () => { const left = Math.ceil((endsAt - Date.now()) / 1000); setShown((s) => (s.endsAt === endsAt && s.left === left ? s : { endsAt, left })); };
+    read();
+    const t = setInterval(read, 250);
     return () => clearInterval(t);
   }, [endsAt]);
-  const left = endsAt === null ? null : Math.ceil((endsAt - now) / 1000);
+  const left = shown.endsAt === endsAt ? shown.left : secondsLeft(); // a new end time shows at once, not a tick later
   useEffect(() => {
     if (endsAt === null || left === null || left > 0 || buzzed.current === endsAt) return;
     buzzed.current = endsAt;

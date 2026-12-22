@@ -1,7 +1,7 @@
 /** The live logger. Every change is saved on the phone at once; the server gets the workout when it's finished. */
 import { Stack } from 'expo-router';
 import { useKeepAwake } from 'expo-keep-awake';
-import { useEffect, useReducer, useRef, useState, type ReactNode } from 'react';
+import { memo, useCallback, useEffect, useReducer, useRef, useState, type ReactNode } from 'react';
 import { Modal, Pressable, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -53,8 +53,7 @@ export default function WorkoutScreen() {
     if (endsAt !== null && endsAt > Date.now()) void scheduleRestAlert(endsAt).catch(() => {});
     else void cancelRestAlert().catch(() => {});
   }, [endsAt]);
-  const left = useRestLeft(endsAt);
-  useEffect(() => { if (left !== null && left <= -5) dispatch({ type: 'restStop' }); }, [left]);
+  const swap = useCallback((ex: LiveExercise) => setPicker({ mode: 'swap', ex }), []);
 
   if (summary) return <Done summary={summary} units={w?.units ?? 'us'} catalog={catalog.data} onClose={() => goBack('/train')} />;
   if (w === undefined) return <Screen><Text tone="dim">Opening your workout…</Text></Screen>;
@@ -114,7 +113,7 @@ export default function WorkoutScreen() {
 
   const footer = (
     <View style={{ gap: space.s }}>
-      {left !== null ? <RestBar left={left} total={w.rest?.total ?? 0} dispatch={dispatch} /> : null}
+      {endsAt !== null ? <RestBar endsAt={endsAt} total={w.rest?.total ?? 0} dispatch={dispatch} /> : null}
       <Button title={`Finish · ${done}/${total}`} label={`Finish workout. ${done} of ${total} sets ticked.`} onPress={finish} />
     </View>
   );
@@ -127,7 +126,7 @@ export default function WorkoutScreen() {
         <Text size="small" tone="dim">Started {new Date(w.startedAt).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })}</Text>
         {w.exercises.map((e, i) => (
           <ExerciseCard key={e.key} e={e} units={units} info={catalog.data?.find((x) => x.id === e.exerciseId)} first={i === 0} last={i === w.exercises.length - 1}
-            dispatch={dispatch} onSwap={() => setPicker({ mode: 'swap', ex: e })} />
+            dispatch={dispatch} onSwap={swap} />
         ))}
         {adding ? <Notice>Adding {adding}…</Notice> : null}
         <Button title="Add exercise" kind={w.exercises.length ? 'secondary' : 'primary'} onPress={() => setPicker({ mode: 'add' })} />
@@ -159,7 +158,10 @@ function PickerSheet({ title, onClose, children }: { title: string; onClose: () 
   );
 }
 
-function RestBar({ left, total, dispatch }: { left: number; total: number; dispatch: (a: Action) => void }) {
+/** Ticks on its own, so the exercises above don't redraw every second of rest. */
+function RestBar({ endsAt, total, dispatch }: { endsAt: number; total: number; dispatch: (a: Action) => void }) {
+  const left = useRestLeft(endsAt) ?? 0;
+  useEffect(() => { if (left <= -5) dispatch({ type: 'restStop' }); }, [left, dispatch]);
   const over = left <= 0;
   return (
     <Row gap={space.s} style={{ flexWrap: 'wrap' }}>
@@ -184,8 +186,9 @@ function targetText(e: LiveExercise): string | null {
   return `${t.sets} × ${range}${timed ? '' : ' reps'}${t.rir != null ? `, ${t.rir} RIR` : ''} · rest ${clock(e.restSec)}`;
 }
 
-function ExerciseCard({ e, units, info, first, last, dispatch, onSwap }: {
-  e: LiveExercise; units: Units; info?: Exercise; first: boolean; last: boolean; dispatch: (a: Action) => void; onSwap: () => void;
+/** Memoized: with stable props (the reducer keeps untouched exercises as they were), a change to one card leaves the rest alone. */
+const ExerciseCard = memo(function ExerciseCard({ e, units, info, first, last, dispatch, onSwap }: {
+  e: LiveExercise; units: Units; info?: Exercise; first: boolean; last: boolean; dispatch: (a: Action) => void; onSwap: (e: LiveExercise) => void;
 }) {
   const c = useColors();
   const [cues, setCues] = useState(false);
@@ -225,7 +228,7 @@ function ExerciseCard({ e, units, info, first, last, dispatch, onSwap }: {
           <Row wrap>
             <Button title="Move up" kind="secondary" disabled={first} onPress={() => dispatch({ type: 'move', ex: e.key, by: -1 })} label={`Move ${e.name} up`} />
             <Button title="Move down" kind="secondary" disabled={last} onPress={() => dispatch({ type: 'move', ex: e.key, by: 1 })} label={`Move ${e.name} down`} />
-            <Button title="Swap" kind="secondary" onPress={onSwap} label={`Swap ${e.name} for another exercise`} />
+            <Button title="Swap" kind="secondary" onPress={() => onSwap(e)} label={`Swap ${e.name} for another exercise`} />
             <Button title={e.showRir ? 'Hide RIR' : 'Log RIR'} kind="secondary" onPress={() => dispatch({ type: 'showRir', ex: e.key })} label={e.showRir ? 'Hide reps in reserve' : 'Log reps in reserve'} />
             <Button title="Remove" kind="danger" label={`Remove ${e.name}`} onPress={async () => {
               if (!e.sets.some((s) => s.done) || (await confirm(`Remove ${e.name}?`, 'Its ticked sets will be removed too.', 'Remove'))) dispatch({ type: 'removeExercise', ex: e.key });
@@ -266,7 +269,7 @@ function ExerciseCard({ e, units, info, first, last, dispatch, onSwap }: {
       <Button title="Add set" kind="plain" label={`Add a set of ${e.name}`} onPress={() => dispatch({ type: 'addSet', ex: e.key })} />
     </Card>
   );
-}
+});
 
 /** Plates for the next set to do, so there's no maths between sets. */
 function Plates({ e, units }: { e: LiveExercise; units: Units }) {
