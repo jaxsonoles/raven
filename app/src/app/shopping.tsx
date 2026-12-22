@@ -28,7 +28,6 @@ export default function Shopping() {
   const [openItemId, setOpenItemId] = useState<string | null>(null);
   const [openMealId, setOpenMealId] = useState<string | null>(null);
   const [busyMeals, setBusyMeals] = useState<Record<string, boolean>>({});
-  const [reviseText, setReviseText] = useState('');
   const [revising, setRevising] = useState(false);
   const revisingRef = useRef(false);
   const reviseAttemptRef = useRef<{ listId: string; text: string; editId: string } | null>(null);
@@ -124,13 +123,14 @@ export default function Shopping() {
     setBusyMeals((m) => ({ ...m, [mealId]: false }));
   };
 
-  const revise = async (listId: string) => {
-    if (revisingRef.current) return;
-    const text = reviseText.trim();
-    if (!text) return;
+  /** True once the list has the change, so the box can be cleared. */
+  const revise = async (listId: string, typed: string): Promise<boolean> => {
+    if (revisingRef.current) return false;
+    const text = typed.trim();
+    if (!text) return false;
     if (text.length > MAX_REVISE_TEXT) {
       tell('Too long', `Keep changes under ${MAX_REVISE_TEXT} characters.`);
-      return;
+      return false;
     }
     const prev = reviseAttemptRef.current;
     const edit_id = prev && prev.listId === listId && prev.text === text ? prev.editId : Crypto.randomUUID();
@@ -140,9 +140,10 @@ export default function Shopping() {
     setRevising(true);
     try {
       if (await change(() => api.patientPost<ShoppingList>(`/shopping/${listId}/revise`, { edit_id, text }))) {
-        setReviseText('');
         reviseAttemptRef.current = null;
+        return true;
       }
+      return false;
     } finally {
       revisingRef.current = false;
       setRevising(false);
@@ -225,24 +226,7 @@ export default function Shopping() {
                 </Card>
               ) : null}
 
-              <Card title="Change it">
-                <Field
-                  placeholder="e.g. Swap the salmon for chicken"
-                  value={reviseText}
-                  onChangeText={setReviseText}
-                  multiline
-                  maxLength={MAX_REVISE_TEXT}
-                  editable={!revising}
-                  accessibilityLabel="Describe what to change in your shopping list"
-                />
-                {revising ? <Busy wording="Updating your list… this can take a few minutes." /> : null}
-                <Button
-                  title={revising ? 'Updating…' : 'Update list'}
-                  onPress={() => void revise(list.id)}
-                  busy={revising}
-                  disabled={!reviseText.trim() || revising}
-                />
-              </Card>
+              <ReviseCard revising={revising} onRevise={(text) => revise(list.id, text)} />
 
               {atHome.length ? (
                 <Card title={`Already at home (${atHome.length})`}>
@@ -272,6 +256,31 @@ export default function Shopping() {
         }}
       </Loaded>
     </Screen>
+  );
+}
+
+/** The "Change it" box. Its text lives here, so typing doesn't redraw the whole list. */
+function ReviseCard({ revising, onRevise }: { revising: boolean; onRevise: (text: string) => Promise<boolean> }) {
+  const [text, setText] = useState('');
+  return (
+    <Card title="Change it">
+      <Field
+        placeholder="e.g. Swap the salmon for chicken"
+        value={text}
+        onChangeText={setText}
+        multiline
+        maxLength={MAX_REVISE_TEXT}
+        editable={!revising}
+        accessibilityLabel="Describe what to change in your shopping list"
+      />
+      {revising ? <Busy wording="Updating your list… this can take a few minutes." /> : null}
+      <Button
+        title={revising ? 'Updating…' : 'Update list'}
+        onPress={() => void onRevise(text).then((done) => { if (done) setText(''); })}
+        busy={revising}
+        disabled={!text.trim() || revising}
+      />
+    </Card>
   );
 }
 
