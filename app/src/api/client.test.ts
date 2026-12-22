@@ -118,6 +118,46 @@ describe('cached reads', () => {
   });
 });
 
+describe('queued changes over a cached copy', () => {
+  const shown = () => (phone.states.at(-1)!.v as { data: unknown }).data;
+
+  it('shows what is waiting to be sent over a read of the same path', async () => {
+    let online = true;
+    let server: Record<string, unknown> = { meals: true, water: false, time: '08:00' };
+    serve((m, _p, body) => {
+      if (!online) throw new TypeError('Network request failed');
+      if (m === 'PUT') server = { ...server, ...(body as object) };
+      return json(server);
+    });
+    const q = c.useQuery('/reminders');
+    await tick();
+    online = false;
+    await c.api.offline('PUT', '/reminders', { water: true });
+    await c.api.offline('PUT', '/reminders', { time: '09:00' });
+    await tick();
+    expect(shown()).toEqual({ meals: true, water: true, time: '09:00' });
+    expect(JSON.parse(phone.store.get('raven.cache:/reminders')!)).toEqual({ meals: true, water: false, time: '08:00' }); // the server's copy
+    online = true;
+    await c.flushQueue();
+    await tick();
+    expect(server).toEqual({ meals: true, water: true, time: '09:00' });
+    expect(shown()).toEqual(server);
+    q.setData({ meals: false, water: true, time: '09:00' }, c.startRead());
+    expect(shown()).toEqual({ meals: false, water: true, time: '09:00' });
+  });
+
+  it('leaves lists and other paths alone', async () => {
+    let online = true;
+    serve(() => { if (!online) throw new TypeError('Network request failed'); return json([{ metric: 'sleep_h', value: 7 }]); });
+    c.useQuery('/metrics', { start: '2026-12-22', end: '2026-12-22' });
+    await tick();
+    online = false;
+    await c.api.offline('PUT', '/metrics', [{ metric: 'water_ml', value: 250 }]);
+    await tick();
+    expect(shown()).toEqual([{ metric: 'sleep_h', value: 7 }]);
+  });
+});
+
 describe('refetching', () => {
   const gets = () => seen.filter((s) => s.startsWith('GET'));
 

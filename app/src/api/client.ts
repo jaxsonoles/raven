@@ -141,6 +141,17 @@ export function flushQueue(): Promise<void> {
   return flushing;
 }
 
+const plain = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
+/**
+ * A read of exactly what queued PUTs write shows them over the server's copy until they're sent, so an edit made from it
+ * starts from the last one, not from what the server had. Each body's fields go over in order. Lists are left alone.
+ */
+function withQueued<T>(path: string, data: T): T {
+  let out: unknown = data;
+  for (const j of queue ?? []) if (j.method === 'PUT' && j.path === path && plain(out) && plain(j.body)) out = { ...out, ...j.body };
+  return out as T;
+}
+
 /** Changes still waiting to reach the server, oldest first, so a screen can show them over a cached copy. */
 export const queuedJobs = async (): Promise<readonly Job[]> => [...(await jobs())];
 
@@ -304,12 +315,13 @@ export function useQuery<T>(path: string | null, params?: Params, cacheParams?: 
     const k = live.current;
     const { path: p, params: ps } = args.current;
     if (k === null || p === null) return;
+    if (queue === null) await jobs();
     const put = (next: Partial<typeof state>) => { if (live.current === k) setState((s) => ({ ...(s.key === k ? s : { data: null, read: 0, error: null, loading: true, stale: false }), ...next, key: k } as typeof s)); };
-    if (memory.has(k)) put({ data: memory.get(k) as T, read: newest.get(k) ?? 0 });
+    if (memory.has(k)) put({ data: withQueued(p, memory.get(k) as T), read: newest.get(k) ?? 0 });
     else if (kept(ps)) {
       const disk = await load<T>(k);
       if (disk !== null && !stored.has(k)) stored.set(k, JSON.stringify(disk));
-      if (disk !== null && !memory.has(k)) put({ data: disk, stale: true });
+      if (disk !== null && !memory.has(k)) put({ data: withQueued(p, disk), stale: true });
     }
     const gen = generation;
     try {
@@ -325,7 +337,7 @@ export function useQuery<T>(path: string | null, params?: Params, cacheParams?: 
           if (kept(ps)) void save(k, data);
         }
       }
-      put({ data: memory.get(k) as T, read: newest.get(k) ?? 0, error: null, loading: false, stale: false });
+      put({ data: withQueued(p, memory.get(k) as T), read: newest.get(k) ?? 0, error: null, loading: false, stale: false });
     } catch (e) {
       put({ error: e instanceof Error ? e.message : 'Something went wrong.', loading: false, stale: true });
     }
@@ -333,7 +345,8 @@ export function useQuery<T>(path: string | null, params?: Params, cacheParams?: 
 
   const setData = useCallback((data: T, read: number) => {
     const k = live.current;
-    if (k === null || read <= (newest.get(k) ?? 0)) return;
+    const p = args.current.path;
+    if (k === null || p === null || read <= (newest.get(k) ?? 0)) return;
     newest.set(k, read);
     memory.set(k, data);
     const text = JSON.stringify(data);
@@ -341,7 +354,7 @@ export function useQuery<T>(path: string | null, params?: Params, cacheParams?: 
       stored.set(k, text);
       if (kept(args.current.params)) void save(k, data);
     }
-    setState({ key: k, data, read, error: null, loading: false, stale: false });
+    setState({ key: k, data: withQueued(p, data), read, error: null, loading: false, stale: false });
   }, []);
 
   useFocusEffect(useCallback(() => {
