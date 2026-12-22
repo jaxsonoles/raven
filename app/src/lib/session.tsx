@@ -1,8 +1,8 @@
 /** The server connection and the profile, available everywhere. */
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { AppState } from 'react-native';
 
-import { api, clearCache, flushQueue, setConnection } from '@/api/client';
+import { api, clearCache, flushQueue, getConnection, pruneCache, setConnection } from '@/api/client';
 import type { Profile } from '@/api/types';
 import { today } from './dates';
 import { forgetGym } from './gym-arrival';
@@ -43,9 +43,13 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
   const [connected, setConnected] = useState(false);
   const [profile, setProfile] = useState<Profile | null>(null);
+  const saves = useRef(0);
 
   const refresh = useCallback(async () => {
+    const c = getConnection();
+    const n = saves.current;
     const p = await api.get<Profile>('/profile');
+    if (getConnection() !== c || saves.current !== n) return; // disconnected or saved meanwhile: this answer is older
     setProfile(p);
     await save(PROFILE, p);
   }, []);
@@ -55,12 +59,15 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       const c = await connectionOnceUnlocked();
       if (c) {
         setConnection(c);
-        setProfile(await load<Profile>(PROFILE));
+        const saved = await load<Profile>(PROFILE);
+        setProfile(saved);
         setConnected(true);
-        await refresh().catch(() => {}); // offline start: the saved profile is enough
-        void flushQueue();
+        // A slow or unreachable server mustn't hold up the first screen when there's a saved profile to show.
+        const fresh = refresh().catch(() => {}).then(() => void flushQueue());
+        if (!saved) await fresh;
       }
       setReady(true);
+      void pruneCache();
     })();
   }, [refresh]);
 
@@ -77,10 +84,10 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   }, [refresh]);
 
   const disconnect = useCallback(async () => {
+    setConnection(null); // first, so a read still under way doesn't save the profile again
     await saveConnection(null);
     await save(PROFILE, null);
     await clearCache();
-    setConnection(null);
     setConnected(false);
     setProfile(null);
     await forgetGym();
@@ -88,6 +95,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const saveProfile = useCallback(async (p: Profile) => {
+    saves.current++;
     const saved = await api.put<Profile>('/profile', p, { date: today() });
     setProfile(saved);
     await save(PROFILE, saved);

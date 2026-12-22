@@ -11,7 +11,8 @@ import { useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState, Platform } from 'react-native';
 
-import { load, save, type Connection } from '@/lib/storage';
+import { addDays, today } from '@/lib/dates';
+import { keys, load, remove, save, type Connection } from '@/lib/storage';
 
 export class ApiError extends Error {
   constructor(message: string, readonly status: number) { super(message); }
@@ -25,10 +26,11 @@ export const getConnection = () => connection;
 export type PickedPhoto = { uri: string; name: string; type: string; file?: Blob };
 type Params = Record<string, string | number | boolean | undefined>;
 
-function url(path: string, params?: Params): string {
+function query(params?: Params): string {
   const q = Object.entries(params ?? {}).filter(([, v]) => v !== undefined).map(([k, v]) => `${k}=${encodeURIComponent(String(v))}`).join('&');
-  return `${connection?.url.replace(/\/+$/, '') ?? ''}/api${path}${q ? `?${q}` : ''}`;
+  return q ? `?${q}` : '';
 }
+const url = (path: string, params?: Params) => `${connection?.url.replace(/\/+$/, '') ?? ''}/api${path}${query(params)}`;
 export const authHeader = () => ({ Authorization: `Bearer ${connection?.token ?? ''}` });
 export const photoSource = (name: string) => ({ uri: url(`/photos/${name}`), headers: authHeader() });
 
@@ -61,12 +63,19 @@ async function request<T>(method: string, path: string, opts: { params?: Params;
 }
 
 // --- offline write queue -----------------------------------------------------------------
-export type Job = { method: 'PUT' | 'DELETE'; path: string; params?: Params; body?: unknown };
+export type Job = { method: 'PUT' | 'DELETE'; path: string; params?: Params; body?: unknown;
+  /** Server faults so far. Kept with the job, so a change the server always fails on can't hold up the rest for ever. */
+  tries?: number };
 /** A queued change the server turned down. Kept on the phone so it isn't silently gone. */
 export type Refused = Job & { error: string; at: string };
 const PATIENT_MS = 320_000;
 const QUEUE = 'raven.queue';
 const REFUSED = 'raven.refused';
+const TRIES = 5;
+/** A proxy with nothing behind it, or a server starting up, says nothing about the change itself. */
+const faulted = (status: number) => status >= 500 && status !== 502 && status !== 503 && status !== 504;
+/** Bumped by clearCache, so work that started before a disconnect doesn't write what it knew back to the phone. */
+let generation = 0;
 let queue: Job[] | null = null;
 let opening: Promise<Job[]> | null = null;
 /** api.offline calls still waiting on their own job: a refusal goes straight back to the screen that asked. */
@@ -91,23 +100,38 @@ async function jobs(): Promise<Job[]> {
 
 export function flushQueue(): Promise<void> {
   flushing ??= (async () => {
+    const gen = generation;
     const q = await jobs();
     let sent = false;
     while (q.length && connection) {
       const job = q[0]!;
       try {
         await request(job.method, job.path, { params: job.params, body: job.body });
+        if (gen !== generation) return;
         told(job);
       } catch (e) {
-        // A wrong token or a server fault can be fixed, so keep waiting. Any other 4xx will never succeed.
-        if (!(e instanceof ApiError) || e.status >= 500 || e.status === 401) break;
+        if (gen !== generation) return;
+        // A wrong token can be fixed, so keep waiting. So can a server fault, but everything after it waits too, so not for ever.
+        // Any other 4xx will never succeed.
+        if (!(e instanceof ApiError) || e.status === 401) break;
+        if (e.status >= 500) {
+          if (!faulted(e.status)) break;
+          job.tries = (job.tries ?? 0) + 1;
+          if (job.tries < TRIES) {
+            await save(QUEUE, q);
+            break;
+          }
+        }
         const answer = waiting.get(job);
         if (answer) answer(e.message);
         else {
-          await save(REFUSED, [...((await load<Refused[]>(REFUSED)) ?? []), { ...job, error: e.message, at: new Date().toISOString() }].slice(-50));
+          const refused = (await load<Refused[]>(REFUSED)) ?? [];
+          if (gen !== generation) return;
+          await save(REFUSED, [...refused, { ...job, error: e.message, at: new Date().toISOString() }].slice(-50));
           told(job, e.message);
         }
       }
+      if (gen !== generation) return;
       q.shift();
       sent = true;
       await save(QUEUE, q);
@@ -115,6 +139,17 @@ export function flushQueue(): Promise<void> {
     if (sent) bump(null);
   })().finally(() => { flushing = null; changed(); });
   return flushing;
+}
+
+const plain = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
+/**
+ * A read of exactly what queued PUTs write shows them over the server's copy until they're sent, so an edit made from it
+ * starts from the last one, not from what the server had. Each body's fields go over in order. Lists are left alone.
+ */
+function withQueued<T>(path: string, data: T): T {
+  let out: unknown = data;
+  for (const j of queue ?? []) if (j.method === 'PUT' && j.path === path && plain(out) && plain(j.body)) out = { ...out, ...j.body };
+  return out as T;
 }
 
 /** Changes still waiting to reach the server, oldest first, so a screen can show them over a cached copy. */
@@ -199,20 +234,26 @@ export const api = {
     q.push(job);
     await save(QUEUE, q);
     changed();
+    const before = bumps;
     try {
       // With no signal a request takes a while to give up. Don't make the user wait for that mid-workout.
       await Promise.race([flushQueue(), new Promise((r) => setTimeout(r, 2500))]);
     } finally {
       waiting.delete(job);
     }
-    bump(null);
+    if (bumps === before) bump(null); // the flush already did, if it sent anything
     if (out.refused !== null) throw new ApiError(out.refused, 422);
     return !(queue ?? []).includes(job);
   },
 };
 
 // --- cached reads ---------------------------------------------------------------------------------
+const CACHE = 'raven.cache:';
+/** Searches stay in memory: a saved copy per thing typed would pile up on the phone. */
+const kept = (params?: Params) => params?.q === undefined;
 const memory = new Map<string, unknown>();
+/** What's saved under each key, as JSON, so an answer that hasn't changed isn't written again. */
+const stored = new Map<string, string>();
 /** Reads can finish out of order. The one that started last wins, or an older answer would undo what's on screen. */
 let reads = 0;
 /** A number for a request about to start, later than every one before it. */
@@ -220,8 +261,24 @@ export const startRead = () => ++reads;
 const newest = new Map<string, number>();
 const readers = new Set<() => void>();
 const writers = new Set<() => void>();
-/** After any write, visible screens refetch. */
+/** Identical reads under way share one request. */
+const inflight = new Map<string, { n: number; answer: Promise<unknown> }>();
+let bumps = 0;
+function shared<T>(path: string, params?: Params): { n: number; answer: Promise<T> } {
+  const at = url(path, params);
+  let r = inflight.get(at);
+  if (!r) {
+    const mine = { n: startRead(), answer: request<unknown>('GET', path, { params }) };
+    inflight.set(at, mine);
+    void mine.answer.catch(() => {}).finally(() => { if (inflight.get(at) === mine) inflight.delete(at); });
+    r = mine;
+  }
+  return r as { n: number; answer: Promise<T> };
+}
+/** After any write, visible screens refetch. Reads already under way may not include it, so they aren't shared any more. */
 function bump<T>(value: T): T {
+  bumps++;
+  inflight.clear();
   readers.forEach((r) => r());
   writers.forEach((w) => w());
   return value;
@@ -245,7 +302,7 @@ export type Query<T> = { data: T | null; error: string | null; loading: boolean;
  */
 export function useQuery<T>(path: string | null, params?: Params, cacheParams?: readonly string[]): Query<T> {
   const keyed = cacheParams && params ? Object.fromEntries(Object.entries(params).filter(([k]) => cacheParams.includes(k))) : params;
-  const key = path === null ? null : `raven.cache:${url(path, keyed).split('/api')[1]}`;
+  const key = path === null ? null : `${CACHE}${path}${query(keyed)}`;
   const [state, setState] = useState<{ key: string | null; data: T | null; read: number; error: string | null; loading: boolean; stale: boolean }>(
     { key, data: key ? ((memory.get(key) as T) ?? null) : null, read: key ? (newest.get(key) ?? 0) : 0, error: null, loading: key !== null, stale: false });
   const full = path === null ? null : url(path, params); // a param left out of the key still refetches when it changes
@@ -258,21 +315,29 @@ export function useQuery<T>(path: string | null, params?: Params, cacheParams?: 
     const k = live.current;
     const { path: p, params: ps } = args.current;
     if (k === null || p === null) return;
+    if (queue === null) await jobs();
     const put = (next: Partial<typeof state>) => { if (live.current === k) setState((s) => ({ ...(s.key === k ? s : { data: null, read: 0, error: null, loading: true, stale: false }), ...next, key: k } as typeof s)); };
-    if (memory.has(k)) put({ data: memory.get(k) as T, read: newest.get(k) ?? 0 });
-    else {
+    if (memory.has(k)) put({ data: withQueued(p, memory.get(k) as T), read: newest.get(k) ?? 0 });
+    else if (kept(ps)) {
       const disk = await load<T>(k);
-      if (disk !== null && !memory.has(k)) put({ data: disk, stale: true });
+      if (disk !== null && !stored.has(k)) stored.set(k, JSON.stringify(disk));
+      if (disk !== null && !memory.has(k)) put({ data: withQueued(p, disk), stale: true });
     }
-    const n = startRead();
+    const gen = generation;
     try {
-      const data = await request<T>('GET', p, { params: ps });
+      const { n, answer } = shared<T>(p, ps);
+      const data = await answer;
+      if (gen !== generation) return; // disconnected meanwhile
       if (n > (newest.get(k) ?? 0)) {
         newest.set(k, n);
-        memory.set(k, data);
-        void save(k, data);
+        const text = JSON.stringify(data);
+        if (!memory.has(k) || stored.get(k) !== text) memory.set(k, data); // the same answer keeps the same object
+        if (stored.get(k) !== text) {
+          stored.set(k, text);
+          if (kept(ps)) void save(k, data);
+        }
       }
-      put({ data: memory.get(k) as T, read: newest.get(k) ?? 0, error: null, loading: false, stale: false });
+      put({ data: withQueued(p, memory.get(k) as T), read: newest.get(k) ?? 0, error: null, loading: false, stale: false });
     } catch (e) {
       put({ error: e instanceof Error ? e.message : 'Something went wrong.', loading: false, stale: true });
     }
@@ -280,11 +345,16 @@ export function useQuery<T>(path: string | null, params?: Params, cacheParams?: 
 
   const setData = useCallback((data: T, read: number) => {
     const k = live.current;
-    if (k === null || read <= (newest.get(k) ?? 0)) return;
+    const p = args.current.path;
+    if (k === null || p === null || read <= (newest.get(k) ?? 0)) return;
     newest.set(k, read);
     memory.set(k, data);
-    void save(k, data);
-    setState({ key: k, data, read, error: null, loading: false, stale: false });
+    const text = JSON.stringify(data);
+    if (stored.get(k) !== text) {
+      stored.set(k, text);
+      if (kept(args.current.params)) void save(k, data);
+    }
+    setState({ key: k, data: withQueued(p, data), read, error: null, loading: false, stale: false });
   }, []);
 
   useFocusEffect(useCallback(() => {
@@ -304,9 +374,24 @@ export const loadRefused = async () => (await load<Refused[]>(REFUSED)) ?? [];
 export const clearRefused = () => save(REFUSED, null);
 
 export async function clearCache(): Promise<void> {
+  generation++;
   memory.clear();
+  stored.clear();
+  inflight.clear();
   newest.clear();
   queue = [];
   await save(QUEUE, null);
   await clearRefused();
+  await remove(await keys(CACHE));
+}
+
+/** Copies of days more than a month back, which nothing opens any more. One is saved per day, so they'd pile up. */
+export async function pruneCache(): Promise<void> {
+  const cutoff = addDays(today(), -31);
+  const old = (await keys(CACHE)).filter((k) => {
+    const days = k.split('?')[1]?.match(/\d{4}-\d{2}-\d{2}/g);
+    return !!days && days.every((d) => d < cutoff);
+  });
+  old.forEach((k) => stored.delete(k));
+  if (old.length) await remove(old);
 }

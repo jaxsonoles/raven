@@ -17,6 +17,17 @@ export async function save(key: string, value: unknown): Promise<void> {
   else await AsyncStorage.setItem(key, JSON.stringify(value));
 }
 
+/** Every saved key that starts with `prefix`. */
+export async function keys(prefix: string): Promise<string[]> {
+  try {
+    return (await AsyncStorage.getAllKeys()).filter((k) => k.startsWith(prefix));
+  } catch {
+    return [];
+  }
+}
+
+export const remove = (keys: readonly string[]): Promise<void> => AsyncStorage.multiRemove([...keys]);
+
 export type Connection = { url: string; token: string };
 const CONNECTION = 'raven.connection';
 
