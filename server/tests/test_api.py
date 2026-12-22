@@ -235,6 +235,28 @@ def test_records_and_volume(client):
     assert client.get("/api/progress", params={"date": "2026-06-10"}).json()["muscle_sets"] == {"chest": 1, "triceps": 0.5}
 
 
+def test_workouts_keep_their_own_sets_and_a_long_streak_suggests_a_lighter_week(client):
+    client.put("/api/profile", json=client.get("/api/profile").json() | {"experience": "intermediate"}, params={"date": D})
+    client.put(f"/api/weights/{D}", json={"kg": 82})
+    for week in range(8):
+        for n in (0, 3):
+            sets = [{"exercise_id": "bench-press", "weight_kg": 60 + week, "reps": 5}, {"exercise_id": "squat", "weight_kg": 100, "reps": n + 1}]
+            client.put(f"/api/workouts/{uuid.uuid4()}", json=workout(sets, date=shift(D, -7 * week - n)))
+    listed = client.get("/api/workouts", params={"limit": 200}).json()
+    assert len(listed) == 16 and all([s["exercise_id"] for s in w["sets"]] == ["bench-press", "squat"] for w in listed)
+    assert (listed[0]["date"], listed[0]["volume_kg"], listed[-1]["sets"][0]["weight_kg"]) == (D, 400, 67)
+    assert "Consider a lighter week" in [r["title"] for r in client.get("/api/today", params={"date": D}).json()["recommendations"]]
+
+
+def test_recent_meals_cover_the_last_half_year(client):
+    for title, n in (("Old stew", -200), ("Old stew", -199), ("Rice bowl", -100), ("Rice bowl", 0)):
+        client.put(f"/api/meals/{uuid.uuid4()}", json=meal(title=title, date=shift(D, n)))
+    assert [m["title"] for m in client.get("/api/meals/recent").json()] == ["Rice bowl"]
+    conn = db.connect(app_module.cfg.db_path)
+    assert sorted(m.title for m in store.recent_meals(conn, day=shift(D, -150))) == ["Old stew", "Rice bowl"]
+    conn.close()
+
+
 def test_unknown_exercise_is_refused_and_custom_accepted(client):
     sets = [{"exercise_id": "custom-1", "weight_kg": 10, "reps": 10}]
     assert client.put(f"/api/workouts/{uuid.uuid4()}", json=workout(sets)).status_code == 422

@@ -37,12 +37,12 @@ def recommendations(conn: sqlite3.Connection, kb: Knowledge, day: str, hour: int
 
     # Lifters past the beginner stage do better with an easier week every 6 to 8.
     streak = 0
-    while streak < 8 and len(store.workouts(conn, "finished_at IS NOT NULL AND date > ? AND date <= ?", (body.shift(day, -7 * (streak + 1)), body.shift(day, -7 * streak)), 2)) == 2:
+    while streak < 8 and store.workout_count(conn, "finished_at IS NOT NULL AND date > ? AND date <= ?", (body.shift(day, -7 * (streak + 1)), body.shift(day, -7 * streak))) >= 2:
         streak += 1
     if p.experience != "beginner" and streak >= 7:
         add("recovery", "Consider a lighter week", f"{streak}+ straight weeks of training. If lifts are stalling or joints ache, halve your sets for a week and keep the weights.")
 
-    trained = store.workouts(conn, "date = ? AND finished_at IS NOT NULL", (day,), 1)
+    trained = store.workout_count(conn, "date = ? AND finished_at IS NOT NULL", (day,))
     if not store.active_program(conn):
         add("workout", "Pick a training program", f"{p.days_per_week} days a week, from your profile.", "programs")
     elif not trained and (nxt := training.next_session(conn, kb, day)):

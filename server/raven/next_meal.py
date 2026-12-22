@@ -688,7 +688,7 @@ def _yours(conn: sqlite3.Connection, kb: Knowledge, day: str, today: list[Meal],
     fits_slot = {"breakfast": {"breakfast"}, "lunch": {"lunch", "dinner"}, "dinner": {"lunch", "dinner"}, "snack": {"snack"}, "late": {"snack"}}[slot]
     says = {i["food"]: i["say"] for idea in reversed(kb.meal_ideas) for i in idea["items"]}
     out = []
-    for m in store.recent_meals(conn, 60):
+    for m in store.recent_meals(conn, 60, day):
         # a drink or a pill is no meal to repeat, but penne alla vodka with chicken is
         if m.title.strip().lower() in eaten or m.date > day or m.slot not in fits_slot or not _real(m, kb) or (_drink_or_pill(m, kb) and m.protein_g < 25):
             continue
