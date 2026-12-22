@@ -61,12 +61,17 @@ async function request<T>(method: string, path: string, opts: { params?: Params;
 }
 
 // --- offline write queue -----------------------------------------------------------------
-export type Job = { method: 'PUT' | 'DELETE'; path: string; params?: Params; body?: unknown };
+export type Job = { method: 'PUT' | 'DELETE'; path: string; params?: Params; body?: unknown;
+  /** Server faults so far. Kept with the job, so a change the server always fails on can't hold up the rest for ever. */
+  tries?: number };
 /** A queued change the server turned down. Kept on the phone so it isn't silently gone. */
 export type Refused = Job & { error: string; at: string };
 const PATIENT_MS = 320_000;
 const QUEUE = 'raven.queue';
 const REFUSED = 'raven.refused';
+const TRIES = 5;
+/** A proxy with nothing behind it, or a server starting up, says nothing about the change itself. */
+const faulted = (status: number) => status >= 500 && status !== 502 && status !== 503 && status !== 504;
 let queue: Job[] | null = null;
 let opening: Promise<Job[]> | null = null;
 /** api.offline calls still waiting on their own job: a refusal goes straight back to the screen that asked. */
@@ -99,8 +104,17 @@ export function flushQueue(): Promise<void> {
         await request(job.method, job.path, { params: job.params, body: job.body });
         told(job);
       } catch (e) {
-        // A wrong token or a server fault can be fixed, so keep waiting. Any other 4xx will never succeed.
-        if (!(e instanceof ApiError) || e.status >= 500 || e.status === 401) break;
+        // A wrong token can be fixed, so keep waiting. So can a server fault, but everything after it waits too, so not for ever.
+        // Any other 4xx will never succeed.
+        if (!(e instanceof ApiError) || e.status === 401) break;
+        if (e.status >= 500) {
+          if (!faulted(e.status)) break;
+          job.tries = (job.tries ?? 0) + 1;
+          if (job.tries < TRIES) {
+            await save(QUEUE, q);
+            break;
+          }
+        }
         const answer = waiting.get(job);
         if (answer) answer(e.message);
         else {
