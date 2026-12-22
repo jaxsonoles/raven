@@ -7,11 +7,11 @@ on its [pricing page](https://expo.dev/pricing); the CLI is still `eas`.
 ## Raven: the short version
 
 `app/app.json` and `app/eas.json` are already set up (bundle id
-`com.jaxsonoles.raven`, camera and photo permissions, export-compliance flag,
+`com.jaxsonoles.raven`; use your own if you fork this), camera and photo permissions, export-compliance flag,
 build numbers). `npx expo-doctor` passes. What's left needs your Apple login:
 
 ```sh
-cd ~/.t3/projects/raven/app
+cd raven/app   # from wherever you cloned the repo
 eas whoami            # the Expo account that will own the app; `eas login` to switch
 eas init              # creates the project and writes its id to app.json; commit that
 eas update:configure  # optional: lets JS-only changes skip a new build
