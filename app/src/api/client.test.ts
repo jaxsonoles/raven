@@ -103,3 +103,16 @@ describe('disconnect', () => {
     expect(done).toEqual([]);
   });
 });
+
+describe('cached reads', () => {
+  it('keeps one copy per path and query, whatever the server is called', async () => {
+    c.setConnection({ url: 'https://apibox.tail.ts.net/', token: 't' });
+    serve((_m, path) => json({ path }));
+    c.useQuery('/exercises');
+    c.useQuery('/today', { date: '2026-12-22', hour: 9 }, ['date']);
+    c.useQuery('/stack', { date: '2026-12-22' });
+    await tick();
+    expect([...phone.store.keys()].sort()).toEqual(['raven.cache:/exercises', 'raven.cache:/stack?date=2026-12-22', 'raven.cache:/today?date=2026-12-22']);
+    expect(seen).toContain('GET /today?date=2026-12-22&hour=9');
+  });
+});

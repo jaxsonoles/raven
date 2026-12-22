@@ -25,10 +25,11 @@ export const getConnection = () => connection;
 export type PickedPhoto = { uri: string; name: string; type: string; file?: Blob };
 type Params = Record<string, string | number | boolean | undefined>;
 
-function url(path: string, params?: Params): string {
+function query(params?: Params): string {
   const q = Object.entries(params ?? {}).filter(([, v]) => v !== undefined).map(([k, v]) => `${k}=${encodeURIComponent(String(v))}`).join('&');
-  return `${connection?.url.replace(/\/+$/, '') ?? ''}/api${path}${q ? `?${q}` : ''}`;
+  return q ? `?${q}` : '';
 }
+const url = (path: string, params?: Params) => `${connection?.url.replace(/\/+$/, '') ?? ''}/api${path}${query(params)}`;
 export const authHeader = () => ({ Authorization: `Bearer ${connection?.token ?? ''}` });
 export const photoSource = (name: string) => ({ uri: url(`/photos/${name}`), headers: authHeader() });
 
@@ -234,6 +235,7 @@ export const api = {
 };
 
 // --- cached reads ---------------------------------------------------------------------------------
+const CACHE = 'raven.cache:';
 const memory = new Map<string, unknown>();
 /** Reads can finish out of order. The one that started last wins, or an older answer would undo what's on screen. */
 let reads = 0;
@@ -267,7 +269,7 @@ export type Query<T> = { data: T | null; error: string | null; loading: boolean;
  */
 export function useQuery<T>(path: string | null, params?: Params, cacheParams?: readonly string[]): Query<T> {
   const keyed = cacheParams && params ? Object.fromEntries(Object.entries(params).filter(([k]) => cacheParams.includes(k))) : params;
-  const key = path === null ? null : `raven.cache:${url(path, keyed).split('/api')[1]}`;
+  const key = path === null ? null : `${CACHE}${path}${query(keyed)}`;
   const [state, setState] = useState<{ key: string | null; data: T | null; read: number; error: string | null; loading: boolean; stale: boolean }>(
     { key, data: key ? ((memory.get(key) as T) ?? null) : null, read: key ? (newest.get(key) ?? 0) : 0, error: null, loading: key !== null, stale: false });
   const full = path === null ? null : url(path, params); // a param left out of the key still refetches when it changes
