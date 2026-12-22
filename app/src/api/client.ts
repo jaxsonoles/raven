@@ -72,6 +72,8 @@ const REFUSED = 'raven.refused';
 const TRIES = 5;
 /** A proxy with nothing behind it, or a server starting up, says nothing about the change itself. */
 const faulted = (status: number) => status >= 500 && status !== 502 && status !== 503 && status !== 504;
+/** Bumped by clearCache, so work that started before a disconnect doesn't write what it knew back to the phone. */
+let generation = 0;
 let queue: Job[] | null = null;
 let opening: Promise<Job[]> | null = null;
 /** api.offline calls still waiting on their own job: a refusal goes straight back to the screen that asked. */
@@ -96,14 +98,17 @@ async function jobs(): Promise<Job[]> {
 
 export function flushQueue(): Promise<void> {
   flushing ??= (async () => {
+    const gen = generation;
     const q = await jobs();
     let sent = false;
     while (q.length && connection) {
       const job = q[0]!;
       try {
         await request(job.method, job.path, { params: job.params, body: job.body });
+        if (gen !== generation) return;
         told(job);
       } catch (e) {
+        if (gen !== generation) return;
         // A wrong token can be fixed, so keep waiting. So can a server fault, but everything after it waits too, so not for ever.
         // Any other 4xx will never succeed.
         if (!(e instanceof ApiError) || e.status === 401) break;
@@ -118,10 +123,13 @@ export function flushQueue(): Promise<void> {
         const answer = waiting.get(job);
         if (answer) answer(e.message);
         else {
-          await save(REFUSED, [...((await load<Refused[]>(REFUSED)) ?? []), { ...job, error: e.message, at: new Date().toISOString() }].slice(-50));
+          const refused = (await load<Refused[]>(REFUSED)) ?? [];
+          if (gen !== generation) return;
+          await save(REFUSED, [...refused, { ...job, error: e.message, at: new Date().toISOString() }].slice(-50));
           told(job, e.message);
         }
       }
+      if (gen !== generation) return;
       q.shift();
       sent = true;
       await save(QUEUE, q);
@@ -318,6 +326,7 @@ export const loadRefused = async () => (await load<Refused[]>(REFUSED)) ?? [];
 export const clearRefused = () => save(REFUSED, null);
 
 export async function clearCache(): Promise<void> {
+  generation++;
   memory.clear();
   newest.clear();
   queue = [];

@@ -81,3 +81,25 @@ describe('offline queue', () => {
     expect(await queued()).toEqual([]);
   });
 });
+
+describe('disconnect', () => {
+  it("doesn't let a send that was under way put the old queue back", async () => {
+    c.setConnection(null);
+    await c.api.offline('PUT', '/meals/a', {});
+    await c.api.offline('PUT', '/meals/b', {});
+    c.setConnection({ url: 'https://homeserver.tail.ts.net', token: 't' });
+    let release!: () => void;
+    globalThis.fetch = vi.fn(() => new Promise<Response>((r) => { release = () => r(json({ ok: true })); })) as typeof fetch;
+    const done: string[] = [];
+    c.onJobDone((job) => { done.push(job.path); });
+    const flush = c.flushQueue();
+    await tick();
+    await c.clearCache();
+    c.setConnection(null);
+    release();
+    await flush;
+    expect(phone.store.has('raven.queue')).toBe(false);
+    expect(await c.queuedJobs()).toEqual([]);
+    expect(done).toEqual([]);
+  });
+});
