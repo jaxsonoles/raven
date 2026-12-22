@@ -107,7 +107,7 @@ def next_session(conn: sqlite3.Connection, kb: Knowledge, day: str) -> tuple[dic
     if not active or active[0] not in every:
         return None
     prog = every[active[0]]
-    done = len(store.workouts(conn, "date > ? AND date <= ? AND finished_at IS NOT NULL", (shift(day, -7), day), 14))
+    done = store.workout_count(conn, "date > ? AND date <= ? AND finished_at IS NOT NULL", (shift(day, -7), day))
     return prog, prog["days"][next_day_index(conn, prog, active[1])]["name"], done
 
 

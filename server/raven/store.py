@@ -87,12 +87,14 @@ def meals(conn: sqlite3.Connection, start: str, end: str) -> list[Meal]:
     return [_meal(r) for r in conn.execute("SELECT * FROM meals WHERE date BETWEEN ? AND ? ORDER BY date, logged_at", (start, end))]
 
 
-def recent_meals(conn: sqlite3.Connection, limit: int = 20) -> list[Meal]:
-    """Distinct meals, most often and most recently eaten first. For one-tap repeats."""
+def recent_meals(conn: sqlite3.Connection, limit: int = 20, day: str | None = None) -> list[Meal]:
+    """Distinct meals, most often and most recently eaten first. For one-tap repeats.
+    Only the 180 days up to `day`, or up to the newest meal, count, so this stays quick however long the log gets."""
     return [_meal(r) for r in conn.execute(
         """SELECT * FROM (SELECT *, COUNT(*) OVER (PARTITION BY lower(title)) n,
-                          ROW_NUMBER() OVER (PARTITION BY lower(title) ORDER BY logged_at DESC) rn FROM meals)
-           WHERE rn = 1 ORDER BY n DESC, logged_at DESC LIMIT ?""", (limit,))]
+                          ROW_NUMBER() OVER (PARTITION BY lower(title) ORDER BY logged_at DESC) rn FROM meals
+                          WHERE date >= date(COALESCE(?, (SELECT MAX(date) FROM meals)), '-180 days'))
+           WHERE rn = 1 ORDER BY n DESC, logged_at DESC LIMIT ?""", (day, limit))]
 
 
 def intake_by_day(conn: sqlite3.Connection, start: str, end: str) -> dict[str, dict[str, float]]:
@@ -122,13 +124,18 @@ def save_workout(conn: sqlite3.Connection, wid: str, w: WorkoutIn) -> None:
 
 def workouts(conn: sqlite3.Connection, where: str = "1", args: tuple = (), limit: int = 50) -> list[Workout]:
     rows = conn.execute(f"SELECT * FROM workouts WHERE {where} ORDER BY started_at DESC LIMIT ?", (*args, limit)).fetchall()
+    sets: dict[str, list[SetIn]] = {r["id"]: [] for r in rows}
+    for s in conn.execute(f"SELECT * FROM sets WHERE workout_id IN ({','.join('?' * len(rows))}) ORDER BY workout_id, position", tuple(sets)):
+        sets[s["workout_id"]].append(SetIn(**{k: s[k] for k in SetIn.model_fields}))
     out = []
     for r in rows:
-        sets = [SetIn(**{k: s[k] for k in SetIn.model_fields})
-                for s in conn.execute("SELECT * FROM sets WHERE workout_id = ? ORDER BY position", (r["id"],))]
-        volume = sum((s.weight_kg or 0) * (s.reps or 0) for s in sets if s.kind == "work")
-        out.append(Workout(**dict(r), sets=sets, volume_kg=round(volume, 1)))
+        volume = sum((s.weight_kg or 0) * (s.reps or 0) for s in sets[r["id"]] if s.kind == "work")
+        out.append(Workout(**dict(r), sets=sets[r["id"]], volume_kg=round(volume, 1)))
     return out
+
+
+def workout_count(conn: sqlite3.Connection, where: str, args: tuple = ()) -> int:
+    return conn.execute(f"SELECT COUNT(*) FROM workouts WHERE {where}", args).fetchone()[0]
 
 
 def active_program(conn: sqlite3.Connection) -> tuple[str, str] | None:

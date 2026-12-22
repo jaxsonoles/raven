@@ -11,8 +11,8 @@ from raven import app as app_module
 from raven import coach, db, store
 from raven.body import shift
 from raven.brain import BrainError, strict_schema
-from raven.models import (CoachReply, DraftDay, DraftExercise, FoodAction, FoodItem, MealDraft, MenuAdvice, ProgramDraft, QueryPlan, SetIn, SettingChange, StackChange, SupplementPick,
-                          SupplementPlan, WorkoutDraft)
+from raven.models import (CoachReply, DraftDay, DraftExercise, FoodAction, FoodItem, MealDraft, MealIn, MenuAdvice, ProgramDraft, QueryPlan, SetIn, SettingChange, StackChange, SupplementPick,
+                          SupplementPlan, Targets, WorkoutDraft)
 
 D = "2026-06-30"
 AUTH = {"Authorization": "Bearer test-token"}
@@ -86,6 +86,29 @@ def test_manual_targets_survive_a_profile_change(client):
     assert client.get("/api/targets", params={"date": D}).json()["targets"]["kcal"] == 2222
 
 
+def test_manual_targets_survive_the_first_weigh_in(client):
+    client.put("/api/targets", json={"kcal": 2222, "protein_g": 180, "carbs_g": 200, "fat_g": 70, "fiber_g": 30}, params={"date": D})
+    t = client.put(f"/api/weights/{D}", json={"kg": 82}).json()["targets"]
+    assert (t["kcal"], t["source"]) == (2222, "manual")
+
+
+def test_looking_at_a_past_day_never_writes_targets(client):
+    conn = db.connect(app_module.cfg.db_path)
+    for n in range(-40, 1):
+        store.save_weight(conn, shift(D, n), 82)
+        store.save_meal(conn, str(uuid.uuid4()), MealIn(**meal(date=shift(D, n), items=[item(kcal=2600)])))
+    for day in (shift(D, -40), shift(D, -15)):
+        store.save_targets(conn, Targets(date=day, kcal=2000, protein_g=150, carbs_g=200, fat_g=70, fiber_g=30, tdee=2400, source="formula"))
+    rows = lambda: conn.execute("SELECT * FROM targets ORDER BY date").fetchall()  # noqa: E731
+    before = [tuple(r) for r in rows()]
+    assert client.get("/api/today", params={"date": shift(D, -20)}).status_code == 200
+    assert client.get("/api/progress", params={"date": shift(D, -18)}).status_code == 200
+    assert [tuple(r) for r in rows()] == before
+    client.get("/api/today", params={"date": D})  # the newest day still adapts
+    assert [(r["date"], r["source"]) for r in rows()][-1] == (D, "adaptive")
+    conn.close()
+
+
 def test_saving_a_meal_twice_does_not_duplicate_it(client):
     mid = str(uuid.uuid4())
     client.put(f"/api/meals/{mid}", json=meal())
@@ -111,6 +134,24 @@ def test_photo_is_shrunk_and_table_values_replace_model_arithmetic(client, monke
     # a correction reuses the stored photo and shows the model its last answer
     client.post("/api/food/parse", data={"text": "it was 300 g", "photo": r["photo"], "draft": json.dumps(r["items"])})
     assert calls[1]["images"] and "it was 300 g" in calls[1]["prompt"] and "previous estimate" in calls[1]["prompt"]
+
+
+def test_a_photo_is_kept_only_while_a_meal_shows_it(client, monkeypatch):
+    draft = MealDraft(is_food=True, title="Rice", slot="lunch", assumptions=[], question=None, range_low_kcal=200, range_high_kcal=300, items=[FoodItem(**item())])
+    fake_brain(monkeypatch, MealDraft=[BrainError("down"), draft])
+    stored = lambda: set(app_module.cfg.photo_dir.iterdir())  # noqa: E731
+    before, upload = stored(), [("photos", ("a.png", photo(), "image/png"))]
+    assert client.post("/api/food/parse", data={"draft": "not json"}, files=upload).status_code == 422
+    assert client.post("/api/food/parse", files=upload).status_code == 503
+    assert stored() == before
+    name = client.post("/api/food/parse", files=upload).json()["photo"]
+    first, again = str(uuid.uuid4()), str(uuid.uuid4())
+    client.put(f"/api/meals/{first}", json=meal(source="photo", photo=name))
+    client.put(f"/api/meals/{again}", json=meal(source="repeat", photo=name))
+    client.delete(f"/api/meals/{first}")
+    assert client.get(f"/api/photos/{name}").status_code == 200  # the repeat still shows it
+    client.delete(f"/api/meals/{again}")
+    assert client.get(f"/api/photos/{name}").status_code == 404 and stored() == before
 
 
 def test_bad_uploads_fail_cleanly(client):
@@ -194,6 +235,28 @@ def test_records_and_volume(client):
     assert client.get("/api/progress", params={"date": "2026-06-10"}).json()["muscle_sets"] == {"chest": 1, "triceps": 0.5}
 
 
+def test_workouts_keep_their_own_sets_and_a_long_streak_suggests_a_lighter_week(client):
+    client.put("/api/profile", json=client.get("/api/profile").json() | {"experience": "intermediate"}, params={"date": D})
+    client.put(f"/api/weights/{D}", json={"kg": 82})
+    for week in range(8):
+        for n in (0, 3):
+            sets = [{"exercise_id": "bench-press", "weight_kg": 60 + week, "reps": 5}, {"exercise_id": "squat", "weight_kg": 100, "reps": n + 1}]
+            client.put(f"/api/workouts/{uuid.uuid4()}", json=workout(sets, date=shift(D, -7 * week - n)))
+    listed = client.get("/api/workouts", params={"limit": 200}).json()
+    assert len(listed) == 16 and all([s["exercise_id"] for s in w["sets"]] == ["bench-press", "squat"] for w in listed)
+    assert (listed[0]["date"], listed[0]["volume_kg"], listed[-1]["sets"][0]["weight_kg"]) == (D, 400, 67)
+    assert "Consider a lighter week" in [r["title"] for r in client.get("/api/today", params={"date": D}).json()["recommendations"]]
+
+
+def test_recent_meals_cover_the_last_half_year(client):
+    for title, n in (("Old stew", -200), ("Old stew", -199), ("Rice bowl", -100), ("Rice bowl", 0)):
+        client.put(f"/api/meals/{uuid.uuid4()}", json=meal(title=title, date=shift(D, n)))
+    assert [m["title"] for m in client.get("/api/meals/recent").json()] == ["Rice bowl"]
+    conn = db.connect(app_module.cfg.db_path)
+    assert sorted(m.title for m in store.recent_meals(conn, day=shift(D, -150))) == ["Old stew", "Rice bowl"]
+    conn.close()
+
+
 def test_unknown_exercise_is_refused_and_custom_accepted(client):
     sets = [{"exercise_id": "custom-1", "weight_kg": 10, "reps": 10}]
     assert client.put(f"/api/workouts/{uuid.uuid4()}", json=workout(sets)).status_code == 422
@@ -266,6 +329,20 @@ def test_a_retried_send_gets_the_first_reply_back(client, monkeypatch):
     assert len(calls) == asked and len(client.get("/api/coach/history").json()) == 2
     assert [m["id"] for m in meals_on(client)] == [mid]
     assert chat_to(client, "2 eggs", meal_id="nope").status_code == 422
+
+
+def test_a_retry_sent_while_the_first_is_thinking_waits_for_it(client, monkeypatch):
+    import time
+    from concurrent.futures import ThreadPoolExecutor
+    calls = fake_brain(monkeypatch, QueryPlan=QueryPlan(queries=[]), CoachReply=said(eggs()))
+    ask = coach.ask
+    monkeypatch.setattr(coach, "ask", lambda *a, **kw: (time.sleep(0.3), ask(*a, **kw))[1])
+    mid = str(uuid.uuid4())
+    with ThreadPoolExecutor(2) as pool:
+        tries = [pool.submit(chat_to, client, "2 eggs", meal_id=mid) for _ in range(2)]
+        replies = [t.result().json() for t in tries]
+    assert replies[0] == replies[1] and len(calls) == 2  # one plan and one answer
+    assert len(client.get("/api/coach/history").json()) == 2 and [m["id"] for m in meals_on(client)] == [mid]
 
 
 def test_a_correction_updates_the_meal_in_place(client, monkeypatch):
@@ -717,6 +794,20 @@ def test_an_impossible_birth_date_is_never_saved(client, monkeypatch):
     assert r["actions"] == [] and r["content"] == "Birth date wasn't changed: that isn't a real birth date."
     assert client.get("/api/today", params={"date": D}).status_code == 200
     assert client.put("/api/profile", json={"birth_date": "2999-01-01"}, params={"date": D}).status_code == 422
+
+
+def test_an_impossible_date_is_refused_before_anything_is_saved(client):
+    bad = "2026-02-30"
+    assert client.put(f"/api/weights/{bad}", json={"kg": 82}).status_code == 422
+    assert client.put(f"/api/meals/{uuid.uuid4()}", json=meal(date=bad)).status_code == 422
+    assert client.put(f"/api/workouts/{uuid.uuid4()}", json=workout([], date=bad) | {"started_at": "2026-02-28T17:00:00Z"}).status_code == 422
+    assert client.put("/api/metrics", json=[{"date": bad, "metric": "sleep_h", "value": 7}]).status_code == 422
+    assert client.put(f"/api/days/{bad}/complete", params={"complete": False}).status_code == 422
+    assert client.get("/api/today", params={"date": bad}).status_code == 422
+    assert client.post("/api/coach", data={"date": bad, "message": "hi"}).status_code == 422
+    assert all(client.get("/api/export").json()[t] == [] for t in ("weights", "meals", "workouts", "daily_metrics", "day_flags"))
+    for route in ("/api/today", "/api/targets", "/api/progress"):
+        assert client.get(route, params={"date": "2026-03-01"}).status_code == 200
 
 
 def test_two_edits_to_one_supplement_make_one_card_with_a_working_undo(client, monkeypatch):

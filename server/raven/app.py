@@ -16,19 +16,20 @@ from typing import Annotated, Iterator
 from fastapi import APIRouter, Depends, FastAPI, File, Form, HTTPException, Path, Query, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
-from pydantic import BaseModel, TypeAdapter, ValidationError
+from pydantic import AfterValidator, BaseModel, TypeAdapter, ValidationError
 
 from . import body, coach, config, db, next_meal, reminders, shopping, store, today, training
 from .brain import BrainError
 from .knowledge import Knowledge
-from .models import (HHMM, ChatMessage, Citation, CustomExercise, FoodItem, Meal, MealDraft, MealIn, MenuAdvice, Metric, NextMeal, PlannedReminder, PlannedWorkout,
+from .models import (HHMM, ISO_DATE, ChatMessage, Citation, CustomExercise, FoodItem, Meal, MealDraft, MealIn, MenuAdvice, Metric, NextMeal, PlannedReminder, PlannedWorkout,
                      Profile, ProgramDraft, ProgramIn, Recommendation, Reminders, ShoppingItemIn, ShoppingList, ShoppingMake, ShoppingMealIn,
-                     ShoppingOut, ShoppingPatch, ShoppingPrefs, ShoppingRevise, StackIn, StackItem, SupplementPlan, Targets, WeeklyReview, WeightIn, Workout, WorkoutDraft, WorkoutIn)
+                     ShoppingOut, ShoppingPatch, ShoppingPrefs, ShoppingRevise, StackIn, StackItem, SupplementPlan, Targets, WeeklyReview, WeightIn, Workout, WorkoutDraft, WorkoutIn, real_date)
 
 log = logging.getLogger("raven")
 MAX_UPLOAD = 20 * 1024 * 1024
-Day = Annotated[str, Query(pattern=r"^\d{4}-\d{2}-\d{2}$")]
-DayPath = Annotated[str, Path(pattern=r"^\d{4}-\d{2}-\d{2}$")]
+Day = Annotated[str, Query(pattern=ISO_DATE), AfterValidator(real_date)]
+DayPath = Annotated[str, Path(pattern=ISO_DATE), AfterValidator(real_date)]
+DayForm = Annotated[str, Form(pattern=ISO_DATE), AfterValidator(real_date)]
 
 cfg = config.load()
 chatting = 0  # coach replies being written; only touched on the event loop
@@ -222,8 +223,7 @@ async def parse_food(c: Conn, text: Annotated[str, Form(max_length=4000)] = "", 
     images = await _read_images(photos)
     name = None
     if images:
-        name = f"{uuid.uuid4().hex}.jpg"
-        (cfg.photo_dir / name).write_bytes(images[0])
+        name = f"{uuid.uuid4().hex}.jpg"  # written once there is a draft to save it with
     elif photo and (path := _photo_path(photo)):
         name, images = photo, [path.read_bytes()]
     if not images and not text.strip():
@@ -233,6 +233,8 @@ async def parse_food(c: Conn, text: Annotated[str, Form(max_length=4000)] = "", 
     except ValidationError:
         raise HTTPException(422, "The draft to correct wasn't valid.") from None
     d = await asyncio.to_thread(coach.parse_food, c, cfg, kb, text, images, items, local_time)
+    if photos:
+        (cfg.photo_dir / name).write_bytes(images[0])
     return ParsedMeal(**d.model_dump(), photo=name)
 
 
@@ -249,7 +251,7 @@ def get_photo(name: str):
 
 
 @api.post("/menu/scan")
-async def scan_menu(c: Conn, date: Annotated[str, Form(pattern=r"^\d{4}-\d{2}-\d{2}$")], text: Annotated[str, Form(max_length=2000)] = "",
+async def scan_menu(c: Conn, date: DayForm, text: Annotated[str, Form(max_length=2000)] = "",
                     photos: Annotated[list[UploadFile], File()] = []) -> MenuAdvice:
     images = await _read_images(photos)
     if not images and len(text.strip()) < 10:
@@ -281,8 +283,12 @@ def put_meal(meal_id: uuid.UUID, m: MealIn, c: Conn) -> Meal:
 
 @api.delete("/meals/{meal_id}")
 def delete_meal(meal_id: uuid.UUID, c: Conn):
+    """Its photo goes too, unless a repeat of the meal still shows it."""
+    r = c.execute("SELECT photo FROM meals WHERE id = ?", (str(meal_id),)).fetchone()
     c.execute("DELETE FROM meals WHERE id = ?", (str(meal_id),))
     c.commit()
+    if r and r["photo"] and not c.execute("SELECT 1 FROM meals WHERE photo = ?", (r["photo"],)).fetchone() and (path := _photo_path(r["photo"])):
+        path.unlink(missing_ok=True)
     return {"ok": True}
 
 
@@ -685,8 +691,16 @@ def _forget_old_chat(c) -> None:
         store.forget_old_chat(c)
 
 
+def _chat(c, message: str, images: list[bytes], date: str, meal_id: str | None) -> dict:
+    """A retry sent while the first try is still thinking waits for it and gets its reply, rather than asking the model again."""
+    if not meal_id:
+        return coach.chat(c, cfg, kb, message, images, date)
+    with _once(f"chat:{meal_id}"):
+        return coach.chat(c, cfg, kb, message, images, date, meal_id)
+
+
 @api.post("/coach")
-async def ask_coach(c: Conn, date: Annotated[str, Form(pattern=r"^\d{4}-\d{2}-\d{2}$")], message: Annotated[str, Form(max_length=6000)] = "",
+async def ask_coach(c: Conn, date: DayForm, message: Annotated[str, Form(max_length=6000)] = "",
                     meal_id: Annotated[uuid.UUID | None, Form()] = None, photos: Annotated[list[UploadFile], File()] = []) -> ChatMessage:
     """Food or weight it reports is saved at once. Send a new `meal_id` with each message and the same one on a retry."""
     global chatting
@@ -696,7 +710,7 @@ async def ask_coach(c: Conn, date: Annotated[str, Form(pattern=r"^\d{4}-\d{2}-\d
     await asyncio.to_thread(_forget_old_chat, c)
     chatting += 1
     try:
-        return ChatMessage(**await asyncio.to_thread(coach.chat, c, cfg, kb, message, images, date, str(meal_id) if meal_id else None))
+        return ChatMessage(**await asyncio.to_thread(_chat, c, message, images, date, str(meal_id) if meal_id else None))
     finally:
         chatting -= 1
 

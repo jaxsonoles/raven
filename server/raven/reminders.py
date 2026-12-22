@@ -75,7 +75,7 @@ def plan(conn: sqlite3.Connection, kb: Knowledge, day: str, time: str) -> list[P
         add("weigh_in", d, r.weigh_in, "Time to weigh in", "After the bathroom, before food.")
 
     # Workout: today if a session is due and not done yet, and tomorrow if one will be due then.
-    trained = store.workouts(conn, "date = ? AND finished_at IS NOT NULL", (day,), 1)
+    trained = store.workout_count(conn, "date = ? AND finished_at IS NOT NULL", (day,))
     for i, d in enumerate((day, body.shift(day, 1))):
         nxt = training.next_session(conn, kb, d)
         if nxt and nxt[2] < nxt[0]["days_per_week"] and not (i == 0 and trained):

@@ -4,11 +4,23 @@ from __future__ import annotations
 
 import uuid
 from datetime import date as Day
-from typing import Literal
+from typing import Annotated, Literal
 
-from pydantic import BaseModel, Field, field_validator, model_validator
+from pydantic import AfterValidator, BaseModel, Field, field_validator, model_validator
 
-Date = Field(pattern=r"^\d{4}-\d{2}-\d{2}$")
+ISO_DATE = r"^\d{4}-\d{2}-\d{2}$"
+
+
+def real_date(v: str) -> str:
+    """Stored dates are parsed on every read, so a 30 February would break every screen that covers it."""
+    try:
+        Day.fromisoformat(v)
+    except ValueError:
+        raise ValueError("that isn't a real date") from None
+    return v
+
+
+Date = Annotated[str, Field(pattern=ISO_DATE), AfterValidator(real_date)]
 HHMM = r"^([01]\d|2[0-3]):[0-5]\d$"
 Goal = Literal["lose_fat", "build_muscle", "recomp", "strength", "endurance", "health"]
 Slot = Literal["breakfast", "lunch", "dinner", "snack"]
@@ -17,7 +29,7 @@ Slot = Literal["breakfast", "lunch", "dinner", "snack"]
 class Profile(BaseModel):
     name: str = ""
     sex: Literal["male", "female"] = "male"
-    birth_date: str = Field("2000-01-01", pattern=r"^\d{4}-\d{2}-\d{2}$")
+    birth_date: str = Field("2000-01-01", pattern=ISO_DATE)
     height_cm: float = Field(178, ge=120, le=230)
     body_fat_pct: float | None = Field(None, ge=3, le=60)
     goal: Goal = "recomp"
@@ -75,7 +87,7 @@ class FoodItem(BaseModel):
 
 
 class MealIn(BaseModel):
-    date: str = Date
+    date: Date
     slot: Slot
     title: str = Field(min_length=1, max_length=200)
     source: Literal["photo", "text", "menu", "manual", "repeat", "coach"]
@@ -144,7 +156,7 @@ class SetIn(BaseModel):
 
 
 class WorkoutIn(BaseModel):
-    date: str = Date
+    date: Date
     started_at: str
     finished_at: str | None = None
     name: str = Field(min_length=1, max_length=120)
@@ -250,7 +262,7 @@ class WeightIn(BaseModel):
 
 
 class Metric(BaseModel):
-    date: str = Date
+    date: Date
     source: str = Field("manual", pattern=r"^[a-z_]{1,30}$")
     metric: str = Field(pattern=r"^[a-z0-9_]{1,40}$")
     value: float
