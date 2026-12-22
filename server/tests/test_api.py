@@ -742,6 +742,20 @@ def test_an_impossible_birth_date_is_never_saved(client, monkeypatch):
     assert client.put("/api/profile", json={"birth_date": "2999-01-01"}, params={"date": D}).status_code == 422
 
 
+def test_an_impossible_date_is_refused_before_anything_is_saved(client):
+    bad = "2026-02-30"
+    assert client.put(f"/api/weights/{bad}", json={"kg": 82}).status_code == 422
+    assert client.put(f"/api/meals/{uuid.uuid4()}", json=meal(date=bad)).status_code == 422
+    assert client.put(f"/api/workouts/{uuid.uuid4()}", json=workout([], date=bad) | {"started_at": "2026-02-28T17:00:00Z"}).status_code == 422
+    assert client.put("/api/metrics", json=[{"date": bad, "metric": "sleep_h", "value": 7}]).status_code == 422
+    assert client.put(f"/api/days/{bad}/complete", params={"complete": False}).status_code == 422
+    assert client.get("/api/today", params={"date": bad}).status_code == 422
+    assert client.post("/api/coach", data={"date": bad, "message": "hi"}).status_code == 422
+    assert all(client.get("/api/export").json()[t] == [] for t in ("weights", "meals", "workouts", "daily_metrics", "day_flags"))
+    for route in ("/api/today", "/api/targets", "/api/progress"):
+        assert client.get(route, params={"date": "2026-03-01"}).status_code == 200
+
+
 def test_two_edits_to_one_supplement_make_one_card_with_a_working_undo(client, monkeypatch):
     client.put("/api/stack/ashwagandha", json={}, params={"date": D})
     fake_brain(monkeypatch, QueryPlan=QueryPlan(queries=[]), CoachReply=changed(

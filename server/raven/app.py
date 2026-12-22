@@ -16,19 +16,20 @@ from typing import Annotated, Iterator
 from fastapi import APIRouter, Depends, FastAPI, File, Form, HTTPException, Path, Query, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
-from pydantic import BaseModel, TypeAdapter, ValidationError
+from pydantic import AfterValidator, BaseModel, TypeAdapter, ValidationError
 
 from . import body, coach, config, db, next_meal, reminders, shopping, store, today, training
 from .brain import BrainError
 from .knowledge import Knowledge
-from .models import (HHMM, ChatMessage, Citation, CustomExercise, FoodItem, Meal, MealDraft, MealIn, MenuAdvice, Metric, NextMeal, PlannedReminder, PlannedWorkout,
+from .models import (HHMM, ISO_DATE, ChatMessage, Citation, CustomExercise, FoodItem, Meal, MealDraft, MealIn, MenuAdvice, Metric, NextMeal, PlannedReminder, PlannedWorkout,
                      Profile, ProgramDraft, ProgramIn, Recommendation, Reminders, ShoppingItemIn, ShoppingList, ShoppingMake, ShoppingMealIn,
-                     ShoppingOut, ShoppingPatch, ShoppingPrefs, ShoppingRevise, StackIn, StackItem, SupplementPlan, Targets, WeeklyReview, WeightIn, Workout, WorkoutDraft, WorkoutIn)
+                     ShoppingOut, ShoppingPatch, ShoppingPrefs, ShoppingRevise, StackIn, StackItem, SupplementPlan, Targets, WeeklyReview, WeightIn, Workout, WorkoutDraft, WorkoutIn, real_date)
 
 log = logging.getLogger("raven")
 MAX_UPLOAD = 20 * 1024 * 1024
-Day = Annotated[str, Query(pattern=r"^\d{4}-\d{2}-\d{2}$")]
-DayPath = Annotated[str, Path(pattern=r"^\d{4}-\d{2}-\d{2}$")]
+Day = Annotated[str, Query(pattern=ISO_DATE), AfterValidator(real_date)]
+DayPath = Annotated[str, Path(pattern=ISO_DATE), AfterValidator(real_date)]
+DayForm = Annotated[str, Form(pattern=ISO_DATE), AfterValidator(real_date)]
 
 cfg = config.load()
 chatting = 0  # coach replies being written; only touched on the event loop
@@ -249,7 +250,7 @@ def get_photo(name: str):
 
 
 @api.post("/menu/scan")
-async def scan_menu(c: Conn, date: Annotated[str, Form(pattern=r"^\d{4}-\d{2}-\d{2}$")], text: Annotated[str, Form(max_length=2000)] = "",
+async def scan_menu(c: Conn, date: DayForm, text: Annotated[str, Form(max_length=2000)] = "",
                     photos: Annotated[list[UploadFile], File()] = []) -> MenuAdvice:
     images = await _read_images(photos)
     if not images and len(text.strip()) < 10:
@@ -686,7 +687,7 @@ def _forget_old_chat(c) -> None:
 
 
 @api.post("/coach")
-async def ask_coach(c: Conn, date: Annotated[str, Form(pattern=r"^\d{4}-\d{2}-\d{2}$")], message: Annotated[str, Form(max_length=6000)] = "",
+async def ask_coach(c: Conn, date: DayForm, message: Annotated[str, Form(max_length=6000)] = "",
                     meal_id: Annotated[uuid.UUID | None, Form()] = None, photos: Annotated[list[UploadFile], File()] = []) -> ChatMessage:
     """Food or weight it reports is saved at once. Send a new `meal_id` with each message and the same one on a retry."""
     global chatting
