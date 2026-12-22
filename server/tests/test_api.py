@@ -309,6 +309,20 @@ def test_a_retried_send_gets_the_first_reply_back(client, monkeypatch):
     assert chat_to(client, "2 eggs", meal_id="nope").status_code == 422
 
 
+def test_a_retry_sent_while_the_first_is_thinking_waits_for_it(client, monkeypatch):
+    import time
+    from concurrent.futures import ThreadPoolExecutor
+    calls = fake_brain(monkeypatch, QueryPlan=QueryPlan(queries=[]), CoachReply=said(eggs()))
+    ask = coach.ask
+    monkeypatch.setattr(coach, "ask", lambda *a, **kw: (time.sleep(0.3), ask(*a, **kw))[1])
+    mid = str(uuid.uuid4())
+    with ThreadPoolExecutor(2) as pool:
+        tries = [pool.submit(chat_to, client, "2 eggs", meal_id=mid) for _ in range(2)]
+        replies = [t.result().json() for t in tries]
+    assert replies[0] == replies[1] and len(calls) == 2  # one plan and one answer
+    assert len(client.get("/api/coach/history").json()) == 2 and [m["id"] for m in meals_on(client)] == [mid]
+
+
 def test_a_correction_updates_the_meal_in_place(client, monkeypatch):
     fake_brain(monkeypatch, QueryPlan=QueryPlan(queries=[]), CoachReply=[said(eggs())])
     mid = chat_to(client, "2 eggs").json()["actions"][0]["id"]

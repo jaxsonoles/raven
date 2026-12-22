@@ -691,6 +691,14 @@ def _forget_old_chat(c) -> None:
         store.forget_old_chat(c)
 
 
+def _chat(c, message: str, images: list[bytes], date: str, meal_id: str | None) -> dict:
+    """A retry sent while the first try is still thinking waits for it and gets its reply, rather than asking the model again."""
+    if not meal_id:
+        return coach.chat(c, cfg, kb, message, images, date)
+    with _once(f"chat:{meal_id}"):
+        return coach.chat(c, cfg, kb, message, images, date, meal_id)
+
+
 @api.post("/coach")
 async def ask_coach(c: Conn, date: DayForm, message: Annotated[str, Form(max_length=6000)] = "",
                     meal_id: Annotated[uuid.UUID | None, Form()] = None, photos: Annotated[list[UploadFile], File()] = []) -> ChatMessage:
@@ -702,7 +710,7 @@ async def ask_coach(c: Conn, date: DayForm, message: Annotated[str, Form(max_len
     await asyncio.to_thread(_forget_old_chat, c)
     chatting += 1
     try:
-        return ChatMessage(**await asyncio.to_thread(coach.chat, c, cfg, kb, message, images, date, str(meal_id) if meal_id else None))
+        return ChatMessage(**await asyncio.to_thread(_chat, c, message, images, date, str(meal_id) if meal_id else None))
     finally:
         chatting -= 1
 
