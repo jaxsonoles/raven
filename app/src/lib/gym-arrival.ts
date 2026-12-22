@@ -59,7 +59,8 @@ const sync = oneAtATime(async () => {
         api.get<PlannedWorkout | null>('/workouts/next', { date: today() }),
         api.get<Workout[]>('/workouts', { limit: 1 }),
       ]);
-      await save(BRIEF, { enabled: r.enabled, next: next?.name ?? null, trainedOn: last[0]?.date ?? null } satisfies Brief);
+      const brief: Brief = { enabled: r.enabled, next: next?.name ?? null, trainedOn: last[0]?.date ?? null };
+      if (JSON.stringify(brief) !== JSON.stringify(await load<Brief>(BRIEF))) await save(BRIEF, brief);
     } catch { /* can't reach the server: the last one saved will do */ }
   }
   const want = !!gym?.on && (await load<Brief>(BRIEF))?.enabled !== false;

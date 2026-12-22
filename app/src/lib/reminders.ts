@@ -54,6 +54,19 @@ export function onResponse(r: { id: string; action: string; data: Record<string,
   return { href: (to && recommendationRoute({ to })) || '/today', tick: r.action === TOOK_ACTION && ids.length && date ? { date, ids } : null };
 }
 
+/**
+ * What a sync has to do to the phone: cancel what's gone or changed, schedule what's new or changed. `key` stands for a
+ * notification's whole content and time, so one that reads the same is left alone and there's never a gap with nothing set.
+ */
+export function planChanges<T extends { id: string; key: string }>(scheduled: readonly { id: string; key: unknown }[], wanted: readonly T[]): { cancel: string[]; schedule: T[] } {
+  const want = new Map(wanted.map((w) => [w.id, w.key]));
+  const have = new Map(scheduled.map((s) => [s.id, s.key]));
+  return {
+    cancel: scheduled.filter((s) => want.get(s.id) !== s.key).map((s) => s.id),
+    schedule: wanted.filter((w) => have.get(w.id) !== w.key),
+  };
+}
+
 /** Runs `work` one at a time. A call made while it runs gets one more run afterwards, so the last call always sees the latest state. */
 export function oneAtATime(work: () => Promise<void>): () => Promise<void> {
   let running: Promise<void> | null = null;

@@ -14,7 +14,11 @@ import { space } from '@/ui/theme';
 
 export default function FoodTab() {
   const router = useRouter();
-  const [date, setDate] = useState(today());
+  // null follows the calendar, so a tab left open overnight moves on to the new day.
+  const [picked, setPicked] = useState<string | null>(null);
+  const now = today();
+  const date = picked !== null && picked < now ? picked : now;
+  const setDate = (d: string) => setPicked(d >= today() ? null : d);
   const meals = useQuery<Meal[]>('/meals', { start: date, end: date });
   const targets = useQuery<TargetsOut>('/targets', { date });
   const recent = useQuery<Meal[]>('/meals/recent');

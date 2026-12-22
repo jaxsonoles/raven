@@ -11,13 +11,22 @@ import { api, getConnection, onWrite } from '@/api/client';
 import type { PlannedReminder } from '@/api/types';
 import { today } from './dates';
 import { syncGym } from './gym-arrival';
-import { debounce, fireDate, isOurs, notificationId, nowTime, oneAtATime, onResponse, SUPPLEMENT_CATEGORY, TOOK_ACTION } from './reminders';
+import { debounce, fireDate, isOurs, notificationId, nowTime, oneAtATime, onResponse, planChanges, SUPPLEMENT_CATEGORY, TOOK_ACTION } from './reminders';
 
 const web = Platform.OS === 'web';
 
+const scheduledOurs = async () => (await Notifications.getAllScheduledNotificationsAsync()).filter((n) => isOurs(n.identifier));
 async function cancelOurs() {
-  const all = await Notifications.getAllScheduledNotificationsAsync();
-  await Promise.all(all.filter((n) => isOurs(n.identifier)).map((n) => Notifications.cancelScheduledNotificationAsync(n.identifier)));
+  await Promise.all((await scheduledOurs()).map((n) => Notifications.cancelScheduledNotificationAsync(n.identifier)));
+}
+
+/** A planned reminder as the phone schedules it. `key` goes in its data, so the next sync can tell whether it changed. */
+function toRequest(p: PlannedReminder) {
+  const date = fireDate(p);
+  // iOS refuses a notification whose data holds a null, so `to` is left out instead.
+  const content = { title: p.title, body: p.body, sound: true, data: { ...(p.to ? { to: p.to } : null), date: p.date, supplement_ids: p.supplement_ids ?? [] },
+    ...(p.kind === 'supplement' ? { categoryIdentifier: SUPPLEMENT_CATEGORY } : {}) };
+  return { id: notificationId(p), key: JSON.stringify([content, date.getTime()]), content, date };
 }
 
 const sync = oneAtATime(async () => {
@@ -28,17 +37,15 @@ const sync = oneAtATime(async () => {
   } catch {
     return; // can't reach the server: what's already scheduled is the best there is
   }
-  await cancelOurs();
-  if (!(await Notifications.getPermissionsAsync()).granted) return;
-  for (const p of plan) {
-    const date = fireDate(p);
-    if (date.getTime() <= Date.now()) continue;
-    // iOS refuses a notification whose data holds a null, so `to` is left out instead.
+  if (!(await Notifications.getPermissionsAsync()).granted) return cancelOurs();
+  const wanted = plan.map(toRequest).filter((r) => r.date.getTime() > Date.now());
+  const { cancel, schedule } = planChanges((await scheduledOurs()).map((n) => ({ id: n.identifier, key: n.content.data?.key })), wanted);
+  await Promise.all(cancel.map((id) => Notifications.cancelScheduledNotificationAsync(id).catch(() => {})));
+  for (const r of schedule) {
     await Notifications.scheduleNotificationAsync({
-      identifier: notificationId(p),
-      content: { title: p.title, body: p.body, sound: true, data: { ...(p.to ? { to: p.to } : null), date: p.date, supplement_ids: p.supplement_ids ?? [] },
-        ...(p.kind === 'supplement' ? { categoryIdentifier: SUPPLEMENT_CATEGORY } : {}) },
-      trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date },
+      identifier: r.id,
+      content: { ...r.content, data: { ...r.content.data, key: r.key } },
+      trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: r.date },
     }).catch(() => {});
   }
 });

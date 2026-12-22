@@ -18,8 +18,17 @@ const MACRO_FIELDS: readonly { key: MacroKey; label: string }[] = [
 
 export function MealEditor({ items, onChange }: { items: FoodItem[]; onChange: (items: FoodItem[]) => void }) {
   const [open, setOpen] = useState<number | null>(null);
-  const set = (i: number, item: FoodItem) => onChange(items.map((x, n) => (n === i ? item : x)));
-  const remove = (i: number) => { setOpen(null); onChange(items.filter((_, n) => n !== i)); };
+  // The list as this editor last saw or made it. Replaced from outside (Discard changes, a correction), the open row's
+  // typed numbers belong to the old food, so it closes rather than save them over the new one. A refetched copy that
+  // reads the same leaves it open.
+  const [known, setKnown] = useState(items);
+  if (items !== known) {
+    setKnown(items);
+    if (JSON.stringify(items) !== JSON.stringify(known)) setOpen(null);
+  }
+  const emit = (next: FoodItem[]) => { setKnown(next); onChange(next); };
+  const set = (i: number, item: FoodItem) => emit(items.map((x, n) => (n === i ? item : x)));
+  const remove = (i: number) => { setOpen(null); emit(items.filter((_, n) => n !== i)); };
   return (
     <View style={{ gap: space.m }}>
       {items.length ? (
@@ -35,7 +44,7 @@ export function MealEditor({ items, onChange }: { items: FoodItem[]; onChange: (
           ))}
         </Divided>
       ) : <Text tone="dim">No items yet.</Text>}
-      <AddFood onAdd={(item) => onChange([...items, item])} />
+      <AddFood onAdd={(item) => emit([...items, item])} />
     </View>
   );
 }

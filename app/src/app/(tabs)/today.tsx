@@ -1,9 +1,9 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useFocusEffect, useRouter, type Href } from 'expo-router';
-import { useCallback, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { AppState, Pressable, StyleSheet, View } from 'react-native';
 
-import { api, flushQueue, usePending, useQuery } from '@/api/client';
+import { api, flushQueue, queuedJobs, startRead, usePending, useQuery, type Job } from '@/api/client';
 import type { FoodIdea, Macros, PlannedWorkout, Progress, Recommendation, Review, Slot, StackItem, Today } from '@/api/types';
 import { counts, loadActive, type ActiveWorkout } from '@/lib/active-workout';
 import { daysBetween, leftText, recommendationRoute, reviewDue } from '@/lib/day-summary';
@@ -23,8 +23,22 @@ const longDate = (day: string) => {
   return new Date(y, m - 1, d).toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric' });
 };
 
-/** What the user just changed, shown until the server's copy catches up. Cleared when the day changes. */
-type Local = { day: string; taken: Record<string, boolean>; complete?: boolean; water?: number; sleep?: number; weightKg?: number };
+/**
+ * What the user just changed, shown until a read started after it comes back, so the coach or a notification changing the
+ * value later shows up. Kept while changes wait to be sent. `mark` is the `startRead()` of the latest change.
+ */
+type Local = { day: string; mark: number; taken: Record<string, boolean>; complete?: boolean; water?: number; sleep?: number; weightKg?: number };
+/** The newest water total still waiting to be sent for the day: it outranks a cached copy that's older than it. */
+const queuedWater = (jobs: readonly Job[], day: string): number | undefined => {
+  let ml: number | undefined;
+  for (const j of jobs) {
+    if (j.method !== 'PUT' || j.path !== '/metrics' || !Array.isArray(j.body)) continue;
+    for (const m of j.body as { date?: string; source?: string; metric?: string; value?: number }[]) {
+      if (m.date === day && m.source === 'manual' && m.metric === 'water_ml' && typeof m.value === 'number') ml = m.value;
+    }
+  }
+  return ml;
+};
 type Editing = 'weight' | 'sleep' | 'water' | null;
 
 export default function TodayScreen() {
@@ -47,9 +61,16 @@ export default function TodayScreen() {
   const setDay = (d: string) => setPicked(d >= today() ? null : d);
   // The hour is left out of the cache key, so a saved copy of the day still opens with no signal later on.
   const query = useQuery<Today>('/today', { date: day, hour: isToday ? hour : 23 }, ['date']);
-  const [localState, setLocal] = useState<Local>({ day, taken: {} });
-  const local: Local = localState.day === day ? localState : { day, taken: {} };
-  const patch = (f: (l: Local) => Partial<Local>) => setLocal((s) => { const base = s.day === day ? s : { day, taken: {} }; return { ...base, ...f(base) }; });
+  const [localState, setLocal] = useState<Local>({ day, mark: 0, taken: {} });
+  const live = (s: Local): Local => (s.day === day && (query.read < s.mark || pending > 0) ? s : { day, mark: 0, taken: {} });
+  const local = live(localState);
+  const patch = (f: (l: Local) => Partial<Local>) => {
+    const mark = startRead();
+    setLocal((s) => { const base = live(s); return { ...base, ...f(base), mark }; });
+  };
+  // Opened again before water tapped offline was sent: count on from that, not the cached total.
+  const [waiting, setWaiting] = useState<{ day: string; ml?: number }>({ day });
+  useEffect(() => { void queuedJobs().then((q) => setWaiting({ day, ml: queuedWater(q, day) })); }, [day, pending, query.data]);
   const [editing, setEditing] = useState<Editing>(null);
   const toggle = (e: Editing) => setEditing((now) => (now === e ? null : e));
 
@@ -88,7 +109,7 @@ export default function TodayScreen() {
           const metric = (name: string) => rows.find((m) => m.metric === name && m.source === 'manual')?.value ?? rows.find((m) => m.metric === name)?.value;
           const weight = local.weightKg ?? t.weight_kg;
           const sleep = local.sleep ?? metric('sleep_hours');
-          const water = local.water ?? metric('water_ml') ?? 0;
+          const water = local.water ?? (waiting.day === day ? waiting.ml : undefined) ?? metric('water_ml') ?? 0;
           const saveMetric = (name: string, value: number, unit: string) => api.offline('PUT', '/metrics', [{ date: day, source: 'manual', metric: name, value, unit }]);
           const addWater = (delta: number) => {
             const next = Math.max(0, water + delta);

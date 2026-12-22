@@ -2,7 +2,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import * as Crypto from 'expo-crypto';
 import { useFocusEffect, usePreventRemove, useRouter } from 'expo-router';
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type ComponentRef, type ReactNode } from 'react';
+import { memo, useCallback, useEffect, useRef, useState, useSyncExternalStore, type ComponentRef, type ReactNode, type RefObject } from 'react';
 import {
   ActivityIndicator, Alert, AppState, BackHandler, Image, Keyboard, Platform, Pressable, ScrollView, StyleSheet, View,
   useWindowDimensions, type NativeScrollEvent, type NativeSyntheticEvent, type TextInput,
@@ -66,8 +66,6 @@ export default function Coach() {
   const { height: winHeight } = useWindowDimensions();
   const reduced = useReducedMotion();
   const history = useQuery<ChatMessage[]>('/coach/history');
-  const [text, setText] = useState('');
-  const [photos, setPhotos] = useState<PickedPhoto[]>([]);
   const now = useSyncExternalStore(watch, () => turn, () => turn);
   const sending = now && !now.error ? now : null;
   const [cites, setCites] = useState<Citation[] | null>(null);
@@ -280,21 +278,11 @@ export default function Coach() {
     const sub = AppState.addEventListener('change', (s) => { if (s === 'active') void reload(); });
     return () => sub.remove();
   }, [reload]);
-  useEffect(() => {
-    if (!now || !history.data || !wasAnswered(history.data, now.mealId)) return;
-    if (now.error) {
-      setText((t) => (t.trim() === now.message ? '' : t));
-      setPhotos((p) => (p === now.photos ? [] : p));
-    }
-    update(null);
-  }, [now, history.data]);
-  // Not sent: put the message back in the box, ahead of anything typed since. Then check whether the server got it after all.
-  useEffect(() => {
-    if (!now?.error) return;
-    setText((t) => (t ? `${now.message}\n${t}` : now.message));
-    setPhotos((p) => (p.length ? [...now.photos, ...p].slice(0, MAX_PHOTOS) : now.photos));
-    void reload();
-  }, [now, reload]);
+  // The server got it after all: drop the turn (the composer takes a failed message out of its box).
+  const answered = !!now && !!history.data && wasAnswered(history.data, now.mealId);
+  useEffect(() => { if (answered) update(null); }, [answered, now]);
+  // Not sent: the composer puts the message back. Check whether the server got it after all.
+  useEffect(() => { if (now?.error) void reload(); }, [now, reload]);
   // Clear the screen when the chat expires, even if it was left open.
   const last = messages[messages.length - 1]?.created_at;
   useEffect(() => {
@@ -303,28 +291,19 @@ export default function Coach() {
     return () => clearTimeout(t);
   }, [last, reload]);
 
-  const send = async (body: string, pics: PickedPhoto[]) => {
+  /** False if there's nothing to send or a message is on its way, so the composer keeps what's typed. */
+  const send = (body: string, pics: PickedPhoto[]): boolean => {
     const message = body.trim();
-    if ((!message && !pics.length) || sending) return;
+    if ((!message && !pics.length) || sending) return false;
     cancelFocus();
     const retry = now?.error && now.message === message && now.photos === pics;
-    setText('');
-    setPhotos([]);
-    await post({ message, photos: pics, mealId: retry ? now.mealId : Crypto.randomUUID() });
+    void post({ message, photos: pics, mealId: retry ? now.mealId : Crypto.randomUUID() });
+    return true;
   };
-
-  const addPhoto = () => {
-    const go = async (from: 'camera' | 'library') => {
-      const got = await attempt(() => pickPhotos(from, MAX_PHOTOS - photos.length));
-      if (got?.length) setPhotos((p) => [...p, ...got].slice(0, MAX_PHOTOS));
-    };
-    if (Platform.OS === 'web') return go('library');
-    Alert.alert('Add a photo', undefined, [
-      { text: 'Take a photo', onPress: () => void go('camera') },
-      { text: 'Choose from library', onPress: () => void go('library') },
-      { text: 'Cancel', style: 'cancel' },
-    ]);
-  };
+  const onComposerHeight = useCallback((h: number) => {
+    composerHeightSV.value = h;
+    setComposerHeight((prev) => (Math.abs(prev - h) > 1 ? h : prev));
+  }, [composerHeightSV]);
 
   const undo = useCallback((a: CoachAction) => attempt(async () => {
     await undoAction(a);
@@ -349,7 +328,6 @@ export default function Coach() {
   ), [reduced]);
 
   const empty = !messages.length && !sending;
-  const canSend = !sending && (!!text.trim() || photos.length > 0);
   const initialKeys = initialKeysRef.current;
 
   const listContent = (
@@ -368,13 +346,7 @@ export default function Coach() {
         const k = messageKey(m);
         // Your own message already came in as the sending bubble, and its key changes once it's saved.
         const animate = m.role !== 'user' && initialKeys !== null && !initialKeys.has(k);
-        return (
-          <MessageEnter key={k} animate={animate}>
-            {m.role === 'user'
-              ? <UserBubble text={m.content} />
-              : <Reply m={m} onSources={() => setCites(m.citations)} onUndo={undo} />}
-          </MessageEnter>
-        );
+        return <Message key={k} m={m} animate={animate} onSources={setCites} onUndo={undo} />;
       })}
       {sending ? (
         <>
@@ -385,52 +357,7 @@ export default function Coach() {
     </>
   );
 
-  const composerInner = (
-    <View
-      onLayout={(e) => {
-        const h = Math.ceil(e.nativeEvent.layout.height);
-        if (h > 0) {
-          composerHeightSV.value = h;
-          setComposerHeight((prev) => (Math.abs(prev - h) > 1 ? h : prev));
-        }
-      }}
-      style={{ padding: space.m, paddingBottom: space.m + inset.bottom, borderTopWidth: empty ? 0 : StyleSheet.hairlineWidth, borderColor: c.line, backgroundColor: c.bg }}>
-      <View style={{ width: '100%', maxWidth: 640, alignSelf: 'center', gap: space.s }}>
-        {now?.error ? <Notice>{`Not sent. ${now.error}`}</Notice> : null}
-        {empty && !text && !photos.length ? (
-          <Row wrap>
-            {STARTERS.map((q) => (
-              <Pressable key={q} accessibilityRole="button" onPress={() => send(q, [])}
-                style={({ pressed }) => ({ borderWidth: 1, borderColor: c.line, borderRadius: 18, paddingHorizontal: space.m, minHeight: 38, justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}>
-                <Text size="small">{q}</Text>
-              </Pressable>
-            ))}
-          </Row>
-        ) : null}
-        {photos.length ? (
-          <Row wrap>
-            {photos.map((p, i) => (
-              <Pressable key={`${p.uri}${i}`} accessibilityRole="button" accessibilityLabel={`Remove photo ${i + 1}`} onPress={() => setPhotos((all) => all.filter((_, k) => k !== i))}
-                style={{ width: 56, height: 56, borderRadius: 8, overflow: 'hidden', backgroundColor: c.field }}>
-                <Image source={{ uri: p.uri }} style={{ width: 56, height: 56 }} accessibilityIgnoresInvertColors />
-                <View style={{ position: 'absolute', top: 2, right: 2, width: 20, height: 20, borderRadius: 10, backgroundColor: '#000a', alignItems: 'center', justifyContent: 'center' }}>
-                  <Text size="small" style={{ color: '#fff', lineHeight: 18 }}>×</Text>
-                </View>
-              </Pressable>
-            ))}
-          </Row>
-        ) : null}
-        <Row style={{ alignItems: 'flex-end' }}>
-          <RoundButton icon="camera-outline" label="Add a photo" onPress={addPhoto} disabled={!!sending || photos.length >= MAX_PHOTOS} />
-          <View style={{ flex: 1 }}>
-            <Field ref={inputRef} nativeID={INPUT_ID} value={text} onChangeText={setText} placeholder="2 eggs and toast" accessibilityLabel="Message to Raven" multiline maxLength={6000}
-              style={{ minHeight: 44, maxHeight: 140, borderRadius: 22, paddingVertical: 11, backgroundColor: c.bg, borderWidth: 1, borderColor: c.line, outlineWidth: 0 }} />
-          </View>
-          <RoundButton icon="arrow-up" label="Send message" onPress={() => send(text, photos)} disabled={!canSend} busy={!!sending} filled />
-        </Row>
-      </View>
-    </View>
-  );
+  const composerInner = <Composer now={now} answered={answered} empty={empty} send={send} onHeight={onComposerHeight} inputRef={inputRef} bottom={inset.bottom} />;
 
   const scrollCommon = {
     ref: scroll,
@@ -509,6 +436,104 @@ export default function Coach() {
     </View>
   );
 }
+
+/** The message box. Its text lives here, so typing doesn't redraw the chat above it. */
+function Composer({ now, answered, empty, send, onHeight, inputRef, bottom }: {
+  now: Turn | null; answered: boolean; empty: boolean; send: (body: string, pics: PickedPhoto[]) => boolean; onHeight: (h: number) => void;
+  inputRef: RefObject<ComponentRef<typeof TextInput> | null>; bottom: number;
+}) {
+  const c = useColors();
+  const [text, setText] = useState('');
+  const [photos, setPhotos] = useState<PickedPhoto[]>([]);
+  const sending = now && !now.error ? now : null;
+  const canSend = !sending && (!!text.trim() || photos.length > 0);
+  const submit = (body: string, pics: PickedPhoto[]) => {
+    if (!send(body, pics)) return;
+    setText('');
+    setPhotos([]);
+  };
+
+  // Answered after all: the failed message comes out of the box (the screen then drops the turn).
+  useEffect(() => {
+    if (!now?.error || !answered) return;
+    setText((t) => (t.trim() === now.message ? '' : t));
+    setPhotos((p) => (p === now.photos ? [] : p));
+  }, [now, answered]);
+  // Not sent: put the message back in the box, ahead of anything typed since.
+  useEffect(() => {
+    if (!now?.error) return;
+    setText((t) => (t ? `${now.message}\n${t}` : now.message));
+    setPhotos((p) => (p.length ? [...now.photos, ...p].slice(0, MAX_PHOTOS) : now.photos));
+  }, [now]);
+
+  const addPhoto = () => {
+    const go = async (from: 'camera' | 'library') => {
+      const got = await attempt(() => pickPhotos(from, MAX_PHOTOS - photos.length));
+      if (got?.length) setPhotos((p) => [...p, ...got].slice(0, MAX_PHOTOS));
+    };
+    if (Platform.OS === 'web') return go('library');
+    Alert.alert('Add a photo', undefined, [
+      { text: 'Take a photo', onPress: () => void go('camera') },
+      { text: 'Choose from library', onPress: () => void go('library') },
+      { text: 'Cancel', style: 'cancel' },
+    ]);
+  };
+
+  return (
+    <View
+      onLayout={(e) => {
+        const h = Math.ceil(e.nativeEvent.layout.height);
+        if (h > 0) onHeight(h);
+      }}
+      style={{ padding: space.m, paddingBottom: space.m + bottom, borderTopWidth: empty ? 0 : StyleSheet.hairlineWidth, borderColor: c.line, backgroundColor: c.bg }}>
+      <View style={{ width: '100%', maxWidth: 640, alignSelf: 'center', gap: space.s }}>
+        {now?.error ? <Notice>{`Not sent. ${now.error}`}</Notice> : null}
+        {empty && !text && !photos.length ? (
+          <Row wrap>
+            {STARTERS.map((q) => (
+              <Pressable key={q} accessibilityRole="button" onPress={() => submit(q, [])}
+                style={({ pressed }) => ({ borderWidth: 1, borderColor: c.line, borderRadius: 18, paddingHorizontal: space.m, minHeight: 38, justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}>
+                <Text size="small">{q}</Text>
+              </Pressable>
+            ))}
+          </Row>
+        ) : null}
+        {photos.length ? (
+          <Row wrap>
+            {photos.map((p, i) => (
+              <Pressable key={`${p.uri}${i}`} accessibilityRole="button" accessibilityLabel={`Remove photo ${i + 1}`} onPress={() => setPhotos((all) => all.filter((_, k) => k !== i))}
+                style={{ width: 56, height: 56, borderRadius: 8, overflow: 'hidden', backgroundColor: c.field }}>
+                <Image source={{ uri: p.uri }} style={{ width: 56, height: 56 }} accessibilityIgnoresInvertColors />
+                <View style={{ position: 'absolute', top: 2, right: 2, width: 20, height: 20, borderRadius: 10, backgroundColor: '#000a', alignItems: 'center', justifyContent: 'center' }}>
+                  <Text size="small" style={{ color: '#fff', lineHeight: 18 }}>×</Text>
+                </View>
+              </Pressable>
+            ))}
+          </Row>
+        ) : null}
+        <Row style={{ alignItems: 'flex-end' }}>
+          <RoundButton icon="camera-outline" label="Add a photo" onPress={addPhoto} disabled={!!sending || photos.length >= MAX_PHOTOS} />
+          <View style={{ flex: 1 }}>
+            <Field ref={inputRef} nativeID={INPUT_ID} value={text} onChangeText={setText} placeholder="2 eggs and toast" accessibilityLabel="Message to Raven" multiline maxLength={6000}
+              style={{ minHeight: 44, maxHeight: 140, borderRadius: 22, paddingVertical: 11, backgroundColor: c.bg, borderWidth: 1, borderColor: c.line, outlineWidth: 0 }} />
+          </View>
+          <RoundButton icon="arrow-up" label="Send message" onPress={() => submit(text, photos)} disabled={!canSend} busy={!!sending} filled />
+        </Row>
+      </View>
+    </View>
+  );
+}
+
+/** One message, skipped on a redraw when it hasn't changed, so its Markdown isn't read again. */
+const Message = memo(function Message({ m, animate, onSources, onUndo }: {
+  m: ChatMessage; animate: boolean; onSources: (c: Citation[]) => void; onUndo: (a: CoachAction) => Promise<unknown>;
+}) {
+  return (
+    <MessageEnter animate={animate}>
+      {m.role === 'user' ? <UserBubble text={m.content} /> : <Reply m={m} onSources={() => onSources(m.citations)} onUndo={onUndo} />}
+    </MessageEnter>
+  );
+});
 
 function MessageEnter({ animate, children }: { animate: boolean; children: ReactNode }) {
   const reduced = useReducedMotion();
