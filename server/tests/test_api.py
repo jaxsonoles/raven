@@ -11,8 +11,8 @@ from raven import app as app_module
 from raven import coach, db, store
 from raven.body import shift
 from raven.brain import BrainError, strict_schema
-from raven.models import (CoachReply, DraftDay, DraftExercise, FoodAction, FoodItem, MealDraft, MenuAdvice, ProgramDraft, QueryPlan, SetIn, SettingChange, StackChange, SupplementPick,
-                          SupplementPlan, WorkoutDraft)
+from raven.models import (CoachReply, DraftDay, DraftExercise, FoodAction, FoodItem, MealDraft, MealIn, MenuAdvice, ProgramDraft, QueryPlan, SetIn, SettingChange, StackChange, SupplementPick,
+                          SupplementPlan, Targets, WorkoutDraft)
 
 D = "2026-06-30"
 AUTH = {"Authorization": "Bearer test-token"}
@@ -84,6 +84,29 @@ def test_manual_targets_survive_a_profile_change(client):
     client.put("/api/targets", json={"kcal": 2222, "protein_g": 180, "carbs_g": 200, "fat_g": 70, "fiber_g": 30}, params={"date": D})
     client.put("/api/profile", json=client.get("/api/profile").json() | {"goal": "build_muscle"}, params={"date": D})
     assert client.get("/api/targets", params={"date": D}).json()["targets"]["kcal"] == 2222
+
+
+def test_manual_targets_survive_the_first_weigh_in(client):
+    client.put("/api/targets", json={"kcal": 2222, "protein_g": 180, "carbs_g": 200, "fat_g": 70, "fiber_g": 30}, params={"date": D})
+    t = client.put(f"/api/weights/{D}", json={"kg": 82}).json()["targets"]
+    assert (t["kcal"], t["source"]) == (2222, "manual")
+
+
+def test_looking_at_a_past_day_never_writes_targets(client):
+    conn = db.connect(app_module.cfg.db_path)
+    for n in range(-40, 1):
+        store.save_weight(conn, shift(D, n), 82)
+        store.save_meal(conn, str(uuid.uuid4()), MealIn(**meal(date=shift(D, n), items=[item(kcal=2600)])))
+    for day in (shift(D, -40), shift(D, -15)):
+        store.save_targets(conn, Targets(date=day, kcal=2000, protein_g=150, carbs_g=200, fat_g=70, fiber_g=30, tdee=2400, source="formula"))
+    rows = lambda: conn.execute("SELECT * FROM targets ORDER BY date").fetchall()  # noqa: E731
+    before = [tuple(r) for r in rows()]
+    assert client.get("/api/today", params={"date": shift(D, -20)}).status_code == 200
+    assert client.get("/api/progress", params={"date": shift(D, -18)}).status_code == 200
+    assert [tuple(r) for r in rows()] == before
+    client.get("/api/today", params={"date": D})  # the newest day still adapts
+    assert [(r["date"], r["source"]) for r in rows()][-1] == (D, "adaptive")
+    conn.close()
 
 
 def test_saving_a_meal_twice_does_not_duplicate_it(client):

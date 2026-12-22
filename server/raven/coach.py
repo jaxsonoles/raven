@@ -380,8 +380,9 @@ def update_profile(conn, p: Profile, day: str) -> Profile:
 
 
 def log_weight(conn, day: str, kg: float, body_fat: float | None = None) -> tuple[Targets | None, body.Expenditure | None]:
-    """Save a weigh-in. The first one ever also sets the first targets."""
-    first = not store.weights(conn)
+    """Save a weigh-in. The first one ever also sets the first targets, unless they were set by hand."""
+    have = store.targets(conn, day)
+    first = not store.weights(conn) and not (have and have.source == "manual")
     store.save_weight(conn, day, kg, body_fat)
     return current_targets(conn, day, recompute=first)
 
@@ -725,7 +726,8 @@ def weekly_review(conn, cfg: Config, kb: Knowledge, day: str) -> dict:
 
 
 def current_targets(conn, day: str, recompute: bool = False) -> tuple[Targets | None, body.Expenditure | None]:
-    """Targets for a day. Adapts at most every two weeks, and never over a manual choice."""
+    """Targets for a day. Adapts at most every two weeks, never over a manual choice, and only on or after the newest targets:
+    looking back at a past day must not change it or anything since."""
     ws = store.weights(conn, body.shift(day, -120), day)
     if not ws:
         return store.targets(conn, day), None
@@ -738,7 +740,8 @@ def current_targets(conn, day: str, recompute: bool = False) -> tuple[Targets | 
     prior = before.tdee if before and before.date < day and before.tdee else formula
     window = 28 if p.sex == "female" else 21  # a full menstrual cycle, so water shifts average out
     learned = body.learned_tdee(ws, store.complete_intake(conn, body.shift(day, -window), body.shift(day, -1)), prior, body.bmr(p, trend, day), day, window)
-    stale = have and have.source != "manual" and body.days_between(have.date, day) >= 14 and learned.ready
+    newest = not conn.execute("SELECT 1 FROM targets WHERE date > ? LIMIT 1", (day,)).fetchone()
+    stale = newest and have and have.source != "manual" and body.days_between(have.date, day) >= 14 and learned.ready
     if recompute or not have or stale:
         have = body.make_targets(p, trend, day, learned.kcal if learned.ready else formula, "adaptive" if learned.ready else "formula", have.kcal if stale and not recompute else None)
         store.save_targets(conn, have)
