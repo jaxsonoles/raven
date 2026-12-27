@@ -26,7 +26,7 @@ Several of these ties bear directly on the topics in this doc:
 
 Jonathan Jarry of McGill's Office for Science and Society has published two critiques:
 - **2023.** Huberman's case for AG1 as a single all-in-one supplement rests on weak multivitamin logic, and his endorsements of herbs such as ashwagandha go well beyond the evidence. [S10]
-- **2025.** Huberman reportedly received millions of dollars as an AG1 brand ambassador. More than 100 adverse-event reports about AG1 had been filed with the FDA, 34 of them describing raised liver enzymes or liver injury, though such reports do not prove that AG1 caused the problems. Huberman also praised AG1's new sleep product, AGZ, which has not been studied itself. [S11]
+- **2025.** Jarry writes that Huberman reportedly received millions of dollars as an AG1 brand ambassador, and that more than 100 adverse-event reports about AG1 had been filed with the FDA, 34 of them describing raised liver enzymes or liver injury, though such reports do not prove that AG1 caused the problems. Huberman also praised AG1's new sleep product, AGZ, which has not been studied itself. [S11]
 
 **What to do:** treat a Huberman protocol as a hypothesis, grade it by its trials, and discount claims about products tied to the show. [Expert opinion]
 

@@ -41,7 +41,7 @@ server.
   totals the cost and checks the plan (allergies, budget, calories) before it is
   shown.
 - **Coach with citations.** Questions are answered from 41 research docs in
-  `knowledge/docs/`. Every claim there is graded and cited (mostly PubMed IDs),
+  `knowledge/docs/`. Claims there are graded and cited (mostly PubMed IDs),
   and each answer links the sections it used.
 - **Offline-tolerant app.** Reads are cached and writes are queued, with
   client-made ids so a retried write never duplicates.
@@ -61,12 +61,13 @@ iPhone app / web build (app/)  ──HTTPS (e.g. Tailscale)──▶  server/ (F
 - **Model output is typed.** `server/raven/brain.py` is the only code that talks
   to Claude. Every call asks for JSON matching a Pydantic model and validates it;
   callers get a typed object or an error they can show.
-- **Arithmetic stays in code.** Calories, targets, progression and shopping
-  amounts are computed by the server, not by the model.
+- **Arithmetic stays in code.** Targets, progression, shopping amounts and the
+  calories of foods in the table are computed by the server. Foods outside the
+  table use the model's estimate.
 
 | Path | What it is |
 |---|---|
-| `knowledge/docs/` | Research library. Every claim is graded and cited; `AUTHORING.md` has the rules |
+| `knowledge/docs/` | Research library. Claims are graded and cited; `AUTHORING.md` has the rules |
 | `knowledge/structured/` | Supplements, exercises, programs, foods and meal ideas as JSON; `SCHEMA.md` describes them |
 | `server/raven/` | API. `body.py` calorie maths, `training.py` progression, `knowledge.py` search, `coach.py` everything that asks Claude, `shopping.py` the shopping list's amounts, packs, cost and checks, `reminders.py` the phone's reminder plan |
 | `server/evals/` | Retrieval quality check |
@@ -76,7 +77,7 @@ iPhone app / web build (app/)  ──HTTPS (e.g. Tailscale)──▶  server/ (F
 
 ## Run it
 
-Needs Python 3.12+ with [uv](https://docs.astral.sh/uv/), Node 22+, and either
+Needs Python 3.12+ with [uv](https://docs.astral.sh/uv/), Node 22.13+, and either
 the `claude` CLI logged in or an Anthropic API key. The steps below are for a
 Linux server with systemd and Tailscale; the server itself is plain
 `python -m raven serve` and binds 127.0.0.1 only.
@@ -85,7 +86,7 @@ Linux server with systemd and Tailscale; the server itself is plain
 # once
 mkdir -p ~/.config/raven && cp server/.env.example ~/.config/raven/env && chmod 600 ~/.config/raven/env   # then fill it in
 cd server && uv sync && cd ../app && npm install && npm run build:web && cd ..
-cp server/deploy/raven.service ~/.config/systemd/user/      # check WorkingDirectory first
+mkdir -p ~/.config/systemd/user && cp server/deploy/raven.service ~/.config/systemd/user/      # check WorkingDirectory first
 systemctl --user daemon-reload && systemctl --user enable --now raven
 tailscale serve --bg --https=8445 http://127.0.0.1:8960
 
@@ -109,9 +110,9 @@ the same disk.
 ## Tests and eval
 
 ```sh
-cd server && uv run pytest -q                  # API, maths, search, shopping; model calls are faked
-cd server && uv run python evals/retrieval.py  # retrieval hit rate; no model calls
-cd app && npm run typecheck && npm test        # vitest
+(cd server && uv run pytest -q)                  # API, maths, search, shopping; model calls are faked
+(cd server && uv run python evals/retrieval.py)  # retrieval hit rate; no model calls
+(cd app && npm run typecheck && npm test)        # vitest
 python3 tools/check_docs.py && python3 tools/check_structured.py    # cited papers exist and match
 ```
 

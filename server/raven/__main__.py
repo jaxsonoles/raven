@@ -1,4 +1,4 @@
-"""python -m raven serve | pair | index | doctor"""
+"""python -m raven serve | pair | doctor"""
 
 from __future__ import annotations
 

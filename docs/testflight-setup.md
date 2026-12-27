@@ -7,8 +7,9 @@ on its [pricing page](https://expo.dev/pricing); the CLI is still `eas`.
 ## Raven: the short version
 
 `app/app.json` and `app/eas.json` are already set up (bundle id
-`com.jaxsonoles.raven`; use your own if you fork this), camera and photo permissions, export-compliance flag,
-build numbers). `npx expo-doctor` passes. What's left needs your Apple login:
+`com.jaxsonoles.raven`, camera and photo permissions, export-compliance flag,
+build numbers). If you fork this, use your own bundle id, Expo `projectId` and
+`ascAppId`. `npx expo-doctor` passes. What's left needs your Apple login:
 
 ```sh
 cd raven/app   # from wherever you cloned the repo
