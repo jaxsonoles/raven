@@ -1,4 +1,5 @@
 # systemd *user* unit: the API, plus the web build of the app if it has been exported.
+# WorkingDirectory assumes the repo is cloned to ~/raven; change it if yours is elsewhere.
 #   cp server/deploy/raven.service ~/.config/systemd/user/
 #   systemctl --user daemon-reload && systemctl --user enable --now raven
 # It binds 127.0.0.1 only. Tailscale puts it on your own devices over HTTPS:
@@ -12,7 +13,7 @@ Wants=network-online.target
 
 [Service]
 Type=simple
-WorkingDirectory=%h/.t3/projects/raven/server
+WorkingDirectory=%h/raven/server
 Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
 EnvironmentFile=%h/.config/raven/env
 ExecStart=%h/.local/bin/uv run --no-sync python -m raven serve
