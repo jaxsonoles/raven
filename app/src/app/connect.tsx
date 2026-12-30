@@ -3,8 +3,9 @@ import { useRouter } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { Platform } from 'react-native';
 
+import { getConnection } from '@/api/client';
 import { useSession } from '@/lib/session';
-import { Button, Card, Field, Notice, Screen, Text } from '@/ui/kit';
+import { Button, Card, confirm, Field, Notice, Screen, Text } from '@/ui/kit';
 
 /** `raven://connect?url=…&token=…`, or `https://server/connect#url=…&token=…` (a # part never reaches server logs). */
 function readLink(link: string | null): { url: string; token: string } | null {
@@ -42,9 +43,15 @@ export default function Connect() {
     if (!found || tried.current === found.token + found.url) return;
     tried.current = found.token + found.url;
     if (Platform.OS === 'web') window.history.replaceState(null, '', '/connect'); // keep the token out of history
-    setUrl(found.url);
-    setToken(found.token);
-    void go(found.url, found.token);
+    void (async () => {
+      const now = getConnection();
+      // Any website or message can hold a link like this, and from then on everything logged goes to its server.
+      if (now && now.url !== found.url.trim().replace(/\/+$/, '')
+        && !(await confirm('Connect to a different server?', `${found.url}\n\nWhat you log from now on, and anything still waiting to send, goes there instead. Only continue if it's your own server.`, 'Connect'))) return;
+      setUrl(found.url);
+      setToken(found.token);
+      await go(found.url, found.token);
+    })();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [link]);
 

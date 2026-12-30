@@ -1,3 +1,4 @@
+import asyncio
 import io
 import json
 import uuid
@@ -67,6 +68,23 @@ def test_every_data_route_needs_the_token(client):
     for bad in ("", "Bearer nope", "Bearer "):
         assert client.get("/api/profile", headers={"Authorization": bad}).status_code == 401
         assert client.get("/api/photos/x.jpg", headers={"Authorization": bad}).status_code == 401
+
+
+@pytest.mark.parametrize("path, kind", [("/api/food/parse", "multipart/form-data; boundary=x"), ("/api/programs/parse", "application/json")])
+def test_a_body_is_not_read_without_the_token(client, path, kind):
+    """Any website the user opens can post here, so its upload must not fill the disk or memory before it is turned away."""
+    read, sent = [], []
+
+    async def receive():
+        read.append(1)
+        return {"type": "http.request", "body": b"--x--\r\n", "more_body": False}
+
+    async def send(m):
+        sent.append(m)
+    asyncio.run(app_module.app({"type": "http", "method": "POST", "path": path, "raw_path": path.encode(), "root_path": "", "scheme": "http", "query_string": b"",
+                                "headers": [(b"content-type", kind.encode()), (b"origin", b"https://evil.example")], "http_version": "1.1"}, receive, send))
+    assert sent[0]["status"] == 401 and not read
+    assert (b"access-control-allow-origin", b"*") in sent[0]["headers"]  # the app must still be able to read why
 
 
 def test_first_weight_creates_targets_and_profile_change_updates_them(client):
