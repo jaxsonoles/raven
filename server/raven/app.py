@@ -80,8 +80,25 @@ def authorize(request: Request) -> None:
         raise HTTPException(401, "Wrong or missing access token.")
 
 
+class TokenFirst:
+    """FastAPI reads the whole body before it runs `authorize`, so anyone who can reach the port, or any website the user opens,
+    could fill the disk or memory with one upload. Turn those away without keeping any of it."""
+
+    def __init__(self, app):
+        self.app = app
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] == "http" and scope["path"].startswith("/api/") and scope["path"] != "/api/health":
+            try:
+                authorize(Request(scope))
+            except HTTPException as e:
+                return await JSONResponse({"detail": e.detail}, status_code=e.status_code)(scope, receive, send)
+        await self.app(scope, receive, send)
+
+
 Conn = Annotated[sqlite3.Connection, Depends(conn)]
 app = FastAPI(title="Raven", lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
+app.add_middleware(TokenFirst)  # inside CORS, so the app can read the 401
 # Auth is a bearer token, never a cookie, so other origins can't ride a session.
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
 api = APIRouter(prefix="/api", dependencies=[Depends(authorize)])

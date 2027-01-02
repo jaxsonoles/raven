@@ -185,10 +185,14 @@ Exercises: id|name|aliases
 """
 
 
+# Pillow reads dozens of rare formats, and most of its security holes are in those.
+PHOTO_FORMATS = ("JPEG", "PNG", "WEBP", "GIF", "AVIF")
+
+
 def prepare_image(raw: bytes, max_side: int = 1568) -> bytes:
     """Any phone photo → upright JPEG at the size the model reads, without EXIF location data."""
     try:
-        img = ImageOps.exif_transpose(Image.open(io.BytesIO(raw))).convert("RGB")
+        img = ImageOps.exif_transpose(Image.open(io.BytesIO(raw), formats=PHOTO_FORMATS)).convert("RGB")
     except (UnidentifiedImageError, OSError, Image.DecompressionBombError) as e:
         raise BrainError("That image couldn't be read. Try a JPEG or PNG.") from e
     img.thumbnail((max_side, max_side))

@@ -13,7 +13,7 @@ function inline(text: string, onCite?: (ns: string[]) => void): ReactNode[] {
     if (/^\*\*.+\*\*$/.test(t)) return <Text key={i} bold>{t.slice(2, -2)}</Text>;
     if (/^\*.+\*$/.test(t)) return <Text key={i} style={{ fontStyle: 'italic' }}>{t.slice(1, -1)}</Text>;
     if (/^`.+`$/.test(t)) return <Text key={i}>{t.slice(1, -1)}</Text>;
-    const link = /^\[([^\]]+)\]\((.+)\)$/.exec(t);
+    const link = /^\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)$/.exec(t);
     if (link) return <Text key={i} tone="accent" onPress={() => void Linking.openURL(link[2]!)}>{link[1]}</Text>;
     if (/^\[S?\d/.test(t)) return <Text key={i} size="small" tone="accent" onPress={onCite ? () => onCite(t.match(/\d+/g) ?? []) : undefined}>{t}</Text>;
     if (/^PMID/.test(t)) return <Text key={i} tone="accent" onPress={() => void Linking.openURL(`https://pubmed.ncbi.nlm.nih.gov/${/\d+/.exec(t)![0]}/`)}>{t}</Text>;
